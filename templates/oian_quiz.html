@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="margin-top:12px; margin-bottom:16px;">
+  <h1 style="margin:0;">🧠 OIAN Muscle Quiz</h1>
+  <p style="color:var(--muted); font-size:.88rem; margin:6px 0 0; font-family:Arial,sans-serif;">
+    Origin · Insertion · Action · Nerve — {{ total_muscles }} muscles &nbsp;|&nbsp;
+    <span id="score-display" style="color:#9ed46a;">Score: 0 / 0</span>
+  </p>
+</div>
+
+<!-- Progress bar -->
+<div style="background:#1a2a18; border-radius:6px; height:6px; margin-bottom:16px; overflow:hidden;">
+  <div id="progress-fill" style="height:100%; width:0%; background:linear-gradient(90deg,#5a8a3a,#9ed46a); border-radius:6px; transition:width .4s;"></div>
+</div>
+
+<!-- Question card -->
+<div class="card" style="background:linear-gradient(135deg,#0e1c0e 0%,#1a2e18 100%); border-color:#3a6a2a; margin-bottom:14px;">
+  <div style="font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:#5a8a4a; font-family:Arial,sans-serif; margin-bottom:6px;">
+    Muscle
+  </div>
+  <div id="muscle-name" style="font-size:1.3rem; font-weight:bold; color:#c9e6a3; font-family:Arial,sans-serif; margin-bottom:14px;">
+    —
+  </div>
+  <div style="font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#7ac868; font-family:Arial,sans-serif; margin-bottom:8px;">
+    What is the <span id="prop-label" style="color:#b8e88a; font-style:italic;"></span>?
+  </div>
+
+  <!-- Answer options -->
+  <div id="options-grid" style="display:flex; flex-direction:column; gap:8px;">
+    <!-- injected by JS -->
+  </div>
+
+  <!-- Feedback area -->
+  <div id="feedback" style="display:none; margin-top:14px; padding:12px 14px; border-radius:8px; font-family:Arial,sans-serif; font-size:.85rem; line-height:1.5;"></div>
+
+  <!-- Next button -->
+  <div id="next-wrap" style="display:none; margin-top:12px; text-align:right;">
+    <button onclick="loadNext()" style="padding:8px 22px; border-radius:8px; border:none; background:#3a6a2a; color:#c9e6a3; font-size:.9rem; font-weight:bold; cursor:pointer; font-family:Arial,sans-serif;">
+      Next Question →
+    </button>
+  </div>
+</div>
+
+<!-- Session summary (shown at end) -->
+<div id="summary-card" style="display:none;" class="card"
+     style="background:#1a2e18; border-color:#5a8a3a; text-align:center;">
+</div>
+
+<div style="display:flex; gap:10px; margin-top:4px; flex-wrap:wrap;">
+  <button onclick="resetQuiz()" class="btn btn-dark" style="flex:1; min-width:120px;">🔄 Restart</button>
+  <a href="{{ url_for('home') }}" class="btn btn-dark" style="flex:1; min-width:120px;">← Home</a>
+</div>
+
+<script>
+const TOTAL_MUSCLES = {{ total_muscles }};
+let currentQ       = {{ first_question_json | safe }};
+let score          = 0;
+let answered       = 0;
+let seenMuscles    = [];   // track to cycle through all muscles
+let answered_flag  = false;
+
+function renderQuestion(q) {
+  currentQ      = q;
+  answered_flag = false;
+
+  document.getElementById('muscle-name').textContent = q.muscle;
+  document.getElementById('prop-label').textContent  = q.prop_label;
+  document.getElementById('feedback').style.display  = 'none';
+  document.getElementById('next-wrap').style.display = 'none';
+  document.getElementById('summary-card').style.display = 'none';
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  Object.entries(q.options).forEach(([letter, text]) => {
+    const btn = document.createElement('button');
+    btn.textContent = letter + '. ' + text;
+    btn.dataset.letter = letter;
+    btn.onclick = () => checkAnswer(letter);
+    btn.style.cssText = [
+      'text-align:left', 'padding:10px 14px', 'border-radius:8px',
+      'border:1px solid #2a5a2a', 'background:#0d1a0d', 'color:#c8d8b8',
+      'font-size:.84rem', 'cursor:pointer', 'font-family:Arial,sans-serif',
+      'transition:background .15s, border-color .15s', 'line-height:1.4',
+    ].join(';');
+    btn.onmouseover = () => { if (!answered_flag) { btn.style.background='#1a3a1a'; btn.style.borderColor='#4a8a3a'; } };
+    btn.onmouseout  = () => { if (!answered_flag) { btn.style.background='#0d1a0d'; btn.style.borderColor='#2a5a2a'; } };
+    grid.appendChild(btn);
+  });
+}
+
+function checkAnswer(chosen) {
+  if (answered_flag) return;
+  answered_flag = true;
+  answered++;
+
+  const correct = chosen === currentQ.answer;
+  if (correct) score++;
+
+  // Colour the buttons
+  document.querySelectorAll('#options-grid button').forEach(btn => {
+    btn.onclick = null;
+    const letter = btn.dataset.letter;
+    if (letter === currentQ.answer) {
+      btn.style.background   = '#1a4a1a';
+      btn.style.borderColor  = '#4caf50';
+      btn.style.color        = '#a3e6a3';
+    } else if (letter === chosen && !correct) {
+      btn.style.background   = '#4a1a1a';
+      btn.style.borderColor  = '#e44';
+      btn.style.color        = '#f8a0a0';
+    } else {
+      btn.style.opacity = '.45';
+    }
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'block';
+  if (correct) {
+    fb.style.background = 'rgba(76,175,80,.12)';
+    fb.style.border     = '1px solid rgba(76,175,80,.3)';
+    fb.style.color      = '#a3e6a3';
+    fb.innerHTML = '✅ Correct! &nbsp; <em>' + currentQ.correct + '</em>';
+  } else {
+    fb.style.background = 'rgba(220,50,50,.10)';
+    fb.style.border     = '1px solid rgba(220,50,50,.3)';
+    fb.style.color      = '#f8b0b0';
+    fb.innerHTML = '❌ Incorrect. The correct answer is:<br><strong style="color:#a3e6a3;">' + currentQ.correct + '</strong>';
+  }
+
+  updateScoreBar();
+
+  if (seenMuscles.length >= TOTAL_MUSCLES) {
+    document.getElementById('next-wrap').innerHTML =
+      '<button onclick="showSummary()" style="padding:8px 22px; border-radius:8px; border:none; background:#5a3a20; color:#f4c87a; font-size:.9rem; font-weight:bold; cursor:pointer; font-family:Arial,sans-serif;">See Results 🏁</button>';
+  }
+  document.getElementById('next-wrap').style.display = 'block';
+}
+
+function updateScoreBar() {
+  const pct = answered ? Math.round(score / answered * 100) : 0;
+  const progress = seenMuscles.length / TOTAL_MUSCLES * 100;
+  document.getElementById('progress-fill').style.width = progress + '%';
+  document.getElementById('score-display').textContent = 'Score: ' + score + ' / ' + answered + ' (' + pct + '%)';
+}
+
+function loadNext() {
+  // Track this muscle as seen
+  if (!seenMuscles.includes(currentQ.muscle)) seenMuscles.push(currentQ.muscle);
+
+  if (seenMuscles.length >= TOTAL_MUSCLES) {
+    showSummary();
+    return;
+  }
+
+  fetch('/api/oian/question', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({exclude: seenMuscles}),
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) renderQuestion(data.question);
+  });
+}
+
+function showSummary() {
+  const pct = answered ? Math.round(score / answered * 100) : 0;
+  const card = document.getElementById('summary-card');
+  card.style.display = 'block';
+  card.style.cssText += '; background:#1a2e18; border-color:#5a8a3a; text-align:center; padding:24px;';
+  card.innerHTML = `
+    <div style="font-size:2rem; margin-bottom:8px;">${pct >= 80 ? '🏆' : pct >= 60 ? '💪' : '📚'}</div>
+    <div style="font-size:1.2rem; font-weight:bold; color:#c9e6a3; font-family:Arial,sans-serif; margin-bottom:6px;">
+      Session Complete!
+    </div>
+    <div style="font-size:1rem; color:#9ed46a; font-family:Arial,sans-serif;">
+      Final score: ${score} / ${answered} &nbsp;(${pct}%)
+    </div>
+    <div style="font-size:.82rem; color:#7ab44a; margin-top:8px; font-family:Arial,sans-serif;">
+      ${TOTAL_MUSCLES} muscles reviewed — ${pct >= 80 ? 'Excellent work! 🌟' : pct >= 60 ? 'Good effort — keep practising!' : 'Keep studying — you\'ll get there!'}
+    </div>
+  `;
+  document.getElementById('next-wrap').style.display = 'none';
+}
+
+function resetQuiz() {
+  score      = 0;
+  answered   = 0;
+  seenMuscles = [];
+  answered_flag = false;
+  document.getElementById('summary-card').style.display = 'none';
+  updateScoreBar();
+  fetch('/api/oian/question', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})
+    .then(r => r.json()).then(d => { if (d.ok) renderQuestion(d.question); });
+}
+
+// Render the server-provided first question immediately
+renderQuestion(currentQ);
+</script>
+
+{% endblock %}

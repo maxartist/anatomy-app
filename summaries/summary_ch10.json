@@ -1,0 +1,255 @@
+{
+  "chapter": 10,
+  "title": "Muscle Tissue",
+  "part": "Muscle Fiber",
+  "emoji": "💪",
+  "badge_msg": "Muscle Tissue mastered — actin, myosin, contraction!",
+  "overview": "INTRODUCTION CHAPTER Muscle Tissue CHAPTER OBJECTIVES After studying this chapter, you will be able to: • Explain the organization of muscle tissue • Describe the function and structure of skeletal, cardiac muscle, and smooth muscle • Explain how muscles work with tendons to move the body • Describe how muscles contract and relax • Define the process of muscle metabolism • Explain how the nervous system controls muscle tension • Relate the connections between exercise and muscle performance • Explain the development and regeneration of muscle tissue When most people think of muscles, they think of the muscles that are visible just under the skin, particularly of the limbs. These are skeletal muscles, so-named because most of them move the skeleton.",
+  "total_questions": 26,
+  "total_topics": 9,
+  "topics": [
+    {
+      "topic": "Overview of Muscle Tissues",
+      "summary": "Although the term excitation-contraction coupling confuses or scares some students, it comes down to this: for a skeletal muscle fiber to contract, its membrane must first be “excited”—in other words, it must be stimulated to fire an action potential. The muscle fiber action potential, which sweeps along the sarcolemma as a wave, is “coupled” to the actual contraction through the release of calcium ions (Ca ++ ) from the SR. Once released, the Ca ++ interacts with the shielding proteins, forcing them to move aside so that the actin-binding sites are available for attachment by myosin heads. The myosin then pulls the actin filaments toward the center, shortening the muscle fiber.\n\nThe muscles all begin the actual process of contracting (shortening) when a protein called actin is pulled by a protein called myosin. This occurs in striated muscle (skeletal and cardiac) after specific binding sites on the actin have been exposed in response to the interaction between calcium ions (Ca ++ ) and proteins (troponin and tropomyosin) that “shield” the actin-binding sites.",
+      "key_terms": [
+        "Muscle",
+        "Tissue",
+        "Explain",
+        "Describe",
+        "Define",
+        "Relate"
+      ],
+      "qa": [
+        {
+          "q": "Muscle that has a striped appearance is described as being ________.",
+          "a": "striated",
+          "topic": "Overview of Muscle Tissues"
+        },
+        {
+          "q": "Which element is important in directly triggering contraction?",
+          "a": "calcium (Ca ++ )",
+          "topic": "Overview of Muscle Tissues"
+        },
+        {
+          "q": "Which of the following properties is not common to all three muscle tissues?",
+          "a": "at rest, uses shielding proteins to cover actin-binding sites",
+          "topic": "Overview of Muscle Tissues"
+        }
+      ]
+    },
+    {
+      "topic": "Skeletal Muscle",
+      "summary": "Signaling begins when a neuronal action potential travels along the axon of a motor neuron, and then along the individual branches to terminate at the NMJ. At the NMJ, the axon terminal releases a chemical messenger, or neurotransmitter , called acetylcholine (ACh) . The ACh molecules diffuse across a minute space called the synaptic cleft and bind to ACh receptors located within the motor end-plate of the sarcolemma on the other side of the synapse. Once ACh binds, a channel in the ACh receptor opens and positively charged ions can pass through into the muscle fiber, causing it to depolarize , meaning that the membrane potential of the muscle fiber becomes less negative (closer to zero.)\n\nDuchenne muscular dystrophy (DMD) is a progressive weakening of the skeletal muscles. It is one of several diseases collectively referred to as “muscular dystrophy.” DMD is caused by a lack of the protein dystrophin, which helps the thin filaments of myofibrils bind to the sarcolemma.",
+      "key_terms": [
+        "Greek",
+        "Muscle",
+        "Fiber",
+        "Sarcomere"
+      ],
+      "qa": [
+        {
+          "q": "The correct order for the smallest to the largest unit of organization in muscle tissue is ________.",
+          "a": "filament, myofibril, muscle fiber, fascicle",
+          "topic": "Skeletal Muscle"
+        },
+        {
+          "q": "Depolarization of the sarcolemma means ________.",
+          "a": "the inside of the membrane has become less negative as sodium ions accumulate",
+          "topic": "Skeletal Muscle"
+        }
+      ]
+    },
+    {
+      "topic": "Muscle Fiber Contraction and Relaxation",
+      "summary": "Because smooth muscle cells do not contain troponin, cross-bridge formation is not regulated by the troponin-tropomyosin complex but instead by the regulatory protein calmodulin . In a smooth muscle fiber, external Ca ++ ions passing through opened calcium channels in the sarcolemma, and additional Ca ++ released from SR, bind to calmodulin. The Ca ++ -calmodulin complex then activates an enzyme called myosin (light chain) kinase, which, in turn, activates the myosin heads by phosphorylating them (converting ATP to ADP and P i , with the P i attaching to the head). The heads can then attach to actin-binding sites and pull on the thin filaments. The thin filaments also are anchored to the dense bodies; the structures invested in the inner membrane of the sarcolemma (at adherens junctions) that also have cord-like intermediate filaments attached to them. When the thin filaments slide past the thick filaments, they pull on the dense bodies, structures tethered to the sarcolemma, which then pull on the intermediate filaments networks throughout the sarcoplasm.",
+      "key_terms": [
+        "Signaling",
+        "Once",
+        "Sodium",
+        "Things",
+        "Relaxation",
+        "Muscle"
+      ],
+      "qa": [
+        {
+          "q": "In relaxed muscle, the myosin-binding site on actin is blocked by ________.",
+          "a": "tropomyosin",
+          "topic": "Muscle Fiber Contraction and Relaxation"
+        },
+        {
+          "q": "According to the sliding filament model, binding sites on actin open when ________.",
+          "a": "calcium ion levels rise",
+          "topic": "Muscle Fiber Contraction and Relaxation"
+        },
+        {
+          "q": "The cell membrane of a muscle fiber is called ________.",
+          "a": "sarcolemma",
+          "topic": "Muscle Fiber Contraction and Relaxation"
+        },
+        {
+          "q": "Muscle relaxation occurs when ________.",
+          "a": "calcium ions are actively transported into the sarcoplasmic reticulum",
+          "topic": "Muscle Fiber Contraction and Relaxation"
+        },
+        {
+          "q": "During muscle contraction, the cross-bridge detaches when ________.",
+          "a": "the myosin head binds to an ATP molecule",
+          "topic": "Muscle Fiber Contraction and Relaxation"
+        },
+        {
+          "q": "Thin and thick filaments are organized into functional units called ________.",
+          "a": "sarcomeres",
+          "topic": "Muscle Fiber Contraction and Relaxation"
+        }
+      ]
+    },
+    {
+      "topic": "Nervous System Control of Muscle Tension",
+      "summary": "A single action potential from a motor neuron will produce a single contraction in the muscle fibers of its motor unit. This isolated contraction is called a twitch . A twitch can last for a few milliseconds or 100 milliseconds, depending on the muscle type. The tension produced by a single twitch can be measured by a myogram , an instrument that measures the amount of tension produced over time ( ). Each twitch undergoes three phases. The first phase is the latent period , during which the action potential is being propagated along the sarcolemma and Ca ++ ions are released from the SR. This is the phase during which excitation and contraction are being coupled but contraction has yet to occur. The contraction phase occurs next. The Ca ++ ions in the sarcoplasm have bound to troponin, tropomyosin has shifted away from myosin-binding sites on actin, cross-bridges have formed, and sarcomeres are actively shortening to the point of peak tension. The last phase is the relaxation phase , when tension decreases as contraction stops.",
+      "key_terms": [
+        "Skeletal",
+        "Muscle"
+      ],
+      "qa": [
+        {
+          "q": "During which phase of a twitch in a muscle fiber is tension the greatest?",
+          "a": "contraction phase",
+          "topic": "Nervous System Control of Muscle Tension"
+        }
+      ]
+    },
+    {
+      "topic": "Types of Muscle Fibers",
+      "summary": "As the ATP produced by creatine phosphate is depleted, muscles turn to glycolysis as an ATP source. Glycolysis is an anaerobic (non-oxygen-dependent) process that breaks down glucose (sugar) to produce ATP; however, glycolysis cannot generate ATP as quickly as creatine phosphate. Thus, the switch to glycolysis results in a slower rate of ATP availability to the muscle. The sugar used in glycolysis can be provided by blood glucose or by metabolizing glycogen that is stored in the muscle. The breakdown of one glucose molecule produces two ATP and two molecules of pyruvic acid , which can be used in aerobic respiration or when oxygen levels are low, converted to lactic acid ( b ).\n\nFG fibers primarily use anaerobic glycolysis as their ATP source. They have a large diameter and possess high amounts of glycogen, which is used in glycolysis to generate ATP quickly to produce high levels of tension. Because they do not primarily use aerobic metabolism, they do not possess substantial numbers of mitochondria or significant amounts of myoglobin and therefore have a white color.",
+      "key_terms": [
+        "Aerobic",
+        "However",
+        "Muscle"
+      ],
+      "qa": [
+        {
+          "q": "Muscle fatigue is caused by ________.",
+          "a": "exhaustion of energy reserves and buildup of lactic acid levels",
+          "topic": "Types of Muscle Fibers"
+        },
+        {
+          "q": "A sprinter would experience muscle fatigue sooner than a marathon runner due to ________.",
+          "a": "anaerobic metabolism in the muscles of the sprinter",
+          "topic": "Types of Muscle Fibers"
+        },
+        {
+          "q": "What aspect of creatine phosphate allows it to supply energy to muscles?",
+          "a": "phosphate bonds",
+          "topic": "Types of Muscle Fibers"
+        },
+        {
+          "q": "Drug X blocks ATP regeneration from ADP and phosphate. How will muscle cells respond to this drug?",
+          "a": "none of the above",
+          "topic": "Types of Muscle Fibers"
+        }
+      ]
+    },
+    {
+      "topic": "Exercise and Muscle Performance",
+      "summary": "Two criteria to consider when classifying the types of muscle fibers are how fast some fibers contract relative to others, and how fibers produce ATP. Using these criteria, there are three main types of skeletal muscle fibers. Slow oxidative (SO) fibers contract relatively slowly and use aerobic respiration (oxygen and glucose) to produce ATP. Fast oxidative (FO) fibers have fast contractions and primarily use aerobic respiration, but because they may switch to anaerobic respiration (glycolysis), can fatigue more quickly than SO fibers. Lastly, fast glycolytic (FG) fibers have fast contractions and primarily use anaerobic glycolysis. The FG fibers fatigue more quickly than the others. Most skeletal muscles in a human contain(s) all three types, although in varying proportions.\n\nATP provides the energy for muscle contraction. The three mechanisms for ATP regeneration are creatine phosphate, anaerobic glycolysis, and aerobic metabolism. Creatine phosphate provides about the first 15 seconds of ATP at the beginning of muscle contraction.",
+      "key_terms": [
+        "Postural",
+        "Muscle",
+        "Tissue",
+        "Explain",
+        "Describe",
+        "Define"
+      ],
+      "qa": [
+        {
+          "q": "The muscles of a professional sprinter are most likely to have ________.",
+          "a": "80 percent fast-twitch muscle fibers and 20 percent slow-twitch muscle fibers",
+          "topic": "Exercise and Muscle Performance"
+        },
+        {
+          "q": "The muscles of a professional marathon runner are most likely to have ________.",
+          "a": "20 percent fast-twitch muscle fibers and 80 percent slow-twitch muscle fibers",
+          "topic": "Exercise and Muscle Performance"
+        },
+        {
+          "q": "Which of the following statements is true ?",
+          "a": "Fast fibers have large glycogen reserves.",
+          "topic": "Exercise and Muscle Performance"
+        },
+        {
+          "q": "Which of the following statements is false ?",
+          "a": "Slow fibers have a small network of capillaries.",
+          "topic": "Exercise and Muscle Performance"
+        }
+      ]
+    },
+    {
+      "topic": "Cardiac Muscle Tissue",
+      "summary": "Cardiac muscle tissue is only found in the heart. Highly coordinated contractions of cardiac muscle pump blood into the vessels of the circulatory system. Similar to skeletal muscle, cardiac muscle is striated and organized into sarcomeres, possessing the same banding organization as skeletal muscle ( ). However, cardiac muscle fibers are shorter than skeletal muscle fibers and usually contain only one nucleus, which is located in the central region of the cell. Cardiac muscle fibers also possess many mitochondria and myoglobin, as ATP is produced primarily through aerobic metabolism. Cardiac muscle fibers cells also are extensively branched and are connected to one another at their ends by intercalated discs. An intercalated disc allows the cardiac muscle cells to contract in a wave-like pattern so that the heart can work as a pump.\n\nIntercalated discs are part of the sarcolemma and contain two structures important in cardiac muscle contraction: gap junctions and desmosomes.",
+      "key_terms": [
+        "Muscle",
+        "Tissue",
+        "Explain",
+        "Describe",
+        "Define",
+        "Relate"
+      ],
+      "qa": [
+        {
+          "q": "Cardiac muscles differ from skeletal muscles in that they ________.",
+          "a": "contain intercalated discs",
+          "topic": "Cardiac Muscle Tissue"
+        },
+        {
+          "q": "If cardiac muscle cells were prevented from undergoing aerobic metabolism, they ultimately would ________.",
+          "a": "stop contracting",
+          "topic": "Cardiac Muscle Tissue"
+        }
+      ]
+    },
+    {
+      "topic": "Smooth Muscle",
+      "summary": "Duchenne muscular dystrophy (DMD) is a progressive weakening of the skeletal muscles. It is one of several diseases collectively referred to as “muscular dystrophy.” DMD is caused by a lack of the protein dystrophin, which helps the thin filaments of myofibrils bind to the sarcolemma. Without sufficient dystrophin, muscle contractions cause the sarcolemma to tear, causing an influx of Ca ++ , leading to cellular damage and muscle fiber degradation. Over time, as muscle damage accumulates, muscle mass is lost, and greater functional impairments develop.\n\nFG fibers primarily use anaerobic glycolysis as their ATP source. They have a large diameter and possess high amounts of glycogen, which is used in glycolysis to generate ATP quickly to produce high levels of tension. Because they do not primarily use aerobic metabolism, they do not possess substantial numbers of mitochondria or significant amounts of myoglobin and therefore have a white color. FG fibers are used to produce rapid, forceful contractions to make quick, powerful movements.",
+      "key_terms": [
+        "Muscle",
+        "Tissue",
+        "Explain",
+        "Describe",
+        "Define",
+        "Relate"
+      ],
+      "qa": [
+        {
+          "q": "Smooth muscles differ from skeletal and cardiac muscles in that they ________.",
+          "a": "lack myofibrils",
+          "topic": "Smooth Muscle"
+        },
+        {
+          "q": "Which of the following statements describes smooth muscle cells?",
+          "a": "They are resistant to fatigue.",
+          "topic": "Smooth Muscle"
+        }
+      ]
+    },
+    {
+      "topic": "Development and Regeneration of Muscle Tissue",
+      "summary": "Although the number of muscle cells is set during development, satellite cells help to repair skeletal muscle cells. A satellite cell is similar to a myoblast because it is a type of stem cell; however, satellite cells are incorporated into muscle cells and facilitate the protein synthesis required for repair and growth. These cells are located outside the sarcolemma and are stimulated to grow and fuse with muscle cells by growth factors that are released by muscle fibers under certain forms of stress. Satellite cells can regenerate muscle fibers to a very limited extent, but they primarily help to repair damage in living cells. If a cell is damaged to a greater extent than can be repaired by satellite cells, the muscle fibers are replaced by scar tissue in a process called fibrosis . Because scar tissue cannot contract, muscle that has sustained significant damage loses strength and cannot produce the same amount of power or endurance as it could before being damaged.",
+      "key_terms": [
+        "Smooth",
+        "Single"
+      ],
+      "qa": [
+        {
+          "q": "From which embryonic cell type does muscle tissue develop?",
+          "a": "myoblast cells",
+          "topic": "Development and Regeneration of Muscle Tissue"
+        },
+        {
+          "q": "Which cell type helps to repair injured muscle fibers?",
+          "a": "satellite cells",
+          "topic": "Development and Regeneration of Muscle Tissue"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "chapter": 16,
+  "title": "The Neurological Exam",
+  "part": "Sensory Organs",
+  "emoji": "👁️",
+  "badge_msg": "Neurological Exam mastered — sensation decoded!",
+  "overview": "disruption of blood flow to the brain in which symptoms occur rapidly but last only a short time vermis prominent ridge along the midline of the cerebellum that is referred to as the spinocerebellum vestibulo-ocular reflex (VOR) reflex based on connections between the vestibular system and the cranial nerves of eye movements that ensures that images are stabilized on the retina as the head and body move vestibulocerebellum flocculonodular lobe of the cerebellum named for the vestibular input from the eighth cranial nerve Weber test use of a tuning fork to test the laterality of hearing loss by placing it at several locations on the midline of the skull Wernicke’s area region at the posterior end of the lateral sulcus in which speech comprehension is localized Chapter Review . Overview of the Neurological Exam The neurological exam is a clinical assessment tool to determine the extent of function from the nervous system.",
+  "total_questions": 25,
+  "total_topics": 5,
+  "topics": [
+    {
+      "topic": "Overview of the Neurological Exam",
+      "summary": "Localization of function is the concept that circumscribed locations are responsible for specific functions. The neurological exam highlights this relationship. For example, the cognitive functions that are assessed in the mental status exam are based on functions in the cerebrum, mostly in the cerebral cortex. Several of the subtests examine language function. Deficits in neurological function uncovered by these examinations usually point to damage to the left cerebral cortex. In the majority of individuals, language function is localized to the left hemisphere between the superior temporal lobe and the posterior frontal lobe, including the intervening connections through the inferior parietal lobe.\n\nThe exam is a series of subtests separated into five major sections. The first of these is the mental status exam , which assesses the higher cognitive functions such as memory, orientation, and language. Then there is the cranial nerve exam , which tests the function of the 12 cranial nerves and, therefore, the central and peripheral structures associated with them.",
+      "key_terms": [
+        "Weber",
+        "Wernicke",
+        "Overview",
+        "Neurological",
+        "Exam",
+        "Watch"
+      ],
+      "qa": [
+        {
+          "q": "Which major section of the neurological exam is most likely to reveal damage to the cerebellum?",
+          "a": "coordination exam",
+          "topic": "Overview of the Neurological Exam"
+        },
+        {
+          "q": "What function would most likely be affected by a restriction of a blood vessel in the cerebral cortex?",
+          "a": "language",
+          "topic": "Overview of the Neurological Exam"
+        },
+        {
+          "q": "Which major section of the neurological exam includes subtests that are sometimes considered a separate set of tests concerned with walking?",
+          "a": "coordination exam",
+          "topic": "Overview of the Neurological Exam"
+        },
+        {
+          "q": "Memory, emotional, language, and sensorimotor deficits together are most likely the result of what kind of damage?",
+          "a": "developmental disorder",
+          "topic": "Overview of the Neurological Exam"
+        },
+        {
+          "q": "Where is language function localized in the majority of people?",
+          "a": "left cerebral hemisphere",
+          "topic": "Overview of the Neurological Exam"
+        }
+      ]
+    },
+    {
+      "topic": "The Mental Status Exam",
+      "summary": "An important example of multimodal integrative areas is associated with language function ( ). Adjacent to the auditory association cortex, at the end of the lateral sulcus just anterior to the visual cortex, is Wernicke’s area . In the lateral aspect of the frontal lobe, just anterior to the region of the motor cortex associated with the head and neck, is Broca’s area. Both regions were originally described on the basis of losses of speech and language, which is called aphasia . The aphasia associated with Broca’s area is known as an expressive aphasia , which means that speech production is compromised. This type of aphasia is often described as non-fluency because the ability to say some words leads to broken or halting speech. Grammar can also appear to be lost. The aphasia associated with Wernicke’s area is known as a receptive aphasia , which is not a loss of speech production, but a loss of understanding of content.",
+      "key_terms": [
+        "Watch",
+        "Testing",
+        "Station",
+        "Types",
+        "Cortical",
+        "Areas"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following could be elements of cytoarchitecture, as related to Brodmann’s microscopic studies of the cerebral cortex?",
+          "a": "number of neurons per square millimeter",
+          "topic": "The Mental Status Exam"
+        },
+        {
+          "q": "Which of the following could be a multimodal integrative area?",
+          "a": "Wernicke’s area",
+          "topic": "The Mental Status Exam"
+        },
+        {
+          "q": "Which is an example of episodic memory?",
+          "a": "your last birthday party",
+          "topic": "The Mental Status Exam"
+        },
+        {
+          "q": "Which type of aphasia is more like hearing a foreign language spoken?",
+          "a": "receptive aphasia",
+          "topic": "The Mental Status Exam"
+        },
+        {
+          "q": "What region of the cerebral cortex is associated with understanding language, both from another person and the language a person generates himself or herself?",
+          "a": "superior temporal gyrus",
+          "topic": "The Mental Status Exam"
+        }
+      ]
+    },
+    {
+      "topic": "The Cranial Nerve Exam",
+      "summary": "The facial and glossopharyngeal nerves convey gustatory stimulation to the brain. Testing this is as simple as introducing salty, sour, bitter, or sweet stimuli to either side of the tongue. The patient should respond to the taste stimulus before retracting the tongue into the mouth. Stimuli applied to specific locations on the tongue will dissolve into the saliva and may stimulate taste buds connected to either the left or right of the nerves, masking any lateral deficits. Along with taste, the glossopharyngeal nerve relays general sensations from the pharyngeal walls. These sensations, along with certain taste stimuli, can stimulate the gag reflex. If the examiner moves the tongue depressor to contact the lateral wall of the fauces, this should elicit the gag reflex. Stimulation of either side of the fauces should elicit an equivalent response. The motor response, through contraction of the muscles of the pharynx, is mediated through the vagus nerve. Normally, the vagus nerve is considered autonomic in nature.",
+      "key_terms": [
+        "Neurological",
+        "Exam",
+        "Describe",
+        "Outline",
+        "Relate",
+        "Diagram"
+      ],
+      "qa": [
+        {
+          "q": "Without olfactory sensation to complement gustatory stimuli, food will taste bland unless it is seasoned with which substance?",
+          "a": "salt",
+          "topic": "The Cranial Nerve Exam"
+        },
+        {
+          "q": "Which of the following cranial nerves is not part of the VOR?",
+          "a": "optic",
+          "topic": "The Cranial Nerve Exam"
+        },
+        {
+          "q": "Which nerve is responsible for controlling the muscles that result in the gag reflex?",
+          "a": "vagus",
+          "topic": "The Cranial Nerve Exam"
+        },
+        {
+          "q": "Which nerve is responsible for taste, as well as salivation, in the anterior oral cavity?",
+          "a": "facial",
+          "topic": "The Cranial Nerve Exam"
+        },
+        {
+          "q": "Which of the following nerves controls movements of the neck?",
+          "a": "spinal accessory",
+          "topic": "The Cranial Nerve Exam"
+        }
+      ]
+    },
+    {
+      "topic": "The Sensory and Motor Exams",
+      "summary": "The trigeminal system of the head and neck is the equivalent of the ascending spinal cord systems of the dorsal column and the spinothalamic pathways. Somatosensation of the face is conveyed along the nerve to enter the brain stem at the level of the pons. Synapses of those axons, however, are distributed across nuclei found throughout the brain stem. The mesencephalic nucleus processes proprioceptive information of the face, which is the movement and position of facial muscles. It is the sensory component of the jaw-jerk reflex , a stretch reflex of the masseter muscle. The chief nucleus, located in the pons, receives information about light touch as well as proprioceptive information about the mandible, which are both relayed to the thalamus and, ultimately, to the postcentral gyrus of the parietal lobe. The spinal trigeminal nucleus, located in the medulla, receives information about crude touch, pain, and temperature to be relayed to the thalamus and cortex.",
+      "key_terms": [
+        "Special",
+        "General",
+        "Testing",
+        "Using",
+        "Weber",
+        "Wernicke"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is not part of the corticospinal pathway?",
+          "a": "cerebellar deep white matter",
+          "topic": "The Sensory and Motor Exams"
+        },
+        {
+          "q": "Which subtest is directed at proprioceptive sensation?",
+          "a": "Romberg test",
+          "topic": "The Sensory and Motor Exams"
+        },
+        {
+          "q": "What term describes the inability to lift the arm above the level of the shoulder?",
+          "a": "paresis",
+          "topic": "The Sensory and Motor Exams"
+        },
+        {
+          "q": "Which type of reflex is the jaw-jerk reflex that is part of the cranial nerve exam for the vestibulocochlear nerve?",
+          "a": "stretch reflex",
+          "topic": "The Sensory and Motor Exams"
+        },
+        {
+          "q": "Which of the following is a feature of both somatic and visceral senses?",
+          "a": "involves an axon in the ventral nerve root",
+          "topic": "The Sensory and Motor Exams"
+        }
+      ]
+    },
+    {
+      "topic": "The Coordination and Gait Exams",
+      "summary": "The cerebellum is divided into regions that are based on the particular functions and connections involved. The midline regions of the cerebellum, the vermis and flocculonodular lobe , are involved in comparing visual information, equilibrium, and proprioceptive feedback to maintain balance and coordinate movements such as walking, or gait , through the descending output of the red nucleus ( ). The lateral hemispheres are primarily concerned with planning motor functions through frontal lobe inputs that are returned through the thalamic projections back to the premotor and motor cortices. Processing in the midline regions targets movements of the axial musculature, whereas the lateral regions target movements of the appendicular musculature. The vermis is referred to as the spinocerebellum because it primarily receives input from the dorsal columns and spinocerebellar pathways. The flocculonodular lobe is referred to as the vestibulocerebellum because of the vestibular projection into that region.",
+      "key_terms": [
+        "However",
+        "Furthermore",
+        "Weber",
+        "Wernicke",
+        "Overview",
+        "Neurological"
+      ],
+      "qa": [
+        {
+          "q": "Which white matter structure carries information from the cerebral cortex to the cerebellum?",
+          "a": "middle cerebellar peduncle",
+          "topic": "The Coordination and Gait Exams"
+        },
+        {
+          "q": "Which region of the cerebellum receives proprioceptive input from the spinal cord?",
+          "a": "vermis",
+          "topic": "The Coordination and Gait Exams"
+        },
+        {
+          "q": "Which of the following tests cerebellar function related to gait?",
+          "a": "station",
+          "topic": "The Coordination and Gait Exams"
+        },
+        {
+          "q": "Which of the following is not a cause of cerebellar ataxia?",
+          "a": "antibiotics",
+          "topic": "The Coordination and Gait Exams"
+        },
+        {
+          "q": "Which of the following functions cannot be attributed to the cerebellum?",
+          "a": "processing visual information",
+          "topic": "The Coordination and Gait Exams"
+        }
+      ]
+    }
+  ]
+}

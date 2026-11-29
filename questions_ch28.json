@@ -1,0 +1,532 @@
+[
+  {
+    "id": "ch28_q001",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fertilization",
+    "question": "Sperm and ova are similar in terms of ________.",
+    "options": {
+      "a": "size",
+      "b": "quantity produced per year",
+      "c": "chromosome number",
+      "d": "flagellar motility"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Sometimes a genetic disease is not caused by a mutation in a gene, but by the presence of an incorrect number of chromosomes. For example, Down syndrome is caused by having three copies of chromosome 21. This is known as trisomy 21. The most common cause of trisomy 21 is chromosomal nondisjunction during meiosis. The frequency of nondisjunction events appears to increase with age, so the frequency of bearing a child with Down syndrome increases in females over 36. The age of the male parent matters less because nondisjunction is much less likely to occur in a sperm than in an egg."
+  },
+  {
+    "id": "ch28_q002",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fertilization",
+    "question": "Although the male ejaculate contains hundreds of millions of sperm, ________.",
+    "options": {
+      "a": "most do not reach the oocyte",
+      "b": "most are destroyed by the alkaline environment of the uterus",
+      "c": "it takes millions to penetrate the outer layers of the oocyte",
+      "d": "most are destroyed by capacitation"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As sperm first reach the oocyte, they will contact the ________."
+  },
+  {
+    "id": "ch28_q003",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fertilization",
+    "question": "As sperm first reach the oocyte, they will contact the ________.",
+    "options": {
+      "a": "acrosome",
+      "b": "corona radiata",
+      "c": "sperm-binding receptors",
+      "d": "zona pellucida"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "How do sperm penetrate the corona radiata? Some sperm undergo a spontaneous acrosomal reaction, which is an acrosomal reaction not triggered by contact with the zona pellucida. The digestive enzymes released by this reaction digest the extracellular matrix of the corona radiata. As you can see, the first sperm to reach the oocyte is never the one to fertilize it. Rather, hundreds of sperm cells must undergo the acrosomal reaction, each helping to degrade the corona radiata and zona pellucida until a path is created to allow one sperm to contact and fuse with the plasma membrane of the oocyte. If you consider the loss of millions of sperm between entry into the vagina and degradation of the zona pellucida, you can understand why a low sperm count can cause male infertility."
+  },
+  {
+    "id": "ch28_q004",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fertilization",
+    "question": "Fusion of pronuclei occurs during ________.",
+    "options": {
+      "a": "spermatogenesis",
+      "b": "ovulation",
+      "c": "fertilization",
+      "d": "capacitation"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Fertilization occurs when a sperm and an oocyte (egg) combine and their nuclei fuse. Because each of these reproductive cells is a haploid cell containing half of the genetic material needed to form a human being, their combination forms a diploid cell. This new single cell, called a zygote , contains all of the genetic material needed to form a human—half from each biological parent."
+  },
+  {
+    "id": "ch28_q005",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fertilization",
+    "question": "Sperm must first complete ________ to enable the fertilization of an oocyte.",
+    "options": {
+      "a": "capacitation",
+      "b": "the acrosomal reaction",
+      "c": "the cortical reaction",
+      "d": "the fast block"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "During the journey, fluids in the female reproductive tract prepare the sperm for fertilization through a process called capacitation , or priming. The fluids improve the motility of the spermatozoa. They also deplete cholesterol molecules embedded in the membrane of the head of the sperm, thinning the membrane in such a way that will help facilitate the release of the lysosomal (digestive) enzymes needed for the sperm to penetrate the oocyte’s exterior once contact is made. Sperm must undergo the process of capacitation in order to have the “capacity” to fertilize an oocyte. If they reach the oocyte before capacitation is complete, they will be unable to penetrate the oocyte’s thick outer layer of cells."
+  },
+  {
+    "id": "ch28_q006",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "Cleavage produces daughter cells called ________.",
+    "options": {
+      "a": "trophoblasts",
+      "b": "blastocysts",
+      "c": "morulae",
+      "d": "blastomeres"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch28_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As the zygote travels toward the uterus, it undergoes numerous cleavages in which the number of cells doubles (blastomeres). Upon reaching the uterus, the conceptus has become a tightly packed sphere of cells called the morula, which then forms into a blastocyst consisting of an inner cell mass within a fluid-filled cavity surrounded by trophoblasts. The blastocyst implants in the uterine wall, the trophoblasts fuse to form a syncytiotrophoblast, and the conceptus is enveloped by the endometrium. Four embryonic membranes form to support the growing embryo: the amnion, the yolk sac, the allantois, and the chorion. The chorionic villi of the chorion extend into the endometrium to form the fetal portion of the placenta. The placenta supplies the growing embryo with oxygen and nutrients; it also removes carbon dioxide and other metabolic wastes."
+  },
+  {
+    "id": "ch28_q007",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "The conceptus, upon reaching the uterus, first ________.",
+    "options": {
+      "a": "implants",
+      "b": "divides",
+      "c": "disintegrates",
+      "d": "hatches"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "During female fetal development, the bipotential gonads develop into ovaries. The Wolffian ducts degenerate. The Müllerian ducts become the uterine tubes and uterus, and the cloaca divides and develops into a vagina, a urethra, and a rectum."
+  },
+  {
+    "id": "ch28_q008",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "The inner cell mass of the blastocyst is destined to become the ________.",
+    "options": {
+      "a": "embryo",
+      "b": "trophoblast",
+      "c": "chorionic villi",
+      "d": "placenta"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Each of these germ layers will develop into specific structures in the embryo. Whereas the ectoderm and endoderm form tightly connected epithelial sheets, the mesodermal cells are less organized and exist as a loosely connected cell community. The ectoderm gives rise to cell lineages that differentiate to become the central and peripheral nervous systems, sensory organs, epidermis, hair, and nails. Mesodermal cells ultimately become the skeleton, muscles, connective tissue, heart, blood vessels, and kidneys. The endoderm goes on to form the epithelial lining of the gastrointestinal tract, liver, and pancreas, as well as the lungs ( )."
+  },
+  {
+    "id": "ch28_q009",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "Which primary germ layer gave rise to the cells that eventually became the central nervous system?",
+    "options": {
+      "a": "endoderm",
+      "b": "ectoderm",
+      "c": "acrosome",
+      "d": "mesoderm"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Each of these germ layers will develop into specific structures in the embryo. Whereas the ectoderm and endoderm form tightly connected epithelial sheets, the mesodermal cells are less organized and exist as a loosely connected cell community. The ectoderm gives rise to cell lineages that differentiate to become the central and peripheral nervous systems, sensory organs, epidermis, hair, and nails. Mesodermal cells ultimately become the skeleton, muscles, connective tissue, heart, blood vessels, and kidneys. The endoderm goes on to form the epithelial lining of the gastrointestinal tract, liver, and pancreas, as well as the lungs ( )."
+  },
+  {
+    "id": "ch28_q010",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "What would happen if the trophoblast did not secrete hCG upon implantation of the blastocyst?",
+    "options": {
+      "a": "The cells would not continue to divide.",
+      "b": "The corpus luteum would continue to produce progesterone and estrogen.",
+      "c": "Menses would flush the blastocyst out of the uterus.",
+      "d": "The uterine mucosa would not envelop the blastocyst."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The embryos are then incubated until they either reach the eight-cell stage or the blastocyst stage. In the United States, fertilized eggs are typically cultured to the blastocyst stage because this results in a higher pregnancy rate. Finally, the embryos are transferred to a woman’s uterus using a plastic catheter (tube). illustrates the steps involved in IVF."
+  },
+  {
+    "id": "ch28_q011",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "During what process does the amnion envelop the embryo?",
+    "options": {
+      "a": "embryonic folding",
+      "b": "gastrulation",
+      "c": "implantation",
+      "d": "organogenesis"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The embryo, which begins as a flat sheet of cells, begins to acquire a cylindrical shape through the process of embryonic folding ( ). The embryo folds laterally and again at either end, forming a C-shape with distinct head and tail ends. The embryo envelops a portion of the yolk sac, which protrudes with the umbilical cord from what will become the abdomen. The folding essentially creates a tube, called the primitive gut, that is lined by the endoderm. The amniotic sac, which was sitting on top of the flat embryo, envelops the embryo as it folds."
+  },
+  {
+    "id": "ch28_q012",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Embryonic Development",
+    "question": "The placenta is formed from ________.",
+    "options": {
+      "a": "the embryo’s mesenchymal cells",
+      "b": "the mother’s endometrium only",
+      "c": "the mother’s endometrium and the embryo’s chorionic membrane",
+      "d": "the mother’s endometrium and the embryo’s umbilical cord"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The last of the extra-embryonic membranes is the chorion , which is the one membrane that surrounds all others. The development of the chorion will be discussed in more detail shortly, as it relates to the growth and development of the placenta.\n\nFor many genetic diseases, a DNA test can determine whether a person is a carrier. For instance, carrier status for Fragile X, an X-linked disorder associated with intellectual disabilities, or for cystic fibrosis can be determined with a simple blood draw to obtain DNA for testing. A genetic counselor can educate a couple about the implications of such a test and help them decide whether to undergo testing. For chromosomal disorders, the available testing options include a blood test, amniocentesis (in which amniotic fluid is tested), and chorionic villus sampling (in which tissue from the placenta is tested). Each of these has advantages and drawbacks."
+  },
+  {
+    "id": "ch28_q013",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fetal Development",
+    "question": "The foramen ovale causes the fetal circulatory system to bypass the ________.",
+    "options": {
+      "a": "liver",
+      "b": "lungs",
+      "c": "kidneys",
+      "d": "gonads"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The newborn’s first breath is vital to initiate the transition from the fetal to the neonatal circulatory pattern. Inflation of the lungs decreases blood pressure throughout the pulmonary system, as well as in the right atrium and ventricle. In response to this pressure change, the flow of blood temporarily reverses direction through the foramen ovale, moving from the left to the right atrium, and blocking the shunt with two flaps of tissue. Within 1 year, the tissue flaps usually fuse over the shunt, turning the foramen ovale into the fossa ovalis. The ductus arteriosus constricts as a result of increased oxygen concentration, and becomes the ligamentum arteriosum. Closing of the ductus arteriosus ensures that all blood pumped to the pulmonary circuit will be oxygenated by the newly functional neonatal lungs."
+  },
+  {
+    "id": "ch28_q014",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fetal Development",
+    "question": "What happens to the urine excreted by the fetus when the kidneys begin to function?",
+    "options": {
+      "a": "The umbilical cord carries it to the placenta for removal.",
+      "b": "The endometrium absorbs it.",
+      "c": "It adds to the amniotic fluid.",
+      "d": "It is turned into meconium."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "At the beginning of the second week, the cells of the inner cell mass form into a two-layered disc of embryonic cells, and a space—the amniotic cavity —opens up between it and the trophoblast ( ). Cells from the upper layer of the disc (the epiblast ) extend around the amniotic cavity, creating a membranous sac that forms into the amnion by the end of the second week. The amnion fills with amniotic fluid and eventually grows to surround the embryo. Early in development, amniotic fluid consists almost entirely of a filtrate of maternal plasma, but as the kidneys of the fetus begin to function at approximately the eighth week, they add urine to the volume of amniotic fluid. Floating within the amniotic fluid, the embryo—and later, the fetus—is protected from trauma and rapid temperature changes. It can move freely within the fluid and can prepare for swallowing and breathing out of the uterus."
+  },
+  {
+    "id": "ch28_q015",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Fetal Development",
+    "question": "During weeks 9–12 of fetal development, ________.",
+    "options": {
+      "a": "bone marrow begins to assume erythrocyte production",
+      "b": "meconium begins to accumulate in the intestines",
+      "c": "surfactant production begins in the fetal lungs",
+      "d": "the spinal cord begins to be myelinated"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q015.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch28_q016",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Changes During Pregnancy, Labor, and Birth",
+    "question": "Progesterone secreted by the placenta suppresses ________ to prevent maturation of ovarian follicles.",
+    "options": {
+      "a": "LH and estrogen",
+      "b": "hCG and FSH",
+      "c": "FSH and LH",
+      "d": "estrogen and hCG"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The placenta takes over the synthesis and secretion of progesterone throughout pregnancy as the corpus luteum degenerates. Like estrogen, progesterone suppresses FSH and LH. It also inhibits uterine contractions, protecting the fetus from preterm birth. This hormone decreases in late gestation, allowing uterine contractions to intensify and eventually progress to true labor. The placenta also produces hCG. In addition to promoting survival of the corpus luteum, hCG stimulates the male fetal gonads to secrete testosterone, which is essential for the development of the male reproductive system."
+  },
+  {
+    "id": "ch28_q017",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Changes During Pregnancy, Labor, and Birth",
+    "question": "Which of the following is a possible culprit of “morning sickness”?",
+    "options": {
+      "a": "increased minute respiration",
+      "b": "decreased intestinal peristalsis",
+      "c": "decreased aldosterone secretion",
+      "d": "increased blood volume"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Nausea and vomiting, sometimes triggered by an increased sensitivity to odors, are common during the first few weeks to months of pregnancy. This phenomenon is often referred to as “morning sickness,” although the nausea may persist all day. The source of pregnancy nausea is thought to be the increased circulation of pregnancy-related hormones, specifically circulating estrogen, progesterone, and hCG. Decreased intestinal peristalsis may also contribute to nausea. By about week 12 of pregnancy, nausea typically subsides."
+  },
+  {
+    "id": "ch28_q018",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Changes During Pregnancy, Labor, and Birth",
+    "question": "How does the decrease in progesterone at the last weeks of pregnancy help to bring on labor?",
+    "options": {
+      "a": "stimulating FSH production",
+      "b": "decreasing the levels of estrogens",
+      "c": "dilating the cervix",
+      "d": "decreasing the inhibition of uterine contractility"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch28_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hormones (especially estrogens, progesterone, and hCG) secreted by the corpus luteum and later by the placenta are responsible for most of the changes experienced during pregnancy. Estrogen maintains the pregnancy, promotes fetal viability, and stimulates tissue growth in the mother and developing fetus. Progesterone prevents new ovarian follicles from developing and suppresses uterine contractility."
+  },
+  {
+    "id": "ch28_q019",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Changes During Pregnancy, Labor, and Birth",
+    "question": "Which of these fetal presentations is the easiest for vaginal birth?",
+    "options": {
+      "a": "complete breech",
+      "b": "vertex occiput anterior",
+      "c": "frank breech",
+      "d": "vertex occiput posterior"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The anterior pituitary enlarges and ramps up its hormone production during pregnancy, raising the levels of thyrotropin, prolactin, and adrenocorticotropic hormone (ACTH). Thyrotropin, in conjunction with placental hormones, increases the production of thyroid hormone, which raises the maternal metabolic rate. This can markedly augment a pregnant person's appetite and cause hot flashes. Prolactin stimulates enlargement of the mammary glands in preparation for milk production. ACTH stimulates maternal cortisol secretion, which contributes to fetal protein synthesis. In addition to the pituitary hormones, increased parathyroid levels mobilize calcium from maternal bones for fetal use."
+  },
+  {
+    "id": "ch28_q020",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Adjustments of the Infant at Birth and Postnatal Stages",
+    "question": "Which of these shunts exists between the right and left atria?",
+    "options": {
+      "a": "foramen ovale",
+      "b": "ductus venosus",
+      "c": "ductus arteriosis",
+      "d": "foramen venosus"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The foramen ovale causes the fetal circulatory system to bypass the ________."
+  },
+  {
+    "id": "ch28_q021",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Adjustments of the Infant at Birth and Postnatal Stages",
+    "question": "Why is brown fat important?",
+    "options": {
+      "a": "It is the newborn’s primary source of insulation.",
+      "b": "It can be broken down to generate heat for thermoregulation.",
+      "c": "It can be broken down for energy between feedings.",
+      "d": "It can be converted to white fat."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The fetus floats in warm amniotic fluid that is maintained at a temperature of approximately 98.6°F with very little fluctuation. Birth exposes newborns to a cooler environment in which they have to regulate their own body temperature. Newborns have a higher ratio of surface area to volume than adults. This means that their body has less volume throughout which to produce heat, and more surface area from which to lose heat. As a result, newborns produce heat more slowly and lose it more quickly. Newborns also have immature musculature that limits their ability to generate heat by shivering. Moreover, their nervous systems are underdeveloped, so they cannot quickly constrict superficial blood vessels in response to cold. They also have little subcutaneous fat for insulation. All these factors make it harder for newborns to maintain their body temperature."
+  },
+  {
+    "id": "ch28_q022",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Adjustments of the Infant at Birth and Postnatal Stages",
+    "question": "Constriction of umbilical blood vessels during vaginal birth ________.",
+    "options": {
+      "a": "causes respiratory alkalosis",
+      "b": "inhibits the respiratory center in the brain",
+      "c": "elevates carbon dioxide levels in the blood",
+      "d": "both a and b"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The placenta develops throughout the embryonic period and during the first several weeks of the fetal period; placentation is complete by weeks 14–16. As a fully developed organ, the placenta provides nutrition and excretion, respiration, and endocrine function ( and ). It receives blood from the fetus through the umbilical arteries. Capillaries in the chorionic villi filter fetal wastes out of the blood and return clean, oxygenated blood to the fetus through the umbilical vein. Nutrients and oxygen are transferred from maternal blood surrounding the villi through the capillaries and into the fetal bloodstream. Some substances move across the placenta by simple diffusion. Oxygen, carbon dioxide, and any other lipid-soluble substances take this route. Other substances move across by facilitated diffusion. This includes water-soluble glucose. The fetus has a high demand for amino acids and iron, and those substances are moved across the placenta by active transport.\n\nThe anterior pituitary enlarges and ramps up its hormone production during pregnancy, raising the levels of thyrotropin,"
+  },
+  {
+    "id": "ch28_q023",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Lactation",
+    "question": "Alveoli are connected to the lactiferous sinuses by ________.",
+    "options": {
+      "a": "lactocytes",
+      "b": "lactiferous ducts",
+      "c": "nipple pores",
+      "d": "lobules"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch28_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "When the infant suckles, sensory nerve fibers in the areola trigger a neuroendocrine reflex that results in milk secretion from lactocytes into the alveoli. The posterior pituitary releases oxytocin, which stimulates myoepithelial cells to squeeze milk from the alveoli so it can drain into the lactiferous ducts, collect in the lactiferous sinuses, and discharge through the nipple pores. It takes less than 1 minute from the time when an infant begins suckling (the latent period) until milk is secreted (the let-down). summarizes the positive feedback loop of the let-down reflex ."
+  },
+  {
+    "id": "ch28_q024",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Lactation",
+    "question": "How is colostrum most important to a newborn?",
+    "options": {
+      "a": "It helps boost the newborn’s immune system.",
+      "b": "It provides much needed fat.",
+      "c": "It satisfies the newborn’s thirst.",
+      "d": "It satisfies the infant’s appetite."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch28_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "During prenatal development, the fetal circulatory system is integrated with the placenta via the umbilical cord so that the fetus receives both oxygen and nutrients from the placenta. However, after childbirth, the umbilical cord is severed, and the newborn’s circulatory system must be reconfigured. When the heart first forms in the embryo, it exists as two parallel tubes derived from mesoderm and lined with endothelium, which then fuse together. As the embryo develops into a fetus, the tube-shaped heart folds and further differentiates into the four chambers present in a mature heart. Unlike a mature cardiovascular system, however, the fetal cardiovascular system also includes circulatory shortcuts, or shunts. A shunt is an anatomical (or sometimes surgical) diversion that allows blood flow to bypass immature organs such as the lungs and liver until childbirth.\n\nDuring the first days of a newborn’s life, it is important for meconium to be cleared from the intestines and for bilirubin to be kept low in the circulation."
+  },
+  {
+    "id": "ch28_q025",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Lactation",
+    "question": "Mature breast milk ________.",
+    "options": {
+      "a": "has more sodium than cow’s milk",
+      "b": "has more calcium than cow’s milk",
+      "c": "has more protein than cow’s milk",
+      "d": "has more fat than cow’s milk"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch28_q025.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch28_q026",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Patterns of Inheritance",
+    "question": "Marfan syndrome is inherited in an autosomal dominant pattern. Which of the following is true?",
+    "options": {
+      "a": "Female offspring are more likely to be carriers of the disease.",
+      "b": "Male offspring are more likely to inherit the disease.",
+      "c": "Male and female offspring have the same likelihood of inheriting the disease.",
+      "d": "Female offspring are more likely to inherit the disease."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The passage of meconium in the uterus signals fetal distress, particularly fetal hypoxia (i.e., oxygen deprivation). This may be caused by maternal drug abuse (especially tobacco or cocaine), maternal hypertension, depletion of amniotic fluid, long labor or difficult birth, or a defect in the placenta that prevents it from delivering adequate oxygen to the fetus. Meconium passage is typically a complication of full-term or post-term newborns because it is rarely passed before 34 weeks of gestation, when the gastrointestinal system has matured and is appropriately controlled by nervous system stimuli. Fetal distress can stimulate the vagus nerve to trigger gastrointestinal peristalsis and relaxation of the anal sphincter. Notably, fetal hypoxic stress also induces a gasping reflex, increasing the likelihood that meconium will be inhaled into the fetal lungs."
+  },
+  {
+    "id": "ch28_q027",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Patterns of Inheritance",
+    "question": "In addition to codominance, the ABO blood group antigens are also an example of ________.",
+    "options": {
+      "a": "incomplete dominance",
+      "b": "X-linked recessive inheritance",
+      "c": "multiple alleles",
+      "d": "recessive lethal inheritance"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch28_q027.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In the simplest scenario, a single pair of genes will determine a single heritable characteristic. However, it is quite common for multiple genes to interact to confer a feature. For instance, eight or more genes—each with their own alleles—determine eye color in humans. Moreover, although any one person can only have two alleles corresponding to a given gene, more than two alleles commonly exist in a population. This phenomenon is called multiple alleles. For example, there are three different alleles that encode ABO blood type; these are designated I A , I B , and i."
+  },
+  {
+    "id": "ch28_q028",
+    "chapter": 28,
+    "chapter_title": "Development and Inheritance",
+    "topic": "Patterns of Inheritance",
+    "question": "Zoe has cystic fibrosis. Which of the following is the most likely explanation?",
+    "options": {
+      "a": "Zoe probably inherited one faulty allele from her father, who is a carrier, and one normal allele from her mother.",
+      "b": "Zoe probably inherited one faulty allele from her mother, who must also have cystic fibrosis, and one normal allele from her father.",
+      "c": "Zoe must have inherited faulty alleles from both parents, both of whom must also have cystic fibrosis.",
+      "d": "Zoe must have inherited faulty alleles from both parents, both of whom are carriers."
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch28_q028.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "IVF, which stands for in vitro fertilization, is an assisted reproductive technology. In vitro, which in Latin translates to “in glass,” refers to a procedure that takes place outside of the body. There are many different indications for IVF. The procedure is used frequently in supporting LGBTQ people, people using surrogates/gestational carriers, and also people who have difficulties reproducing. For example, a person may produce healthy eggs, but the eggs cannot reach the uterus because the uterine tubes are blocked or otherwise compromised. A person may have a low sperm count, low sperm motility, sperm with an unusually high percentage of morphological abnormalities, or sperm that are incapable of penetrating the zona pellucida of an egg."
+  }
+]

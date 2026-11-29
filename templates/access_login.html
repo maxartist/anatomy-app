@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="access-shell">
+  <div class="card access-card">
+    <div style="font-size:2.5rem; margin-bottom:6px;">🔒</div>
+    <h1 style="margin-bottom:4px;">App Access</h1>
+    <p class="access-subtitle">
+      Enter the shared class credentials to unlock the A&amp;P study app.
+    </p>
+
+    <div class="access-helper-note">
+      <strong>Next step after unlock:</strong> choose your student name on the next screen to load your personal progress.
+    </div>
+
+    {% if error %}
+    <div style="background:#fdf0ef; border:1px solid var(--danger); border-radius:8px;
+                padding:10px 14px; margin-bottom:14px; color:var(--danger); font-size:.9rem; text-align:left;">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    {% if lock_remaining and lock_remaining > 0 %}
+    <div class="access-helper-note" style="border-color:#d68910; background:#fff8e7;">
+      Too many failed attempts were detected. Please wait before trying again.
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" autofocus {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+        Unlock App
+      </button>
+    </form>
+
+    <p style="font-size:.8rem; color:var(--muted); margin-top:10px; font-family:Arial,sans-serif;">
+      Access stays remembered on this browser for up to 30 days.
+    </p>
+    <p style="font-size:.78rem; color:var(--muted); margin-top:2px; font-family:Arial,sans-serif;">
+      Trouble logging in? Ask your instructor/admin to confirm the current shared access password.
+    </p>
+  </div>
+</div>
+{% endblock %}

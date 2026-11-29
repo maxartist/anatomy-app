@@ -1,0 +1,475 @@
+[
+  {
+    "id": "ch12_q001",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Basic Structure and Function of the Nervous System",
+    "question": "Which of the following cavities contains a component of the central nervous system?",
+    "options": {
+      "a": "abdominal",
+      "b": "pelvic",
+      "c": "cranial",
+      "d": "thoracic"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch12_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The nervous system can be divided into two major regions: the central and peripheral nervous systems. The central nervous system (CNS) is the brain and spinal cord, and the peripheral nervous system (PNS) is everything else ( ). The brain is contained within the cranial cavity of the skull, and the spinal cord is contained within the vertebral cavity of the vertebral column. It is a bit of an oversimplification to say that the CNS is what is inside these two cavities and the peripheral nervous system is outside of them, but that is one way to start to think about it. In actuality, there are some elements of the peripheral nervous system that are within the cranial or vertebral cavities. The peripheral nervous system is so named because it is on the periphery—meaning beyond the brain and spinal cord. Depending on different aspects of the nervous system, the dividing line between central and peripheral is not necessarily universal."
+  },
+  {
+    "id": "ch12_q002",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Basic Structure and Function of the Nervous System",
+    "question": "Which structure predominates in the white matter of the brain?",
+    "options": {
+      "a": "myelinated axons",
+      "b": "neuronal cell bodies",
+      "c": "ganglia of the parasympathetic nerves",
+      "d": "bundles of dendrites from the enteric nervous system"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch12_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The action potential travels down the axon as voltage-gated ion channels are opened by the spreading depolarization. In unmyelinated axons, this happens in a continuous fashion because there are voltage-gated channels throughout the membrane. In myelinated axons, propagation is described as saltatory because voltage-gated channels are only found at the nodes of Ranvier and the electrical events seem to “jump” from one node to the next. Saltatory conduction is faster than continuous conduction, meaning that myelinated axons propagate their signals faster. The diameter of the axon also makes a difference as ions diffusing within the cell have less resistance in a wider space."
+  },
+  {
+    "id": "ch12_q003",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Basic Structure and Function of the Nervous System",
+    "question": "Which part of a neuron transmits an electrical signal to a target cell?",
+    "options": {
+      "a": "dendrites",
+      "b": "soma",
+      "c": "cell body",
+      "d": "axon"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The neurotransmitter diffuses across the short distance of the synapse and binds to a receptor protein of the target neuron. When the molecular signal binds to the receptor, the cell membrane of the target neuron changes its electrical state and a new graded potential begins. If that graded potential is strong enough to reach threshold, the second neuron generates an action potential at its axon hillock. The target of this neuron is another neuron in the thalamus of the brain, the part of the CNS that acts as a relay for sensory information. At another synapse, neurotransmitter is released and binds to its receptor. The thalamus then sends the sensory information to the cerebral cortex , the outermost layer of gray matter in the brain, where conscious perception of that water temperature begins."
+  },
+  {
+    "id": "ch12_q004",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Basic Structure and Function of the Nervous System",
+    "question": "Which term describes a bundle of axons in the peripheral nervous system?",
+    "options": {
+      "a": "nucleus",
+      "b": "ganglion",
+      "c": "tract",
+      "d": "nerve"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Terminology applied to bundles of axons also differs depending on location. A bundle of axons, or fibers, found in the CNS is called a tract whereas the same thing in the PNS would be called a nerve . There is an important point to make about these terms, which is that they can both be used to refer to the same bundle of axons. When those axons are in the PNS, the term is nerve, but if they are CNS, the term is tract. The most obvious example of this is the axons that project from the retina into the brain. Those axons are called the optic nerve as they leave the eye, but when they are inside the cranium, they are referred to as the optic tract. There is a specific place where the name changes, which is the optic chiasm, but they are still the same axons ( ). A similar situation outside of science can be described for some roads. Imagine a road called “Broad Street” in a town called “Anyville.” The road leaves Anyville and goes to the next town over, called “Hometown.” When the road crosses the line between the two towns and is in Hometown, its name changes to “Main Street."
+  },
+  {
+    "id": "ch12_q005",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Basic Structure and Function of the Nervous System",
+    "question": "Which functional division of the nervous system would be responsible for the physiological changes seen during exercise (e.g., increased heart rate and sweating)?",
+    "options": {
+      "a": "somatic",
+      "b": "autonomic",
+      "c": "enteric",
+      "d": "central"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch12_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The autonomic nervous system (ANS) is responsible for involuntary control of the body, usually for the sake of homeostasis (regulation of the internal environment). Sensory input for autonomic functions can be from sensory structures tuned to external or internal environmental stimuli. The motor output extends to smooth and cardiac muscle as well as glandular tissue. The role of the autonomic system is to regulate the organ systems of the body, which usually means to control homeostasis. Sweat glands, for example, are controlled by the autonomic system. When you are hot, sweating helps cool your body down. That is a homeostatic mechanism. But when you are nervous, you might start sweating also. That is not homeostatic, it is the physiological response to an emotional state."
+  },
+  {
+    "id": "ch12_q006",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Nervous Tissue",
+    "question": "What type of glial cell provides myelin for the axons in a tract?",
+    "options": {
+      "a": "oligodendrocyte",
+      "b": "astrocyte",
+      "c": "Schwann cell",
+      "d": "satellite cell"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch12_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Also found in CNS tissue is the oligodendrocyte , sometimes called just “oligo,” which is the glial cell type that insulates axons in the CNS. The name means “cell of a few branches” (oligo- = “few”; dendro- = “branches”; -cyte = “cell”). There are a few processes that extend from the cell body. Each one reaches out and surrounds an axon to insulate it in myelin. One oligodendrocyte will provide the myelin for multiple axon segments, either for the same axon or for separate axons. The function of myelin will be discussed below."
+  },
+  {
+    "id": "ch12_q007",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Nervous Tissue",
+    "question": "Which part of a neuron contains the nucleus?",
+    "options": {
+      "a": "dendrite",
+      "b": "soma",
+      "c": "axon",
+      "d": "synaptic end bulb"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch12_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As you learned in the first section, the main part of a neuron is the cell body, which is also known as the soma (soma = “body”). The cell body contains the nucleus and most of the major organelles. But what makes neurons special is that they have many extensions of their cell membranes, which are generally referred to as processes. Neurons are usually described as having one, and only one, axon—a fiber that emerges from the cell body and projects to target cells. That single axon can branch repeatedly to communicate with many target cells. It is the axon that propagates the nerve impulse, which is communicated to one or more cells. The other processes of the neuron are dendrites, which receive information from other neurons at specialized areas of contact called synapses . The dendrites are usually highly branched processes, providing locations for other neurons to communicate with the cell body. Information flows through a neuron from the dendrites, across the cell body, and down the axon. This gives the neuron a polarity—meaning that information flows in this one direction."
+  },
+  {
+    "id": "ch12_q008",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Nervous Tissue",
+    "question": "Which of the following substances is least able to cross the blood-brain barrier?",
+    "options": {
+      "a": "water",
+      "b": "sodium ions",
+      "c": "glucose",
+      "d": "white blood cells"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Microglia are, as the name implies, smaller than most of the other glial cells. Ongoing research into these cells, although not entirely conclusive, suggests that they may originate as white blood cells, called macrophages, that become part of the CNS during early development. While their origin is not conclusively determined, their function is related to what macrophages do in the rest of the body. When macrophages encounter diseased or damaged cells in the rest of the body, they ingest and digest those cells or the pathogens that cause disease. Microglia are the cells in the CNS that can do this in normal, healthy tissue, and they are therefore also referred to as CNS-resident macrophages."
+  },
+  {
+    "id": "ch12_q009",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Nervous Tissue",
+    "question": "What type of glial cell is the resident macrophage behind the blood-brain barrier?",
+    "options": {
+      "a": "microglia",
+      "b": "astrocyte",
+      "c": "Schwann cell",
+      "d": "satellite cell"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch12_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Microglia are, as the name implies, smaller than most of the other glial cells. Ongoing research into these cells, although not entirely conclusive, suggests that they may originate as white blood cells, called macrophages, that become part of the CNS during early development. While their origin is not conclusively determined, their function is related to what macrophages do in the rest of the body. When macrophages encounter diseased or damaged cells in the rest of the body, they ingest and digest those cells or the pathogens that cause disease. Microglia are the cells in the CNS that can do this in normal, healthy tissue, and they are therefore also referred to as CNS-resident macrophages."
+  },
+  {
+    "id": "ch12_q010",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Nervous Tissue",
+    "question": "What two types of macromolecules are the main components of myelin?",
+    "options": {
+      "a": "carbohydrates and lipids",
+      "b": "proteins and nucleic acids",
+      "c": "lipids and proteins",
+      "d": "carbohydrates and nucleic acids"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch12_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Before these electrical signals can be described, the resting state of the membrane must be explained. When the cell is at rest, and the ion channels are closed (except for leakage channels which randomly open), ions are distributed across the membrane in a very predictable way. The concentration of Na + outside the cell is 10 times greater than the concentration inside. Also, the concentration of K + inside the cell is greater than outside. The cytosol contains a high concentration of anions, in the form of phosphate ions and negatively charged proteins. Large anions are a component of the inner cell membrane, including specialized phospholipids and proteins associated with the inner leaflet of the membrane (leaflet is a term used for one side of the lipid bilayer membrane). The negative charge is localized in the large anions."
+  },
+  {
+    "id": "ch12_q011",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Function of Nervous Tissue",
+    "question": "If a thermoreceptor is sensitive to temperature sensations, what would a chemoreceptor be sensitive to?",
+    "options": {
+      "a": "light",
+      "b": "sound",
+      "c": "molecules",
+      "d": "vibration"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch12_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Ion channels can also be specified by the diameter of the pore. The distance between the amino acids will be specific for the diameter of the ion when it dissociates from the water molecules surrounding it. Because of the surrounding water molecules, larger pores are not ideal for smaller ions because the water molecules will interact, by hydrogen bonds, more readily than the amino acid side chains. This is called size exclusion . Some ion channels are selective for charge but not necessarily for size, and thus are called a nonspecific channel . These nonspecific channels allow cations—particularly Na + , K + , and Ca 2+ —to cross the membrane, but exclude anions."
+  },
+  {
+    "id": "ch12_q012",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Function of Nervous Tissue",
+    "question": "Which of these locations is where the greatest level of integration is taking place in the example of testing the temperature of the shower?",
+    "options": {
+      "a": "skeletal muscle",
+      "b": "spinal cord",
+      "c": "thalamus",
+      "d": "cerebral cortex"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Within the cerebral cortex, information is processed among many neurons, integrating the stimulus of the water temperature with other sensory stimuli, with your emotional state (you just aren't ready to wake up; the bed is calling to you), memories (perhaps of the lab notes you have to study before a quiz). Finally, a plan is developed about what to do, whether that is to turn the temperature up, turn the whole shower off and go back to bed, or step into the shower. To do any of these things, the cerebral cortex has to send a command out to your body to move muscles ( )."
+  },
+  {
+    "id": "ch12_q013",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Function of Nervous Tissue",
+    "question": "How long does all the signaling through the sensory pathway, within the central nervous system, and through the motor command pathway take?",
+    "options": {
+      "a": "1 to 2 minutes",
+      "b": "1 to 2 seconds",
+      "c": "fraction of a second",
+      "d": "varies with graded potential"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch12_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A region of the cortex is specialized for sending signals down to the spinal cord for movement. The upper motor neuron is in this region, called the precentral gyrus of the frontal cortex , which has an axon that extends all the way down the spinal cord. At the level of the spinal cord at which this axon makes a synapse, a graded potential occurs in the cell membrane of a lower motor neuron . This second motor neuron is responsible for causing muscle fibers to contract. In the manner described in the chapter on muscle tissue, an action potential travels along the motor neuron axon into the periphery. The axon terminates on muscle fibers at the neuromuscular junction. Acetylcholine is released at this specialized synapse, which causes the muscle action potential to begin, following a large potential known as an end plate potential. When the lower motor neuron excites the muscle fiber, it contracts. All of this occurs in a fraction of a second, but this story is the basis of how the nervous system functions."
+  },
+  {
+    "id": "ch12_q014",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Function of Nervous Tissue",
+    "question": "What is the target of an upper motor neuron?",
+    "options": {
+      "a": "cerebral cortex",
+      "b": "lower motor neuron",
+      "c": "skeletal muscle",
+      "d": "thalamus"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch12_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A region of the cortex is specialized for sending signals down to the spinal cord for movement. The upper motor neuron is in this region, called the precentral gyrus of the frontal cortex , which has an axon that extends all the way down the spinal cord. At the level of the spinal cord at which this axon makes a synapse, a graded potential occurs in the cell membrane of a lower motor neuron . This second motor neuron is responsible for causing muscle fibers to contract. In the manner described in the chapter on muscle tissue, an action potential travels along the motor neuron axon into the periphery. The axon terminates on muscle fibers at the neuromuscular junction. Acetylcholine is released at this specialized synapse, which causes the muscle action potential to begin, following a large potential known as an end plate potential. When the lower motor neuron excites the muscle fiber, it contracts. All of this occurs in a fraction of a second, but this story is the basis of how the nervous system functions."
+  },
+  {
+    "id": "ch12_q015",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Action Potential",
+    "question": "What ion enters a neuron causing depolarization of the cell membrane?",
+    "options": {
+      "a": "sodium",
+      "b": "chloride",
+      "c": "potassium",
+      "d": "phosphate"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch12_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "This starts with a channel opening for Na + in the membrane. Because the concentration of Na + is higher outside the cell than inside the cell by a factor of 10, ions will rush into the cell that are driven largely by the concentration gradient. Because sodium is a positively charged ion, it will change the relative voltage immediately inside the cell relative to immediately outside. The resting potential is the state of the membrane at a voltage of -70 mV, so the sodium cation entering the cell will cause it to become less negative. This is known as depolarization , meaning the membrane potential moves toward zero."
+  },
+  {
+    "id": "ch12_q016",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Action Potential",
+    "question": "Voltage-gated Na + channels open upon reaching what state?",
+    "options": {
+      "a": "resting potential",
+      "b": "threshold",
+      "c": "repolarization",
+      "d": "overshoot"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch12_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A third type of channel that is an important part of depolarization in the action potential is the voltage-gated Na + channel. The channels that start depolarizing the membrane because of a stimulus help the cell to depolarize from -70 mV to -55 mV. Once the membrane reaches that voltage, the voltage-gated Na + channels open. This is what is known as the threshold. Any depolarization that does not change the membrane potential to -55 mV or higher will not reach threshold and thus will not result in an action potential. Also, any stimulus that depolarizes the membrane to -55 mV or beyond will cause a large number of channels to open and an action potential will be initiated."
+  },
+  {
+    "id": "ch12_q017",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Action Potential",
+    "question": "What does a ligand-gated channel require in order to open?",
+    "options": {
+      "a": "increase in concentration of Na + ions",
+      "b": "binding of a neurotransmitter",
+      "c": "increase in concentration of K + ions",
+      "d": "depolarization of the membrane"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch12_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The question is, now, what initiates the action potential? The description above conveniently glosses over that point. But it is vital to understanding what is happening. The membrane potential will stay at the resting voltage until something changes. The description above just says that a Na + channel opens. Now, to say “a channel opens” does not mean that one individual transmembrane protein changes. Instead, it means that one kind of channel opens. There are a few different types of channels that allow Na + to cross the membrane. A ligand-gated Na + channel will open when a neurotransmitter binds to it and a mechanically gated Na + channel will open when a physical stimulus affects a sensory receptor (like pressure applied to the skin compresses a touch receptor). Whether it is a neurotransmitter binding to its receptor protein or a sensory stimulus activating a sensory receptor cell, some stimulus gets the process started. Sodium starts to enter the cell and the membrane becomes less negative."
+  },
+  {
+    "id": "ch12_q018",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Action Potential",
+    "question": "What does a mechanically gated channel respond to?",
+    "options": {
+      "a": "physical stimulus",
+      "b": "chemical stimulus",
+      "c": "increase in resistance",
+      "d": "decrease in resistance"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch12_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The question is, now, what initiates the action potential? The description above conveniently glosses over that point. But it is vital to understanding what is happening. The membrane potential will stay at the resting voltage until something changes. The description above just says that a Na + channel opens. Now, to say “a channel opens” does not mean that one individual transmembrane protein changes. Instead, it means that one kind of channel opens. There are a few different types of channels that allow Na + to cross the membrane. A ligand-gated Na + channel will open when a neurotransmitter binds to it and a mechanically gated Na + channel will open when a physical stimulus affects a sensory receptor (like pressure applied to the skin compresses a touch receptor). Whether it is a neurotransmitter binding to its receptor protein or a sensory stimulus activating a sensory receptor cell, some stimulus gets the process started. Sodium starts to enter the cell and the membrane becomes less negative."
+  },
+  {
+    "id": "ch12_q019",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Action Potential",
+    "question": "Which of the following voltages would most likely be measured during the relative refractory period?",
+    "options": {
+      "a": "+30 mV",
+      "b": "0 mV",
+      "c": "-45 mV",
+      "d": "-80 mv"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q019.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch12_q020",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "The Action Potential",
+    "question": "Which of the following is probably going to propagate an action potential fastest?",
+    "options": {
+      "a": "a thin, unmyelinated axon",
+      "b": "a thin, myelinated axon",
+      "c": "a thick, unmyelinated axon",
+      "d": "a thick, myelinated axon"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q020.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch12_q021",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Communication Between Neurons",
+    "question": "How much of a change in the membrane potential is necessary for the summation of postsynaptic potentials to result in an action potential being generated?",
+    "options": {
+      "a": "+30 mV",
+      "b": "+15 mV",
+      "c": "+10 mV",
+      "d": "-15 mV"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch12_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "EPSP1 = +5 mV, EPSP2 = +7 mV, EPSP 3 = +10 mV, IPSP1 = -4 mV, IPSP2 = -3 mV. 5 + 7 + 10 – 4 – 3 = +15 mV."
+  },
+  {
+    "id": "ch12_q022",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Communication Between Neurons",
+    "question": "A channel opens on a postsynaptic membrane that causes a negative ion to enter the cell. What type of graded potential is this?",
+    "options": {
+      "a": "depolarizing",
+      "b": "repolarizing",
+      "c": "hyperpolarizing",
+      "d": "non-polarizing"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch12_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The voltage-gated K + channel has only one gate, which is sensitive to a membrane voltage of -50 mV. However, it does not open as quickly as the voltage-gated Na + channel does. It might take a fraction of a millisecond for the channel to open once that voltage has been reached. The timing of this coincides exactly with when the Na + flow peaks, so voltage-gated K + channels open just as the voltage-gated Na + channels are being inactivated. As the membrane potential repolarizes and the voltage passes -50 mV again, the channel closes—again, with a little delay. Potassium continues to leave the cell for a short while and the membrane potential becomes more negative, resulting in the hyperpolarizing overshoot. Then the channel closes again and the membrane can return to the resting potential because of the ongoing activity of the non-gated channels and the Na + /K + pump."
+  },
+  {
+    "id": "ch12_q023",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Communication Between Neurons",
+    "question": "What neurotransmitter is released at the neuromuscular junction?",
+    "options": {
+      "a": "norepinephrine",
+      "b": "serotonin",
+      "c": "dopamine",
+      "d": "acetylcholine"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A region of the cortex is specialized for sending signals down to the spinal cord for movement. The upper motor neuron is in this region, called the precentral gyrus of the frontal cortex , which has an axon that extends all the way down the spinal cord. At the level of the spinal cord at which this axon makes a synapse, a graded potential occurs in the cell membrane of a lower motor neuron . This second motor neuron is responsible for causing muscle fibers to contract. In the manner described in the chapter on muscle tissue, an action potential travels along the motor neuron axon into the periphery. The axon terminates on muscle fibers at the neuromuscular junction. Acetylcholine is released at this specialized synapse, which causes the muscle action potential to begin, following a large potential known as an end plate potential. When the lower motor neuron excites the muscle fiber, it contracts. All of this occurs in a fraction of a second, but this story is the basis of how the nervous system functions."
+  },
+  {
+    "id": "ch12_q024",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Communication Between Neurons",
+    "question": "What type of receptor requires an effector protein to initiate a signal?",
+    "options": {
+      "a": "biogenic amine",
+      "b": "ionotropic receptor",
+      "c": "cholinergic system",
+      "d": "metabotropic receptor"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch12_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The important thing to remember about neurotransmitters, and signaling chemicals in general, is that the effect is entirely dependent on the receptor. Neurotransmitters bind to one of two classes of receptors at the cell surface, ionotropic or metabotropic ( ). Ionotropic receptors are ligand-gated ion channels, such as the nicotinic receptor for acetylcholine or the glycine receptor. A metabotropic receptor involves a complex of proteins that result in metabolic changes within the cell. The receptor complex includes the transmembrane receptor protein, a G protein, and an effector protein. The neurotransmitter, referred to as the first messenger, binds to the receptor protein on the extracellular surface of the cell, and the intracellular side of the protein initiates activity of the G protein. The G protein is a guanosine triphosphate (GTP) hydrolase that physically moves from the receptor protein to the effector protein to activate the latter."
+  },
+  {
+    "id": "ch12_q025",
+    "chapter": 12,
+    "chapter_title": "Regulation, Integration, and Control",
+    "topic": "Communication Between Neurons",
+    "question": "Which of the following neurotransmitters is associated with inhibition exclusively?",
+    "options": {
+      "a": "GABA",
+      "b": "acetylcholine",
+      "c": "glutamate",
+      "d": "norepinephrine"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch12_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The amino acid neurotransmitters, glutamate, glycine, and GABA, are almost exclusively associated with just one effect. Glutamate is considered an excitatory amino acid, but only because Glu receptors in the adult cause depolarization of the postsynaptic cell. Glycine and GABA are considered inhibitory amino acids, again because their receptors cause hyperpolarization."
+  }
+]

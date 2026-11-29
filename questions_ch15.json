@@ -1,0 +1,378 @@
+[
+  {
+    "id": "ch15_q001",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Divisions of the Autonomic Nervous System",
+    "question": "Which of these physiological changes would not be considered part of the sympathetic fight-or-flight response?",
+    "options": {
+      "a": "increased heart rate",
+      "b": "increased sweating",
+      "c": "dilated pupils",
+      "d": "increased stomach motility"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch15_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A division of the nervous system that is related to the autonomic nervous system is the enteric nervous system. The word enteric refers to the digestive organs, so this represents the nervous tissue that is part of the digestive system. There are a few myenteric plexuses in which the nervous tissue in the wall of the digestive tract organs can directly influence digestive function. If stretch receptors in the stomach are activated by the filling and distension of the stomach, a short reflex will directly activate the smooth muscle fibers of the stomach wall to increase motility to digest the excessive food in the stomach. No CNS involvement is needed because the stretch receptor is directly activating a neuron in the wall of the stomach that causes the smooth muscle to contract. That neuron, connected to the smooth muscle, is a postganglionic parasympathetic neuron that can be controlled by a fiber found in the vagus nerve."
+  },
+  {
+    "id": "ch15_q002",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Divisions of the Autonomic Nervous System",
+    "question": "Which type of fiber could be considered the longest?",
+    "options": {
+      "a": "preganglionic parasympathetic",
+      "b": "preganglionic sympathetic",
+      "c": "postganglionic parasympathetic",
+      "d": "postganglionic sympathetic"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch15_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Which of these cranial nerves contains preganglionic parasympathetic fibers?"
+  },
+  {
+    "id": "ch15_q003",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Divisions of the Autonomic Nervous System",
+    "question": "Which signaling molecule is most likely responsible for an increase in digestive activity?",
+    "options": {
+      "a": "epinephrine",
+      "b": "norepinephrine",
+      "c": "acetylcholine",
+      "d": "adrenaline"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch15_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "There are a limited number of blood vessels that respond to sympathetic input in a different fashion. Blood vessels in skeletal muscle, particularly those in the lower limbs, are more likely to dilate. It does not have an overall effect on blood pressure to alter the tone of the vessels, but rather allows for blood flow to increase for those skeletal muscles that will be active in the fight-or-flight response. The blood vessels that have a parasympathetic projection are limited to those in the erectile tissue of the reproductive organs. Acetylcholine released by these postganglionic parasympathetic fibers cause the vessels to dilate, leading to the engorgement of the erectile tissue."
+  },
+  {
+    "id": "ch15_q004",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Divisions of the Autonomic Nervous System",
+    "question": "Which of these cranial nerves contains preganglionic parasympathetic fibers?",
+    "options": {
+      "a": "optic, CN II",
+      "b": "facial, CN VII",
+      "c": "trigeminal, CN V",
+      "d": "hypoglossal, CN XII"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch15_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The cranial component of the parasympathetic system is based in particular nuclei of the brain stem. In the midbrain, the Edinger–Westphal nucleus is part of the oculomotor complex, and axons from those neurons travel with the fibers in the oculomotor nerve (cranial nerve III) that innervate the extraocular muscles. The preganglionic parasympathetic fibers within cranial nerve III terminate in the ciliary ganglion , which is located in the posterior orbit. The postganglionic parasympathetic fibers then project to the smooth muscle of the iris to control pupillary size. In the upper medulla, the salivatory nuclei contain neurons with axons that project through the facial and glossopharyngeal nerves to ganglia that control salivary glands. Tear production is influenced by parasympathetic fibers in the facial nerve, which activate a ganglion, and ultimately the lacrimal (tear) gland. Neurons in the dorsal nucleus of the vagus nerve and the nucleus ambiguus project through the vagus nerve (cranial nerve X) to the terminal ganglia of the thoracic and abdominal cavities."
+  },
+  {
+    "id": "ch15_q005",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Divisions of the Autonomic Nervous System",
+    "question": "Which of the following is not a target of a sympathetic preganglionic fiber?",
+    "options": {
+      "a": "intermural ganglion",
+      "b": "collateral ganglion",
+      "c": "adrenal gland",
+      "d": "chain ganglion"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch15_q005.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch15_q006",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Autonomic Reflexes and Homeostasis",
+    "question": "Which of the following represents a sensory input that is not part of both the somatic and autonomic systems?",
+    "options": {
+      "a": "vision",
+      "b": "taste",
+      "c": "baroreception",
+      "d": "proprioception"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch15_q006.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch15_q007",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Autonomic Reflexes and Homeostasis",
+    "question": "What is the term for a reflex that does not include a CNS component?",
+    "options": {
+      "a": "long reflex",
+      "b": "visceral reflex",
+      "c": "somatic reflex",
+      "d": "short reflex"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch15_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A division of the nervous system that is related to the autonomic nervous system is the enteric nervous system. The word enteric refers to the digestive organs, so this represents the nervous tissue that is part of the digestive system. There are a few myenteric plexuses in which the nervous tissue in the wall of the digestive tract organs can directly influence digestive function. If stretch receptors in the stomach are activated by the filling and distension of the stomach, a short reflex will directly activate the smooth muscle fibers of the stomach wall to increase motility to digest the excessive food in the stomach. No CNS involvement is needed because the stretch receptor is directly activating a neuron in the wall of the stomach that causes the smooth muscle to contract. That neuron, connected to the smooth muscle, is a postganglionic parasympathetic neuron that can be controlled by a fiber found in the vagus nerve."
+  },
+  {
+    "id": "ch15_q008",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Autonomic Reflexes and Homeostasis",
+    "question": "What neurotransmitter will result in constriction of the pupil?",
+    "options": {
+      "a": "norepinephrine",
+      "b": "acetylcholine",
+      "c": "epinephrine",
+      "d": "serotonin"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch15_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "There are a limited number of blood vessels that respond to sympathetic input in a different fashion. Blood vessels in skeletal muscle, particularly those in the lower limbs, are more likely to dilate. It does not have an overall effect on blood pressure to alter the tone of the vessels, but rather allows for blood flow to increase for those skeletal muscles that will be active in the fight-or-flight response. The blood vessels that have a parasympathetic projection are limited to those in the erectile tissue of the reproductive organs. Acetylcholine released by these postganglionic parasympathetic fibers cause the vessels to dilate, leading to the engorgement of the erectile tissue."
+  },
+  {
+    "id": "ch15_q009",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Autonomic Reflexes and Homeostasis",
+    "question": "What gland produces a secretion that causes fight-or-flight responses in effectors?",
+    "options": {
+      "a": "adrenal medulla",
+      "b": "salivatory gland",
+      "c": "reproductive gland",
+      "d": "thymus"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch15_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch15_q010",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Autonomic Reflexes and Homeostasis",
+    "question": "Which of the following is an incorrect pairing?",
+    "options": {
+      "a": "norepinephrine dilates the pupil",
+      "b": "epinephrine increases blood pressure",
+      "c": "acetylcholine decreases digestion",
+      "d": "norepinephrine increases heart rate"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch15_q010.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch15_q011",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Central Control",
+    "question": "Which of these locations in the forebrain is the master control center for homeostasis through the autonomic and endocrine systems?",
+    "options": {
+      "a": "hypothalamus",
+      "b": "thalamus",
+      "c": "amygdala",
+      "d": "cerebral cortex"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch15_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Autonomic control is based on the visceral reflexes, composed of the afferent and efferent branches. These homeostatic mechanisms are based on the balance between the two divisions of the autonomic system, which results in tone for various organs that is based on the predominant input from the sympathetic or parasympathetic systems. Coordinating that balance requires integration that begins with forebrain structures like the hypothalamus and continues into the brain stem and spinal cord."
+  },
+  {
+    "id": "ch15_q012",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Central Control",
+    "question": "Which nerve projects to the hypothalamus to indicate the level of light stimuli in the retina?",
+    "options": {
+      "a": "glossopharyngeal",
+      "b": "oculomotor",
+      "c": "optic",
+      "d": "vagus"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch15_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The hypothalamus is the control center for many homeostatic mechanisms. It regulates both autonomic function and endocrine function. The roles it plays in the pupillary reflexes demonstrates the importance of this control center. The optic nerve projects primarily to the thalamus, which is the necessary relay to the occipital cortex for conscious visual perception. Another projection of the optic nerve, however, goes to the hypothalamus."
+  },
+  {
+    "id": "ch15_q013",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Central Control",
+    "question": "What region of the limbic lobe is responsible for generating stress responses via the hypothalamus?",
+    "options": {
+      "a": "hippocampus",
+      "b": "amygdala",
+      "c": "mammillary bodies",
+      "d": "prefrontal cortex"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch15_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The amygdala is a group of nuclei in the medial region of the temporal lobe that is part of the limbic lobe ( ). The limbic lobe includes structures that are involved in emotional responses, as well as structures that contribute to memory function. The limbic lobe has strong connections with the hypothalamus and influences the state of its activity on the basis of emotional state. For example, when you are anxious or scared, the amygdala will send signals to the hypothalamus along the medial forebrain bundle that will stimulate the sympathetic fight-or-flight response. The hypothalamus will also stimulate the release of stress hormones through its control of the endocrine system in response to amygdala input."
+  },
+  {
+    "id": "ch15_q014",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Central Control",
+    "question": "What is another name for the preganglionic sympathetic fibers that project to the heart?",
+    "options": {
+      "a": "solitary tract",
+      "b": "vasomotor nerve",
+      "c": "vagus nerve",
+      "d": "cardiac accelerator nerve"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch15_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The medulla contains nuclei referred to as the cardiovascular center , which controls the smooth and cardiac muscle of the cardiovascular system through autonomic connections. When the homeostasis of the cardiovascular system shifts, such as when blood pressure changes, the coordination of the autonomic system can be accomplished within this region. Furthermore, when descending inputs from the hypothalamus stimulate this area, the sympathetic system can increase activity in the cardiovascular system, such as in response to anxiety or stress. The preganglionic sympathetic fibers that are responsible for increasing heart rate are referred to as the cardiac accelerator nerves , whereas the preganglionic sympathetic fibers responsible for constricting blood vessels compose the vasomotor nerves ."
+  },
+  {
+    "id": "ch15_q015",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Central Control",
+    "question": "What central fiber tract connects forebrain and brain stem structures with the hypothalamus?",
+    "options": {
+      "a": "cardiac accelerator nerve",
+      "b": "medial forebrain bundle",
+      "c": "dorsal longitudinal fasciculus",
+      "d": "corticospinal tract"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch15_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "These two tracts connect the hypothalamus with the major parasympathetic nuclei in the brain stem and the preganglionic (central) neurons of the thoracolumbar spinal cord. The hypothalamus also receives input from other areas of the forebrain through the medial forebrain bundle. The olfactory cortex, the septal nuclei of the basal forebrain, and the amygdala project into the hypothalamus through the medial forebrain bundle. These forebrain structures inform the hypothalamus about the state of the nervous system and can influence the regulatory processes of homeostasis. A good example of this is found in the amygdala, which is found beneath the cerebral cortex of the temporal lobe and plays a role in our ability to remember and feel emotions."
+  },
+  {
+    "id": "ch15_q016",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Drugs that Affect the Autonomic System",
+    "question": "A drug that affects both divisions of the autonomic system is going to bind to, or block, which type of neurotransmitter receptor?",
+    "options": {
+      "a": "nicotinic",
+      "b": "muscarinic",
+      "c": "α-adrenergic",
+      "d": "β-adrenergic"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch15_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "All ganglionic neurons of the autonomic system, in both sympathetic and parasympathetic ganglia, are activated by ACh released from preganglionic fibers. The ACh receptors on these neurons are of the nicotinic type, meaning that they are ligand-gated ion channels. When the neurotransmitter released from the preganglionic fiber binds to the receptor protein, a channel opens to allow positive ions to cross the cell membrane. The result is depolarization of the ganglia. Nicotine acts as an ACh analog at these synapses, so when someone takes in the drug, it binds to these ACh receptors and activates the ganglionic neurons, causing them to depolarize."
+  },
+  {
+    "id": "ch15_q017",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Drugs that Affect the Autonomic System",
+    "question": "A drug is called an agonist if it ________.",
+    "options": {
+      "a": "blocks a receptor",
+      "b": "interferes with neurotransmitter reuptake",
+      "c": "acts like the endogenous neurotransmitter by binding to its receptor",
+      "d": "blocks the voltage-gated calcium ion channel"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch15_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Other drugs affect one division of the autonomic system or the other. The sympathetic system is affected by drugs that mimic the actions of adrenergic molecules (norepinephrine and epinephrine) and are called sympathomimetic drugs. Drugs such as phenylephrine bind to the adrenergic receptors and stimulate target organs just as sympathetic activity would. Other drugs are sympatholytic because they block adrenergic activity and cancel the sympathetic influence on the target organ. Drugs that act on the parasympathetic system also work by either enhancing the postganglionic signal or blocking it. A muscarinic agonist (or parasympathomimetic drug) acts just like ACh released by the parasympathetic postganglionic fiber. Anticholinergic drugs block muscarinic receptors, suppressing parasympathetic interaction with the organ.\n\nAn important way to understand the effects of native neurochemicals in the autonomic system is in considering the effects of pharmaceutical drugs. This can be considered in terms of how drugs change autonomic function."
+  },
+  {
+    "id": "ch15_q018",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Drugs that Affect the Autonomic System",
+    "question": "Which type of drug would be an antidote to atropine poisoning?",
+    "options": {
+      "a": "nicotinic agonist",
+      "b": "anticholinergic",
+      "c": "muscarinic agonist",
+      "d": "α-blocker"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch15_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Pilocarpine is a nonspecific muscarinic agonist commonly used to treat disorders of the eye. It reverses mydriasis, such as is caused by phenylephrine, and can be administered after an eye exam. Along with constricting the pupil through the smooth muscle of the iris, pilocarpine will also cause the ciliary muscle to contract. This will open perforations at the base of the cornea, allowing for the drainage of aqueous humor from the anterior compartment of the eye and, therefore, reducing intraocular pressure related to glaucoma."
+  },
+  {
+    "id": "ch15_q019",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Drugs that Affect the Autonomic System",
+    "question": "Which kind of drug would have anti-anxiety effects?",
+    "options": {
+      "a": "nicotinic agonist",
+      "b": "anticholinergic",
+      "c": "muscarinic agonist",
+      "d": "α-blocker"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch15_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Possibly the most familiar type of sympatholytic drug are the β-blockers. These drugs are often used to treat cardiovascular disease because they block the β-receptors associated with vasoconstriction and cardioacceleration. By allowing blood vessels to dilate, or keeping heart rate from increasing, these drugs can improve cardiac function in a compromised system, such as for a person with congestive heart failure or who has previously suffered a heart attack. A couple of common versions of β-blockers are metoprolol, which specifically blocks the β 1 -receptor, and propanolol, which nonspecifically blocks β-receptors. There are other drugs that are α-blockers and can affect the sympathetic system in a similar way."
+  },
+  {
+    "id": "ch15_q020",
+    "chapter": 15,
+    "chapter_title": "The Autonomic Nervous System",
+    "topic": "Drugs that Affect the Autonomic System",
+    "question": "Which type of drug could be used to treat asthma by opening airways wider?",
+    "options": {
+      "a": "sympatholytic drug",
+      "b": "sympathomimetic drug",
+      "c": "anticholinergic drug",
+      "d": "parasympathomimetic drug"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch15_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A common sympathomimetic drug is phenylephrine, which is a common component of decongestants. It can also be used to dilate the pupil and to raise blood pressure. Phenylephrine is known as an α 1 -adrenergic agonist , meaning that it binds to a specific adrenergic receptor, stimulating a response. In this role, phenylephrine will bind to the adrenergic receptors in bronchioles of the lungs and cause them to dilate. By opening these structures, accumulated mucus can be cleared out of the lower respiratory tract. Phenylephrine is often paired with other pharmaceuticals, such as analgesics, as in the “sinus” version of many over-the-counter drugs, such as Tylenol Sinus ® or Excedrin Sinus ® , or in expectorants for chest congestion such as in Robitussin CF ® ."
+  }
+]

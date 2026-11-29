@@ -1,0 +1,543 @@
+[
+  {
+    "id": "ch24_q001",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Overview of Metabolic Reactions",
+    "question": "A monosaccharide is formed from a polysaccharide in what kind of reaction?",
+    "options": {
+      "a": "oxidation–reduction reaction",
+      "b": "anabolic reaction",
+      "c": "catabolic reaction",
+      "d": "biosynthetic reaction"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Catabolic reactions break down large organic molecules into smaller molecules, releasing the energy contained in the chemical bonds. These energy releases (conversions) are not 100 percent efficient. The amount of energy released is less than the total amount contained in the molecule. Approximately 40 percent of energy yielded from catabolic reactions is directly transferred to the high-energy molecule adenosine triphosphate (ATP). ATP, the energy currency of cells, can be used immediately to power molecular machines that support cell, tissue, and organ function. This includes building new tissue and repairing damaged tissue. ATP can also be stored to fulfill future energy demands. The remaining 60 percent of the energy released from catabolic reactions is given off as heat, which tissues and body fluids absorb."
+  },
+  {
+    "id": "ch24_q002",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Overview of Metabolic Reactions",
+    "question": "If anabolic reactions exceed catabolic reactions, the result will be ________.",
+    "options": {
+      "a": "weight loss",
+      "b": "weight gain",
+      "c": "metabolic rate change",
+      "d": "development of disease"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Some low-fat or non-fat foods contain a large amount of sugar to replace the fat content of the food. Discuss how this leads to increased fat in the body (and weight gain) even though the item is non-fat."
+  },
+  {
+    "id": "ch24_q003",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Overview of Metabolic Reactions",
+    "question": "When NAD becomes NADH, the coenzyme has been ________.",
+    "options": {
+      "a": "reduced",
+      "b": "oxidized",
+      "c": "metabolized",
+      "d": "hydrolyzed"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Oxidation-reduction reactions are catalyzed by enzymes that trigger the removal of hydrogen atoms. Coenzymes work with enzymes and accept hydrogen atoms. The two most common coenzymes of oxidation-reduction reactions are nicotinamide adenine dinucleotide (NAD) and flavin adenine dinucleotide (FAD) . Their respective reduced coenzymes are NADH and FADH 2 , which are energy-containing molecules used to transfer energy during the creation of ATP."
+  },
+  {
+    "id": "ch24_q004",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Overview of Metabolic Reactions",
+    "question": "Anabolic reactions use energy by ________.",
+    "options": {
+      "a": "turning ADP into ATP",
+      "b": "removing a phosphate group from ATP",
+      "c": "producing heat",
+      "d": "breaking down molecules into smaller parts"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Glycolysis begins with the phosphorylation of glucose by hexokinase to form glucose-6-phosphate. This step uses one ATP, which is the donor of the phosphate group. Under the action of phosphofructokinase, glucose-6-phosphate is converted into fructose-6-phosphate. At this point, a second ATP donates its phosphate group, forming fructose-1,6-bisphosphate. This six-carbon sugar is split to form two phosphorylated three-carbon molecules, glyceraldehyde-3-phosphate and dihydroxyacetone phosphate, which are both converted into glyceraldehyde-3-phosphate. The glyceraldehyde-3-phosphate is further phosphorylated with groups donated by dihydrogen phosphate present in the cell to form the three-carbon molecule 1,3-bisphosphoglycerate. The energy of this reaction comes from the oxidation of (removal of electrons from) glyceraldehyde-3-phosphate. In a series of reactions leading to pyruvate, the two phosphate groups are then transferred to two ADPs to form two ATPs. Thus, glycolysis uses two ATPs but generates four ATPs, yielding a net gain of two ATPs and two molecules of pyruvate."
+  },
+  {
+    "id": "ch24_q005",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Carbohydrate Metabolism",
+    "question": "Glycolysis results in the production of two ________ molecules from a single molecule of glucose. In the absence of ________, the end product of glycolysis is ________.",
+    "options": {
+      "a": "acetyl CoA, pyruvate, lactate",
+      "b": "ATP, carbon, pyruvate",
+      "c": "pyruvate, oxygen, lactate",
+      "d": "pyruvate, carbon, acetyl CoA"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Much of the body is made of protein, and these proteins take on a myriad of forms. They represent cell signaling receptors, signaling molecules, structural members, enzymes, intracellular trafficking components, extracellular matrix scaffolds, ion pumps, ion channels, oxygen and CO 2 transporters (hemoglobin). That is not even the complete list! There is protein in bones (collagen), muscles, and tendons; the hemoglobin that transports oxygen; and enzymes that catalyze all biochemical reactions. Protein is also used for growth and repair. Amid all these necessary functions, proteins also hold the potential to serve as a metabolic fuel source. Proteins are not stored for later use, so excess proteins must be converted into glucose or triglycerides, and used to supply energy or build energy reserves. Although the body can synthesize proteins from amino acids, food is an important source of those amino acids, especially because humans cannot synthesize all of the 20 amino acids used to build proteins."
+  },
+  {
+    "id": "ch24_q006",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Carbohydrate Metabolism",
+    "question": "The Krebs cycle converts ________ through a cycle of reactions. In the process, ATP, ________, and ________ are produced.",
+    "options": {
+      "a": "acetyl CoA; FAD, NAD",
+      "b": "acetyl CoA; FADH 2 ; NADH",
+      "c": "pyruvate; NAD; FADH 2",
+      "d": "pyruvate; oxygen; oxaloacetate"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Ketones oxidize to produce energy for the brain. beta (β)-hydroxybutyrate is oxidized to acetoacetate and NADH is released. An HS-CoA molecule is added to acetoacetate, forming acetoacetyl CoA. The carbon within the acetoacetyl CoA that is not bonded to the CoA then detaches, splitting the molecule in two. This carbon then attaches to another free HS-CoA, resulting in two acetyl CoA molecules. These two acetyl CoA molecules are then processed through the Krebs cycle to generate energy ( ).\n\nOxidation-reduction reactions are catalyzed by enzymes that trigger the removal of hydrogen atoms. Coenzymes work with enzymes and accept hydrogen atoms. The two most common coenzymes of oxidation-reduction reactions are nicotinamide adenine dinucleotide (NAD) and flavin adenine dinucleotide (FAD) . Their respective reduced coenzymes are NADH and FADH 2 , which are energy-containing molecules used to transfer energy during the creation of ATP."
+  },
+  {
+    "id": "ch24_q007",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Carbohydrate Metabolism",
+    "question": "Which pathway produces the most ATP molecules?",
+    "options": {
+      "a": "lactic acid fermentation",
+      "b": "the Krebs cycle",
+      "c": "the electron transport chain",
+      "d": "glycolysis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch this video to learn about the electron transport chain."
+  },
+  {
+    "id": "ch24_q008",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Carbohydrate Metabolism",
+    "question": "Aerobic cellular respiration results in the production of these two products.",
+    "options": {
+      "a": "NADH and FADH 2",
+      "b": "ATP and pyruvate",
+      "c": "ATP and glucose",
+      "d": "ATP and H 2 O"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch24_q008.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q009",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Carbohydrate Metabolism",
+    "question": "When NAD + becomes NADH, the coenzyme has been ________.",
+    "options": {
+      "a": "reduced",
+      "b": "oxidized",
+      "c": "metabolized",
+      "d": "hydrolyzed"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Oxidation-reduction reactions are catalyzed by enzymes that trigger the removal of hydrogen atoms. Coenzymes work with enzymes and accept hydrogen atoms. The two most common coenzymes of oxidation-reduction reactions are nicotinamide adenine dinucleotide (NAD) and flavin adenine dinucleotide (FAD) . Their respective reduced coenzymes are NADH and FADH 2 , which are energy-containing molecules used to transfer energy during the creation of ATP."
+  },
+  {
+    "id": "ch24_q010",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Lipid Metabolism",
+    "question": "Lipids in the diet can be ________.",
+    "options": {
+      "a": "broken down into energy for the body",
+      "b": "stored as triglycerides for later use",
+      "c": "converted into acetyl CoA",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch24_q010.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q011",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Lipid Metabolism",
+    "question": "The gallbladder provides ________ that aid(s) in transport of lipids across the intestinal membrane.",
+    "options": {
+      "a": "lipases",
+      "b": "cholesterol",
+      "c": "proteins",
+      "d": "bile salts"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch24_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Lipids are available to the body from three sources. They can be ingested in the diet, stored in the adipose tissue of the body, or synthesized in the liver. Fats ingested in the diet are digested in the small intestine. The triglycerides are broken down into monoglycerides and free fatty acids, then imported across the intestinal mucosa. Once across, the triglycerides are resynthesized and transported to the liver or adipose tissue. Fatty acids are oxidized through fatty acid or β-oxidation into two-carbon acetyl CoA molecules, which can then enter the Krebs cycle to generate ATP. If excess acetyl CoA is created and overloads the capacity of the Krebs cycle, the acetyl CoA can be used to synthesize ketone bodies. When glucose is limited, ketone bodies can be oxidized and used for fuel. Excess acetyl CoA generated from excess glucose or carbohydrate ingestion can be used for fatty acid synthesis or lipogenesis. Acetyl CoA is used to create lipids, triglycerides, steroid hormones, cholesterol, and bile salts."
+  },
+  {
+    "id": "ch24_q012",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Lipid Metabolism",
+    "question": "Triglycerides are transported by chylomicrons because ________.",
+    "options": {
+      "a": "they cannot move easily in the blood stream because they are fat based, while the blood is water based",
+      "b": "they are too small to move by themselves",
+      "c": "the chylomicrons contain enzymes they need for anabolism",
+      "d": "they cannot fit across the intestinal membrane"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Water-soluble vitamins, including the eight B vitamins and vitamin C, are absorbed with water in the gastrointestinal tract. These vitamins move easily through bodily fluids, which are water based, so they are not stored in the body. Excess water-soluble vitamins are excreted in the urine. Therefore, hypervitaminosis of water-soluble vitamins rarely occurs, except with an excess of vitamin supplements.\n\nThe hypothalamus in the brain is the master switch that works as a thermostat to regulate the body’s core temperature ( ). If the temperature is too high, the hypothalamus can initiate several processes to lower it. These include increasing the circulation of the blood to the surface of the body to allow for the dissipation of heat through the skin and initiation of sweating to allow evaporation of water on the skin to cool its surface. Conversely, if the temperature falls below the set core temperature, the hypothalamus can initiate shivering to generate heat. The body uses more energy and generates more heat."
+  },
+  {
+    "id": "ch24_q013",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Lipid Metabolism",
+    "question": "Which molecule produces the most ATP?",
+    "options": {
+      "a": "carbohydrates",
+      "b": "FADH 2",
+      "c": "triglycerides",
+      "d": "NADH"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Fats (or triglycerides) within the body are ingested as food or synthesized by adipocytes or hepatocytes from carbohydrate precursors ( ). Lipid metabolism entails the oxidation of fatty acids to either generate energy or synthesize new lipids from smaller constituent molecules. Lipid metabolism is associated with carbohydrate metabolism, as products of glucose (such as acetyl CoA) can be converted into lipids."
+  },
+  {
+    "id": "ch24_q014",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Lipid Metabolism",
+    "question": "Which molecules can enter the Krebs cycle?",
+    "options": {
+      "a": "chylomicrons",
+      "b": "acetyl CoA",
+      "c": "monoglycerides",
+      "d": "ketone bodies"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q014.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q015",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Lipid Metabolism",
+    "question": "Acetyl CoA can be converted to all of the following except ________.",
+    "options": {
+      "a": "ketone bodies",
+      "b": "fatty acids",
+      "c": "polysaccharides",
+      "d": "triglycerides"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Carbohydrates are organic molecules composed of carbon, hydrogen, and oxygen atoms. The family of carbohydrates includes both simple and complex sugars. Glucose and fructose are examples of simple sugars, and starch, glycogen, and cellulose are all examples of complex sugars. The complex sugars are also called polysaccharides and are made of multiple monosaccharide molecules. Polysaccharides serve as energy storage (e.g., starch and glycogen) and as structural components (e.g., chitin in insects and cellulose in plants)."
+  },
+  {
+    "id": "ch24_q016",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Protein Metabolism",
+    "question": "Digestion of proteins begins in the ________ where ________ and ________ mix with food to break down protein into ________.",
+    "options": {
+      "a": "stomach; amylase; HCl; amino acids",
+      "b": "mouth; pepsin; HCl; fatty acids",
+      "c": "stomach; lipase; HCl; amino acids",
+      "d": "stomach; pepsin; HCl; amino acids"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch24_q016.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q017",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Protein Metabolism",
+    "question": "Amino acids are needed to ________.",
+    "options": {
+      "a": "build new proteins",
+      "b": "serve as fat stores",
+      "c": "supply energy for the cell",
+      "d": "create red blood cells"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Anabolic reactions, or biosynthetic reactions, synthesize larger molecules from smaller constituent parts, using ATP as the energy source for these reactions. Anabolic reactions build bone, muscle mass, and new proteins, fats, and nucleic acids. Oxidation-reduction reactions transfer electrons across molecules by oxidizing one molecule and reducing another, and collecting the released energy to convert P i and ADP into ATP. Errors in metabolism alter the processing of carbohydrates, lipids, proteins, and nucleic acids, and can result in a number of disease states."
+  },
+  {
+    "id": "ch24_q018",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Protein Metabolism",
+    "question": "If an amino acid is not used to create new proteins, it can be ________.",
+    "options": {
+      "a": "converted to acetyl CoA",
+      "b": "converted to glucose or ketones",
+      "c": "converted to nitrogen",
+      "d": "stored to be used later"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "If diabetes is uncontrolled, the glucose in the blood is not being taken up and processed by the cells. Although blood glucose levels are high, there is no glucose available to the cells to be converted into energy. Because glucose is lacking, the body turns to other energy sources, including ketones. A side effect of using ketones as fuel is a sweet alcohol smell on the breath."
+  },
+  {
+    "id": "ch24_q019",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Metabolic States of the Body",
+    "question": "During the absorptive state, glucose levels are ________, insulin levels are ________, and glucagon levels ________.",
+    "options": {
+      "a": "high; low; stay the same",
+      "b": "low; low; stay the same",
+      "c": "high; high; are high",
+      "d": "high; high; are low"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch24_q019.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q020",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Metabolic States of the Body",
+    "question": "Starvation sets in after 3 to 4 days without food. Which hormones change in response to low glucose levels?",
+    "options": {
+      "a": "glucagon and insulin",
+      "b": "ketones and glucagon",
+      "c": "insulin, glucose, and glucagon",
+      "d": "insulin and ketones"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q020.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q021",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Metabolic States of the Body",
+    "question": "The postabsorptive state relies on stores of ________ in the ________.",
+    "options": {
+      "a": "insulin; pancreas",
+      "b": "glucagon; pancreas",
+      "c": "glycogen; liver",
+      "d": "glucose; liver"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q022",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Energy and Heat Balance",
+    "question": "The body’s temperature is controlled by the ________. This temperature is always kept between ________.",
+    "options": {
+      "a": "pituitary; 36.5–37.5 °C",
+      "b": "hypothalamus; 97.7–99.5 °F",
+      "c": "hypothalamus; 36.5–37.5 °F",
+      "d": "pituitary; 97.7–99.5 °F"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q022.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q023",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Energy and Heat Balance",
+    "question": "Fever increases the body temperature and can induce chills to help cool the temperature back down. What other mechanisms are in place to regulate the body temperature?",
+    "options": {
+      "a": "shivering",
+      "b": "sweating",
+      "c": "erection of the hairs on the arms and legs",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch24_q023.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q024",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Energy and Heat Balance",
+    "question": "The heat you feel on your chair when you stand up was transferred from your skin via ________.",
+    "options": {
+      "a": "conduction",
+      "b": "convection",
+      "c": "radiation",
+      "d": "evaporation"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Conduction is the transfer of heat by two objects that are in direct contact with one another. It occurs when the skin comes in contact with a cold or warm object. For example, when holding a glass of ice water, the heat from your skin will warm the glass and in turn melt the ice. Alternatively, on a cold day, you might warm up by wrapping your cold hands around a hot mug of coffee. Only about 3 percent of the body’s heat is lost through conduction."
+  },
+  {
+    "id": "ch24_q025",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Energy and Heat Balance",
+    "question": "A crowded room warms up through the mechanism of ________.",
+    "options": {
+      "a": "conduction",
+      "b": "convection",
+      "c": "radiation",
+      "d": "evaporation"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Radiation is the transfer of heat via infrared waves. This occurs between any two objects when their temperatures differ. A radiator can warm a room via radiant heat. On a sunny day, the radiation from the sun warms the skin. The same principle works from the body to the environment. About 60 percent of the heat lost by the body is lost through radiation."
+  },
+  {
+    "id": "ch24_q026",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Nutrition and Diet",
+    "question": "A deficiency in vitamin A can result in ________.",
+    "options": {
+      "a": "improper bone development",
+      "b": "scurvy",
+      "c": "improper eye development or sight",
+      "d": "all of the above"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q026.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch24_q027",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Nutrition and Diet",
+    "question": "Rickets results in improper bone development in children that arises from the malabsorption of calcium and a deficiency in ________.",
+    "options": {
+      "a": "vitamin D",
+      "b": "vitamin C",
+      "c": "vitamin B 12",
+      "d": "niacin"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch24_q027.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "You get most of your vitamins through your diet, although some can be formed from the precursors absorbed during digestion. For example, the body synthesizes vitamin A from the β-carotene in orange vegetables like carrots and sweet potatoes. Vitamins are either fat-soluble or water-soluble. Fat-soluble vitamins A, D, E, and K, are absorbed through the intestinal tract with lipids in chylomicrons. Vitamin D is also synthesized in the skin through exposure to sunlight. Because they are carried in lipids, fat-soluble vitamins can accumulate in the lipids stored in the body. If excess vitamins are retained in the lipid stores in the body, hypervitaminosis can result."
+  },
+  {
+    "id": "ch24_q028",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Nutrition and Diet",
+    "question": "Consuming which type of food will help the most with weight loss?",
+    "options": {
+      "a": "fats",
+      "b": "vegetables",
+      "c": "lean meats",
+      "d": "fruits"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch24_q028.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "There are several things that can be done to help prevent general declines in metabolism and to fight back against the cyclic nature of these declines. These include eating breakfast, eating small meals frequently, consuming plenty of lean protein, drinking water to remain hydrated, exercising (including strength training), and getting enough sleep. These measures can help keep energy levels from dropping and curb the urge for increased calorie consumption from excessive snacking. While these strategies are not guaranteed to maintain metabolism, they do help prevent muscle loss and may increase energy levels. Some experts also suggest avoiding sugar, which can lead to excess fat storage. Spicy foods and green tea might also be beneficial. Because stress activates cortisol release, and cortisol slows metabolism, avoiding stress, or at least practicing relaxation techniques, can also help."
+  },
+  {
+    "id": "ch24_q029",
+    "chapter": 24,
+    "chapter_title": "Metabolism and Nutrition",
+    "topic": "Nutrition and Diet",
+    "question": "Which of the following is stored in the body?",
+    "options": {
+      "a": "thiamine",
+      "b": "phosphorous",
+      "c": "folic acid",
+      "d": "vitamin C"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch24_q029.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The most common minerals in the body are calcium and phosphorous, both of which are stored in the skeleton and necessary for the hardening of bones. Most minerals are ionized, and their ionic forms are used in physiological processes throughout the body. Sodium and chloride ions are electrolytes in the blood and extracellular tissues, and iron ions are critical to the formation of hemoglobin. There are additional trace minerals that are still important to the body’s functions, but their required quantities are much lower."
+  }
+]

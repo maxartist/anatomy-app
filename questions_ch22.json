@@ -1,0 +1,604 @@
+[
+  {
+    "id": "ch22_q001",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Organs and Structures of the Respiratory System",
+    "question": "Which of the following anatomical structures is not part of the conducting zone?",
+    "options": {
+      "a": "pharynx",
+      "b": "nasal cavity",
+      "c": "alveoli",
+      "d": "bronchi"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In contrast to the conducting zone, the respiratory zone includes structures that are directly involved in gas exchange. The respiratory zone begins where the terminal bronchioles join a respiratory bronchiole , the smallest type of bronchiole ( ), which then leads to an alveolar duct, opening into a cluster of alveoli."
+  },
+  {
+    "id": "ch22_q002",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Organs and Structures of the Respiratory System",
+    "question": "What is the function of the conchae in the nasal cavity?",
+    "options": {
+      "a": "increase surface area",
+      "b": "exchange gases",
+      "c": "maintain surface tension",
+      "d": "maintain air pressure"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The nares open into the nasal cavity, which is separated into left and right sections by the nasal septum ( ). The nasal septum is formed anteriorly by a portion of the septal cartilage (the flexible portion you can touch with your fingers) and posteriorly by the perpendicular plate of the ethmoid bone (a cranial bone located just posterior to the nasal bones) and the thin vomer bones (whose name refers to its plough shape). Each lateral wall of the nasal cavity has three bony projections, called the superior, middle, and inferior nasal conchae. The inferior conchae are separate bones, whereas the superior and middle conchae are portions of the ethmoid bone. Conchae serve to increase the surface area of the nasal cavity and to disrupt the flow of air as it enters the nose, causing air to bounce along the epithelium, where it is cleaned and warmed. The conchae and meatuses also conserve water and prevent dehydration of the nasal epithelium by trapping water during exhalation. The floor of the nasal cavity is composed of the palate."
+  },
+  {
+    "id": "ch22_q003",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Organs and Structures of the Respiratory System",
+    "question": "The fauces connects which of the following structures to the oropharynx?",
+    "options": {
+      "a": "nasopharynx",
+      "b": "laryngopharynx",
+      "c": "nasal cavity",
+      "d": "oral cavity"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The oropharynx is a passageway for both air and food. The oropharynx is bordered superiorly by the nasopharynx and anteriorly by the oral cavity. The fauces is the opening at the connection between the oral cavity and the oropharynx. As the nasopharynx becomes the oropharynx, the epithelium changes from pseudostratified ciliated columnar epithelium to stratified squamous epithelium. The oropharynx contains two distinct sets of tonsils, the palatine and lingual tonsils. A palatine tonsil is one of a pair of structures located laterally in the oropharynx in the area of the fauces. The lingual tonsil is located at the base of the tongue. Similar to the pharyngeal tonsil, the palatine and lingual tonsils are composed of lymphoid tissue, and trap and destroy pathogens entering the body through the oral or nasal cavities."
+  },
+  {
+    "id": "ch22_q004",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Organs and Structures of the Respiratory System",
+    "question": "Which of the following are structural features of the trachea?",
+    "options": {
+      "a": "C-shaped cartilage",
+      "b": "smooth muscle fibers",
+      "c": "cilia",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The process of normal expiration is passive, meaning that energy is not required to push air out of the lungs. Instead, the elasticity of the lung tissue causes the lung to recoil, as the diaphragm and intercostal muscles relax following inspiration. In turn, the thoracic cavity and lungs decrease in volume, causing an increase in intrapulmonary pressure. The intrapulmonary pressure rises above atmospheric pressure, creating a pressure gradient that causes air to leave the lungs."
+  },
+  {
+    "id": "ch22_q005",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Organs and Structures of the Respiratory System",
+    "question": "Which of the following structures is the most distal (or last) component of the bronchial tree?",
+    "options": {
+      "a": "alveoli",
+      "b": "bronchi",
+      "c": "terminal bronchioles",
+      "d": "respiratory bronchioles"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "An alveolar duct is a tube composed of smooth muscle and connective tissue, which opens into a cluster of alveoli. An alveolus is one of the many small, grape-like sacs that are attached to the alveolar ducts."
+  },
+  {
+    "id": "ch22_q006",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Organs and Structures of the Respiratory System",
+    "question": "What is the role of alveolar macrophages?",
+    "options": {
+      "a": "to secrete pulmonary surfactant",
+      "b": "to secrete antimicrobial proteins",
+      "c": "to remove pathogens and debris",
+      "d": "to facilitate gas exchange"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The major functions of the conducting zone are to provide a route for incoming and outgoing air, remove debris and pathogens from the incoming air, and warm and humidify the incoming air. Several structures within the conducting zone perform other functions as well. The epithelium of the nasal passages, for example, is essential to sensing odors, and the bronchial epithelium that lines the lungs can metabolize some airborne carcinogens."
+  },
+  {
+    "id": "ch22_q007",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Lungs",
+    "question": "Which of the following structures separates the lung into lobes?",
+    "options": {
+      "a": "mediastinum",
+      "b": "fissure",
+      "c": "root",
+      "d": "pleura"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch22_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Each lung is composed of smaller units called lobes. Fissures separate these lobes from each other. The right lung consists of three lobes: the superior, middle, and inferior lobes. The left lung consists of two lobes: the superior and inferior lobes. A bronchopulmonary segment is a division of a lobe, and each lobe houses multiple bronchopulmonary segments. Each segment receives air from its own tertiary bronchus and is supplied with blood by its own artery. Some diseases of the lungs typically affect one or more bronchopulmonary segments, and in some cases, the diseased segments can be surgically removed with little influence on neighboring segments. A pulmonary lobule is a subdivision formed as the bronchi branch into bronchioles. Each lobule receives its own large bronchiole that has multiple branches. An interlobular septum is a wall, composed of connective tissue, which separates lobules from one another."
+  },
+  {
+    "id": "ch22_q008",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Lungs",
+    "question": "A section of the lung that receives its own tertiary bronchus is called the ________.",
+    "options": {
+      "a": "bronchopulmonary segment",
+      "b": "pulmonary lobule",
+      "c": "interpulmonary segment",
+      "d": "respiratory segment"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Each lung is composed of smaller units called lobes. Fissures separate these lobes from each other. The right lung consists of three lobes: the superior, middle, and inferior lobes. The left lung consists of two lobes: the superior and inferior lobes. A bronchopulmonary segment is a division of a lobe, and each lobe houses multiple bronchopulmonary segments. Each segment receives air from its own tertiary bronchus and is supplied with blood by its own artery. Some diseases of the lungs typically affect one or more bronchopulmonary segments, and in some cases, the diseased segments can be surgically removed with little influence on neighboring segments. A pulmonary lobule is a subdivision formed as the bronchi branch into bronchioles. Each lobule receives its own large bronchiole that has multiple branches. An interlobular septum is a wall, composed of connective tissue, which separates lobules from one another."
+  },
+  {
+    "id": "ch22_q009",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Lungs",
+    "question": "The ________ circulation picks up oxygen for cellular use and drops off carbon dioxide for removal from the body.",
+    "options": {
+      "a": "pulmonary",
+      "b": "interlobular",
+      "c": "respiratory",
+      "d": "bronchial"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The major organs of the respiratory system function primarily to provide oxygen to body tissues for cellular respiration, remove the waste product carbon dioxide, and help to maintain acid-base balance. Portions of the respiratory system are also used for non-vital functions, such as sensing odors, speech production, and for straining, such as during childbirth or coughing ( )."
+  },
+  {
+    "id": "ch22_q010",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Lungs",
+    "question": "The pleura that surrounds the lungs consists of two layers, the ________.",
+    "options": {
+      "a": "visceral and parietal pleurae.",
+      "b": "mediastinum and parietal pleurae.",
+      "c": "visceral and mediastinum pleurae.",
+      "d": "none of the above"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Intrapleural pressure is the pressure of the air within the pleural cavity, between the visceral and parietal pleurae. Similar to intra-alveolar pressure, intrapleural pressure also changes during the different phases of breathing. However, due to certain characteristics of the lungs, the intrapleural pressure is always lower than, or negative to, the intra-alveolar pressure (and therefore also to atmospheric pressure). Although it fluctuates during inspiration and expiration, intrapleural pressure remains approximately –4 mm Hg throughout the breathing cycle."
+  },
+  {
+    "id": "ch22_q011",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Process of Breathing",
+    "question": "Which of the following processes does atmospheric pressure play a role in?",
+    "options": {
+      "a": "pulmonary ventilation",
+      "b": "production of pulmonary surfactant",
+      "c": "resistance",
+      "d": "surface tension"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The difference in pressures drives pulmonary ventilation because air flows down a pressure gradient, that is, air flows from an area of higher pressure to an area of lower pressure. Air flows into the lungs largely due to a difference in pressure; atmospheric pressure is greater than intra-alveolar pressure, and intra-alveolar pressure is greater than intrapleural pressure. Air flows out of the lungs during expiration based on the same principle; pressure within the lungs becomes greater than the atmospheric pressure."
+  },
+  {
+    "id": "ch22_q012",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Process of Breathing",
+    "question": "A decrease in volume leads to a(n) ________ pressure.",
+    "options": {
+      "a": "decrease in",
+      "b": "equalization of",
+      "c": "increase in",
+      "d": "zero"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Pulmonary ventilation comprises two major steps: inspiration and expiration. Inspiration is the process that causes air to enter the lungs, and expiration is the process that causes air to leave the lungs ( ). A respiratory cycle is one sequence of inspiration and expiration. In general, two muscle groups are used during normal inspiration: the diaphragm and the external intercostal muscles. Additional muscles can be used if a bigger breath is required. When the diaphragm contracts, it moves inferiorly toward the abdominal cavity, creating a larger thoracic cavity and more space for the lungs. Contraction of the external intercostal muscles moves the ribs upward and outward, causing the rib cage to expand, which increases the volume of the thoracic cavity. Due to the adhesive force of the pleural fluid, the expansion of the thoracic cavity forces the lungs to stretch and expand as well. This increase in volume leads to a decrease in intra-alveolar pressure, creating a pressure lower than atmospheric pressure. As a result, a pressure gradient is created that drives air into the lungs."
+  },
+  {
+    "id": "ch22_q013",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Process of Breathing",
+    "question": "The pressure difference between the intra-alveolar and intrapleural pressures is called ________.",
+    "options": {
+      "a": "atmospheric pressure",
+      "b": "pulmonary pressure",
+      "c": "negative pressure",
+      "d": "transpulmonary pressure"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q013.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch22_q014",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Process of Breathing",
+    "question": "Gas flow decreases as ________ increases.",
+    "options": {
+      "a": "resistance",
+      "b": "pressure",
+      "c": "airway diameter",
+      "d": "friction"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Pulmonary ventilation is the process of breathing, which is driven by pressure differences between the lungs and the atmosphere. Atmospheric pressure is the force exerted by gases present in the atmosphere. The force exerted by gases within the alveoli is called intra-alveolar (intrapulmonary) pressure, whereas the force exerted by gases in the pleural cavity is called intrapleural pressure. Typically, intrapleural pressure is lower, or negative to, intra-alveolar pressure. The difference in pressure between intrapleural and intra-alveolar pressures is called transpulmonary pressure. In addition, intra-alveolar pressure will equalize with the atmospheric pressure. Pressure is determined by the volume of the space occupied by a gas and is influenced by resistance. Air flows when a pressure gradient is created, from a space of higher pressure to a space of lower pressure. Boyle’s law describes the relationship between volume and pressure. A gas is at lower pressure in a larger volume because the gas molecules have more space to in which to move."
+  },
+  {
+    "id": "ch22_q015",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Process of Breathing",
+    "question": "Contraction of the external intercostal muscles causes which of the following to occur?",
+    "options": {
+      "a": "The diaphragm moves downward.",
+      "b": "The rib cage is compressed.",
+      "c": "The thoracic cavity volume decreases.",
+      "d": "The ribs and sternum move upward."
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The nasopharynx is flanked by the conchae of the nasal cavity, and it serves only as an airway. At the top of the nasopharynx are the pharyngeal tonsils. A pharyngeal tonsil , also called an adenoid, is an aggregate of lymphoid reticular tissue similar to a lymph node that lies at the superior portion of the nasopharynx. The function of the pharyngeal tonsil is not well understood, but it contains a rich supply of lymphocytes and is covered with ciliated epithelium that traps and destroys invading pathogens that enter during inhalation. The pharyngeal tonsils are large in children, but interestingly, tend to regress with age and may even disappear. The uvula is a small bulbous, teardrop-shaped structure located at the apex of the soft palate. Both the uvula and soft palate move like a pendulum during swallowing, swinging upward to close off the nasopharynx to prevent ingested materials from entering the nasal cavity. In addition, auditory (Eustachian) tubes that connect to each middle ear cavity open into the nasopharynx. This connection is why colds often lead to ear infections."
+  },
+  {
+    "id": "ch22_q016",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "The Process of Breathing",
+    "question": "Which of the following prevents the alveoli from collapsing?",
+    "options": {
+      "a": "residual volume",
+      "b": "tidal volume",
+      "c": "expiratory reserve volume",
+      "d": "inspiratory reserve volume"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Respiratory volume describes the amount of air in a given space within the lungs, or which can be moved by the lung, and is dependent on a variety of factors. Tidal volume refers to the amount of air that enters the lungs during quiet breathing, whereas inspiratory reserve volume is the amount of air that enters the lungs when a person inhales past the tidal volume. Expiratory reserve volume is the extra amount of air that can leave with forceful expiration, following tidal expiration. Residual volume is the amount of air that is left in the lungs after expelling the expiratory reserve volume. Respiratory capacity is the combination of two or more volumes. Anatomical dead space refers to the air within the respiratory structures that never participates in gas exchange, because it does not reach functional alveoli. Respiratory rate is the number of breaths taken per minute, which may change during certain diseases or conditions."
+  },
+  {
+    "id": "ch22_q017",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Gas Exchange",
+    "question": "Gas moves from an area of ________ partial pressure to an area of ________ partial pressure.",
+    "options": {
+      "a": "low; high",
+      "b": "low; low",
+      "c": "high; high",
+      "d": "high; low"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q017.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch22_q018",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Gas Exchange",
+    "question": "When ventilation is not sufficient, which of the following occurs?",
+    "options": {
+      "a": "The capillary constricts.",
+      "b": "The capillary dilates.",
+      "c": "The partial pressure of oxygen in the affected alveolus increases.",
+      "d": "The bronchioles dilate."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q018.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch22_q019",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Gas Exchange",
+    "question": "Gas exchange that occurs at the level of the tissues is called ________.",
+    "options": {
+      "a": "external respiration",
+      "b": "interpulmonary respiration",
+      "c": "internal respiration",
+      "d": "pulmonary ventilation"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Internal respiration is gas exchange that occurs at the level of body tissues ( ). Similar to external respiration, internal respiration also occurs as simple diffusion due to a partial pressure gradient. However, the partial pressure gradients are opposite of those present at the respiratory membrane. The partial pressure of oxygen in tissues is low, about 40 mm Hg, because oxygen is continuously used for cellular respiration. In contrast, the partial pressure of oxygen in the blood is about 100 mm Hg. This creates a pressure gradient that causes oxygen to dissociate from hemoglobin, diffuse out of the blood, cross the interstitial space, and enter the tissue. Hemoglobin that has little oxygen bound to it loses much of its brightness, so that blood returning to the heart is more burgundy in color."
+  },
+  {
+    "id": "ch22_q020",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Gas Exchange",
+    "question": "The partial pressure of carbon dioxide is 45 mm Hg in the blood and 40 mm Hg in the alveoli. What happens to the carbon dioxide?",
+    "options": {
+      "a": "It diffuses into the blood.",
+      "b": "It diffuses into the alveoli.",
+      "c": "The gradient is too small for carbon dioxide to diffuse.",
+      "d": "It decomposes into carbon and oxygen."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch22_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Intra-alveolar pressure (intrapulmonary pressure) is the pressure of the air within the alveoli, which changes during the different phases of breathing ( ). Because the alveoli are connected to the atmosphere via the tubing of the airways (similar to the two- and one-liter containers in the example above), the intrapulmonary pressure of the alveoli always equalizes with the atmospheric pressure."
+  },
+  {
+    "id": "ch22_q021",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Transport of Gases",
+    "question": "Oxyhemoglobin forms by a chemical reaction between which of the following?",
+    "options": {
+      "a": "hemoglobin and carbon dioxide",
+      "b": "carbonic anhydrase and carbon dioxide",
+      "c": "hemoglobin and oxygen",
+      "d": "carbonic anhydrase and oxygen"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Factors other than partial pressure also affect the oxygen–hemoglobin saturation/dissociation curve. For example, a higher temperature promotes hemoglobin and oxygen to dissociate faster, whereas a lower temperature inhibits dissociation (see , middle ). However, the human body tightly regulates temperature, so this factor may not affect gas exchange throughout the body. The exception to this is in highly active tissues, which may release a larger amount of energy than is given off as heat. As a result, oxygen readily dissociates from hemoglobin, which is a mechanism that helps to provide active tissues with more oxygen."
+  },
+  {
+    "id": "ch22_q022",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Transport of Gases",
+    "question": "Which of the following factors play a role in the oxygen–hemoglobin saturation/dissociation curve?",
+    "options": {
+      "a": "temperature",
+      "b": "pH",
+      "c": "BPG",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "An increase in altitude results in a decrease in atmospheric pressure. Although the proportion of oxygen relative to gases in the atmosphere remains at 21 percent, its partial pressure decreases ( ). As a result, it is more difficult for a body to achieve the same level of oxygen saturation at high altitude than at low altitude, due to lower atmospheric pressure. In fact, hemoglobin saturation is lower at high altitudes compared to hemoglobin saturation at sea level. For example, hemoglobin saturation is about 67 percent at 19,000 feet above sea level, whereas it reaches about 98 percent at sea level."
+  },
+  {
+    "id": "ch22_q023",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Transport of Gases",
+    "question": "Which of the following occurs during the chloride shift?",
+    "options": {
+      "a": "Chloride is removed from the erythrocyte.",
+      "b": "Chloride is exchanged for bicarbonate.",
+      "c": "Bicarbonate is removed from the erythrocyte.",
+      "d": "Bicarbonate is removed from the blood."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q023.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch22_q024",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Transport of Gases",
+    "question": "A low partial pressure of oxygen promotes hemoglobin binding to carbon dioxide. This is an example of the ________.",
+    "options": {
+      "a": "Haldane effect",
+      "b": "Bohr effect",
+      "c": "Dalton’s law",
+      "d": "Henry’s law"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q024.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch22_q025",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Modifications in Respiratory Functions",
+    "question": "Increased ventilation that results in an increase in blood pH is called ________.",
+    "options": {
+      "a": "hyperventilation",
+      "b": "hyperpnea",
+      "c": "acclimatization",
+      "d": "apnea"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hyperpnea is an increased depth and rate of ventilation to meet an increase in oxygen demand as might be seen in exercise or disease, particularly diseases that target the respiratory or digestive tracts. This does not significantly alter blood oxygen or carbon dioxide levels, but merely increases the depth and rate of ventilation to meet the demand of the cells. In contrast, hyperventilation is an increased ventilation rate that is independent of the cellular oxygen needs and leads to abnormally low blood carbon dioxide levels and high (alkaline) blood pH."
+  },
+  {
+    "id": "ch22_q026",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Modifications in Respiratory Functions",
+    "question": "Exercise can trigger symptoms of AMS due to which of the following?",
+    "options": {
+      "a": "low partial pressure of oxygen",
+      "b": "low atmospheric pressure",
+      "c": "abnormal neural signals",
+      "d": "small venous reserve of oxygen"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Even though oxygen is transported via the blood, you may recall that oxygen is not very soluble in liquids. A small amount of oxygen does dissolve in the blood and is transported in the bloodstream, but it is only about 1.5% of the total amount. The majority of oxygen molecules are carried from the lungs to the body’s tissues by a specialized transport system, which relies on the erythrocyte—the red blood cell. Erythrocytes contain a metalloprotein, hemoglobin, which serves to bind oxygen molecules to the erythrocyte ( ). Heme is the portion of hemoglobin that contains iron, and it is heme that binds oxygen. Each hemoglobin molecule contains four iron-containing heme molecules, and because of this, one hemoglobin molecule is capable of carrying up to four molecules of oxygen. As oxygen diffuses across the respiratory membrane from the alveolus to the capillary, it also diffuses into the red blood cell and is bound by hemoglobin."
+  },
+  {
+    "id": "ch22_q027",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Modifications in Respiratory Functions",
+    "question": "Which of the following stimulates the production of erythrocytes?",
+    "options": {
+      "a": "AMS",
+      "b": "high blood levels of carbon dioxide",
+      "c": "low atmospheric pressure",
+      "d": "erythropoietin"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch22_q027.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A major mechanism involved in acclimatization is the increased production of erythrocytes. A drop in tissue levels of oxygen stimulates the kidneys to produce the hormone erythropoietin, which signals the bone marrow to produce erythrocytes. As a result, individuals exposed to a high altitude for long periods of time have a greater number of circulating erythrocytes than do individuals at lower altitudes."
+  },
+  {
+    "id": "ch22_q028",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Embryonic Development of the Respiratory System",
+    "question": "The olfactory pits form from which of the following?",
+    "options": {
+      "a": "mesoderm",
+      "b": "cartilage",
+      "c": "ectoderm",
+      "d": "endoderm"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q028.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The development of the respiratory system in the fetus begins at about 4 weeks and continues into childhood. Ectodermal tissue in the anterior portion of the head region invaginates posteriorly, forming olfactory pits, which ultimately fuse with endodermal tissue of the early pharynx. At about this same time, a protrusion of endodermal tissue extends anteriorly from the foregut, producing a lung bud, which continues to elongate until it forms the laryngotracheal bud. The proximal portion of this structure will mature into the trachea, whereas the bulbous end will branch to form two bronchial buds. These buds then branch repeatedly, so that at about week 16, all major airway structures are present. Development progresses after week 16 as respiratory bronchioles and alveolar ducts form, and extensive vascularization occurs. Alveolar type I cells also begin to take shape. Type II pulmonary cells develop and begin to produce small amounts of surfactant. As the fetus grows, the respiratory system continues to expand as more alveoli develop and more surfactant is produced."
+  },
+  {
+    "id": "ch22_q029",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Embryonic Development of the Respiratory System",
+    "question": "A full complement of mature alveoli are present by ________.",
+    "options": {
+      "a": "early childhood, around 8 years of age",
+      "b": "birth",
+      "c": "37 weeks",
+      "d": "16 weeks"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q029.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Major growth and maturation of the respiratory system occurs from week 24 until term. More alveolar precursors develop, and larger amounts of pulmonary surfactant are produced. Surfactant levels are not generally adequate to create effective lung compliance until about the eighth month of pregnancy. The respiratory system continues to expand, and the surfaces that will form the respiratory membrane develop further. At this point, pulmonary capillaries have formed and continue to expand, creating a large surface area for gas exchange. The major milestone of respiratory development occurs at around week 28, when sufficient alveolar precursors have matured so that a baby born prematurely at this time can usually breathe on its own. However, alveoli continue to develop and mature into childhood. A full complement of functional alveoli does not appear until around 8 years of age.\n\nThe development of the respiratory system begins at about week 4 of gestation. By week 28, enough alveoli have matured that a baby born prematurely at this time can usually breathe on its own."
+  },
+  {
+    "id": "ch22_q030",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Embryonic Development of the Respiratory System",
+    "question": "If a baby is born prematurely before type II cells produce sufficient pulmonary surfactant, which of the following might you expect?",
+    "options": {
+      "a": "difficulty expressing fluid",
+      "b": "difficulty inflating the lungs",
+      "c": "difficulty with pulmonary capillary flow",
+      "d": "no difficulty as type I cells can provide enough surfactant for normal breathing"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch22_q030.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Each lung is enclosed within a cavity that is surrounded by the pleura. The pleura (plural = pleurae) is a serous membrane that surrounds the lung. The right and left pleurae, which enclose the right and left lungs, respectively, are separated by the mediastinum. The pleurae consist of two layers. The visceral pleura is the layer that is superficial to the lungs, and extends into and lines the lung fissures ( ). In contrast, the parietal pleura is the outer layer that connects to the thoracic wall, the mediastinum, and the diaphragm. The visceral and parietal pleurae connect to each other at the hilum. The pleural cavity is the space between the visceral and parietal layers."
+  },
+  {
+    "id": "ch22_q031",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Embryonic Development of the Respiratory System",
+    "question": "When do fetal breathing movements begin?",
+    "options": {
+      "a": "around week 20",
+      "b": "around week 37",
+      "c": "around week 16",
+      "d": "after birth"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch22_q031.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Once the respiratory bronchioles form, further development includes extensive vascularization, or the development of the blood vessels, as well as the formation of alveolar ducts and alveolar precursors. At about week 19, the respiratory bronchioles have formed. In addition, cells lining the respiratory structures begin to differentiate to form type I and type II pneumocytes. Once type II cells have differentiated, they begin to secrete small amounts of pulmonary surfactant. Around week 20, fetal breathing movements may begin."
+  },
+  {
+    "id": "ch22_q032",
+    "chapter": 22,
+    "chapter_title": "Energy, Maintenance, and Environmental Exchange",
+    "topic": "Embryonic Development of the Respiratory System",
+    "question": "What happens to the fluid that remains in the lungs after birth?",
+    "options": {
+      "a": "It reduces the surface tension of the alveoli.",
+      "b": "It is expelled shortly after birth.",
+      "c": "It is absorbed shortly after birth.",
+      "d": "It lubricates the pleurae."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch22_q032.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  }
+]

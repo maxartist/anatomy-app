@@ -1,0 +1,161 @@
+{
+  "chapter": 5,
+  "title": "Support and Movement",
+  "part": "Body Plan",
+  "emoji": "📐",
+  "badge_msg": "Support & Movement intro mastered — you know the body map!",
+  "overview": "dead keratinized cells, and gets its color from melanin pigments. Nails, also made of dead keratinized cells, protect the extremities of our fingers and toes from mechanical damage.",
+  "total_questions": 20,
+  "total_topics": 4,
+  "topics": [
+    {
+      "topic": "Layers of the Skin",
+      "summary": "The epidermis is composed of keratinized, stratified squamous epithelium. It is made of four or five layers of epithelial cells, depending on its location in the body. It does not have any blood vessels within it (i.e., it is avascular). Skin that has four layers of cells is referred to as “thin skin.” From deep to superficial, these layers are the stratum basale, stratum spinosum, stratum granulosum, and stratum corneum. Most of the skin can be classified as thin skin. “Thick skin” is found only on the palms of the hands and the soles of the feet. It has a fifth layer, called the stratum lucidum, located between the stratum corneum and the stratum granulosum ( ).\n\nThe papillary layer is made of loose, areolar connective tissue, which means the collagen and elastin fibers of this layer form a loose mesh. This superficial layer of the dermis projects into the stratum basale of the epidermis to form finger-like dermal papillae (see ). Within the papillary layer are fibroblasts, a small number of fat cells (adipocytes), and an abundance of small blood vessels.",
+      "key_terms": [
+        "Nails",
+        "Sweat",
+        "Sebum",
+        "Integumentary",
+        "System",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "The papillary layer of the dermis is most closely associated with which layer of the epidermis?",
+          "a": "stratum basale",
+          "topic": "Layers of the Skin"
+        },
+        {
+          "q": "Langerhans cells are commonly found in the ________.",
+          "a": "stratum spinosum",
+          "topic": "Layers of the Skin"
+        },
+        {
+          "q": "The papillary and reticular layers of the dermis are composed mainly of ________.",
+          "a": "connective tissue",
+          "topic": "Layers of the Skin"
+        },
+        {
+          "q": "Collagen lends ________ to the skin.",
+          "a": "structure",
+          "topic": "Layers of the Skin"
+        },
+        {
+          "q": "Which of the following is not a function of the hypodermis?",
+          "a": "source of blood vessels in the epidermis",
+          "topic": "Layers of the Skin"
+        }
+      ]
+    },
+    {
+      "topic": "Accessory Structures of the Skin",
+      "summary": "Accessory structures of the skin include hair, nails, sweat glands, and sebaceous glands. Hair is made of dead keratinized cells, and gets its color from melanin pigments. Nails, also made of dead keratinized cells, protect the extremities of our fingers and toes from mechanical damage. Sweat glands and sebaceous glands produce sweat and sebum, respectively. Each of these fluids has a role to play in maintaining homeostasis. Sweat cools the body surface when it gets overheated and helps excrete small amounts of metabolic waste. Sebum acts as a natural moisturizer and keeps the dead, flaky, outer keratin layer healthy.\n\nHair serves a variety of functions, including protection, sensory input, thermoregulation, and communication. For example, hair on the head protects the skull from the sun. The hair in the nose and ears, and around the eyes (eyelashes) defends the body by trapping and excluding dust particles that may contain allergens and microbes. Hair of the eyebrows prevents sweat and other particles from dripping into and bothering the eyes.",
+      "key_terms": [
+        "Merkel",
+        "Light",
+        "Micrograph",
+        "Meissner",
+        "Corpuscle",
+        "Wbensmith"
+      ],
+      "qa": [
+        {
+          "q": "In response to stimuli from the sympathetic nervous system, the arrector pili ________.",
+          "a": "are responsible for goose bumps",
+          "topic": "Accessory Structures of the Skin"
+        },
+        {
+          "q": "The hair matrix contains ________.",
+          "a": "a layer of basal cells",
+          "topic": "Accessory Structures of the Skin"
+        },
+        {
+          "q": "Eccrine sweat glands ________.",
+          "a": "are present in the skin throughout the body and produce watery sweat",
+          "topic": "Accessory Structures of the Skin"
+        },
+        {
+          "q": "Sebaceous glands ________.",
+          "a": "are associated with hair follicles",
+          "topic": "Accessory Structures of the Skin"
+        },
+        {
+          "q": "Similar to the hair, nails grow continuously throughout our lives. Which of the following is furthest from the nail growth center?",
+          "a": "hyponychium",
+          "topic": "Accessory Structures of the Skin"
+        }
+      ]
+    },
+    {
+      "topic": "Functions of the Integumentary System",
+      "summary": "As the cells move into the stratum spinosum, they begin the synthesis of keratin and extend cell processes, desmosomes, which link the cells. As the stratum basale continues to produce new cells, the keratinocytes of the stratum spinosum are pushed into the stratum granulosum. The cells become flatter, their cell membranes thicken, and they generate large amounts of the proteins keratin and keratohyalin. The nuclei and other cell organelles disintegrate as the cells die, leaving behind the keratin, keratohyalin, and cell membranes that form the stratum lucidum and the stratum corneum. The keratinocytes in these layers are mostly dead and flattened. Cells in the stratum corneum are periodically shed.\n\nThe skin is composed of two major layers: a superficial epidermis and a deeper dermis. The epidermis consists of several layers beginning with the innermost (deepest) stratum basale (germinatum), followed by the stratum spinosum, stratum granulosum, stratum lucidum (when present), and ending with the outermost layer, the stratum corneum.",
+      "key_terms": [],
+      "qa": [
+        {
+          "q": "In humans, exposure of the skin to sunlight is required for ________.",
+          "a": "vitamin D synthesis",
+          "topic": "Functions of the Integumentary System"
+        },
+        {
+          "q": "One of the functions of the integumentary system is protection. Which of the following does not directly contribute to that function?",
+          "a": "folic acid synthesis",
+          "topic": "Functions of the Integumentary System"
+        },
+        {
+          "q": "An individual using a sharp knife notices a small amount of blood where he just cut himself. Which of the following layers of skin did he have to cut into in order to bleed?",
+          "a": "papillary dermis",
+          "topic": "Functions of the Integumentary System"
+        },
+        {
+          "q": "As you are walking down the beach, you see a dead, dry, shriveled-up fish. Which layer of your epidermis keeps you from drying out?",
+          "a": "stratum corneum",
+          "topic": "Functions of the Integumentary System"
+        },
+        {
+          "q": "If you cut yourself and bacteria enter the wound, which of the following cells would help get rid of the bacteria?",
+          "a": "Langerhans cells",
+          "topic": "Functions of the Integumentary System"
+        }
+      ]
+    },
+    {
+      "topic": "Diseases, Disorders, and Injuries of the Integumentary System",
+      "summary": "Skin injuries set off a healing process that occurs in several overlapping stages. The first step to repairing damaged skin is the formation of a blood clot that helps stop the flow of blood and scabs over with time. Many different types of cells are involved in wound repair, especially if the surface area that needs repair is extensive. Before the basal stem cells of the stratum basale can recreate the epidermis, fibroblasts mobilize and divide rapidly to repair the damaged tissue by collagen deposition, forming granulation tissue. Blood capillaries follow the fibroblasts and help increase blood circulation and oxygen supply to the area. Immune cells, such as macrophages, roam the area and engulf any foreign matter to reduce the chance of infection.\n\nBasal cell carcinoma is a form of cancer that affects the mitotically active stem cells in the stratum basale of the epidermis. It is the most common of all cancers that occur in the United States and is frequently found on the head, neck, arms, and back, which are areas that are most susceptible to long-term sun exposure.",
+      "key_terms": [
+        "Vitamin",
+        "Synthesis",
+        "Elderly",
+        "Skin",
+        "Watch",
+        "Scars"
+      ],
+      "qa": [
+        {
+          "q": "In general, skin cancers ________.",
+          "a": "can be reduced by limiting exposure to the sun",
+          "topic": "Diseases, Disorders, and Injuries of the Integumentary System"
+        },
+        {
+          "q": "Bedsores ________.",
+          "a": "are preventable by eliminating pressure points",
+          "topic": "Diseases, Disorders, and Injuries of the Integumentary System"
+        },
+        {
+          "q": "An individual has spent too much time sun bathing. Not only is their skin painful to touch, but small blisters have appeared in the affected area. This indicates that they have damaged which layers of skin?",
+          "a": "epidermis and dermis",
+          "topic": "Diseases, Disorders, and Injuries of the Integumentary System"
+        },
+        {
+          "q": "After a skin injury, the body initiates a wound-healing response. The first step of this response is the formation of a blood clot to stop bleeding. Which of the following would be the next response?",
+          "a": "increased production of connective tissue",
+          "topic": "Diseases, Disorders, and Injuries of the Integumentary System"
+        },
+        {
+          "q": "Squamous cell carcinomas are the second most common of the skin cancers and are capable of metastasizing if not treated. This cancer affects which cells?",
+          "a": "keratinocytes of the stratum spinosum",
+          "topic": "Diseases, Disorders, and Injuries of the Integumentary System"
+        }
+      ]
+    }
+  ]
+}

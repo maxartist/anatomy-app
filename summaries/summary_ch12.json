@@ -1,0 +1,207 @@
+{
+  "chapter": 12,
+  "title": "Regulation, Integration, and Control",
+  "part": "Neural Control",
+  "emoji": "⚡",
+  "badge_msg": "Regulation & Control mastered — the command network!",
+  "overview": "Basic Structure and Function of the Nervous System LEARNING OBJECTIVES By the end of this section, you will be able to: • Identify the anatomical and functional divisions of the nervous system • Relate the functional and structural differences between gray matter and white matter structures of the nervous system to the structure of neurons • List the basic functions of the nervous system The picture you have in your mind of the nervous system probably includes the brain, the nervous tissue contained within the cranium, and the spinal cord, the extension of nervous tissue within the vertebral column. That suggests it is made of two organs—and you may not even think of the spinal cord as an organ—but the nervous system is a very complex structure.",
+  "total_questions": 25,
+  "total_topics": 5,
+  "topics": [
+    {
+      "topic": "Basic Structure and Function of the Nervous System",
+      "summary": "Nervous tissue, present in both the CNS and PNS, contains two basic types of cells: neurons and glial cells. A glial cell is one of a variety of cells that provide a framework of tissue that supports the neurons and their activities. The neuron is the more functionally important of the two, in terms of the communicative function of the nervous system. To describe the functional divisions of the nervous system, it is important to understand the structure of a neuron. Neurons are cells and therefore have a soma , or cell body, but they also have extensions of the cell; each extension is generally referred to as a process . There is one important process that every neuron has called an axon , which is the fiber that connects a neuron with its target. Another type of process that branches off from the soma is the dendrite . Dendrites are responsible for receiving most of the input from other neurons. Looking at nervous tissue, there are regions that predominantly contain cell bodies and regions that are largely composed of just axons.",
+      "key_terms": [
+        "Basic",
+        "Structure",
+        "Function",
+        "Nervous",
+        "System",
+        "Identify"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following cavities contains a component of the central nervous system?",
+          "a": "cranial",
+          "topic": "Basic Structure and Function of the Nervous System"
+        },
+        {
+          "q": "Which structure predominates in the white matter of the brain?",
+          "a": "myelinated axons",
+          "topic": "Basic Structure and Function of the Nervous System"
+        },
+        {
+          "q": "Which part of a neuron transmits an electrical signal to a target cell?",
+          "a": "axon",
+          "topic": "Basic Structure and Function of the Nervous System"
+        },
+        {
+          "q": "Which term describes a bundle of axons in the peripheral nervous system?",
+          "a": "nerve",
+          "topic": "Basic Structure and Function of the Nervous System"
+        },
+        {
+          "q": "Which functional division of the nervous system would be responsible for the physiological changes seen during exercise (e.g., increased heart rate and sweating)?",
+          "a": "autonomic",
+          "topic": "Basic Structure and Function of the Nervous System"
+        }
+      ]
+    },
+    {
+      "topic": "Nervous Tissue",
+      "summary": "Several types of glial cells are found in the nervous system, and they can be categorized by the anatomical division in which they are found. In the CNS, astrocytes, oligodendrocytes, microglia, and ependymal cells are found. Astrocytes are important for maintaining the chemical environment around the neuron and are crucial for regulating the blood-brain barrier. Oligodendrocytes are the myelinating glia in the CNS. Microglia act as phagocytes and play a role in immune surveillance. Ependymal cells are responsible for filtering the blood to produce cerebrospinal fluid, which is a circulatory fluid that performs some of the functions of blood in the brain and spinal cord because of the BBB. In the PNS, satellite cells are supporting cells for the neurons, and Schwann cells insulate peripheral axons.\n\nNervous tissue, present in both the CNS and PNS, contains two basic types of cells: neurons and glial cells. A glial cell is one of a variety of cells that provide a framework of tissue that supports the neurons and their activities.",
+      "key_terms": [
+        "Schwann",
+        "Ranvier",
+        "Terms",
+        "Access",
+        "Neurons",
+        "Parts"
+      ],
+      "qa": [
+        {
+          "q": "What type of glial cell provides myelin for the axons in a tract?",
+          "a": "oligodendrocyte",
+          "topic": "Nervous Tissue"
+        },
+        {
+          "q": "Which part of a neuron contains the nucleus?",
+          "a": "soma",
+          "topic": "Nervous Tissue"
+        },
+        {
+          "q": "Which of the following substances is least able to cross the blood-brain barrier?",
+          "a": "white blood cells",
+          "topic": "Nervous Tissue"
+        },
+        {
+          "q": "What type of glial cell is the resident macrophage behind the blood-brain barrier?",
+          "a": "microglia",
+          "topic": "Nervous Tissue"
+        },
+        {
+          "q": "What two types of macromolecules are the main components of myelin?",
+          "a": "lipids and proteins",
+          "topic": "Nervous Tissue"
+        }
+      ]
+    },
+    {
+      "topic": "The Function of Nervous Tissue",
+      "summary": "Sensation starts with the activation of a sensory ending, such as the thermoreceptor in the skin sensing the temperature of the water. The sensory endings in the skin initiate an electrical signal that travels along the sensory axon within a nerve into the spinal cord, where it synapses with a neuron in the gray matter of the spinal cord. The temperature information represented in that electrical signal is passed to the next neuron by a chemical signal that diffuses across the small gap of the synapse and initiates a new electrical signal in the target cell. That signal travels through the sensory pathway to the brain, passing through the thalamus, where conscious perception of the water temperature is made possible by the cerebral cortex. Following integration of that information with other cognitive processes and sensory information, the brain sends a command back down to the spinal cord to initiate a motor response by controlling a skeletal muscle. The motor pathway is composed of two cells, the upper motor neuron and the lower motor neuron.",
+      "key_terms": [
+        "Function",
+        "Nervous",
+        "Tissue",
+        "Distinguish",
+        "List",
+        "Having"
+      ],
+      "qa": [
+        {
+          "q": "If a thermoreceptor is sensitive to temperature sensations, what would a chemoreceptor be sensitive to?",
+          "a": "molecules",
+          "topic": "The Function of Nervous Tissue"
+        },
+        {
+          "q": "Which of these locations is where the greatest level of integration is taking place in the example of testing the temperature of the shower?",
+          "a": "cerebral cortex",
+          "topic": "The Function of Nervous Tissue"
+        },
+        {
+          "q": "How long does all the signaling through the sensory pathway, within the central nervous system, and through the motor command pathway take?",
+          "a": "fraction of a second",
+          "topic": "The Function of Nervous Tissue"
+        },
+        {
+          "q": "What is the target of an upper motor neuron?",
+          "a": "lower motor neuron",
+          "topic": "The Function of Nervous Tissue"
+        }
+      ]
+    },
+    {
+      "topic": "The Action Potential",
+      "summary": "Propagation, as described above, applies to unmyelinated axons. When myelination is present, the action potential propagates differently. Sodium ions that enter the cell at the initial segment start to spread along the length of the axon segment, but there are no voltage-gated Na + channels until the first node of Ranvier. Because there is not constant opening of these channels along the axon segment, the depolarization spreads at an optimal speed. The distance between nodes is the optimal distance to keep the membrane still depolarized above threshold at the next node. As Na + spreads along the inside of the membrane of the axon segment, the charge starts to dissipate. If the node were any farther down the axon, that depolarization would have fallen off too much for voltage-gated Na + channels to be activated at the next node of Ranvier. If the nodes were any closer together, the speed of propagation would be slower.\n\nThe question is, now, what initiates the action potential? The description above conveniently glosses over that point.",
+      "key_terms": [
+        "Communication",
+        "Neurons",
+        "Explain",
+        "Categorize",
+        "Temporary",
+        "Many"
+      ],
+      "qa": [
+        {
+          "q": "What ion enters a neuron causing depolarization of the cell membrane?",
+          "a": "sodium",
+          "topic": "The Action Potential"
+        },
+        {
+          "q": "Voltage-gated Na + channels open upon reaching what state?",
+          "a": "threshold",
+          "topic": "The Action Potential"
+        },
+        {
+          "q": "What does a ligand-gated channel require in order to open?",
+          "a": "binding of a neurotransmitter",
+          "topic": "The Action Potential"
+        },
+        {
+          "q": "What does a mechanically gated channel respond to?",
+          "a": "physical stimulus",
+          "topic": "The Action Potential"
+        },
+        {
+          "q": "Which of the following voltages would most likely be measured during the relative refractory period?",
+          "a": "-80 mv",
+          "topic": "The Action Potential"
+        },
+        {
+          "q": "Which of the following is probably going to propagate an action potential fastest?",
+          "a": "a thick, myelinated axon",
+          "topic": "The Action Potential"
+        }
+      ]
+    },
+    {
+      "topic": "Communication Between Neurons",
+      "summary": "The important thing to remember about neurotransmitters, and signaling chemicals in general, is that the effect is entirely dependent on the receptor. Neurotransmitters bind to one of two classes of receptors at the cell surface, ionotropic or metabotropic ( ). Ionotropic receptors are ligand-gated ion channels, such as the nicotinic receptor for acetylcholine or the glycine receptor. A metabotropic receptor involves a complex of proteins that result in metabolic changes within the cell. The receptor complex includes the transmembrane receptor protein, a G protein, and an effector protein. The neurotransmitter, referred to as the first messenger, binds to the receptor protein on the extracellular surface of the cell, and the intracellular side of the protein initiates activity of the G protein. The G protein is a guanosine triphosphate (GTP) hydrolase that physically moves from the receptor protein to the effector protein to activate the latter.",
+      "key_terms": [
+        "Voltage",
+        "Communication",
+        "Neurons",
+        "Explain",
+        "Categorize",
+        "Temporary"
+      ],
+      "qa": [
+        {
+          "q": "How much of a change in the membrane potential is necessary for the summation of postsynaptic potentials to result in an action potential being generated?",
+          "a": "+15 mV",
+          "topic": "Communication Between Neurons"
+        },
+        {
+          "q": "A channel opens on a postsynaptic membrane that causes a negative ion to enter the cell. What type of graded potential is this?",
+          "a": "hyperpolarizing",
+          "topic": "Communication Between Neurons"
+        },
+        {
+          "q": "What neurotransmitter is released at the neuromuscular junction?",
+          "a": "acetylcholine",
+          "topic": "Communication Between Neurons"
+        },
+        {
+          "q": "What type of receptor requires an effector protein to initiate a signal?",
+          "a": "metabotropic receptor",
+          "topic": "Communication Between Neurons"
+        },
+        {
+          "q": "Which of the following neurotransmitters is associated with inhibition exclusively?",
+          "a": "GABA",
+          "topic": "Communication Between Neurons"
+        }
+      ]
+    }
+  ]
+}

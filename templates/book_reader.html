@@ -1,0 +1,2589 @@
+{% extends "base.html" %}
+{% block content %}
+{# ── Inline styles scoped to book reader ── #}
+<style>
+  /* ── Layout ── */
+  .book-shell {
+    display: flex; height: calc(100vh - 52px); overflow: hidden;
+    position: fixed; inset: 52px 0 0 0; /* below nav bar */
+  }
+
+  /* ── Sidebar TOC ── */
+  .book-toc {
+    width: 270px; flex-shrink: 0;
+    background: #1e1a14; color: #c9b99a;
+    overflow-y: auto; overflow-x: hidden;
+    border-right: 1px solid #3a3020;
+    display: flex; flex-direction: column;
+    transition: width .2s;
+  }
+  .book-toc.collapsed { width: 0; }
+  .toc-header {
+    padding: 10px 14px 8px;
+    font-weight: bold; font-size: .82rem; color: #9dc66a;
+    font-family: Arial, sans-serif; letter-spacing: .05em;
+    text-transform: uppercase; border-bottom: 1px solid #3a3020;
+    flex-shrink: 0; white-space: nowrap;
+  }
+  .toc-chapter { border-bottom: 1px solid #2a2418; }
+  .toc-ch-btn {
+    width: 100%; background: none; border: none; text-align: left;
+    color: #c9b99a; padding: 9px 14px; cursor: pointer;
+    font-family: Arial, sans-serif; font-size: .82rem;
+    display: flex; justify-content: space-between; align-items: flex-start; gap:6px;
+  }
+  .toc-ch-btn:hover { background: #2a2418; color: #f4f1eb; }
+  .toc-ch-btn.active { background: #2e2a1e; color: #9dc66a; }
+  .toc-ch-num { flex-shrink: 0; color: #6b8f3e; font-weight: bold; margin-right: 4px; }
+  .toc-sections { display: none; padding: 0 0 4px 0; }
+  .toc-sections.open { display: block; }
+  .toc-sec-link {
+    display: block; padding: 5px 14px 5px 28px;
+    font-size: .78rem; color: #a09070; font-family: Arial, sans-serif;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-decoration: none;
+  }
+  .toc-sec-link:hover { color: #e0d0b0; background: #252018; }
+  .toc-sec-link.current { color: #9dc66a; font-weight: bold; }
+
+  /* ── Main area ── */
+  .book-main {
+    flex: 1; overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column;
+    scroll-behavior: smooth;
+  }
+
+  /* ── Toolbar ── */
+  .book-toolbar {
+    position: sticky; top: 0; z-index: 200;
+    background: #2c2618; border-bottom: 1px solid #3a3020;
+    padding: 7px 12px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .tb-btn {
+    background: #3a3020; border: 1px solid #4a3f2a; color: #c9b99a;
+    border-radius: 6px; padding: 5px 10px; cursor: pointer;
+    font-size: .82rem; font-family: Arial, sans-serif;
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+  .tb-btn:hover { background: #4a4030; color: #f4f1eb; }
+  .tb-btn.active { border-color: #9dc66a; color: #9dc66a; background: #2a3018; }
+  .tb-sep { color: #4a3f2a; font-size: 1.1rem; padding: 0 2px; }
+  .tb-color-dot {
+    width: 14px; height: 14px; border-radius: 50%; display: inline-block;
+    border: 2px solid rgba(255,255,255,.3);
+  }
+  .hl-yellow  { background: #ffe066; }
+  .hl-green   { background: #86e87c; }
+  .hl-blue    { background: #7ec8e3; }
+  .hl-pink    { background: #f8a0c0; }
+
+  /* ── 3D Model Modal ── */
+  .model3d-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9000;
+    background: rgba(0,0,0,.88); align-items: center; justify-content: center;
+  }
+  .model3d-overlay.open { display: flex; }
+  .model3d-box {
+    display: flex; flex-direction: row;
+    width: 92vw; height: 82vh;
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.7);
+    background: #111;
+  }
+  .model3d-viewer {
+    flex: 1; position: relative; min-width: 0;
+  }
+  .model3d-viewer iframe {
+    width: 100%; height: 100%; border: none; display: block;
+  }
+  .model3d-close {
+    position: absolute; top: 10px; right: 14px;
+    background: rgba(40,30,20,.85); border: 1px solid #6a5a3a;
+    color: #f4f1eb; border-radius: 6px; padding: 5px 12px;
+    font-size: .9rem; cursor: pointer; z-index: 1;
+  }
+  .model3d-close:hover { background: #3a3020; }
+  .model3d-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(20,15,10,.75); color: #9a8a70;
+    font-size: .72rem; font-family: Arial,sans-serif;
+    padding: 5px 12px; text-align: right;
+  }
+  /* ── 3D Side Panel ── */
+  .model3d-panel {
+    width: 270px; min-width: 270px; background: #1a1510;
+    display: flex; flex-direction: column;
+    border-left: 1px solid #3a3020; overflow: hidden;
+  }
+  .m3d-tabs {
+    display: flex; border-bottom: 1px solid #3a3020; flex-shrink: 0;
+  }
+  .m3d-tab {
+    flex: 1; padding: 9px 4px; text-align: center;
+    font-size: .76rem; cursor: pointer; color: #9a8a70;
+    background: #1a1510; border: none; border-bottom: 2px solid transparent;
+    font-family: Arial,sans-serif; transition: color .15s;
+  }
+  .m3d-tab.active { color: #9dc66a; border-bottom-color: #9dc66a; background: #1e1810; }
+  .m3d-tab:hover:not(.active) { color: #c8b89a; background: #201a12; }
+  .m3d-tab-body { flex: 1; overflow-y: auto; display: none; flex-direction: column; }
+  .m3d-tab-body.active { display: flex; }
+  /* Lesson list */
+  .m3d-list { list-style: none; margin: 0; padding: 6px 0; }
+  .m3d-list li {
+    padding: 7px 10px; font-size: .76rem; font-family: Arial,sans-serif;
+    color: #c8b89a; cursor: pointer; display: flex; align-items: center;
+    gap: 8px; border-left: 3px solid transparent; user-select: none;
+  }
+  .m3d-list li:hover { background: #2a2018; color: #e0d4be; }
+  .m3d-list li.active { background: #252015; color: #9dc66a; border-left-color: #9dc66a; }
+  .m3d-num {
+    min-width: 28px; padding: 3px 6px; border-radius: 8px;
+    background: #3a3020; color: #9dc66a; font-size: .68rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: bold; flex-shrink: 0; white-space: nowrap;
+  }
+  .m3d-list li.active .m3d-num { background: #9dc66a; color: #1a1510; }
+  .m3d-loading {
+    padding: 20px 14px; color: #6a5a3a; font-size: .78rem;
+    font-family: Arial,sans-serif; text-align: center; line-height: 1.6;
+  }
+  .m3d-explore-hint {
+    padding: 14px; color: #7a6a52; font-size: .78rem;
+    font-family: Arial,sans-serif; line-height: 1.6; flex-shrink: 0;
+  }
+  .m3d-selected-label {
+    margin: 10px; padding: 10px 12px; font-size: .84rem;
+    color: #9dc66a; font-family: Arial,sans-serif;
+    background: #252015; border-radius: 6px;
+    border: 1px solid #3a3020; display: none;
+  }
+  /* Quiz */
+  .m3d-quiz-inner { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .m3d-quiz-score { font-size: .76rem; color: #9a8a70; font-family: Arial,sans-serif; text-align: right; }
+  .m3d-quiz-prompt {
+    font-size: .81rem; color: #e0d4be; font-family: Arial,sans-serif;
+    line-height: 1.5; min-height: 4em;
+  }
+  .m3d-quiz-choices { display: flex; flex-direction: column; gap: 6px; }
+  .m3d-choice {
+    padding: 7px 10px; border-radius: 6px; border: 1px solid #3a3020;
+    background: #252015; color: #c8b89a; font-size: .76rem;
+    font-family: Arial,sans-serif; cursor: pointer; text-align: left;
+    transition: border-color .1s, background .1s;
+  }
+  .m3d-choice:hover:not(:disabled) { border-color: #6a9a4a; color: #e0d4be; background: #2a2818; }
+  .m3d-choice.correct { border-color: #9dc66a !important; background: #1e3010 !important; color: #9dc66a !important; }
+  .m3d-choice.wrong   { border-color: #c0392b !important; background: #2a1010 !important; color: #e07060 !important; }
+  /* Choice info toggle (show definition before answering) */
+  .m3d-choice-wrap { display: flex; flex-direction: column; margin-bottom: 0; }
+  .m3d-choice-row  { display: flex; align-items: stretch; }
+  .m3d-choice-row .m3d-choice { flex: 1; border-radius: 6px 0 0 6px; border-right: none; margin-bottom: 0; }
+  .m3d-choice-info-btn {
+    padding: 0 10px; border-radius: 0 6px 0 0;
+    border: 1px solid #3a3020; background: #1c1a14;
+    color: #6a8a5a; cursor: pointer; font-size: .85rem;
+    font-family: Arial,sans-serif; flex-shrink: 0;
+    transition: color .1s, background .1s; line-height: 1;
+  }
+  .m3d-choice-info-btn:hover:not(:disabled) { background: #2a2018; color: #9dc66a; }
+  .m3d-choice-info-btn.active { color: #9dc66a; background: #1a2510; border-color: #3a5020; }
+  .m3d-choice-def {
+    display: none; padding: 7px 10px 8px;
+    font-size: .71rem; color: #7a9a5a;
+    background: #1a2510; border: 1px solid #3a5020;
+    border-top: none; border-radius: 0 0 6px 6px;
+    font-family: Arial,sans-serif; line-height: 1.5; margin-bottom: 2px;
+  }
+  .m3d-choice-def.open { display: block; }
+  .m3d-choice-wrap + .m3d-choice-wrap { margin-top: 6px; }
+  /* Hotspot definition callout (shown when user clicks a numbered marker in quiz) */
+  .m3d-quiz-hotspot-def {
+    display: none; padding: 9px 12px; border-radius: 7px;
+    background: #1a2510; border: 1px solid #4a7a2a;
+    font-family: Arial,sans-serif; line-height: 1.5;
+  }
+  .m3d-quiz-hotspot-def.visible { display: block; }
+  .m3d-quiz-hotspot-def-title {
+    font-size: .78rem; font-weight: bold; color: #9dc66a; margin-bottom: 4px;
+  }
+  .m3d-quiz-hotspot-def-body {
+    font-size: .72rem; color: #a0c070;
+  }
+  .m3d-quiz-result { font-size: .8rem; font-family: Arial,sans-serif; min-height: 1.3em; }
+  .m3d-quiz-explain {
+    font-size: .74rem; color: #7a9a5a; font-family: Arial,sans-serif;
+    background: #1a2510; border: 1px solid #3a5020; border-radius: 6px;
+    padding: 7px 10px; display: none; line-height: 1.5;
+  }
+  @keyframes m3dPulse {
+    0%   { transform: translate(-50%,-50%) scale(0.85); opacity: 1; }
+    50%  { transform: translate(-50%,-50%) scale(1.15); opacity: 0.45; }
+    100% { transform: translate(-50%,-50%) scale(0.85); opacity: 1; }
+  }
+  .m3d-quiz-spotlight {
+    display: none; position: absolute; left: 50%; top: 50%;
+    width: 150px; height: 150px; border-radius: 50%;
+    border: 4px solid rgba(157,198,106,0.95);
+    box-shadow: 0 0 0 8px rgba(157,198,106,0.18), 0 0 40px rgba(157,198,106,0.35);
+    pointer-events: none; z-index: 10;
+    animation: m3dPulse 1.4s ease-in-out infinite;
+    transform: translate(-50%,-50%);
+  }
+  .m3d-quiz-spotlight.active { display: block; }
+  .m3d-btn-action {
+    padding: 8px 10px; border-radius: 6px; font-size: .8rem;
+    font-family: Arial,sans-serif; cursor: pointer;
+    border: 1px solid #9dc66a; background: #1e3010;
+    color: #9dc66a; display: none;
+  }
+  .m3d-btn-action:hover { background: #283e18; }
+  .m3d-btn-start {
+    border-color: #6a9a4a; background: #252015; color: #9dc66a;
+  }
+  /* TTS speak button */
+  .m3d-speak-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: .95rem; padding: 2px 5px; line-height: 1;
+    color: #6a8a5a; vertical-align: middle; opacity: .75;
+    transition: opacity .15s, color .15s;
+  }
+  .m3d-speak-btn:hover { opacity: 1; color: #9dc66a; }
+  .m3d-speak-btn.speaking { color: #4ac8e8; opacity: 1; animation: tts-pulse .8s ease-in-out infinite; }
+  @keyframes tts-pulse { 0%,100%{opacity:.6} 50%{opacity:1} }
+  .m3d-author-wrap {
+    padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    font-family: Arial, sans-serif;
+  }
+  .m3d-author-status {
+    font-size: .75rem; color: #9a8a70; line-height: 1.5;
+    background: #252015; border: 1px solid #3a3020; border-radius: 6px; padding: 8px 10px;
+  }
+  .m3d-author-field {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .m3d-author-field label {
+    font-size: .72rem; color: #9a8a70;
+  }
+  .m3d-author-field input,
+  .m3d-author-field textarea {
+    background: #1e1810; color: #e0d4be; border: 1px solid #3a3020;
+    border-radius: 6px; padding: 7px 9px; font-size: .76rem; font-family: Arial, sans-serif;
+  }
+  .m3d-author-field textarea { min-height: 74px; resize: vertical; }
+  .m3d-author-actions {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .m3d-author-preset-box {
+    border: 1px solid #3a3020; border-radius: 8px; background: #1b160f;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .m3d-author-preset-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .m3d-author-preset-title {
+    font-size: .75rem; color: #e0d4be;
+  }
+  .m3d-author-preset-meta {
+    font-size: .68rem; color: #8f8168;
+  }
+  .m3d-author-preset-help {
+    font-size: .7rem; color: #8f8168; line-height: 1.5;
+  }
+  .m3d-author-preset-search {
+    width: 100%; background: #f3ead7; color: #24180d; border: 1px solid #776243;
+    border-radius: 6px; padding: 7px 9px; font-size: .74rem; font-family: Arial, sans-serif;
+    caret-color: #24180d;
+  }
+  .m3d-author-preset-search::placeholder {
+    color: #6a573b;
+  }
+  .m3d-author-preset-search:focus {
+    outline: none; border-color: #9dc66a; box-shadow: 0 0 0 2px rgba(157, 198, 106, 0.18);
+  }
+  .m3d-author-import {
+    width: 100%; min-height: 90px; resize: vertical;
+    background: #14100b; color: #d9ccb4; border: 1px solid #3a3020;
+    border-radius: 6px; padding: 8px 9px; font-size: .72rem; font-family: Consolas, monospace;
+  }
+  .m3d-author-presets {
+    display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow: auto;
+  }
+  .m3d-author-preset-item {
+    border: 1px solid #3a3020; border-radius: 6px; background: #211a12;
+    padding: 8px; cursor: pointer; transition: border-color .12s, background .12s;
+  }
+  .m3d-author-preset-item:hover {
+    border-color: #6a9a4a; background: #262015;
+  }
+  .m3d-author-preset-item.selected {
+    border-color: #9dc66a; background: #213017;
+  }
+  .m3d-author-preset-item.used {
+    border-color: #556349; background: #1d2118;
+  }
+  .m3d-author-preset-labels {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+  }
+  .m3d-author-pill {
+    font-size: .62rem; border-radius: 999px; padding: 2px 7px;
+    border: 1px solid #4c5b3d; color: #9dc66a; background: #1f2915;
+  }
+  .m3d-author-pill.used {
+    border-color: #4c4a3a; color: #b1a68f; background: #282318;
+  }
+  .m3d-author-btn {
+    padding: 8px 10px; border-radius: 6px; font-size: .76rem; cursor: pointer;
+    border: 1px solid #6a9a4a; background: #252015; color: #9dc66a;
+  }
+  .m3d-author-btn:hover { background: #2b2618; }
+  .m3d-author-btn.danger {
+    border-color: #8a4438; color: #e7a090;
+  }
+  .m3d-author-list {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .m3d-author-item {
+    border: 1px solid #3a3020; border-radius: 6px; background: #211a12; padding: 8px;
+  }
+  .m3d-author-item-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .m3d-author-item-title {
+    font-size: .76rem; color: #e0d4be;
+  }
+  .m3d-author-mini {
+    font-size: .68rem; color: #7a6a52; line-height: 1.4;
+  }
+  .m3d-empty {
+    padding: 16px 12px; color: #7a6a52; font-size: .76rem; text-align: center;
+  }
+  .tb-search  {
+    background: #1e1a14; border: 1px solid #4a3f2a; border-radius: 6px;
+    color: #e0d4be; padding: 5px 10px; font-size: .82rem;
+    font-family: Arial, sans-serif; width: 160px; outline: none;
+  }
+  .tb-search:focus { border-color: #9dc66a; }
+  .tb-toc-toggle {
+    background: #3a3020; border: 1px solid #4a3f2a; color: #c9b99a;
+    border-radius: 6px; padding: 5px 10px; cursor: pointer;
+    font-size: .88rem; font-family: Arial, sans-serif;
+  }
+
+  /* ── Content ── */
+  .book-content {
+    max-width: 780px; margin: 0 auto; padding: 24px 20px 120px;
+    font-family: Georgia, serif; color: #2a2418; line-height: 1.75;
+  }
+  .book-ch-heading {
+    font-size: 1.5rem; font-weight: bold; color: #1e2a1a;
+    border-bottom: 3px solid #6b8f3e; padding-bottom: 8px; margin-bottom: 22px;
+  }
+  .book-section { margin-bottom: 40px; scroll-margin-top: 58px; }
+  .book-section-header {
+    font-size: 1.15rem; font-weight: bold; color: #3b5a20;
+    margin-bottom: 14px; padding: 10px 14px;
+    background: #f0f7e6; border-left: 4px solid #6b8f3e;
+    border-radius: 0 6px 6px 0; font-family: Arial, sans-serif;
+  }
+  .book-section-label {
+    font-size: .78rem; color: #7a9a4a; font-weight: normal; margin-right: 6px;
+  }
+  .book-section-body { padding: 0 4px; }
+  .book-section-body p { margin-bottom: .9em; font-size: .96rem; }
+  .book-section-body ul,
+  .book-section-body ol { margin: .5em 0 .9em 1.4em; }
+  .book-section-body li { margin-bottom: .3em; font-size: .94rem; }
+  /* TTS active reading highlight */
+  .tts-reading {
+    background: rgba(157,198,106,.22);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgba(157,198,106,.45);
+    transition: background .25s, box-shadow .25s;
+  }
+  strong.term {
+    color: #1a3a10; font-weight: bold;
+    border-bottom: 1px dashed #6b8f3e;
+  }
+  .book-figure {
+    margin: 18px 4px; padding: 10px 14px;
+    background: #f7f4ed; border: 1px solid #d4c9b0;
+    border-radius: 8px; font-size: .84rem; color: #5a5040;
+    font-family: Arial, sans-serif; text-align: center;
+  }
+  .book-figure-img {
+    max-width: 100%; height: auto; display: block;
+    margin: 0 auto 8px; border-radius: 5px;
+    border: 1px solid #d4c9b0;
+  }
+  .book-figure-title { font-weight: bold; margin-bottom: 3px; font-style: normal; display: block; }
+  .book-figure-caption { font-style: italic; line-height: 1.5; display: block; margin-top: 2px; }
+  .book-note {
+    margin: 14px 4px; padding: 12px 16px;
+    border-radius: 8px; font-family: Arial, sans-serif; font-size: .88rem;
+    border-left: 4px solid #c97b2a; background: #fff8ee;
+  }
+  .book-note-label {
+    font-weight: bold; font-size: .78rem; color: #c97b2a;
+    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+  }
+  .book-note-interactive { background: #eef7ff; border-color: #3a7abf; }
+  .book-note-interactive .book-note-label { color: #3a7abf; }
+  .book-note-homeostatic { background: #fff3f3; border-color: #c0392b; }
+  .book-note-homeostatic .book-note-label { color: #c0392b; }
+  .book-note-career { background: #f0faf0; border-color: #4a7c59; }
+  .book-note-career .book-note-label { color: #4a7c59; }
+  .book-subsec { margin: 10px 0; }
+  .book-subsec h4 { font-size: .9rem; color: #4a6a30; margin-bottom: 6px; font-family: Arial, sans-serif; }
+  .book-subsec-summary {
+    background: #f0f7e8; border: 1px solid #c0d8a0; border-radius: 8px;
+    padding: 12px 16px; margin: 14px 0;
+  }
+  .book-subsec-summary h4 {
+    font-size: .82rem; font-weight: bold; color: #4a7c40;
+    text-transform: uppercase; letter-spacing: .05em; font-family: Arial, sans-serif;
+    margin-bottom: 6px;
+  }
+  .book-table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: .87rem; }
+  .book-table td { border: 1px solid #d4c9b0; padding: 6px 10px; vertical-align: top; }
+  .book-table tr:nth-child(even) td { background: #f7f4ed; }
+
+  /* ── Highlights ── */
+  .hl { border-radius: 3px; cursor: pointer; }
+  .hl-yellow-mark { background: rgba(255,224,51,.45); }
+  .hl-green-mark  { background: rgba(100,210,80,.35); }
+  .hl-blue-mark   { background: rgba(100,190,230,.4); }
+  .hl-pink-mark   { background: rgba(240,120,160,.35); }
+
+  /* ── Notes panel ── */
+  .notes-panel {
+    width: 0; overflow: hidden; background: #fffdf5;
+    border-left: 1px solid #d4c9b0; transition: width .25s;
+    display: flex; flex-direction: column; flex-shrink: 0;
+  }
+  .notes-panel.open { width: 280px; }
+  .notes-panel-header {
+    font-weight: bold; font-size: .88rem; color: #3b3220;
+    padding: 10px 14px 8px; border-bottom: 1px solid #d4c9b0;
+    font-family: Arial, sans-serif; flex-shrink: 0; white-space: nowrap;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .notes-panel-body { flex: 1; overflow-y: auto; padding: 10px; }
+  .note-card {
+    background: #fffbea; border: 1px solid #e0d090; border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 10px; font-size: .84rem;
+    font-family: Arial, sans-serif; color: #3b3220;
+  }
+  .note-card-anchor {
+    font-size: .72rem; color: #9dc66a; margin-bottom: 4px; cursor: pointer;
+  }
+  .note-card-text { line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .note-card-del {
+    float: right; background: none; border: none; color: #c0392b;
+    cursor: pointer; font-size: .82rem; font-family: Arial, sans-serif;
+    padding: 0 2px;
+  }
+  .nobar { display: none !important; }
+
+  /* ── Note input popup ── */
+  .note-popup {
+    position: fixed; z-index: 9000; display: none;
+    background: #fffdf5; border: 2px solid #c9b348; border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35); padding: 14px;
+    width: 280px;
+  }
+  .note-popup.show { display: flex; flex-direction: column; gap: 8px; }
+  .note-popup textarea {
+    background: #fffff0; border: 1px solid #d4c9b0; border-radius: 6px;
+    padding: 8px; font-size: .88rem; font-family: Arial, sans-serif;
+    resize: vertical; min-height: 80px; color: #2a2418; outline: none;
+  }
+  .note-popup textarea:focus { border-color: #c9b348; }
+  .note-popup-btns { display: flex; gap: 8px; }
+  .note-popup-btns button {
+    flex: 1; padding: 7px; border: none; border-radius: 6px;
+    cursor: pointer; font-family: Arial, sans-serif; font-size: .85rem; font-weight: bold;
+  }
+  .note-save-btn { background: #c9b348; color: #1e1a14; }
+  .note-cancel-btn { background: #e0d8c8; color: #3b3220; }
+
+  /* ── Search highlight ── */
+  .search-mark { background: #ffe066; border-radius: 2px; }
+  .search-mark.current { background: #ff8c00; }
+
+  /* ── Chapter nav at bottom ── */
+  .book-ch-nav {
+    display: flex; gap: 12px; padding: 20px 4px 60px; flex-wrap: wrap;
+  }
+  .book-ch-nav a {
+    flex: 1; text-align: center; padding: 10px 14px;
+    background: #f0ece2; border: 1px solid #d4c9b0; border-radius: 8px;
+    font-family: Arial, sans-serif; font-size: .88rem; color: #3b3220;
+    min-width: 130px;
+  }
+  .book-ch-nav a:hover { background: #e0d8c8; }
+
+  /* ── Mobile ── */
+  @media (max-width: 680px) {
+    .book-toc { width: 0; }
+    .book-toc.mobile-open { width: 260px; position: absolute; z-index: 500; height: 100%; }
+    .notes-panel.open { width: 240px; }
+  }
+</style>
+
+<div class="book-shell">
+  <!-- ══ Sidebar TOC ══ -->
+  <nav class="book-toc" id="book-toc" aria-label="Book table of contents">
+    <div class="toc-header">📘 A&amp;P Textbook</div>
+    {% for ch in book_index %}
+    <div class="toc-chapter" id="toc-ch-{{ ch.chapter }}">
+      <button class="toc-ch-btn {% if ch.chapter == ch_num %}active{% endif %}"
+              onclick="tocToggle({{ ch.chapter }})"
+              aria-expanded="{{ 'true' if ch.chapter == ch_num else 'false' }}">
+        <span><span class="toc-ch-num">{{ ch.chapter }}.</span>{{ ch.title }}</span>
+        <span class="toc-ch-arrow" id="toc-arrow-{{ ch.chapter }}">{% if ch.chapter == ch_num %}▼{% else %}▶{% endif %}</span>
+      </button>
+      <div class="toc-sections {% if ch.chapter == ch_num %}open{% endif %}" id="toc-secs-{{ ch.chapter }}">
+        {% if ch.chapter == ch_num %}
+          {% for sec in ch.sections %}
+          <a href="#sec-{{ sec.module_id }}" class="toc-sec-link"
+             onclick="tocHighlightSec('{{ sec.module_id }}')">
+            <span style="color:#6b8f3e; font-weight:bold; margin-right:4px;">{{ sec.label }}</span>{{ sec.title }}
+          </a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ url_for('book_chapter', ch_num=ch.chapter) }}" class="toc-sec-link">
+            → Open Chapter {{ ch.chapter }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </nav>
+
+  <!-- ══ Main reader ══ -->
+  <main class="book-main" id="book-main">
+    <!-- ── Toolbar ── -->
+    <div class="book-toolbar" id="book-toolbar">
+      <!-- TOC toggle -->
+      <button class="tb-toc-toggle" onclick="tocToggleSidebar()" title="Toggle Table of Contents">☰</button>
+      <span class="tb-sep">|</span>
+
+      <!-- Highlight tools -->
+      <button class="tb-btn" id="hl-tool-yellow" onclick="setHlTool('yellow')" title="Yellow highlight">
+        <span class="tb-color-dot hl-yellow"></span> Highlight
+      </button>
+      <button class="tb-btn" id="hl-tool-green" onclick="setHlTool('green')" title="Green highlight">
+        <span class="tb-color-dot hl-green"></span>
+      </button>
+      <button class="tb-btn" id="hl-tool-blue" onclick="setHlTool('blue')" title="Blue highlight">
+        <span class="tb-color-dot hl-blue"></span>
+      </button>
+      <button class="tb-btn" id="hl-tool-pink" onclick="setHlTool('pink')" title="Pink highlight">
+        <span class="tb-color-dot hl-pink"></span>
+      </button>
+      <button class="tb-btn" id="hl-tool-off" onclick="setHlTool(null)" title="Turn off highlight">✕ Off</button>
+      <span class="tb-sep">|</span>
+
+      <!-- Note tool -->
+      <button class="tb-btn" id="note-tool-btn" onclick="setNoteTool()" title="Add note to selected text">📝 Note</button>
+      <span class="tb-sep">|</span>
+
+      <!-- Erase -->
+      <button class="tb-btn" onclick="eraseHighlights()" title="Remove all highlights from this chapter">🗑 Erase</button>
+      <span class="tb-sep">|</span>
+
+      <!-- Notes panel -->
+      <button class="tb-btn" id="notes-panel-btn" onclick="toggleNotesPanel()" title="My saved notes">📋 Notes
+        <span id="notes-count-badge" style="background:#9dc66a;color:#1e1a14;border-radius:20px;padding:1px 7px;
+              font-size:.72rem;font-weight:bold;margin-left:4px;display:none;">0</span>
+      </button>
+      <span class="tb-sep">|</span>
+
+      <!-- Search -->
+      <input type="search" id="book-search" class="tb-search" placeholder="🔍 Find in chapter…"
+             oninput="searchBook(this.value)" onkeydown="searchKeyNav(event)">
+      <span id="search-count" style="font-size:.78rem;color:#9dc66a;font-family:Arial,sans-serif;"></span>
+
+      {% if ch_num in [1, 2, 7, 8, 11] %}
+      <!-- 3D Model viewer -->
+      <span class="tb-sep">|</span>
+      <button class="tb-btn" onclick="open3DModel()" title="View interactive 3D anatomy model">🧬 3D View</button>
+      {% endif %}
+    </div>
+
+    <!-- ── TTS player bar (fixed bottom, hidden until playing) ── -->
+    <div id="tts-player-bar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:500;
+         background:linear-gradient(135deg,#1e2a10,#2c3e18);border-top:2px solid #6b8f3e;
+         padding:10px 18px;box-shadow:0 -4px 20px rgba(0,0,0,.5);font-family:Arial,sans-serif;">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1100px;margin:0 auto;">
+        <!-- Pause / Resume -->
+        <button id="tts-pause-btn" onclick="_ttsTogglePause()"
+          style="background:#6b8f3e;color:#fff;border:none;border-radius:50%;width:44px;height:44px;
+                 cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+                 flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,.5);" title="Pause / Resume">⏸</button>
+        <!-- Stop -->
+        <button onclick="_ttsStopAll()"
+          style="background:#6b2020;color:#fff;border:none;border-radius:50%;width:38px;height:38px;
+                 cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;
+                 flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,.5);" title="Stop">⏹</button>
+        <!-- Track label -->
+        <span id="tts-track-label" style="color:#c8e8a0;font-size:.88rem;flex:1;min-width:80px;
+              white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔊 Playing…</span>
+        <!-- Speed − / value / + -->
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#8aaa6e;font-size:.8rem;">Speed</span>
+          <button onclick="_ttsSpeedStep(-1)"
+            style="background:#2c3e18;color:#9dc66a;border:1px solid #5a7a32;border-radius:5px;
+                   width:30px;height:30px;cursor:pointer;font-size:1.2rem;line-height:1;padding:0;">−</button>
+          <span id="tts-speed-label"
+            style="color:#e8f4c8;min-width:38px;text-align:center;font-weight:bold;font-size:.92rem;">1.0×</span>
+          <button onclick="_ttsSpeedStep(1)"
+            style="background:#2c3e18;color:#9dc66a;border:1px solid #5a7a32;border-radius:5px;
+                   width:30px;height:30px;cursor:pointer;font-size:1.2rem;line-height:1;padding:0;">+</button>
+        </div>
+        <!-- Style -->
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span style="color:#8aaa6e;font-size:.8rem;">Style</span>
+          <select id="tts-style-select" onchange="_ttsSetStyle(this.value)"
+            style="font-size:.83rem;border-radius:5px;border:1px solid #5a7a32;padding:5px 8px;
+                   background:#243018;color:#c8e8a0;cursor:pointer;">
+            <option value="">Default (Coral)</option>
+            <option value="obama">Obama</option>
+            <option value="teacher">Enthusiastic Teacher</option>
+            <option value="calm">Calm &amp; Soothing</option>
+            <option value="news">News Anchor</option>
+          </select>
+        </div>
+        <span style="font-size:.72rem;color:#5a6a48;">Re-click 🔊 to apply changes</span>
+      </div>
+    </div>
+
+    <!-- ── Chapter content ── -->
+    <div class="book-content" id="book-content">
+      <div class="book-ch-heading">
+        Chapter {{ ch_num }}: {{ ch_info.title }}
+      </div>
+
+      {% for sec in sections %}
+      <section class="book-section" id="sec-{{ sec.module_id }}">
+        <div class="book-section-header" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span><span class="book-section-label">{{ sec.label }}</span>{{ sec.title }}</span>
+          <button class="m3d-speak-btn" title="Read section aloud"
+            onclick="_ttsSpeakSection('{{ sec.module_id }}')"
+            style="flex-shrink:0;font-size:.85rem;padding:2px 8px;border:1px solid #b0c890;border-radius:5px;background:#f6fbf0;">🔊 Read</button>
+        </div>
+        <div class="book-section-body" id="body-{{ sec.module_id }}">
+          {{ sec.html | safe }}
+        </div>
+      </section>
+      {% endfor %}
+
+      {% if not sections %}
+      <div class="card" style="text-align:center;padding:30px;">
+        <div style="font-size:2rem;margin-bottom:8px;">⏳</div>
+        <div>Content not available for this chapter yet.</div>
+      </div>
+      {% endif %}
+
+      <!-- Chapter navigation -->
+      <div class="book-ch-nav">
+        {% if ch_num > 1 %}
+        <a href="{{ url_for('book_chapter', ch_num=ch_num - 1) }}">← Chapter {{ ch_num - 1 }}</a>
+        {% endif %}
+        {% if ch_num < book_index|length %}
+        <a href="{{ url_for('book_chapter', ch_num=ch_num + 1) }}">Chapter {{ ch_num + 1 }} →</a>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ Notes panel ══ -->
+  <aside class="notes-panel" id="notes-panel" aria-label="Saved notes">
+    <div class="notes-panel-header">
+      📝 My Notes
+      <button style="background:none;border:none;cursor:pointer;font-size:1rem;color:#7c6f5a;"
+              onclick="toggleNotesPanel()" title="Close notes panel">✕</button>
+    </div>
+    <div class="notes-panel-body" id="notes-panel-body">
+      <div style="color:#9a8a70;font-size:.84rem;font-family:Arial,sans-serif;padding:10px 4px;">
+        Select text, then click 📝 Note to save a note.
+      </div>
+    </div>
+  </aside>
+</div>
+
+{% if ch_num in [1, 2, 7, 8, 11] %}
+<!-- ══ 3D Model Modal ══ -->
+<div class="model3d-overlay" id="model3d-overlay" onclick="closeOnOverlayClick(event)">
+  <div class="model3d-box" id="model3d-box">
+
+    <!-- Left: 3D viewer -->
+    <div class="model3d-viewer">
+      <button class="model3d-close" onclick="close3DModel()" title="Close">✕ Close</button>
+      <div class="m3d-quiz-spotlight" id="m3d-quiz-spotlight"></div>
+      <iframe id="model3d-frame" src="" allow="autoplay; fullscreen; xr-spatial-tracking"
+              allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+      <div class="model3d-caption">
+        Écorché Anatomy · <a href="https://sketchfab.com/3d-models/ecorche-male-musclenames-anatomy-33162ec759e04d2985dbbdf4ec908d66"
+           target="_blank" rel="noopener" style="color:#9a8a70;">Sketchfab</a> · chrisfischerart · custom lesson hotspots
+      </div>
+    </div>
+
+    <!-- Right: panel -->
+    <div class="model3d-panel" id="model3d-panel">
+      <div class="m3d-tabs">
+        <button class="m3d-tab active" onclick="m3dSetTab('explore',this)">🔭 Explore</button>
+        <button class="m3d-tab" onclick="m3dSetTab('lesson',this)">📋 Lesson</button>
+        <button class="m3d-tab" onclick="m3dSetTab('quiz',this)">🧠 Quiz</button>
+        {% if can_edit_hotspots %}
+        <button class="m3d-tab" onclick="m3dSetTab('author',this)">🛠 Author</button>
+        {% endif %}
+      </div>
+
+      <!-- Explore tab -->
+      <div class="m3d-tab-body active" id="m3d-body-explore">
+        <div class="m3d-explore-hint">Click anywhere on the model to identify the muscle. Or use the <strong style="color:#9dc66a">Lesson</strong> and <strong style="color:#9dc66a">Quiz</strong> tabs.</div>
+        <div class="m3d-selected-label" id="m3d-selected-label"></div>
+      </div>
+
+      <!-- Lesson tab -->
+      <div class="m3d-tab-body" id="m3d-body-lesson">
+        <div class="m3d-loading" id="m3d-lesson-loading">⏳ Loading structure list…<br><span style="font-size:.72rem;color:#5a4a32;">Appears once the model finishes loading.</span></div>
+        <ul class="m3d-list" id="m3d-ann-list" style="display:none;"></ul>
+      </div>
+
+      <!-- Quiz tab -->
+      <div class="m3d-tab-body" id="m3d-body-quiz">
+        <div class="m3d-quiz-inner">
+          <div class="m3d-quiz-score" id="m3d-quiz-score">Score: 0 / 0</div>
+          {% if quiz_region_name %}<div style="font-size:.7rem;color:#4ac8e8;font-family:Arial,sans-serif;margin-bottom:4px;">{{ quiz_region_name }}</div>{% endif %}
+          <div class="m3d-quiz-prompt" id="m3d-quiz-prompt">Loading structures… quiz will be ready once the model is fully loaded.</div>
+          <button class="m3d-speak-btn" id="m3d-quiz-speak" title="Read question aloud" onclick="_ttsSpeak(document.getElementById('m3d-quiz-prompt').textContent, this)" style="align-self:flex-end;margin-top:-6px;">🔊</button>
+          <div class="m3d-quiz-choices" id="m3d-quiz-choices"></div>
+          <div class="m3d-quiz-hotspot-def" id="m3d-quiz-hotspot-def">
+            <div class="m3d-quiz-hotspot-def-title" id="m3d-quiz-hotspot-def-title"></div>
+            <div class="m3d-quiz-hotspot-def-body" id="m3d-quiz-hotspot-def-body"></div>
+            <button class="m3d-speak-btn" id="m3d-hotspot-speak" title="Read definition aloud"
+              onclick="_ttsSpeak(document.getElementById('m3d-quiz-hotspot-def-title').textContent + '. ' + document.getElementById('m3d-quiz-hotspot-def-body').textContent, this)">🔊</button>
+          </div>
+          <div class="m3d-quiz-result" id="m3d-quiz-result"></div>
+          <div class="m3d-quiz-explain" id="m3d-quiz-explain"></div>
+          <button class="m3d-btn-action" id="m3d-quiz-next" onclick="m3dQuizNext()">Next →</button>
+          <button class="m3d-btn-action m3d-btn-start" id="m3d-quiz-start" onclick="m3dQuizStart()">🎯 Start Quiz</button>
+        </div>
+      </div>
+
+      {% if can_edit_hotspots %}
+      <div class="m3d-tab-body" id="m3d-body-author">
+        <div class="m3d-author-wrap">
+          <div class="m3d-author-status" id="m3d-author-status">Author mode lets you place your own anatomy points on the colorful model. Click “Capture From Next Click”, then click the model where you want the hotspot.</div>
+          <div class="m3d-author-preset-box">
+            <div class="m3d-author-preset-head">
+              <div class="m3d-author-preset-title">Metadata Presets</div>
+              <div class="m3d-author-preset-meta" id="m3d-author-preset-meta">No presets loaded</div>
+            </div>
+            <div class="m3d-author-preset-help">Paste a JSON array with <strong>label</strong>, <strong>title</strong>, and <strong>text</strong>. Then click a preset, capture its exact spot on the model, and save.</div>
+            <input class="m3d-author-preset-search" id="m3d-author-preset-search" type="text" placeholder="Search by label or body part name" oninput="m3dAuthorFilterPresets(this.value)">
+            <textarea class="m3d-author-import" id="m3d-author-import" placeholder='[{"label":"RA","title":"Rectus Abdominis","text":"Vertical abdominal wall muscle used for trunk flexion."}]'></textarea>
+            <div class="m3d-author-actions">
+              <button class="m3d-author-btn" type="button" onclick="m3dAuthorLoadPresets()">Load Presets</button>
+              <button class="m3d-author-btn" type="button" onclick="m3dAuthorClearPresets()">Clear Presets</button>
+            </div>
+            <div class="m3d-author-presets" id="m3d-author-presets"></div>
+          </div>
+          <div class="m3d-author-actions">
+            <button class="m3d-author-btn" id="m3d-author-capture-btn" onclick="m3dAuthorArmCapture()">📍 Start Capture Mode</button>
+            <button class="m3d-author-btn" onclick="m3dAuthorClearForm()">Clear Form</button>
+            <button class="m3d-author-btn" onclick="m3dAuthorSave()">💾 Save Hotspot</button>
+          </div>
+          <div class="m3d-author-field">
+            <label for="m3d-author-label">Short Label</label>
+            <input id="m3d-author-label" type="text" maxlength="24" placeholder="RA, Deltoid, Pectoralis">
+          </div>
+          <div class="m3d-author-field">
+            <label for="m3d-author-title">Title</label>
+            <input id="m3d-author-title" type="text" maxlength="120" placeholder="Rectus Abdominis">
+          </div>
+          <div class="m3d-author-field">
+            <label for="m3d-author-text">Lesson Text</label>
+            <textarea id="m3d-author-text" maxlength="600" placeholder="Short lesson or quiz explanation for this point."></textarea>
+          </div>
+          <div class="m3d-author-list" id="m3d-author-list"></div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endif %}
+
+<!-- ══ Note input popup ══ -->
+<div class="note-popup" id="note-popup">
+  <div style="font-size:.82rem;font-weight:bold;font-family:Arial,sans-serif;color:#3b3220;">
+    📝 Add a note for the selected text
+  </div>
+  <div id="note-popup-selection"
+       style="font-size:.8rem;color:#7c6f5a;font-family:Arial,sans-serif;
+              background:#f7f4ed;padding:6px 8px;border-radius:5px;
+              max-height:60px;overflow:hidden;line-height:1.4;font-style:italic;"></div>
+  <textarea id="note-popup-text" placeholder="Type your note here…"></textarea>
+  <div class="note-popup-btns">
+    <button class="note-save-btn" onclick="saveNote()">Save Note</button>
+    <button class="note-cancel-btn" onclick="closeNotePopup()">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// Book Reader JS
+// ══════════════════════════════════════════════════════
+
+// ── Storage keys ──────────────────────────────────────
+var CH_KEY   = 'book_hl_ch{{ ch_num }}';   // highlights stored per chapter
+var HL_VER   = 2;                           // bump to clear old format
+
+// ── State ─────────────────────────────────────────────
+var currentHlTool = null;   // 'yellow'|'green'|'blue'|'pink'|null
+var noteToolOn    = false;
+var pendingNote   = null;   // {anchor, selText}
+var searchMatches = [];
+var searchIdx     = -1;
+
+// ── Notes from server (saved across devices) ──────────
+var serverNotes = {{ notes_json | safe }};
+
+// ═══════════════ HIGHLIGHT TOOL ═══════════════════════
+
+function setHlTool(color) {
+  currentHlTool = color;
+  noteToolOn    = false;
+  // Update active state on buttons
+  ['yellow','green','blue','pink'].forEach(function(c) {
+    var btn = document.getElementById('hl-tool-' + c);
+    if (btn) btn.classList.toggle('active', c === color);
+  });
+  document.getElementById('hl-tool-off').classList.toggle('active', color === null);
+  document.getElementById('note-tool-btn').classList.remove('active');
+  document.body.style.cursor = color ? 'text' : '';
+}
+
+function setNoteTool() {
+  noteToolOn    = !noteToolOn;
+  currentHlTool = null;
+  ['yellow','green','blue','pink','off'].forEach(function(c) {
+    var btn = document.getElementById('hl-tool-' + c);
+    if (btn) btn.classList.remove('active');
+  });
+  document.getElementById('note-tool-btn').classList.toggle('active', noteToolOn);
+  document.body.style.cursor = noteToolOn ? 'crosshair' : '';
+}
+
+// ── Listen for mouseup on content area ────────────────
+document.getElementById('book-content').addEventListener('mouseup', function(e) {
+  var sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+
+  if (noteToolOn) {
+    openNotePopup(sel);
+    return;
+  }
+  if (!currentHlTool) return;
+  applyHighlight(sel, currentHlTool);
+  sel.removeAllRanges();
+});
+
+// ═══════════════ HIGHLIGHTS (localStorage) ════════════
+
+function applyHighlight(sel, color) {
+  if (!sel || sel.isCollapsed) return;
+  var range = sel.getRangeAt(0);
+  if (!document.getElementById('book-content').contains(range.commonAncestorContainer)) return;
+
+  // Wrap selection in a <mark> span
+  try {
+    var span = document.createElement('mark');
+    span.className = 'hl hl-' + color + '-mark';
+    span.dataset.hlColor = color;
+    span.dataset.hlId    = Date.now() + '-' + Math.random().toString(36).slice(2,7);
+    range.surroundContents(span);
+    saveHighlights();
+  } catch(err) {
+    // surroundContents fails on partial/cross-element selections — ignore
+  }
+}
+
+function saveHighlights() {
+  var marks = document.querySelectorAll('#book-content mark.hl');
+  var data  = [];
+  marks.forEach(function(m) {
+    // Build a path to locate this mark on reload
+    var sec = m.closest('.book-section');
+    var secId = sec ? sec.id : '';
+    data.push({ id: m.dataset.hlId, color: m.dataset.hlColor, text: m.textContent, secId: secId });
+  });
+  try {
+    localStorage.setItem(CH_KEY, JSON.stringify({ v: HL_VER, items: data }));
+  } catch(e) {}
+}
+
+function loadHighlights() {
+  // We store text + section so we can re-wrap on load via a text-search approach
+  try {
+    var raw = localStorage.getItem(CH_KEY);
+    if (!raw) return;
+    var stored = JSON.parse(raw);
+    if (!stored || stored.v !== HL_VER) return;
+    stored.items.forEach(function(item) {
+      if (!item.text || !item.color) return;
+      var container = item.secId ? document.getElementById(item.secId) : document.getElementById('book-content');
+      if (!container) container = document.getElementById('book-content');
+      reHighlightText(container, item.text, item.color, item.id);
+    });
+  } catch(e) {}
+}
+
+function reHighlightText(container, text, color, hlId) {
+  // Walk text nodes and wrap first occurrence of text
+  var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+  var tn;
+  while ((tn = walker.nextNode())) {
+    var idx = tn.nodeValue.indexOf(text);
+    if (idx === -1) continue;
+    // Don't re-highlight inside existing marks
+    if (tn.parentNode.closest('mark.hl')) continue;
+    var range = document.createRange();
+    range.setStart(tn, idx);
+    range.setEnd(tn, idx + text.length);
+    var span = document.createElement('mark');
+    span.className = 'hl hl-' + color + '-mark';
+    span.dataset.hlColor = color;
+    span.dataset.hlId    = hlId || (Date.now() + '');
+    try { range.surroundContents(span); } catch(e) {}
+    return;  // only first occurrence
+  }
+}
+
+function eraseHighlights() {
+  document.querySelectorAll('#book-content mark.hl').forEach(function(m) {
+    var parent = m.parentNode;
+    while (m.firstChild) parent.insertBefore(m.firstChild, m);
+    parent.removeChild(m);
+    parent.normalize();
+  });
+  localStorage.removeItem(CH_KEY);
+}
+
+// ═══════════════ NOTES ════════════════════════════════
+
+var _pendingSel = null;
+
+function openNotePopup(sel) {
+  var text = sel.toString().trim();
+  if (!text) return;
+  _pendingSel = { text: text };
+  document.getElementById('note-popup-selection').textContent = '"' + text.slice(0,120) + (text.length > 120 ? '…' : '') + '"';
+  document.getElementById('note-popup-text').value = '';
+
+  // Position near selection
+  var rect = sel.getRangeAt(0).getBoundingClientRect();
+  var popup = document.getElementById('note-popup');
+  popup.style.top  = (rect.bottom + window.scrollY + 8) + 'px';
+  popup.style.left = Math.min(rect.left + window.scrollX, window.innerWidth - 296) + 'px';
+  popup.classList.add('show');
+  setTimeout(function() { document.getElementById('note-popup-text').focus(); }, 50);
+  if (sel) sel.removeAllRanges();
+}
+
+function closeNotePopup() {
+  document.getElementById('note-popup').classList.remove('show');
+  _pendingSel = null;
+}
+
+function saveNote() {
+  if (!_pendingSel) return;
+  var text = document.getElementById('note-popup-text').value.trim();
+  if (!text) { closeNotePopup(); return; }
+
+  var noteId = 'ch{{ ch_num }}-' + Date.now();
+  var anchor = (_pendingSel.text || '').slice(0, 60);
+
+  // Save to server
+  fetch('/api/book_note', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ note_id: noteId, text: text })
+  }).catch(function() {});  // Fire-and-forget; we update local state regardless
+
+  serverNotes[noteId] = text;
+  closeNotePopup();
+  renderNotes();
+  // Auto-open notes panel
+  if (!document.getElementById('notes-panel').classList.contains('open')) {
+    toggleNotesPanel();
+  }
+}
+
+function deleteNote(noteId) {
+  delete serverNotes[noteId];
+  fetch('/api/book_note', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ note_id: noteId, text: '' })
+  }).catch(function() {});
+  renderNotes();
+}
+
+function renderNotes() {
+  var body  = document.getElementById('notes-panel-body');
+  var keys  = Object.keys(serverNotes);
+  var badge = document.getElementById('notes-count-badge');
+
+  if (keys.length === 0) {
+    body.innerHTML = '<div style="color:#9a8a70;font-size:.84rem;font-family:Arial,sans-serif;padding:10px 4px;">No notes saved yet.</div>';
+    badge.style.display = 'none';
+    return;
+  }
+  badge.textContent  = keys.length;
+  badge.style.display = 'inline';
+
+  var html = '';
+  keys.forEach(function(k) {
+    var t = serverNotes[k] || '';
+    var anchorLabel = k.replace(/^ch\d+-\d+$/, 'Note');
+    html += '<div class="note-card">' +
+            '<button class="note-card-del" onclick="deleteNote(' + JSON.stringify(k) + ')">✕</button>' +
+            '<div class="note-card-text">' + escHtml(t) + '</div>' +
+            '</div>';
+  });
+  body.innerHTML = html;
+}
+
+function escHtml(s) {
+  return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleNotesPanel() {
+  var p = document.getElementById('notes-panel');
+  p.classList.toggle('open');
+  document.getElementById('notes-panel-btn').classList.toggle('active', p.classList.contains('open'));
+}
+
+// ═══════════════ TOC ══════════════════════════════════
+
+function tocToggle(chNum) {
+  var secs  = document.getElementById('toc-secs-' + chNum);
+  var arrow = document.getElementById('toc-arrow-' + chNum);
+  var btn   = secs.previousElementSibling;
+  if (!secs) return;
+  var open = secs.classList.toggle('open');
+  if (arrow) arrow.textContent = open ? '▼' : '▶';
+  if (btn)   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function tocHighlightSec(moduleId) {
+  document.querySelectorAll('.toc-sec-link').forEach(function(a) {
+    a.classList.toggle('current', a.getAttribute('href') === '#sec-' + moduleId);
+  });
+}
+
+function tocToggleSidebar() {
+  var toc = document.getElementById('book-toc');
+  toc.classList.toggle('collapsed');
+  // On mobile, use class 'mobile-open' instead
+  if (window.innerWidth <= 680) {
+    toc.classList.toggle('mobile-open');
+    toc.classList.remove('collapsed');
+  }
+}
+
+// ── Scroll spy: update highlighted TOC link ────────────
+var _sections = [];
+function buildScrollSpy() {
+  _sections = [];
+  document.querySelectorAll('.book-section').forEach(function(el) {
+    _sections.push({ id: el.id, top: el.offsetTop });
+  });
+}
+
+document.getElementById('book-main').addEventListener('scroll', function() {
+  var scrollTop = this.scrollTop + 80;
+  var current   = null;
+  for (var i = 0; i < _sections.length; i++) {
+    if (_sections[i].top <= scrollTop) current = _sections[i].id;
+  }
+  if (current) {
+    document.querySelectorAll('.toc-sec-link').forEach(function(a) {
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('current', href === '#' + current);
+    });
+  }
+}, { passive: true });
+
+// ═══════════════ SEARCH ═══════════════════════════════
+
+var _searchActive = false;
+
+function searchBook(query) {
+  // Clear old marks
+  document.querySelectorAll('#book-content .search-mark').forEach(function(m) {
+    var p = m.parentNode;
+    while (m.firstChild) p.insertBefore(m.firstChild, m);
+    p.removeChild(m);
+    p.normalize();
+  });
+  searchMatches = [];
+  searchIdx     = -1;
+  document.getElementById('search-count').textContent = '';
+
+  query = (query || '').trim();
+  if (query.length < 2) return;
+
+  var qLower = query.toLowerCase();
+  var walker = document.createTreeWalker(
+    document.getElementById('book-content'), NodeFilter.SHOW_TEXT, null);
+  var tn;
+  var nodesToMark = [];
+  while ((tn = walker.nextNode())) {
+    if (tn.parentNode.closest('mark.search-mark, mark.hl, .book-toolbar')) continue;
+    var idx = tn.nodeValue.toLowerCase().indexOf(qLower);
+    if (idx !== -1) nodesToMark.push({ tn: tn, idx: idx });
+  }
+  nodesToMark.forEach(function(item) {
+    // Re-find in case DOM changed
+    var txt = item.tn.nodeValue;
+    var i   = txt.toLowerCase().indexOf(qLower);
+    if (i === -1) return;
+    var range = document.createRange();
+    range.setStart(item.tn, i);
+    range.setEnd(item.tn, i + query.length);
+    var span = document.createElement('mark');
+    span.className = 'search-mark';
+    try { range.surroundContents(span); searchMatches.push(span); } catch(e) {}
+  });
+
+  document.getElementById('search-count').textContent =
+    searchMatches.length ? searchMatches.length + ' matches' : 'No matches';
+
+  if (searchMatches.length > 0) {
+    searchIdx = 0;
+    jumpSearchMatch(0);
+  }
+}
+
+function jumpSearchMatch(idx) {
+  searchMatches.forEach(function(m) { m.classList.remove('current'); });
+  if (idx < 0 || idx >= searchMatches.length) return;
+  searchMatches[idx].classList.add('current');
+  searchMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function searchKeyNav(e) {
+  if (e.key === 'Enter') {
+    searchIdx = (searchIdx + 1) % (searchMatches.length || 1);
+    jumpSearchMatch(searchIdx);
+    e.preventDefault();
+  }
+}
+
+// ═══════════════ INIT ═════════════════════════════════
+window.addEventListener('DOMContentLoaded', function() {
+  loadHighlights();
+  renderNotes();
+  buildScrollSpy();
+  // Auto-open 3D quiz if linked directly with #quiz
+  if (window.location.hash === '#quiz' && typeof open3DModel === 'function') {
+    open3DModel();
+  }
+});
+
+// ═══════════════ 3D MODEL VIEWER ═══════════
+{% if ch_num in [1, 2, 7, 8, 11] %}
+
+// ── TTS (OpenAI, server-cached) ──────────────────────────────────────────────
+var _ttsAudio        = null;
+var _ttsSpeed        = 1.0;
+var _ttsStyle        = '';   // instructions string
+var _ttsTriggerBtn   = null;
+var _ttsHLNodes      = [];   // [{el, charStart, charEnd}]
+var _ttsTotalChars   = 0;
+var _ttsHLIdx        = -1;   // index of currently highlighted node
+
+function _ttsClearHL() {
+  _ttsHLNodes.forEach(function(h) { h.el.classList.remove('tts-reading'); });
+  _ttsHLNodes = []; _ttsTotalChars = 0; _ttsHLIdx = -1;
+}
+
+var _TTS_STYLES = {
+  '': '',
+  'obama':   'Speak like Barack Obama — measured, inspirational, slightly deliberate, with gravitas and warm pauses.',
+  'teacher': 'Speak like an enthusiastic friendly professor explaining to students — clear, engaging, occasionally emphatic.',
+  'calm':    'Speak in a calm, slow, soothing voice like a meditation guide — gentle and relaxed.',
+  'news':    'Speak like a professional news anchor — clear, authoritative, neutral and precise.',
+};
+
+function _ttsStopAll() {
+  if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio = null; }
+  _ttsClearHL();
+  document.querySelectorAll('.m3d-speak-btn.speaking').forEach(function(b) {
+    b.classList.remove('speaking');
+    b.textContent = b.dataset.label || '🔊 Read';
+  });
+  var bar = document.getElementById('tts-player-bar');
+  if (bar) bar.style.display = 'none';
+  _ttsTriggerBtn = null;
+}
+
+function _ttsSpeak(text, btn, hlData) {
+  _ttsStopAll();
+  if (!text) return;
+  // Store highlight data
+  if (hlData && hlData.nodes.length) {
+    _ttsHLNodes    = hlData.nodes;
+    _ttsTotalChars = hlData.totalChars;
+  }
+  var instructions = _TTS_STYLES[_ttsStyle] || '';
+  var url = '/api/tts?voice=coral'
+    + '&speed=' + _ttsSpeed
+    + (instructions ? '&instructions=' + encodeURIComponent(instructions) : '')
+    + '&text=' + encodeURIComponent(text.trim().slice(0, 4000));
+  _ttsAudio = new Audio(url);
+  _ttsTriggerBtn = btn;
+  if (btn) { btn.dataset.label = btn.textContent; btn.classList.add('speaking'); btn.textContent = '🔊 Playing…'; }
+  var bar = document.getElementById('tts-player-bar');
+  if (bar) { bar.style.display = 'flex'; _ttsUpdatePauseBtn(); }
+  // Highlight + auto-scroll  (±1 paragraph window so timing drift stays on-screen)
+  _ttsAudio.ontimeupdate = function() {
+    if (!_ttsHLNodes.length || !_ttsAudio || !_ttsAudio.duration) return;
+    var charPos = (_ttsAudio.currentTime / _ttsAudio.duration) * _ttsTotalChars;
+    var newIdx = -1;
+    for (var i = 0; i < _ttsHLNodes.length; i++) {
+      if (charPos >= _ttsHLNodes[i].charStart && charPos < _ttsHLNodes[i].charEnd) {
+        newIdx = i; break;
+      }
+    }
+    if (newIdx === _ttsHLIdx) return;
+    _ttsHLIdx = newIdx;
+    var lo = Math.max(0, newIdx - 1);
+    var hi = Math.min(_ttsHLNodes.length - 1, newIdx + 1);
+    _ttsHLNodes.forEach(function(h, i) {
+      if (newIdx >= 0 && i >= lo && i <= hi) {
+        h.el.classList.add('tts-reading');
+      } else {
+        h.el.classList.remove('tts-reading');
+      }
+    });
+    // Scroll to the center paragraph only
+    if (newIdx >= 0) _ttsHLNodes[newIdx].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  _ttsAudio.onended = function() {
+    if (btn) { btn.classList.remove('speaking'); btn.textContent = btn.dataset.label || '🔊 Read'; }
+    if (bar) bar.style.display = 'none';
+    _ttsClearHL(); _ttsAudio = null; _ttsTriggerBtn = null;
+  };
+  _ttsAudio.onerror = function() {
+    if (btn) { btn.classList.remove('speaking'); btn.textContent = btn.dataset.label || '🔊 Read'; }
+    if (bar) bar.style.display = 'none';
+    _ttsClearHL(); _ttsAudio = null; _ttsTriggerBtn = null;
+  };
+  _ttsAudio.play();
+}
+
+function _ttsSpeakSection(moduleId) {
+  var body = document.getElementById('body-' + moduleId);
+  var btn  = document.querySelector('#sec-' + moduleId + ' .m3d-speak-btn');
+  if (!body) return;
+  // Build per-paragraph highlight map
+  var elems = Array.from(body.querySelectorAll('p, li'));
+  var charPos = 0, nodes = [];
+  elems.forEach(function(el) {
+    var t = (el.innerText || el.textContent || '').trim();
+    if (t.length < 8) return;
+    nodes.push({ el: el, charStart: charPos, charEnd: charPos + t.length });
+    charPos += t.length + 1;
+  });
+  var hlData = nodes.length ? { nodes: nodes, totalChars: charPos } : null;
+  _ttsSpeak(body.innerText || body.textContent || '', btn, hlData);
+}
+
+function _ttsTogglePause() {
+  if (!_ttsAudio) return;
+  var pbtn = document.getElementById('tts-pause-btn');
+  if (_ttsAudio.paused) {
+    _ttsAudio.play();
+    if (_ttsTriggerBtn) { _ttsTriggerBtn.classList.add('speaking'); _ttsTriggerBtn.textContent = '🔊 Playing…'; }
+  } else {
+    _ttsAudio.pause();
+    if (_ttsTriggerBtn) { _ttsTriggerBtn.classList.remove('speaking'); _ttsTriggerBtn.textContent = _ttsTriggerBtn.dataset.label || '🔊 Read'; }
+  }
+  _ttsUpdatePauseBtn();
+}
+
+function _ttsUpdatePauseBtn() {
+  var pbtn = document.getElementById('tts-pause-btn');
+  if (!pbtn || !_ttsAudio) return;
+  pbtn.textContent = _ttsAudio.paused ? '▶' : '⏸';
+  pbtn.title = _ttsAudio.paused ? 'Resume' : 'Pause';
+}
+
+function _ttsSetSpeed(val) {
+  _ttsSpeed = parseFloat(val);
+  document.getElementById('tts-speed-label').textContent = _ttsSpeed + '×';
+}
+function _ttsSpeedStep(dir) {
+  var steps = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
+  var idx = steps.indexOf(_ttsSpeed);
+  if (idx === -1) idx = 2; // default to 1.0
+  idx = Math.max(0, Math.min(steps.length - 1, idx + dir));
+  _ttsSpeed = steps[idx];
+  document.getElementById('tts-speed-label').textContent = _ttsSpeed + '×';
+}
+
+function _ttsSetStyle(val) {
+  _ttsStyle = val;
+}
+
+
+var _model3dLoaded = false;
+var _model3dAPI    = null;
+var _chapterHotspots = {{ hotspots_json | safe }};
+var _m3dDefaultPresets = {{ hotspot_presets_json | safe }};
+var _canEditHotspots = {{ 'true' if can_edit_hotspots else 'false' }};
+var _m3dPresetStorageKey = 'm3d_presets_ch{{ ch_num }}';
+var _m3dCreatedCount = 0;
+var _m3dAuthorArmed  = false;
+var _m3dAuthorDraft  = null;
+var _m3dEditId       = null;
+var _m3dPresets      = [];
+var _m3dSelectedPresetId = null;
+var _m3dPresetSearchQuery = '';
+var _quizScore     = {correct: 0, total: 0};
+var _quizCurrent   = null;
+var _quizAnswered  = false;
+var _quizQuestionNum = 0;
+var _quizPool      = [];  // remaining questions this round
+var _m3dInQuiz     = false;          // true while a quiz question is active
+var _m3dQuizChoiceItems = [];        // the 4 choice items for the current question
+var _m3dDirty = false;
+var _m3dAutoSaveTimer = null;
+var _quizRegionSlug = {{ quiz_region_slug | default('') | tojson }};
+
+function _m3dMarkDirty() {
+  _m3dDirty = true;
+}
+
+function _m3dAutoSaveIfDirty() {
+  if (_m3dDirty && _canEditHotspots) {
+    _m3dPersistHotspots('🔄 Auto-saved.', false);
+  }
+}
+
+window.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'hidden') _m3dAutoSaveIfDirty();
+});
+
+window.addEventListener('pagehide', function() {
+  if (_m3dDirty && _canEditHotspots) {
+    navigator.sendBeacon('/api/model_hotspots/{{ ch_num }}',
+      new Blob([JSON.stringify({ hotspots: _chapterHotspots })], { type: 'application/json' }));
+  }
+});
+
+window.addEventListener('beforeunload', function(e) {
+  _m3dAutoSaveIfDirty();
+});
+
+function _m3dNormalizePoint(rawPoint, fallbackId) {
+  if (!rawPoint || !Array.isArray(rawPoint.position) || !Array.isArray(rawPoint.eye) || !Array.isArray(rawPoint.target)) return null;
+  if (rawPoint.position.length !== 3 || rawPoint.eye.length !== 3 || rawPoint.target.length !== 3) return null;
+  return {
+    id: String(rawPoint.id || fallbackId),
+    position: rawPoint.position.slice(0, 3),
+    eye: rawPoint.eye.slice(0, 3),
+    target: rawPoint.target.slice(0, 3),
+  };
+}
+
+function _m3dNormalizeHotspot(rawItem, index) {
+  if (!rawItem || !rawItem.title) return null;
+  var normalized = {
+    id: String(rawItem.id || ('hotspot-' + (index + 1))),
+    label: rawItem.label || '',
+    title: rawItem.title || '',
+    text: rawItem.text || '',
+    points: [],
+  };
+  if (Array.isArray(rawItem.points) && rawItem.points.length) {
+    rawItem.points.forEach(function(point, pointIndex) {
+      var normalizedPoint = _m3dNormalizePoint(point, normalized.id + '-p' + (pointIndex + 1));
+      if (normalizedPoint) normalized.points.push(normalizedPoint);
+    });
+  }
+  if (!normalized.points.length) {
+    var fallbackPoint = _m3dNormalizePoint({
+      id: normalized.id + '-p1',
+      position: rawItem.position,
+      eye: rawItem.eye,
+      target: rawItem.target,
+    }, normalized.id + '-p1');
+    if (fallbackPoint) normalized.points.push(fallbackPoint);
+  }
+  // Items without 3D positions are allowed — the quiz works text-only;
+  // the camera fly-to is skipped when eye/target are absent.
+  if (normalized.points.length) {
+    normalized.position = normalized.points[0].position.slice();
+    normalized.eye = normalized.points[0].eye.slice();
+    normalized.target = normalized.points[0].target.slice();
+  }
+  return normalized;
+}
+
+_chapterHotspots = (_chapterHotspots || []).map(_m3dNormalizeHotspot).filter(Boolean);
+
+function _m3dHotspotMergeKey(rawItem) {
+  if (!rawItem) return '';
+  var title = _m3dNormalizePresetText(rawItem.title);
+  if (!title) return '';
+  var label = _m3dNormalizePresetText(rawItem.label);
+  return label + '||' + title;
+}
+
+function _m3dPointSignature(point) {
+  if (!point) return '';
+  return [point.position || [], point.eye || [], point.target || []]
+    .map(function(values) { return (values || []).join(','); })
+    .join('|');
+}
+
+function _m3dMergePointLists(existingPoints, incomingPoints) {
+  var merged = [];
+  var seen = {};
+  (existingPoints || []).concat(incomingPoints || []).forEach(function(point) {
+    if (!point) return;
+    var signature = _m3dPointSignature(point);
+    if (seen[signature]) return;
+    seen[signature] = true;
+    merged.push({
+      id: point.id,
+      position: point.position.slice(),
+      eye: point.eye.slice(),
+      target: point.target.slice(),
+    });
+  });
+  return merged;
+}
+
+function _m3dMergeHotspotDefinitions(existingItem, incomingItem) {
+  var mergedPoints = _m3dMergePointLists(existingItem && existingItem.points, incomingItem && incomingItem.points);
+  var merged = {
+    id: (existingItem && existingItem.id) || (incomingItem && incomingItem.id) || ('hotspot-' + Date.now()),
+    label: (incomingItem && incomingItem.label) || (existingItem && existingItem.label) || '',
+    title: (incomingItem && incomingItem.title) || (existingItem && existingItem.title) || '',
+    text: (incomingItem && incomingItem.text) || (existingItem && existingItem.text) || '',
+    points: mergedPoints,
+  };
+  if (mergedPoints.length) {
+    merged.position = mergedPoints[0].position.slice();
+    merged.eye = mergedPoints[0].eye.slice();
+    merged.target = mergedPoints[0].target.slice();
+  }
+  return merged;
+}
+
+function open3DModel() {
+  var overlay = document.getElementById('model3d-overlay');
+  var frame   = document.getElementById('model3d-frame');
+  if (!overlay) return;
+  if (_canEditHotspots && !_m3dAutoSaveTimer) {
+    _m3dAutoSaveTimer = setInterval(_m3dAutoSaveIfDirty, 30000);
+  }
+  if (_canEditHotspots) _m3dLoadStoredPresets();
+  _buildLessonList();
+  _enableQuizStart();
+  if (_canEditHotspots) _m3dRenderAuthorList();
+  if (!_model3dLoaded) {
+    var s = document.createElement('script');
+    s.src = 'https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
+    s.onload = function() { _model3dLoaded = true; _initViewer(frame); };
+    document.head.appendChild(s);
+  } else if (!_model3dAPI) {
+    _initViewer(frame);
+  }
+  overlay.classList.add('open');
+  document.addEventListener('keydown', _escClose);
+
+  // If URL contains #quiz, switch straight to the Quiz tab
+  if (window.location.hash === '#quiz') {
+    var quizTabBtn = document.querySelector('.m3d-tab[onclick*="quiz"]');
+    m3dSetTab('quiz', quizTabBtn);
+    // Smooth-scroll model into view on mobile
+    if (overlay) overlay.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+var _m3dNodeMap = null;
+
+function _initViewer(frame) {
+  var uid = '33162ec759e04d2985dbbdf4ec908d66';
+  var client = new Sketchfab(frame);
+  client.init(uid, {
+    success: function(api) {
+      _model3dAPI = api;
+      api.addEventListener('viewerready', function() {
+        // ── Step 1: capture ALL built-in Sketchfab annotation positions before
+        // removeAllAnnotations wipes them. This gives us real 3D coords for
+        // every muscle/bone label already in the model (RA, BB, PSIS, etc.).
+        _model3dAPI.getAnnotationList(function(err, builtinAnns) {
+          if (!err && builtinAnns) {
+            builtinAnns.forEach(function(ann) {
+              if (!ann || !ann.position || !ann.eye || !ann.target) return;
+              // Index by both title and eye/target combos for robust lookup
+              if (ann.title) {
+                _m3dBuiltinAnnotations[_m3dNormKey(ann.title)] = {
+                  position: ann.position.slice(),
+                  eye:      ann.eye.slice(),
+                  target:   ann.target.slice(),
+                };
+              }
+            });
+          }
+
+          // ── Step 2: enrich text-only presets with those captured positions
+          _m3dEnrichHotspotsFromBuiltin();
+
+          var hint = document.querySelector('.m3d-explore-hint');
+          var enrichedCount = _chapterHotspots.filter(function(h) {
+            return h.points && h.points.length > 0;
+          }).length;
+          if (hint) hint.innerHTML = enrichedCount
+            ? '🟢 Model ready — ' + enrichedCount + ' anatomy markers loaded. Click any marker or use Lesson / Quiz tabs.'
+            : (_canEditHotspots
+                ? '🟢 Model ready — no custom points yet. Open Author to place your first hotspot.'
+                : '🟢 Model ready — anatomy markers not yet authored.');
+
+          // ── Step 3: draw our custom markers (now have positions)
+          _m3dSyncViewerAnnotations();
+
+          api.addEventListener('annotationSelect', function(index) {
+            // ── Quiz mode ──
+            // Clicking a numbered body marker REVEALS that choice's definition
+            // and highlights the corresponding panel button so the student can
+            // compare all 4 options before committing.  The answer is only
+            // submitted when the student clicks a panel button.
+            if (_m3dInQuiz && _m3dQuizAnnotIndexToItem.hasOwnProperty(index)) {
+              if (!_quizAnswered) {
+                var qItem = _m3dQuizAnnotIndexToItem[index];
+                var targetWrap = document.querySelector('.m3d-choice-wrap[data-choice-id="' + qItem.id + '"]');
+                if (targetWrap) {
+                  // Clear any previous highlight
+                  document.querySelectorAll('.m3d-choice').forEach(function(b) { b.style.outline = ''; });
+                  // Highlight this choice
+                  var btn = targetWrap.querySelector('.m3d-choice');
+                  if (btn && !btn.disabled) btn.style.outline = '2px solid #9dc66a';
+                  // Reveal its definition
+                  var defDiv  = targetWrap.querySelector('.m3d-choice-def');
+                  var infoBtn = targetWrap.querySelector('.m3d-choice-info-btn');
+                  if (defDiv)  defDiv.classList.add('open');
+                  if (infoBtn) infoBtn.classList.add('active');
+                  // Scroll to it
+                  targetWrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+                // Show definition callout below the choices
+                var callout     = document.getElementById('m3d-quiz-hotspot-def');
+                var calloutTitle = document.getElementById('m3d-quiz-hotspot-def-title');
+                var calloutBody  = document.getElementById('m3d-quiz-hotspot-def-body');
+                if (callout && calloutTitle && calloutBody) {
+                  var calloutName = (qItem.label ? '[' + qItem.label + ']  ' : '') + (qItem.title || 'Structure');
+                  var calloutDef  = qItem.text || '(No definition available for this structure)';
+                  calloutTitle.textContent = calloutName;
+                  calloutBody.textContent  = calloutDef;
+                  callout.classList.add('visible');
+                  // Auto-speak the name + definition
+                  _ttsSpeak(calloutName + '. ' + calloutDef, null);
+                }
+              }
+              return;
+            }
+            // ── Explore mode ──
+            // Show the hotspot info and make sure the Explore panel is visible.
+            var hotspot = _chapterHotspots.find(function(item) {
+              return (item.points || []).some(function(point) { return point.annotationIndex === index; });
+            });
+            if (hotspot) {
+              m3dSetTab('explore', document.querySelectorAll('.m3d-tab')[0]);
+              _m3dShowHotspot(hotspot);
+            }
+          });
+
+          api.addEventListener('click', function(info) {
+            if (!_canEditHotspots || !_m3dAuthorArmed) return;
+            if (!info || !info.position3D) {
+              _m3dSetAuthorStatus('Click landed outside the model. Try again on a visible body surface.');
+              return;
+            }
+            api.getCameraLookAt(function(err, camera) {
+              if (err || !camera) {
+                _m3dSetAuthorStatus('Could not read the current camera. Try again.');
+                return;
+              }
+              if (!_m3dAuthorDraft || !Array.isArray(_m3dAuthorDraft.points)) _m3dAuthorDraft = { points: [] };
+              _m3dAuthorDraft.points.push({
+                id: (_m3dEditId || 'draft') + '-p' + (_m3dAuthorDraft.points.length + 1),
+                position: [info.position3D[0], info.position3D[1], info.position3D[2]],
+                eye: [camera.position[0], camera.position[1], camera.position[2]],
+                target: [camera.target[0], camera.target[1], camera.target[2]],
+              });
+              var quickTitle = (document.getElementById('m3d-author-title') || {}).value;
+              if (quickTitle && quickTitle.trim() && !_m3dEditId) {
+                _m3dQuickSaveAndAdvance();
+              } else {
+                _m3dSetAuthorStatus('Point captured. Fill in the title and press Save Hotspot, or pick a preset to auto-save.');
+                _m3dRefreshCaptureButton();
+                var labelInput = document.getElementById('m3d-author-label');
+                if (labelInput && !labelInput.value.trim()) labelInput.focus();
+              }
+            });
+          }, { pick: 'slow' });
+        });  // end getAnnotationList callback
+      });
+      api.start();
+    },
+    error: function() { frame.src = 'https://sketchfab.com/models/' + uid + '/embed?autostart=1&ui_hint=0'; },
+    autostart: 1, ui_hint: 0
+  });
+}
+
+// ── Helpers for using built-in Sketchfab annotation positions ───────────────
+var _m3dBuiltinAnnotations  = {};  // normKey → {position, eye, target}
+var _m3dQuizAnnotIndexToItem = {}; // sketchfab annotation index → choice item
+var _m3dQuizNumberLabels     = ['1', '2', '3', '4'];
+
+function _m3dNormKey(s) {
+  return (s || '').trim().toLowerCase().replace(/[\s\-_\.]+/g, ' ');
+}
+
+function _m3dLookupBuiltinPosition(title, label) {
+  return _m3dBuiltinAnnotations[_m3dNormKey(title)]
+      || _m3dBuiltinAnnotations[_m3dNormKey(label)]
+      || null;
+}
+
+// Returns the best available {position, eye, target} for a hotspot item,
+// checking authored points first, then falling back to built-in model positions.
+function _m3dGetAnnotationPosition(item) {
+  if (item.points && item.points.length > 0) {
+    var pt = item.points.find(function(p) {
+      return p.position && p.position.length === 3 && p.eye && p.target;
+    });
+    if (pt) return { position: pt.position, eye: pt.eye, target: pt.target };
+  }
+  return _m3dLookupBuiltinPosition(item.title, item.label);
+}
+
+// After capturing built-in positions, enrich any text-only presets so they
+// get real 3D markers on the model for explore, lesson, AND quiz modes.
+function _m3dEnrichHotspotsFromBuiltin() {
+  _chapterHotspots.forEach(function(item) {
+    if (item.points && item.points.length > 0) return;  // already has positions
+    var posData = _m3dLookupBuiltinPosition(item.title, item.label);
+    if (!posData) return;
+    item.points = [{
+      id: item.id + '-builtin',
+      position: posData.position.slice(),
+      eye:      posData.eye.slice(),
+      target:   posData.target.slice(),
+    }];
+    item.position = posData.position.slice();
+    item.eye      = posData.eye.slice();
+    item.target   = posData.target.slice();
+  });
+}
+
+// Place exactly 4 numbered markers (1 per answer choice) during a quiz question.
+// Markers are numbered only — never the structure name — so the model doesn't give away the answer.
+function _m3dSyncQuizAnnotations(choiceItems, correctItem) {
+  if (!_model3dAPI) return;
+  _m3dQuizAnnotIndexToItem = {};
+  _model3dAPI.removeAllAnnotations(function() {
+    _chapterHotspots.forEach(function(item) {
+      (item.points || []).forEach(function(pt) { delete pt.annotationIndex; });
+    });
+
+    // Build queue: one numbered marker per choice that has a 3D position
+    var queue = [];
+    choiceItems.forEach(function(item, i) {
+      var pos = _m3dGetAnnotationPosition(item);
+      if (pos) queue.push({
+        item:  item,
+        pos:   pos,
+        label: _m3dQuizNumberLabels[i] || String(i + 1),
+      });
+    });
+
+    if (!queue.length) return;
+
+    var doNext = function(i) {
+      if (i >= queue.length) {
+        // Navigate to the correct answer's marker using Sketchfab's own camera
+        // so the model always faces the side where the correct answer is.
+        if (correctItem) {
+          var correctIdx = null;
+          var keys = Object.keys(_m3dQuizAnnotIndexToItem);
+          for (var k = 0; k < keys.length; k++) {
+            if (_m3dQuizAnnotIndexToItem[keys[k]] === correctItem) {
+              correctIdx = parseInt(keys[k]);
+              break;
+            }
+          }
+          if (correctIdx !== null) {
+            _model3dAPI.gotoAnnotation(correctIdx, {preventCameraAnimation: false}, function() {
+              // Pull back 35% so the region is visible without zooming in tight
+              _model3dAPI.getCameraLookAt(function(err, cam) {
+                if (err || !cam) return;
+                var e = cam.position, t = cam.target;
+                var dx = e[0]-t[0], dy = e[1]-t[1], dz = e[2]-t[2];
+                _model3dAPI.setCameraLookAt(
+                  [t[0]+dx*1.35, t[1]+dy*1.35, t[2]+dz*1.35], t, 0.6
+                );
+              });
+            });
+          }
+        }
+        return;
+      }
+      var entry = queue[i];
+      // Title = "3. Rectus Femoris" style so clicking the marker shows the name.
+      // Description = definition text.
+      var annotTitle = entry.label + '. ' + entry.item.title;
+      var annotDesc = entry.item.text || '';
+      _model3dAPI.createAnnotationFromWorldPosition(
+        entry.pos.position,
+        entry.pos.eye.slice(),
+        entry.pos.target.slice(),
+        annotTitle, annotDesc,
+        function(err, idx) {
+          if (!err) _m3dQuizAnnotIndexToItem[idx] = entry.item;
+          doNext(i + 1);
+        }
+      );
+    };
+    doNext(0);
+  });
+}
+
+function _m3dSyncViewerAnnotations() {
+  if (!_model3dAPI) return;
+  _m3dCreatedCount = 0;
+  _model3dAPI.removeAllAnnotations(function() {
+    _chapterHotspots.forEach(function(item) {
+      (item.points || []).forEach(function(point) { delete point.annotationIndex; });
+    });
+    if (!_chapterHotspots.length) {
+      _buildLessonList();
+      _enableQuizStart();
+      if (_canEditHotspots) _m3dRenderAuthorList();
+      return;
+    }
+    var queue = [];
+    _chapterHotspots.forEach(function(item) {
+      (item.points || []).forEach(function(point) {
+        queue.push({ hotspot: item, point: point });
+      });
+    });
+    _m3dCreateAnnotationAt(queue, 0);
+  });
+}
+
+function _m3dCreateAnnotationAt(queue, index) {
+  if (!_model3dAPI) return;
+  if (index >= queue.length) {
+    _buildLessonList();
+    _enableQuizStart();
+    if (_canEditHotspots) _m3dRenderAuthorList();
+    return;
+  }
+  var entry = queue[index];
+  var item = entry.hotspot;
+  var point = entry.point;
+  _model3dAPI.createAnnotationFromWorldPosition(
+    point.position,
+    point.eye,
+    point.target,
+    item.title,
+    item.text || '',
+    function(err, annotationIndex) {
+      if (!err) point.annotationIndex = annotationIndex;
+      _m3dCreateAnnotationAt(queue, index + 1);
+    }
+  );
+}
+
+function _buildLessonList() {
+  var ul      = document.getElementById('m3d-ann-list');
+  var loading = document.getElementById('m3d-lesson-loading');
+  if (!ul) return;
+  ul.innerHTML = '';
+  if (!_chapterHotspots.length) {
+    if (loading) {
+      loading.style.display = '';
+      loading.innerHTML = _canEditHotspots
+        ? 'No hotspots yet.<br><span style="font-size:.72rem;color:#5a4a32;">Use the Author tab to add your first anatomy point.</span>'
+        : 'No custom anatomy points have been authored yet.';
+    }
+    ul.style.display = 'none';
+    return;
+  }
+  _chapterHotspots.forEach(function(item, listIndex) {
+    var li = document.createElement('li');
+    li.title = 'Click to focus this hotspot';
+    li.style.cssText = 'flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;cursor:pointer;';
+    li.innerHTML =
+      '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<span class="m3d-num">' + (item.label || (listIndex + 1)) + '</span>' +
+        '<strong style="color:#e0d4be;font-size:.78rem;">' + item.title + '</strong>' +
+      '</div>' +
+      '<div style="font-size:.7rem;color:#7a6a52;padding-left:4px;margin-top:2px;">' + (item.text || 'Click the marker on the model to study this structure.') + '</div>';
+    li.addEventListener('click', function() {
+      _m3dFocusHotspot(item, listIndex);
+      m3dSetTab('explore', document.querySelectorAll('.m3d-tab')[0]);
+    });
+    ul.appendChild(li);
+  });
+  if (loading) loading.style.display = 'none';
+  ul.style.display = '';
+}
+
+function _m3dFlyToHotspot(item, pointIndex) {
+  if (!_model3dAPI) return;
+  var pts = item.points || [];
+  var idx = (pointIndex !== undefined && pointIndex < pts.length) ? pointIndex : 0;
+  var pt  = pts[idx] || {};
+  var eye    = pt.eye    || item.eye;
+  var target = pt.target || item.target;
+  if (eye && target) {
+    _model3dAPI.setCameraLookAt(eye, target, 1.2);
+  }
+}
+
+function _m3dFocusHotspot(item, listIndex) {
+  _m3dFlyToHotspot(item);
+  _m3dShowHotspot(item, listIndex);
+}
+
+function _m3dShowHotspot(item, listIndex) {
+  var label = document.getElementById('m3d-selected-label');
+  if (!label) return;
+  var speakText = item.title + (item.text ? '. ' + item.text : '');
+  label.style.display = '';
+  label.innerHTML =
+    '<div style="font-size:.82rem;font-weight:bold;color:#e0d4be;margin-bottom:5px;display:flex;align-items:center;gap:6px;">' +
+      '<span style="background:#3a3020;color:#9dc66a;padding:2px 7px;border-radius:6px;font-size:.74rem;">' + (item.label || ((listIndex || 0) + 1)) + '</span>' +
+      '<span>' + item.title + '</span>' +
+    '</div>' +
+    '<div style="font-size:.72rem;color:#7a6a52;margin-bottom:6px;">' + (item.text || 'Custom hotspot') + '</div>' +
+    '<button class="m3d-speak-btn" title="Read aloud" onclick="_ttsSpeak(\'' + speakText.replace(/'/g, "\\'").replace(/\n/g, ' ') + '\', this)">&#128266; Read aloud</button>';
+  document.querySelectorAll('#m3d-ann-list li').forEach(function(li, index) {
+    li.style.background = index === listIndex ? '#252015' : '';
+    if (index === listIndex) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+}
+
+function _enableQuizStart() {
+  var startBtn = document.getElementById('m3d-quiz-start');
+  var prompt   = document.getElementById('m3d-quiz-prompt');
+  var has3D = _chapterHotspots.some(function(h) { return h.points && h.points.length > 0; });
+  if (startBtn) startBtn.style.display = _chapterHotspots.length >= 2 ? 'block' : 'none';
+  if (prompt) {
+    if (_chapterHotspots.length >= 2) {
+      prompt.textContent = has3D
+        ? 'Click Start Quiz to test yourself — the model will highlight each structure.'
+        : 'Click Start Quiz to test yourself on anatomy definitions.';
+    } else {
+      prompt.textContent = _canEditHotspots
+        ? 'Create at least 2 hotspots in Author to enable quiz mode.'
+        : 'Quiz will appear after anatomy hotspots are authored.';
+    }
+  }
+}
+
+function m3dSetTab(name, btn) {
+  ['explore', 'lesson', 'quiz', 'author'].forEach(function(t) {
+    var body = document.getElementById('m3d-body-' + t);
+    if (body) body.classList.toggle('active', t === name);
+  });
+  document.querySelectorAll('.m3d-tab').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  // Hide spotlight when leaving quiz tab
+  if (name !== 'quiz') {
+    var s = document.getElementById('m3d-quiz-spotlight');
+    if (s) s.classList.remove('active');
+  }
+}
+
+// ── Quiz ──
+var _QTYPES = ['abbr', 'location', 'action'];
+
+function m3dQuizStart() {
+  var startBtn = document.getElementById('m3d-quiz-start');
+  var nextBtn  = document.getElementById('m3d-quiz-next');
+  if (startBtn) { startBtn.textContent = '🎯 Start Quiz'; startBtn.style.display = 'none'; }
+  if (nextBtn) nextBtn.textContent = 'Next →';
+  _quizScore = {correct:0, total:0};
+  _quizQuestionNum = 0;
+  _m3dInQuiz = true;
+  // Shuffle all hotspots into the pool — one question per structure
+  _quizPool = _chapterHotspots.slice();
+  _m3dShuffle(_quizPool);
+  m3dQuizNext();
+}
+
+function m3dQuizNext() {
+  // When the pool is empty all structures have been asked — show final score
+  if (_quizPool.length === 0) { _m3dShowQuizEnd(); return; }
+
+  var nextBtn    = document.getElementById('m3d-quiz-next');
+  var result     = document.getElementById('m3d-quiz-result');
+  var prompt     = document.getElementById('m3d-quiz-prompt');
+  var choicesDiv = document.getElementById('m3d-quiz-choices');
+  if (nextBtn) nextBtn.style.display = 'none';
+  if (result)  result.textContent = '';
+  var explain = document.getElementById('m3d-quiz-explain');
+  if (explain) { explain.style.display = 'none'; explain.textContent = ''; }
+  var hotspotDef = document.getElementById('m3d-quiz-hotspot-def');
+  if (hotspotDef) hotspotDef.classList.remove('visible');
+  _quizAnswered = false;
+  _quizQuestionNum++;
+  _m3dUpdateScore();
+
+  if (_chapterHotspots.length < 2) {
+    if (prompt) prompt.textContent = 'Create at least 2 anatomy hotspots before starting a quiz.';
+    return;
+  }
+
+  // Take the next item from the pre-shuffled pool
+  var correct = _quizPool.pop();
+  _quizCurrent = correct;
+
+  var others = _chapterHotspots.filter(function(item) { return item !== correct; });
+  _m3dShuffle(others);
+  var allChoiceItems = others.slice(0, Math.max(1, Math.min(3, others.length))).concat([correct]);
+  _m3dShuffle(allChoiceItems);
+
+  // Swap model markers to show only the 4 numbered choice markers.
+  // choicesHave3D is true when at least one choice has a position (authored OR built-in).
+  _m3dQuizChoiceItems = allChoiceItems.slice();
+  var choicesHave3D = allChoiceItems.some(function(item) { return !!_m3dGetAnnotationPosition(item); });
+  _m3dSyncQuizAnnotations(allChoiceItems, correct);
+
+  var explain = document.getElementById('m3d-quiz-explain');
+  if (explain) { explain.style.display = 'none'; explain.textContent = ''; }
+
+  // Show the definition as the question; choices are the structure names
+  var definition = correct.text || 'Identify this structure.';
+  var contextLabel = choicesHave3D
+    ? '<span style="color:#4ac8e8;font-size:.72rem;">🦴 Click the correct numbered marker on the body model below — or pick a name:</span><br>'
+    : '<span style="color:#9a8a70;font-size:.72rem;">👆 Tap ℹ on each choice to read its definition, then pick the correct name:</span><br>';
+  if (prompt) prompt.innerHTML =
+    contextLabel +
+    '<br><em style="color:#e0d4be;">"' + definition + '"</em>' +
+    ' <button class="m3d-speak-btn" title="Read question aloud" onclick="_ttsSpeak(' + JSON.stringify(definition) + ', this)">&#128266; Read aloud</button>';
+  if (choicesDiv) {
+    choicesDiv.innerHTML = '';
+    allChoiceItems.forEach(function(item, choiceIdx) {
+      var wrap = document.createElement('div');
+      wrap.className = 'm3d-choice-wrap';
+      wrap.dataset.choiceId = item.id;
+
+      var row = document.createElement('div');
+      row.className = 'm3d-choice-row';
+
+      var btn = document.createElement('button');
+      btn.className = 'm3d-choice';
+      btn.style.outline = '';  // clear any previous marker-click highlight
+      // Show marker number prefix when 3D positions exist so student can match model → panel
+      btn.textContent = choicesHave3D
+        ? (_m3dQuizNumberLabels[choiceIdx] || (choiceIdx + 1)) + '.  ' + item.title
+        : item.title;
+
+      var defDiv = document.createElement('div');
+      defDiv.className = 'm3d-choice-def';
+      defDiv.textContent = item.text || '(No definition available for this structure)';
+
+      if (item.text) {
+        var infoBtn = document.createElement('button');
+        infoBtn.className = 'm3d-choice-info-btn';
+        infoBtn.title = 'Read definition for ' + item.title;
+        infoBtn.innerHTML = 'ℹ';
+        infoBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var open = defDiv.classList.toggle('open');
+          infoBtn.classList.toggle('active', open);
+        });
+        row.appendChild(btn);
+        row.appendChild(infoBtn);
+      } else {
+        btn.style.borderRadius = '6px';
+        row.appendChild(btn);
+      }
+
+      btn.addEventListener('click', function() {
+        if (_quizAnswered) return;
+        _quizAnswered = true;
+        _quizScore.total++;
+        var isCorrect = (item === correct);
+        if (isCorrect) {
+          _quizScore.correct++;
+          btn.classList.add('correct');
+          if (result) result.innerHTML = '<span style="color:#9dc66a">✓ Correct!</span>';
+        } else {
+          btn.classList.add('wrong');
+          var choicesDivEl = document.getElementById('m3d-quiz-choices');
+          if (choicesDivEl) {
+            choicesDivEl.querySelectorAll('.m3d-choice-wrap').forEach(function(w) {
+              if (w.dataset.choiceId === correct.id) {
+                w.querySelector('.m3d-choice').classList.add('correct');
+              }
+            });
+          }
+          if (result) result.innerHTML = '<span style="color:#e07060">✗ Answer: <strong style="color:#c8b89a">' + correct.title + '</strong></span>';
+        }
+        // Reveal all definitions after answering
+        var choicesDivEl = document.getElementById('m3d-quiz-choices');
+        if (choicesDivEl) {
+          choicesDivEl.querySelectorAll('.m3d-choice-def').forEach(function(d) { d.classList.add('open'); });
+          choicesDivEl.querySelectorAll('.m3d-choice-info-btn').forEach(function(b) { b.classList.add('active'); b.disabled = true; });
+          choicesDivEl.querySelectorAll('.m3d-choice').forEach(function(b) { b.disabled = true; });
+        }
+        if (explain) {
+          explain.textContent = '📍 ' + correct.title + (correct.label ? '  [' + correct.label + ']' : '');
+          explain.style.display = 'block';
+        }
+        _m3dUpdateScore();
+        if (nextBtn) {
+          nextBtn.textContent = _quizPool.length === 0 ? 'See Final Score →' : 'Next →';
+          nextBtn.style.display = 'block';
+        }
+      });
+
+      wrap.appendChild(row);
+      wrap.appendChild(defDiv);
+      choicesDiv.appendChild(wrap);
+    });
+  }
+}
+
+function _m3dUpdateScore() {
+  var el = document.getElementById('m3d-quiz-score');
+  if (!el) return;
+  if (_quizQuestionNum === 0) {
+    el.textContent = 'Score: 0 / 0';
+  } else {
+    var _total = _chapterHotspots.length;
+    el.textContent = 'Q\u00a0' + _quizQuestionNum + '\u00a0of\u00a0' + _total + '\u2002\u2014\u2002' + _quizScore.correct + '\u00a0correct';
+  }
+}
+
+function _m3dShowQuizEnd() {
+  var prompt     = document.getElementById('m3d-quiz-prompt');
+  var choicesDiv = document.getElementById('m3d-quiz-choices');
+  var result     = document.getElementById('m3d-quiz-result');
+  var explain    = document.getElementById('m3d-quiz-explain');
+  var nextBtn    = document.getElementById('m3d-quiz-next');
+  var startBtn   = document.getElementById('m3d-quiz-start');
+  var scoreEl    = document.getElementById('m3d-quiz-score');
+  var total = _chapterHotspots.length;
+  var pct = total > 0 ? Math.round(_quizScore.correct / total * 100) : 0;
+  var grade = pct >= 90 ? '\ud83c\udfc6 Excellent!' : pct >= 70 ? '\ud83d\udc4d Good job!' : pct >= 50 ? '\ud83d\udcda Keep studying!' : '\ud83d\udcaa Keep practicing!';
+  if (scoreEl)    scoreEl.textContent = 'Quiz Complete';
+  if (prompt)     prompt.innerHTML = '<strong style="font-size:1.1rem;color:#c8b89a;">All ' + total + ' Structures Done!</strong><br><br>' + grade;
+  if (choicesDiv) choicesDiv.innerHTML = '';
+  if (result)     result.innerHTML = '<span style="font-size:1.1rem;color:#9dc66a">' + _quizScore.correct + ' / ' + total + ' correct (' + pct + '%)</span>';
+  if (explain)    { explain.style.display = 'none'; }
+  if (nextBtn)    nextBtn.style.display = 'none';
+  if (startBtn)   { startBtn.textContent = '\ud83d\udd04 Play Again'; startBtn.style.display = 'block'; }
+
+  // Exit quiz mode — restore the full chapter annotation set on the model
+  _m3dInQuiz = false;
+  _m3dQuizChoiceItems = [];
+  _m3dQuizAnnotIndexToItem = {};
+  if (_model3dAPI) _m3dSyncViewerAnnotations();
+
+  // Record completion on the server so the chapter tile updates
+  fetch('/api/quiz3d/complete/{{ ch_num }}', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({score: _quizScore.correct, total: total, region: _quizRegionSlug || ''})
+  }).catch(function() {});
+}
+
+function _m3dShuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+}
+
+function _m3dSetAuthorStatus(message) {
+  var el = document.getElementById('m3d-author-status');
+  if (el) el.innerHTML = message;
+}
+
+function _m3dRefreshCaptureButton() {
+  var btn = document.getElementById('m3d-author-capture-btn');
+  if (!btn) return;
+  btn.textContent = _m3dAuthorArmed ? '⏹ Stop Capture Mode' : '📍 Start Capture Mode';
+  btn.style.borderColor = _m3dAuthorArmed ? '#c49352' : '#6a9a4a';
+  btn.style.color = _m3dAuthorArmed ? '#f0c98a' : '#9dc66a';
+}
+
+function _m3dEscapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function _m3dNormalizePresetText(value) {
+  return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function _m3dPresetMatchesHotspot(preset, hotspot) {
+  if (!preset || !hotspot) return false;
+  var presetLabel = _m3dNormalizePresetText(preset.label);
+  var presetTitle = _m3dNormalizePresetText(preset.title);
+  var hotspotLabel = _m3dNormalizePresetText(hotspot.label);
+  var hotspotTitle = _m3dNormalizePresetText(hotspot.title);
+  return !!presetTitle && presetTitle === hotspotTitle && (!presetLabel || presetLabel === hotspotLabel);
+}
+
+function _m3dSyncPresetUsage() {
+  _m3dPresets.forEach(function(preset) {
+    var match = _chapterHotspots.find(function(hotspot) { return _m3dPresetMatchesHotspot(preset, hotspot); });
+    preset.usedHotspotId = match ? match.id : null;
+  });
+}
+
+function _m3dStorePresets() {
+  try {
+    localStorage.setItem(_m3dPresetStorageKey, JSON.stringify(_m3dPresets.map(function(preset) {
+      return { label: preset.label, title: preset.title, text: preset.text };
+    })));
+  } catch (e) {}
+}
+
+function _m3dApplyPresetPayload(rawPresets, writeInput) {
+  var list = Array.isArray(rawPresets) ? rawPresets : (Array.isArray(rawPresets && rawPresets.presets) ? rawPresets.presets : null);
+  if (!list) throw new Error('Expected a JSON array of preset objects.');
+  _m3dPresets = list.map(function(item, index) {
+    var label = (item && item.label != null ? String(item.label) : '').trim();
+    var title = (item && item.title != null ? String(item.title) : '').trim();
+    var text = (item && item.text != null ? String(item.text) : '').trim();
+    if (!title) throw new Error('Preset ' + (index + 1) + ' is missing a title.');
+    return {
+      id: 'preset-' + index + '-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+      label: label,
+      title: title,
+      text: text,
+      usedHotspotId: null,
+    };
+  });
+  _m3dSelectedPresetId = null;
+  _m3dSyncPresetUsage();
+  _m3dStorePresets();
+  if (writeInput) {
+    var input = document.getElementById('m3d-author-import');
+    if (input) {
+      input.value = JSON.stringify(_m3dPresets.map(function(preset) {
+        return { label: preset.label, title: preset.title, text: preset.text };
+      }), null, 2);
+    }
+  }
+  _m3dRenderPresetList();
+}
+
+function _m3dLoadStoredPresets() {
+  if (_m3dPresets.length) {
+    _m3dSyncPresetUsage();
+    _m3dRenderPresetList();
+    return;
+  }
+  var raw = '';
+  try { raw = localStorage.getItem(_m3dPresetStorageKey) || ''; } catch (e) { raw = ''; }
+  if (!raw) {
+    if (_m3dDefaultPresets && _m3dDefaultPresets.length) {
+      _m3dApplyPresetPayload(_m3dDefaultPresets, true);
+      return;
+    }
+    _m3dRenderPresetList();
+    return;
+  }
+  var input = document.getElementById('m3d-author-import');
+  if (input && !input.value.trim()) input.value = raw;
+  try {
+    _m3dApplyPresetPayload(JSON.parse(raw), false);
+  } catch (e) {
+    if (_m3dDefaultPresets && _m3dDefaultPresets.length) {
+      _m3dApplyPresetPayload(_m3dDefaultPresets, true);
+      return;
+    }
+    _m3dRenderPresetList();
+  }
+}
+
+function _m3dRenderPresetList() {
+  var host = document.getElementById('m3d-author-presets');
+  var meta = document.getElementById('m3d-author-preset-meta');
+  var searchInput = document.getElementById('m3d-author-preset-search');
+  if (!host || !meta) return;
+  if (searchInput && searchInput.value !== _m3dPresetSearchQuery) searchInput.value = _m3dPresetSearchQuery;
+  _m3dSyncPresetUsage();
+  var usedCount = _m3dPresets.filter(function(preset) { return !!preset.usedHotspotId; }).length;
+  var filteredPresets = _m3dPresets.filter(function(preset) {
+    if (!_m3dPresetSearchQuery) return true;
+    var q = _m3dPresetSearchQuery;
+    // Exact match on label or title wins first
+    if (_m3dNormalizePresetText(preset.label) === q) return true;
+    if (_m3dNormalizePresetText(preset.title) === q) return true;
+    // Then word-by-word search across label + title + text
+    var haystack = _m3dNormalizePresetText([preset.label, preset.title, preset.text].join(' '));
+    var words = q.split(/\s+/);
+    return words.every(function(w) { return !w || haystack.indexOf(w) >= 0; });
+  });
+  meta.textContent = _m3dPresets.length
+    ? (usedCount + ' used / ' + (_m3dPresets.length - usedCount) + ' open' +
+        (filteredPresets.length !== _m3dPresets.length ? ' • showing ' + filteredPresets.length : ''))
+    : 'No presets loaded';
+  host.innerHTML = '';
+  if (!_m3dPresets.length) {
+    host.innerHTML = '<div class="m3d-empty">Paste your label/title/text JSON above to build a click-to-author queue.</div>';
+    return;
+  }
+  if (!filteredPresets.length) {
+    host.innerHTML = '<div class="m3d-empty">No presets match the current search.</div>';
+    return;
+  }
+  filteredPresets.forEach(function(preset) {
+    var row = document.createElement('div');
+    var classes = ['m3d-author-preset-item'];
+    if (preset.id === _m3dSelectedPresetId) classes.push('selected');
+    if (preset.usedHotspotId) classes.push('used');
+    row.className = classes.join(' ');
+    row.innerHTML =
+      '<div class="m3d-author-preset-labels">' +
+        (preset.label ? '<span class="m3d-num">' + _m3dEscapeHtml(preset.label) + '</span>' : '') +
+        '<strong style="color:#e0d4be;font-size:.76rem;">' + _m3dEscapeHtml(preset.title) + '</strong>' +
+        '<span class="m3d-author-pill' + (preset.usedHotspotId ? ' used' : '') + '">' + (preset.usedHotspotId ? 'saved' : 'open') + '</span>' +
+      '</div>' +
+      '<div class="m3d-author-mini">' + _m3dEscapeHtml(preset.text || 'No lesson text provided yet.') + '</div>';
+    row.addEventListener('click', function() { m3dAuthorApplyPreset(preset.id); });
+    host.appendChild(row);
+  });
+}
+
+function m3dAuthorFilterPresets(rawValue) {
+  _m3dPresetSearchQuery = _m3dNormalizePresetText(rawValue);
+  _m3dRenderPresetList();
+}
+
+function m3dAuthorLoadPresets() {
+  var input = document.getElementById('m3d-author-import');
+  var raw = input ? input.value.trim() : '';
+  if (!raw) {
+    _m3dSetAuthorStatus('Paste a JSON array of preset entries first.');
+    return;
+  }
+  try {
+    _m3dApplyPresetPayload(JSON.parse(raw), false);
+    _m3dSetAuthorStatus('Preset list loaded. Click an entry to prefill the form, then capture its exact point on the model.');
+  } catch (err) {
+    _m3dSetAuthorStatus('Could not load presets: ' + err.message);
+  }
+}
+
+function m3dAuthorClearPresets() {
+  _m3dPresets = [];
+  _m3dSelectedPresetId = null;
+  try { localStorage.removeItem(_m3dPresetStorageKey); } catch (e) {}
+  var input = document.getElementById('m3d-author-import');
+  if (input) input.value = '';
+  _m3dRenderPresetList();
+  _m3dSetAuthorStatus('Preset list cleared. Manual authoring is still available.');
+}
+
+function m3dAuthorApplyPreset(presetId) {
+  var preset = _m3dPresets.find(function(entry) { return entry.id === presetId; });
+  if (!preset) return;
+  _m3dSelectedPresetId = preset.id;
+  document.getElementById('m3d-author-label').value = preset.label || '';
+  document.getElementById('m3d-author-title').value = preset.title || '';
+  document.getElementById('m3d-author-text').value = preset.text || '';
+  _m3dRenderPresetList();
+  _m3dSetAuthorStatus('Preset loaded for "' + preset.title + '". Capture the exact point on the model, then save.');
+}
+
+function _m3dRenderAuthorList() {
+  var host = document.getElementById('m3d-author-list');
+  if (!host) return;
+  host.innerHTML = '';
+  if (!_chapterHotspots.length) {
+    host.innerHTML = '<div class="m3d-empty">No hotspots yet. Capture your first point on the model.</div>';
+    return;
+  }
+  _chapterHotspots.forEach(function(item, index) {
+    var row = document.createElement('div');
+    row.className = 'm3d-author-item';
+    var pointCount = (item.points || []).length || 1;
+    row.innerHTML =
+      '<div class="m3d-author-item-head">' +
+        '<div class="m3d-author-item-title">' +
+          '<span class="m3d-num">' + (item.label || (index + 1)) + '</span> ' + item.title +
+        '</div>' +
+        '<div class="m3d-author-actions">' +
+          '<button class="m3d-author-btn" type="button">Edit</button>' +
+          '<button class="m3d-author-btn danger" type="button">Delete</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="m3d-author-mini">' + (item.text || 'No lesson text yet.') + '</div>' +
+      '<div class="m3d-author-mini" style="margin-top:4px;color:#9dc66a;">' + pointCount + ' point' + (pointCount === 1 ? '' : 's') + ' linked to this definition.</div>';
+    var buttons = row.querySelectorAll('button');
+    buttons[0].addEventListener('click', function() { m3dAuthorEdit(item.id); });
+    buttons[1].addEventListener('click', function() { m3dAuthorDelete(item.id); });
+    host.appendChild(row);
+  });
+}
+
+function _m3dQuickSaveAndAdvance() {
+  // Auto-saves the current single-point draft as a complete hotspot, then
+  // clears the form so the next preset click is ready — capture mode stays on.
+  var label = (document.getElementById('m3d-author-label').value || '').trim();
+  var title = (document.getElementById('m3d-author-title').value || '').trim();
+  var text  = (document.getElementById('m3d-author-text').value  || '').trim();
+  if (!title) { _m3dSetAuthorStatus('Point captured. Fill in the title and press Save Hotspot.'); return; }
+  var newId = 'hotspot-' + Date.now();
+  var points = _m3dAuthorDraft.points.map(function(point, idx) {
+    return { id: newId + '-p' + (idx + 1), position: point.position.slice(), eye: point.eye.slice(), target: point.target.slice() };
+  });
+  var payload = {
+    id: newId, label: label, title: title, text: text, points: points,
+    position: points[0].position.slice(), eye: points[0].eye.slice(), target: points[0].target.slice(),
+  };
+  var semanticMatchIndex = _chapterHotspots.findIndex(function(entry) {
+    return _m3dHotspotMergeKey(entry) === _m3dHotspotMergeKey(payload);
+  });
+  var savedPayload = payload;
+  if (semanticMatchIndex >= 0) {
+    savedPayload = _m3dMergeHotspotDefinitions(_chapterHotspots[semanticMatchIndex], payload);
+    _chapterHotspots[semanticMatchIndex] = savedPayload;
+  } else {
+    _chapterHotspots.push(payload);
+  }
+  if (_m3dSelectedPresetId) {
+    var selectedPreset = _m3dPresets.find(function(p) { return p.id === _m3dSelectedPresetId; });
+    if (selectedPreset) selectedPreset.usedHotspotId = savedPayload.id;
+  }
+  // Clear form for next definition, keep capture armed
+  _m3dAuthorDraft = null;
+  _m3dEditId = null;
+  _m3dSelectedPresetId = null;
+  ['m3d-author-label', 'm3d-author-title', 'm3d-author-text'].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.value = '';
+  });
+  _m3dRenderPresetList();
+  _m3dMarkDirty();
+  _m3dPersistHotspots('✅ "' + title + '" saved. Pick the next preset then click on the model.', false);
+}
+
+function m3dAuthorArmCapture() {
+  _m3dAuthorArmed = !_m3dAuthorArmed;
+  _m3dRefreshCaptureButton();
+  _m3dSetAuthorStatus(_m3dAuthorArmed
+    ? 'Capture mode ON — select a preset (or fill in the form), then click the body part. It saves automatically and stays ready for the next one.'
+    : 'Capture mode is off.');
+}
+
+function m3dAuthorClearForm() {
+  _m3dAuthorArmed = false;
+  _m3dAuthorDraft = null;
+  _m3dEditId = null;
+  _m3dSelectedPresetId = null;
+  var ids = ['m3d-author-label', 'm3d-author-title', 'm3d-author-text'];
+  ids.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  _m3dRefreshCaptureButton();
+  _m3dRenderPresetList();
+  _m3dSetAuthorStatus('Form cleared. Start capture mode when you want to place a new set of points, or choose Edit on an existing hotspot.');
+}
+
+function m3dAuthorEdit(hotspotId) {
+  var item = _chapterHotspots.find(function(entry) { return entry.id === hotspotId; });
+  if (!item) return;
+  _m3dEditId = item.id;
+  _m3dAuthorDraft = {
+    points: (item.points || []).map(function(point) {
+      return {
+        id: point.id,
+        position: point.position.slice(),
+        eye: point.eye.slice(),
+        target: point.target.slice(),
+      };
+    }),
+  };
+  document.getElementById('m3d-author-label').value = item.label || '';
+  document.getElementById('m3d-author-title').value = item.title || '';
+  document.getElementById('m3d-author-text').value = item.text || '';
+  var matchingPreset = _m3dPresets.find(function(preset) { return _m3dPresetMatchesHotspot(preset, item); });
+  _m3dSelectedPresetId = matchingPreset ? matchingPreset.id : null;
+  _m3dRenderPresetList();
+  _m3dRefreshCaptureButton();
+  _m3dSetAuthorStatus('Editing hotspot "' + item.title + '" with ' + _m3dAuthorDraft.points.length + ' point(s). Start capture mode to add more points, then save.');
+}
+
+function m3dAuthorDelete(hotspotId) {
+  _chapterHotspots = _chapterHotspots.filter(function(entry) { return entry.id !== hotspotId; });
+  if (_m3dEditId === hotspotId) m3dAuthorClearForm();
+  _m3dMarkDirty();
+  _m3dPersistHotspots('Hotspot deleted.');
+}
+
+function m3dAuthorSave() {
+  if (!_m3dAuthorDraft || !_m3dAuthorDraft.points || !_m3dAuthorDraft.points.length) {
+    _m3dSetAuthorStatus('Capture a point on the model first, then save it.');
+    return;
+  }
+  var label = (document.getElementById('m3d-author-label').value || '').trim();
+  var title = (document.getElementById('m3d-author-title').value || '').trim();
+  var text  = (document.getElementById('m3d-author-text').value || '').trim();
+  if (!title) {
+    _m3dSetAuthorStatus('Title is required.');
+    return;
+  }
+  var payload = {
+    id: _m3dEditId || ('hotspot-' + Date.now()),
+    label: label,
+    title: title,
+    text: text,
+    points: _m3dAuthorDraft.points.map(function(point, index) {
+      return {
+        id: point.id || ((_m3dEditId || ('hotspot-' + Date.now())) + '-p' + (index + 1)),
+        position: point.position.slice(),
+        eye: point.eye.slice(),
+        target: point.target.slice(),
+      };
+    }),
+  };
+  payload.position = payload.points[0].position.slice();
+  payload.eye = payload.points[0].eye.slice();
+  payload.target = payload.points[0].target.slice();
+  var existingIndex = _chapterHotspots.findIndex(function(entry) { return entry.id === payload.id; });
+  var semanticMatchIndex = _chapterHotspots.findIndex(function(entry) {
+    return entry.id !== payload.id && _m3dHotspotMergeKey(entry) === _m3dHotspotMergeKey(payload);
+  });
+  var savedPayload = payload;
+  var successMessage = 'Definition saved with ' + payload.points.length + ' point(s).';
+  if (semanticMatchIndex >= 0) {
+    savedPayload = _m3dMergeHotspotDefinitions(_chapterHotspots[semanticMatchIndex], payload);
+    _chapterHotspots[semanticMatchIndex] = savedPayload;
+    if (existingIndex >= 0) _chapterHotspots.splice(existingIndex, 1);
+    successMessage = 'Definition merged into existing hotspot with ' + savedPayload.points.length + ' point(s).';
+  } else if (existingIndex >= 0) {
+    _chapterHotspots[existingIndex] = payload;
+  } else {
+    _chapterHotspots.push(payload);
+  }
+  if (_m3dSelectedPresetId) {
+    var selectedPreset = _m3dPresets.find(function(preset) { return preset.id === _m3dSelectedPresetId; });
+    if (selectedPreset) selectedPreset.usedHotspotId = savedPayload.id;
+  }
+  _m3dMarkDirty();
+  _m3dPersistHotspots(successMessage, true);
+}
+
+function _m3dPersistHotspots(successMessage, clearOnSuccess) {
+  _m3dDirty = false;
+  fetch('/api/model_hotspots/{{ ch_num }}', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    body: JSON.stringify({ hotspots: _chapterHotspots })
+  })
+    .then(function(resp) { return resp.json().then(function(data) { return { ok: resp.ok, data: data }; }); })
+    .then(function(result) {
+      if (!result.ok) { _m3dDirty = true; throw new Error(result.data.error || 'Save failed'); }
+      if (clearOnSuccess) m3dAuthorClearForm();
+      _m3dSyncPresetUsage();
+      _m3dSetAuthorStatus(successMessage + ' Viewer refreshed with ' + result.data.count + ' hotspot(s).');
+      if (_model3dAPI) _m3dSyncViewerAnnotations();
+      else {
+        _buildLessonList();
+        _enableQuizStart();
+        _m3dRenderAuthorList();
+      }
+    })
+    .catch(function(err) {
+      _m3dDirty = true;
+      _m3dSetAuthorStatus('Could not save hotspots: ' + err.message);
+    });
+}
+
+function close3DModel() {
+  var overlay = document.getElementById('model3d-overlay');
+  var frame   = document.getElementById('model3d-frame');
+  var spotlight = document.getElementById('m3d-quiz-spotlight');
+  if (spotlight) spotlight.classList.remove('active');
+  if (overlay) overlay.classList.remove('open');
+  if (_model3dAPI) { try { _model3dAPI.stop(); } catch(e) {} }
+  if (frame) { frame.src = ''; _model3dAPI = null; _model3dLoaded = false; _m3dNodeMap = null; }
+  _m3dAuthorArmed = false;
+  _m3dAuthorDraft = null;
+  _m3dEditId = null;
+  _quizCurrent = null; _quizAnswered = false;
+  var els = {
+    startBtn: document.getElementById('m3d-quiz-start'),
+    nextBtn:  document.getElementById('m3d-quiz-next'),
+    result:   document.getElementById('m3d-quiz-result'),
+    choices:  document.getElementById('m3d-quiz-choices'),
+    score:    document.getElementById('m3d-quiz-score'),
+    prompt:   document.getElementById('m3d-quiz-prompt'),
+    label:    document.getElementById('m3d-selected-label'),
+    ul:       document.getElementById('m3d-ann-list'),
+    loading:  document.getElementById('m3d-lesson-loading')
+  };
+  if (els.startBtn) els.startBtn.style.display = 'none';
+  if (els.nextBtn)  els.nextBtn.style.display  = 'none';
+  if (els.result)   els.result.textContent     = '';
+  if (els.choices)  els.choices.innerHTML      = '';
+  if (els.score)    els.score.textContent      = 'Score: 0 / 0';
+  if (els.prompt)   els.prompt.textContent     = 'Loading structures… quiz will be ready once the model finishes loading.';
+  if (els.label)  { els.label.textContent = ''; els.label.style.display = 'none'; }
+  if (els.ul)     { els.ul.innerHTML = ''; els.ul.style.display = 'none'; }
+  if (els.loading)  {
+    els.loading.style.display = '';
+    els.loading.innerHTML = '⏳ Loading structure list…<br><span style="font-size:.72rem;color:#5a4a32;">Appears once the model finishes loading.</span>';
+  }
+  if (_canEditHotspots) {
+    _m3dLoadStoredPresets();
+    _m3dRenderAuthorList();
+    _m3dRefreshCaptureButton();
+    _m3dSetAuthorStatus('Author mode lets you place your own anatomy points on the colorful model. Start capture mode, click as many model points as you need, then save the definition.');
+  }
+  document.removeEventListener('keydown', _escClose);
+}
+
+function closeOnOverlayClick(e) {
+  if (e.target === document.getElementById('model3d-overlay')) close3DModel();
+}
+
+function _escClose(e) {
+  if (e.key === 'Escape') close3DModel();
+}
+{% endif %}
+</script>
+{% endblock %}

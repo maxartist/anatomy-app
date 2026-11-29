@@ -1,0 +1,24 @@
+[
+  {
+    "question": "Use the indicated row operations on the augmented matrix:",
+    "options": {
+      "a": "ⓐ Interchange rows 2 and 3.",
+      "b": "ⓑ Multiply row 2 by 5.",
+      "c": "ⓒ Multiply row 3 by −2 and add to row 1."
+    },
+    "answer": "a",
+    "passage": "In the last section, we learned how to write the augmented matrix for a system of equations. Once a system of equations is in its augmented matrix form , we will solve by elimination by performing operations on the rows that will lead us to the solution. Our goal will be to get 1 on the diagonal of the matrix and all entries below the diagonal must be zeros. In a matrix, the following operations can be performed on any row and the resulting matrix will be equivalent to the original matrix. These actions are called row operations and will help us use the matrix to solve a system of equations. To solve a system of equations using matrices, we transform the augmented matrix into a matrix in row-echelon form using row operations. For a consistent and independent system of equations, the augmen",
+    "id": "alg_ch07_q001"
+  },
+  {
+    "question": "Use the indicated row operations on the augmented matrix:",
+    "options": {
+      "a": "ⓐ Interchange rows 1 and 3.",
+      "b": "ⓑ Multiply row 3 by 3.",
+      "c": "ⓒ Multiply row 3 by 2 and add to row 2."
+    },
+    "answer": "a",
+    "passage": "In the last section, we learned how to write the augmented matrix for a system of equations. Once a system of equations is in its augmented matrix form , we will solve by elimination by performing operations on the rows that will lead us to the solution. Our goal will be to get 1 on the diagonal of the matrix and all entries below the diagonal must be zeros. In a matrix, the following operations can be performed on any row and the resulting matrix will be equivalent to the original matrix. These actions are called row operations and will help us use the matrix to solve a system of equations. To solve a system of equations using matrices, we transform the augmented matrix into a matrix in row-echelon form using row operations. For a consistent and independent system of equations, the augmen",
+    "id": "alg_ch07_q002"
+  }
+]

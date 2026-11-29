@@ -1,0 +1,415 @@
+[
+  {
+    "id": "ch18_q001",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "An Overview of Blood",
+    "question": "Which of the following statements about blood is true?",
+    "options": {
+      "a": "Blood is about 92 percent water.",
+      "b": "Blood is slightly more acidic than water.",
+      "c": "Blood is slightly more viscous than water.",
+      "d": "Blood is slightly more salty than seawater."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q001.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch18_q002",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "An Overview of Blood",
+    "question": "Which of the following statements about albumin is true?",
+    "options": {
+      "a": "It draws water out of the blood vessels and into the body’s tissues.",
+      "b": "It is the most abundant plasma protein.",
+      "c": "It is produced by specialized leukocytes called plasma cells.",
+      "d": "All of the above are true."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch18_q002.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch18_q003",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "An Overview of Blood",
+    "question": "Which of the following plasma proteins is not produced by the liver?",
+    "options": {
+      "a": "fibrinogen",
+      "b": "alpha globulin",
+      "c": "beta globulin",
+      "d": "immunoglobulin"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch18_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Antigens are generally large proteins, but may include other classes of organic molecules, including carbohydrates, lipids, and nucleic acids. Following an infusion of incompatible blood, erythrocytes with foreign antigens appear in the bloodstream and trigger an immune response. Proteins called antibodies (immunoglobulins), which are produced by certain B lymphocytes called plasma cells, attach to the antigens on the plasma membranes of the infused erythrocytes and cause them to adhere to one another."
+  },
+  {
+    "id": "ch18_q004",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Production of the Formed Elements",
+    "question": "Which of the formed elements arise from myeloid stem cells?",
+    "options": {
+      "a": "B cells",
+      "b": "natural killer cells",
+      "c": "platelets",
+      "d": "all of the above"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The volume of erythrocytes after centrifugation is also commonly referred to as packed cell volume (PCV) . In normal blood, about 45 percent of a sample is erythrocytes. The hematocrit of any one sample can vary significantly, however, about 36–50 percent, according to gender and other factors. Normal hematocrit values for females range from 37 to 47, with a mean value of 41; for males, hematocrit ranges from 42 to 52, with a mean of 47. The percentage of other formed elements, the WBCs and platelets, is extremely small so it is not normally considered with the hematocrit. So the mean plasma percentage is the percent of blood that is not erythrocytes: for females, it is approximately 59 (or 100 minus 41), and for males, it is approximately 53 (or 100 minus 47)."
+  },
+  {
+    "id": "ch18_q005",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Production of the Formed Elements",
+    "question": "Which of the following statements about erythropoietin is true?",
+    "options": {
+      "a": "It facilitates the proliferation and differentiation of the erythrocyte lineage.",
+      "b": "It is a hormone produced by the thyroid gland.",
+      "c": "It is a hemopoietic growth factor that prompts lymphoid stem cells to leave the bone marrow.",
+      "d": "Both a and b are true."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch18_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Neutrophils are rapid responders to the site of infection and are efficient phagocytes with a preference for bacteria. Their granules include lysozyme , an enzyme capable of lysing, or breaking down, bacterial cell walls; oxidants such as hydrogen peroxide; and defensins , proteins that bind to and puncture bacterial and fungal plasma membranes, so that the cell contents leak out. Abnormally high counts of neutrophils indicate infection and/or inflammation, particularly triggered by bacteria, but are also found in burn patients and others experiencing unusual stress. A burn injury increases the proliferation of neutrophils in order to fight off infection that can result from the destruction of the barrier of the skin. Low counts may be caused by drug toxicity and other disorders, and may increase an individual’s susceptibility to infection.\n\nBilirubin is a breakdown product of the non-iron component of heme, which is cleaved from globin when erythrocytes are degraded. Excessive erythrocyte destruction would deposit excessive bilirubin in the blood."
+  },
+  {
+    "id": "ch18_q006",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Production of the Formed Elements",
+    "question": "Interleukins are associated primarily with which of the following?",
+    "options": {
+      "a": "production of various lymphocytes",
+      "b": "immune responses",
+      "c": "inflammation",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch18_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "One such test, called a hematocrit , measures the percentage of RBCs, clinically known as erythrocytes, in a blood sample. It is performed by spinning the blood sample in a specialized centrifuge, a process that causes the heavier elements suspended within the blood sample to separate from the lightweight, liquid plasma ( ). Because the heaviest elements in blood are the erythrocytes, these settle at the very bottom of the hematocrit tube. Located above the erythrocytes is a pale, thin layer composed of the remaining formed elements of blood. These are the WBCs, clinically known as leukocytes, and the platelets, cell fragments also called thrombocytes. This layer is referred to as the buffy coat because of its color; it normally constitutes less than 1 percent of a blood sample. Above the buffy coat is the blood plasma, normally a pale, straw-colored fluid, which constitutes the remainder of the sample."
+  },
+  {
+    "id": "ch18_q007",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Erythrocytes",
+    "question": "Which of the following statements about mature, circulating erythrocytes is true?",
+    "options": {
+      "a": "They have no nucleus.",
+      "b": "They are packed with mitochondria.",
+      "c": "They survive for an average of 4 days.",
+      "d": "All of the above"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch18_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The formed elements include erythrocytes and leukocytes, which are cells (although mature erythrocytes do not have a nucleus); however, the formed elements also include platelets, which are not true cells but cell fragments."
+  },
+  {
+    "id": "ch18_q008",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Erythrocytes",
+    "question": "A molecule of hemoglobin ________.",
+    "options": {
+      "a": "is shaped like a biconcave disk packed almost entirely with iron",
+      "b": "contains four glycoprotein units studded with oxygen",
+      "c": "consists of four globin proteins, each bound to a molecule of heme",
+      "d": "can carry up to 120 molecules of oxygen"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hemoglobin is a large molecule made up of proteins and iron. It consists of four folded chains of a protein called globin , designated alpha 1 and 2, and beta 1 and 2 ( a ). Each of these globin molecules is bound to a red pigment molecule called heme , which contains an ion of iron (Fe 2+ ) ( b )."
+  },
+  {
+    "id": "ch18_q009",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Erythrocytes",
+    "question": "The production of healthy erythrocytes depends upon the availability of ________.",
+    "options": {
+      "a": "copper",
+      "b": "zinc",
+      "c": "vitamin B 12",
+      "d": "copper, zinc, and vitamin B 12"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch18_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch18_q010",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Erythrocytes",
+    "question": "Aging and damaged erythrocytes are removed from the circulation by ________.",
+    "options": {
+      "a": "myeoblasts",
+      "b": "monocytes",
+      "c": "macrophages",
+      "d": "mast cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The most abundant formed elements in blood, erythrocytes are red, biconcave disks packed with an oxygen-carrying compound called hemoglobin. The hemoglobin molecule contains four globin proteins bound to a pigment molecule called heme, which contains an ion of iron. In the bloodstream, iron picks up oxygen in the lungs and drops it off in the tissues; the amino acids in hemoglobin then transport carbon dioxide from the tissues back to the lungs. Erythrocytes live only 120 days on average, and thus must be continually replaced. Worn-out erythrocytes are phagocytized by macrophages and their hemoglobin is broken down. The breakdown products are recycled or removed as wastes: Globin is broken down into amino acids for synthesis of new proteins; iron is stored in the liver or spleen or used by the bone marrow for production of new erythrocytes; and the remnants of heme are converted into bilirubin, or other waste products that are taken up by the liver and excreted in the bile or removed by the kidneys."
+  },
+  {
+    "id": "ch18_q011",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Erythrocytes",
+    "question": "A patient has been suffering for 2 months with a chronic, watery diarrhea. A blood test is likely to reveal ________.",
+    "options": {
+      "a": "a hematocrit below 30 percent",
+      "b": "hypoxemia",
+      "c": "anemia",
+      "d": "polycythemia"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch18_q011.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch18_q012",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Leukocytes and Platelets",
+    "question": "The process by which leukocytes squeeze through adjacent cells in a blood vessel wall is called ________.",
+    "options": {
+      "a": "leukocytosis",
+      "b": "positive chemotaxis",
+      "c": "emigration",
+      "d": "cytoplasmic extending"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "One of the most distinctive characteristics of leukocytes is their movement. Whereas erythrocytes spend their days circulating within the blood vessels, leukocytes routinely leave the bloodstream to perform their defensive functions in the body’s tissues. For leukocytes, the vascular network is simply a highway they travel and soon exit to reach their true destination. When they arrive, they are often given distinct names, such as macrophage or microglia, depending on their function. As shown in , they leave the capillaries—the smallest blood vessels—or other small vessels through a process known as emigration (from the Latin for “removal”) or diapedesis (dia- = “through”; -pedan = “to leap”) in which they squeeze through adjacent cells in a blood vessel wall."
+  },
+  {
+    "id": "ch18_q013",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Leukocytes and Platelets",
+    "question": "Which of the following describes a neutrophil?",
+    "options": {
+      "a": "abundant, agranular, especially effective against cancer cells",
+      "b": "abundant, granular, especially effective against bacteria",
+      "c": "rare, agranular, releases antimicrobial defensins",
+      "d": "rare, granular, contains multiple granules packed with histamine"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch18_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Both of these merge into a third pathway, referred to as the common pathway (see b ). All three pathways are dependent upon the 12 known clotting factors, including Ca 2+ and vitamin K ( ). Clotting factors are secreted primarily by the liver and the platelets. The liver requires the fat-soluble vitamin K to produce many of them. Vitamin K (along with biotin and folate) is somewhat unusual among vitamins in that it is not only consumed in the diet but is also synthesized by bacteria residing in the large intestine. The calcium ion, considered factor IV, is derived from the diet and from the breakdown of bone. Some recent evidence indicates that activation of various clotting factors occurs on specific receptor sites on the surfaces of platelets."
+  },
+  {
+    "id": "ch18_q014",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Leukocytes and Platelets",
+    "question": "T and B lymphocytes ________.",
+    "options": {
+      "a": "are polymorphonuclear",
+      "b": "are involved with specific immune function",
+      "c": "proliferate excessively in leukopenia",
+      "d": "are most active against parasitic worms"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch18_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Leukemia is a cancer involving an abundance of leukocytes. It may involve only one specific type of leukocyte from either the myeloid line (myelocytic leukemia) or the lymphoid line (lymphocytic leukemia). In chronic leukemia, mature leukocytes accumulate and fail to die. In acute leukemia, there is an overproduction of young, immature leukocytes. In both conditions the cells do not function properly.\n\nB cells and T cells, also called B lymphocytes and T lymphocytes , play prominent roles in defending the body against specific pathogens (disease-causing microorganisms) and are involved in specific immunity. One form of B cells (plasma cells) produces the antibodies or immunoglobulins that bind to specific foreign or abnormal components of plasma membranes. This is also referred to as humoral (body fluid) immunity. T cells provide cellular-level immunity by physically attacking foreign or diseased cells. A memory cell is a variety of both B and T cells that forms after exposure to a pathogen and mounts rapid responses upon subsequent exposures."
+  },
+  {
+    "id": "ch18_q015",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Leukocytes and Platelets",
+    "question": "A patient has been experiencing severe, persistent allergy symptoms that are reduced when she takes an antihistamine. Before the treatment, this patient was likely to have had increased activity of which leukocyte?",
+    "options": {
+      "a": "basophils",
+      "b": "neutrophils",
+      "c": "monocytes",
+      "d": "natural killer cells"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch18_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The granules of eosinophils include antihistamine molecules, which counteract the activities of histamines, inflammatory chemicals produced by basophils and mast cells. Some eosinophil granules contain molecules toxic to parasitic worms, which can enter the body through the integument, or when an individual consumes raw or undercooked fish or meat. Eosinophils are also capable of phagocytosis and are particularly effective when antibodies bind to the target and form an antigen-antibody complex. High counts of eosinophils are typical of patients experiencing allergies, parasitic worm infestations, and some autoimmune diseases. Low counts may be due to drug toxicity and stress."
+  },
+  {
+    "id": "ch18_q016",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Leukocytes and Platelets",
+    "question": "Thrombocytes are more accurately called ________.",
+    "options": {
+      "a": "clotting factors",
+      "b": "megakaryoblasts",
+      "c": "megakaryocytes",
+      "d": "platelets"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch18_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Thrombocytosis is a condition in which there are too many platelets. This may trigger formation of unwanted blood clots (thrombosis), a potentially fatal disorder. If there is an insufficient number of platelets, called thrombocytopenia , blood may not clot properly, and excessive bleeding may result."
+  },
+  {
+    "id": "ch18_q017",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Hemostasis",
+    "question": "The first step in hemostasis is ________.",
+    "options": {
+      "a": "vascular spasm",
+      "b": "conversion of fibrinogen to fibrin",
+      "c": "activation of the intrinsic pathway",
+      "d": "activation of the common pathway"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch18_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "When a vessel is severed or punctured, or when the wall of a vessel is damaged, vascular spasm occurs. In vascular spasm , the smooth muscle in the walls of the vessel contracts dramatically. This smooth muscle has both circular layers; larger vessels also have longitudinal layers. The circular layers tend to constrict the flow of blood, whereas the longitudinal layers, when present, draw the vessel back into the surrounding tissue, often making it more difficult for a surgeon to locate, clamp, and tie off a severed vessel. The vascular spasm response is believed to be triggered by several chemicals called endothelins that are released by vessel-lining cells and by pain receptors in response to vessel injury. This phenomenon typically lasts for up to 30 minutes, although it can last for hours."
+  },
+  {
+    "id": "ch18_q018",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Hemostasis",
+    "question": "Prothrombin is converted to thrombin during the ________.",
+    "options": {
+      "a": "intrinsic pathway",
+      "b": "extrinsic pathway",
+      "c": "common pathway",
+      "d": "formation of the platelet plug"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Both of these merge into a third pathway, referred to as the common pathway (see b ). All three pathways are dependent upon the 12 known clotting factors, including Ca 2+ and vitamin K ( ). Clotting factors are secreted primarily by the liver and the platelets. The liver requires the fat-soluble vitamin K to produce many of them. Vitamin K (along with biotin and folate) is somewhat unusual among vitamins in that it is not only consumed in the diet but is also synthesized by bacteria residing in the large intestine. The calcium ion, considered factor IV, is derived from the diet and from the breakdown of bone. Some recent evidence indicates that activation of various clotting factors occurs on specific receptor sites on the surfaces of platelets."
+  },
+  {
+    "id": "ch18_q019",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Hemostasis",
+    "question": "Hemophilia is characterized by ________.",
+    "options": {
+      "a": "inadequate production of heparin",
+      "b": "inadequate production of clotting factors",
+      "c": "excessive production of fibrinogen",
+      "d": "excessive production of platelets"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch18_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hemostasis is the physiological process by which bleeding ceases. Hemostasis involves three basic steps: vascular spasm, the formation of a platelet plug, and coagulation, in which clotting factors promote the formation of a fibrin clot. Fibrinolysis is the process in which a clot is degraded in a healing vessel. Anticoagulants are substances that oppose coagulation. They are important in limiting the extent and duration of clotting. Inadequate clotting can result from too few platelets, or inadequate production of clotting factors, for instance, in the genetic disorder hemophilia. Excessive clotting, called thrombosis, can be caused by excessive numbers of platelets. A thrombus is a collection of fibrin, platelets, and erythrocytes that has accumulated along the lining of a blood vessel, whereas an embolus is a thrombus that has broken free from the vessel wall and is circulating in the bloodstream."
+  },
+  {
+    "id": "ch18_q020",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Blood Typing",
+    "question": "The process in which antibodies attach to antigens, causing the formation of masses of linked cells, is called ________.",
+    "options": {
+      "a": "sensitization",
+      "b": "coagulation",
+      "c": "agglutination",
+      "d": "hemolysis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch18_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Clinicians are able to determine a patient’s blood type quickly and easily using commercially prepared antibodies. An unknown blood sample is allocated into separate wells. Into one well a small amount of anti-A antibody is added, and to another a small amount of anti-B antibody. If the antigen is present, the antibodies will cause visible agglutination of the cells ( ). The blood should also be tested for Rh antibodies."
+  },
+  {
+    "id": "ch18_q021",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Blood Typing",
+    "question": "People with ABO blood type O ________.",
+    "options": {
+      "a": "have both antigens A and B on their erythrocytes",
+      "b": "lack both antigens A and B on their erythrocytes",
+      "c": "have neither anti-A nor anti-B antibodies circulating in their blood plasma",
+      "d": "are considered universal recipients"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch18_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch18_q022",
+    "chapter": 18,
+    "chapter_title": "Fluids and Transport",
+    "topic": "Blood Typing",
+    "question": "Hemolytic disease of the newborn is a risk during a subsequent pregnancy in which ________.",
+    "options": {
+      "a": "a type AB person is carrying a type O fetus",
+      "b": "a type O person is carrying a type AB fetus",
+      "c": "an Rh + person is carrying an Rh − fetus",
+      "d": "an Rh − person is carrying a second Rh + fetus"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch18_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Another reason for failure of the blood to clot is the inadequate production of functional amounts of one or more clotting factors. This is the case in the genetic disorder hemophilia , which is actually a group of related disorders, the most common of which is hemophilia A, accounting for approximately 80 percent of cases. This disorder results in the inability to synthesize sufficient quantities of factor VIII. Hemophilia B is the second most common form, accounting for approximately 20 percent of cases. In this case, there is a deficiency of factor IX. Both of these defects are linked to the X chromosome and are typically passed from a healthy (carrier) female to their male offspring, since males are XY. Females would need to inherit a defective gene from each parent to manifest the disease, since they are XX. Patients with hemophilia bleed from even minor internal and external wounds, and leak blood into joint spaces after exercise and into urine and stool."
+  }
+]

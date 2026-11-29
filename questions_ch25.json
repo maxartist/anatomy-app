@@ -1,0 +1,556 @@
+[
+  {
+    "id": "ch25_q001",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Physical Characteristics of Urine",
+    "question": "Diabetes insipidus or diabetes mellitus would most likely be indicated by ________.",
+    "options": {
+      "a": "anuria",
+      "b": "polyuria",
+      "c": "oliguria",
+      "d": "none of the above"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch25_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Osmotic diuretics promote water loss by osmosis. An example is the indigestible sugar mannitol, which is most often administered to reduce brain swelling after head injury. However, it is not the only sugar that can produce a diuretic effect. In cases of poorly controlled diabetes mellitus, glucose levels exceed the capacity of the tubular glucose symporters, resulting in glucose in the urine. The unrecovered glucose becomes a powerful osmotic diuretic. Classically, in the days before glucose could be detected in the blood and urine, clinicians identified diabetes mellitus by the three Ps: polyuria (diuresis), polydipsia (increased thirst), and polyphagia (increased hunger)."
+  },
+  {
+    "id": "ch25_q002",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Physical Characteristics of Urine",
+    "question": "The color of urine is determined mainly by ________.",
+    "options": {
+      "a": "diet",
+      "b": "filtration rate",
+      "c": "byproducts of red blood cell breakdown",
+      "d": "filtration efficiency"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch25_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Urinalysis (urine analysis) often provides clues to renal disease. Normally, only traces of protein are found in urine, and when higher amounts are found, damage to the glomeruli is the likely basis. Unusually large quantities of urine may point to diseases like diabetes mellitus or hypothalamic tumors that cause diabetes insipidus. The color of urine is determined mostly by the breakdown products of red blood cell destruction ( ). The “heme” of hemoglobin is converted by the liver into water-soluble forms that can be excreted into the bile and indirectly into the urine. This yellow pigment is urochrome . Urine color may also be affected by certain foods like beets, berries, and fava beans. A kidney stone or a cancer of the urinary system may produce sufficient bleeding to manifest as pink or even bright red urine. Diseases of the liver or obstructions of bile drainage from the liver impart a dark “tea” or “cola” hue to the urine. Dehydration produces darker, concentrated urine that may also possess the slight odor of ammonia."
+  },
+  {
+    "id": "ch25_q003",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Physical Characteristics of Urine",
+    "question": "Production of less than 50 mL/day of urine is called ________.",
+    "options": {
+      "a": "normal",
+      "b": "polyuria",
+      "c": "oliguria",
+      "d": "anuria"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Urine volume varies considerably. The normal range is one to two liters per day ( ). The kidneys must produce a minimum urine volume of about 500 mL/day to rid the body of wastes. Output below this level may be caused by severe dehydration or renal disease and is termed oliguria . The virtual absence of urine production is termed anuria . Excessive urine production is polyuria , which may be due to diabetes mellitus or diabetes insipidus. In diabetes mellitus, blood glucose levels exceed the number of available sodium-glucose transporters in the kidney, and glucose appears in the urine. The osmotic nature of glucose attracts water, leading to its loss in the urine. In the case of diabetes insipidus, insufficient pituitary antidiuretic hormone (ADH) release or insufficient numbers of ADH receptors in the collecting ducts means that too few water channels are inserted into the cell membranes that line the collecting ducts of the kidney. Insufficient numbers of water channels (aquaporins) reduce water absorption, resulting in high volumes of very dilute urine."
+  },
+  {
+    "id": "ch25_q004",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Gross Anatomy of Urine Transport",
+    "question": "Peristaltic contractions occur in the ________.",
+    "options": {
+      "a": "urethra",
+      "b": "bladder",
+      "c": "ureters",
+      "d": "urethra, bladder, and ureters"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch25_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The ureters are approximately 30 cm long. The inner mucosa is lined with transitional epithelium ( ) and scattered goblet cells that secrete protective mucus. The muscular layer of the ureter consists of longitudinal and circular smooth muscles that create the peristaltic contractions to move the urine into the bladder without the aid of gravity. Finally, a loose adventitial layer composed of collagen and fat anchors the ureters between the parietal peritoneum and the posterior abdominal wall."
+  },
+  {
+    "id": "ch25_q025",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Gross Anatomy of Urine Transport",
+    "question": "Somatic motor neurons must be ________ to relax the external urethral sphincter to allow urination.",
+    "options": {
+      "a": "stimulated",
+      "b": "inhibited"
+    },
+    "answer": "b",
+    "source_image": "ch25_q025.jpeg",
+    "passage": "Normal micturition is a result of stretch receptors in the bladder wall that transmit nerve impulses to the sacral region of the spinal cord to generate a spinal reflex. The resulting parasympathetic neural outflow causes contraction of the detrusor muscle and relaxation of the involuntary internal urethral sphincter. At the same time, the spinal cord inhibits somatic motor neurons, resulting in the relaxation of the skeletal muscle of the external urethral sphincter.\n\nBecause urination requires relaxation of the external urethral sphincter, the somatic motor neurons to that skeletal muscle must be inhibited, not stimulated."
+  },
+  {
+    "id": "ch25_q005",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Gross Anatomy of Urine Transport",
+    "question": "Which part of the urinary system is not completely retroperitoneal?",
+    "options": {
+      "a": "kidneys",
+      "b": "ureters",
+      "c": "bladder",
+      "d": "nephrons"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch25_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Micturition is a less-often used, but proper term for urination or voiding. It results from an interplay of involuntary and voluntary actions by the internal and external urethral sphincters. When bladder volume reaches about 150 mL, an urge to void is sensed but is easily overridden. Voluntary control of urination relies on consciously preventing relaxation of the external urethral sphincter to maintain urinary continence. As the bladder fills, subsequent urges become harder to ignore. Ultimately, voluntary constraint fails with resulting incontinence , which will occur as bladder volume approaches 300 to 400 mL."
+  },
+  {
+    "id": "ch25_q006",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Gross Anatomy of the Kidney",
+    "question": "The renal pyramids are separated from each other by extensions of the renal cortex called ________.",
+    "options": {
+      "a": "renal medulla",
+      "b": "minor calyces",
+      "c": "medullary cortices",
+      "d": "renal columns"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The renal artery first divides into segmental arteries, followed by further branching to form interlobar arteries that pass through the renal columns to reach the cortex ( ). The interlobar arteries, in turn, branch into arcuate arteries, cortical radiate arteries, and then into afferent arterioles. The afferent arterioles service about 1.3 million nephrons in each kidney."
+  },
+  {
+    "id": "ch25_q007",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Gross Anatomy of the Kidney",
+    "question": "The primary structure found within the medulla is the ________.",
+    "options": {
+      "a": "loop of Henle",
+      "b": "minor calyces",
+      "c": "portal system",
+      "d": "ureter"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch25_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The loop of Henle consists of two sections: thick and thin descending and thin and thick ascending sections. The loops of cortical nephrons do not extend into the renal medulla very far, if at all. Juxtamedullary nephrons have loops that extend variable distances, some very deep into the medulla. The descending and ascending portions of the loop are highly specialized to enable recovery of much of the Na + and water that were filtered by the glomerulus. As the forming urine moves through the loop, the osmolarity will change from isosmotic with blood (about 278–300 mOsmol/kg) to both a very hypertonic solution of about 1200 mOsmol/kg and a very hypotonic solution of about 100 mOsmol/kg. These changes are accomplished by osmosis in the descending limb and active transport in the ascending limb. Solutes and water recovered from these loops are returned to the circulation by way of the vasa recta."
+  },
+  {
+    "id": "ch25_q008",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Gross Anatomy of the Kidney",
+    "question": "The right kidney is slightly lower because ________.",
+    "options": {
+      "a": "it is displaced by the liver",
+      "b": "it is displace by the heart",
+      "c": "it is slightly smaller",
+      "d": "it needs protection of the lower ribs"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch25_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Urinalysis (urine analysis) often provides clues to renal disease. Normally, only traces of protein are found in urine, and when higher amounts are found, damage to the glomeruli is the likely basis. Unusually large quantities of urine may point to diseases like diabetes mellitus or hypothalamic tumors that cause diabetes insipidus. The color of urine is determined mostly by the breakdown products of red blood cell destruction ( ). The “heme” of hemoglobin is converted by the liver into water-soluble forms that can be excreted into the bile and indirectly into the urine. This yellow pigment is urochrome . Urine color may also be affected by certain foods like beets, berries, and fava beans. A kidney stone or a cancer of the urinary system may produce sufficient bleeding to manifest as pink or even bright red urine. Diseases of the liver or obstructions of bile drainage from the liver impart a dark “tea” or “cola” hue to the urine. Dehydration produces darker, concentrated urine that may also possess the slight odor of ammonia."
+  },
+  {
+    "id": "ch25_q009",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Microscopic Anatomy of the Kidney",
+    "question": "Blood filtrate is captured in the lumen of the ________.",
+    "options": {
+      "a": "glomerulus",
+      "b": "Bowman’s capsule",
+      "c": "calyces",
+      "d": "renal papillae"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch25_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "To understand why this is so, look more closely at the microenvironment on either side of the filtration membrane. You will find osmotic pressure exerted by the solutes inside the lumen of the capillary as well as inside of Bowman’s capsule. Since the filtration membrane limits the size of particles crossing the membrane, the osmotic pressure inside the glomerular capillary is higher than the osmotic pressure in Bowman’s capsule. Recall that cells and the medium-to-large proteins cannot pass between the podocyte processes or through the fenestrations of the capillary endothelial cells. This means that red and white blood cells, platelets, albumins, and other proteins too large to pass through the filter remain in the capillary, creating an average colloid osmotic pressure of 30 mm Hg within the capillary. The absence of proteins in Bowman’s space (the lumen within Bowman’s capsule) results in an osmotic pressure near zero. Thus, the only pressure moving fluid across the capillary wall into the lumen of Bowman’s space is hydrostatic pressure."
+  },
+  {
+    "id": "ch25_q010",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Microscopic Anatomy of the Kidney",
+    "question": "What are the names of the capillaries following the efferent arteriole?",
+    "options": {
+      "a": "arcuate and medullary",
+      "b": "interlobar and interlobular",
+      "c": "peritubular and vasa recta",
+      "d": "peritubular and medullary"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch25_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The renal corpuscle filters the blood to create a filtrate that differs from blood mainly in the absence of cells and large proteins. From this point to the ends of the collecting ducts, the filtrate or forming urine is undergoing modification through secretion and reabsorption before true urine is produced. The first point at which the forming urine is modified is in the PCT. Here, some substances are reabsorbed, whereas others are secreted. Note the use of the term “reabsorbed.” All of these substances were “absorbed” in the digestive tract—99 percent of the water and most of the solutes filtered by the nephron must be reabsorbed. Water and substances that are reabsorbed are returned to the circulation by the peritubular and vasa recta capillaries. It is important to understand the difference between the glomerulus and the peritubular and vasa recta capillaries. The glomerulus has a relatively high pressure inside its capillaries and can sustain this by dilating the afferent arteriole while constricting the efferent arteriole."
+  },
+  {
+    "id": "ch25_q011",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Microscopic Anatomy of the Kidney",
+    "question": "The functional unit of the kidney is called ________.",
+    "options": {
+      "a": "the renal hilus",
+      "b": "the renal corpuscle",
+      "c": "the nephron",
+      "d": "Bowman’s capsule"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch25_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Potassium is present in a 30-fold greater concentration inside the cell than outside the cell. A generalization can be made that K + and Na + concentrations will move in opposite directions. When more Na + is reabsorbed, more K + is secreted; when less Na + is reabsorbed (leading to excretion by the kidney), more K + is retained. When aldosterone causes a recovery of Na + in the nephron, a negative electrical gradient is created that promotes the secretion of K + and Cl – into the lumen."
+  },
+  {
+    "id": "ch25_q026",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Physiology of Urine Formation",
+    "question": "________ pressure must be greater on the capillary side of the filtration membrane to achieve filtration.",
+    "options": {
+      "a": "Osmotic",
+      "b": "Hydrostatic"
+    },
+    "answer": "b",
+    "source_image": "ch25_q026.jpeg",
+    "passage": "GFR is influenced by the hydrostatic pressure and colloid osmotic pressure on either side of the capillary membrane of the glomerulus. Recall that filtration occurs as pressure forces fluid and solutes through a semipermeable barrier with the solute movement constrained by particle size. Hydrostatic pressure is the pressure produced by a fluid against a surface. If you have a fluid on both sides of a barrier, both fluids exert a pressure in opposing directions. Net fluid movement will be in the direction of the lower pressure. Osmosis is the movement of solvent (water) across a membrane that is impermeable to a solute in the solution. This creates a pressure, osmotic pressure, which will exist until the solute concentration is the same on both sides of a semipermeable membrane. As long as the concentration differs, water will move. Glomerular filtration occurs when glomerular hydrostatic pressure exceeds the luminal hydrostatic pressure of Bowman’s capsule. There is also an opposing force, the osmotic pressure, which is typically higher in the glomerular capillary."
+  },
+  {
+    "id": "ch25_q012",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Physiology of Urine Formation",
+    "question": "Production of urine to modify plasma makeup is the result of ________.",
+    "options": {
+      "a": "filtration",
+      "b": "absorption",
+      "c": "secretion",
+      "d": "filtration, absorption, and secretion"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q012.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch25_q027",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Physiology of Urine Formation",
+    "question": "Systemic blood pressure must stay above 60 so that the proper amount of filtration occurs.",
+    "options": {
+      "a": "true",
+      "b": "false"
+    },
+    "answer": "b",
+    "source_image": "ch25_q027.jpeg",
+    "passage": "Mean arterial blood pressure is calculated by adding one-third of the difference between the systolic and diastolic pressures to the diastolic pressure. Using mean arterial pressure for the glomerular blood hydrostatic pressure in the filtration equation shows that as long as mean arterial pressure is above approximately 60 mm Hg, pressure will be adequate to maintain glomerular filtration. Blood pressures below this level impair renal function and can progress to shock.\n\nThat makes the statement in the question false as written. The text does not say blood pressure must stay above exactly 60; it says mean arterial pressure must remain above approximately 60 mm Hg to maintain adequate filtration."
+  },
+  {
+    "id": "ch25_q028",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Tubular Reabsorption",
+    "question": "Aquaporin channels are only found in the collecting duct.",
+    "options": {
+      "a": "true",
+      "b": "false"
+    },
+    "answer": "b",
+    "source_image": "ch25_q028.jpeg",
+    "passage": "Aquaporin proteins create water channels that help regulate water movement across membranes, and the text explicitly notes that these proteins are found in all cells in varying amounts. It also explains that changing the number of aquaporin proteins in membranes of the collecting ducts helps regulate blood osmolarity, and that the descending loop of Henle contains permanent aquaporin channels as well.\n\nSo the statement is false: aquaporin channels are important in the collecting duct, but they are not found only there."
+  },
+  {
+    "id": "ch25_q029",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Tubular Reabsorption",
+    "question": "Most absorption and secretion occurs in this part of the nephron.",
+    "options": {
+      "a": "proximal convoluted tubule",
+      "b": "descending loop of Henle",
+      "c": "ascending loop of Henle",
+      "d": "distal convoluted tubule",
+      "e": "collecting ducts"
+    },
+    "answer": "a",
+    "source_image": "ch25_q029.jpeg",
+    "passage": "The urethra in both males and females begins inferior and central to the two ureteral openings forming the three points of a triangular-shaped area at the base of the bladder called the trigone (Greek tri- = “triangle” and the root of the word “trigonometry”). The urethra tracks posterior and inferior to the pubic symphysis (see a ). In both males and females, the proximal urethra is lined by transitional epithelium, whereas the terminal portion is a nonkeratinized, stratified squamous epithelium. In the male, pseudostratified columnar epithelium lines the urethra between these two cell types. Voiding is regulated by an involuntary autonomic nervous system-controlled internal urinary sphincter , consisting of smooth muscle and voluntary skeletal muscle that forms the external urinary sphincter below it.\n\nIn a dissected kidney, it is easy to identify the cortex; it appears lighter in color compared to the rest of the kidney. All of the renal corpuscles as well as both the proximal convoluted tubules (PCTs) and distal convoluted tubules are found here."
+  },
+  {
+    "id": "ch25_q014",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Tubular Reabsorption",
+    "question": "The fine tuning of water recovery or disposal occurs in ________.",
+    "options": {
+      "a": "the proximal convoluted tubule",
+      "b": "the collecting ducts",
+      "c": "the ascending loop of Henle",
+      "d": "the distal convoluted tubule"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch25_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Regulation of urine volume and osmolarity are major functions of the collecting ducts. By varying the amount of water that is recovered, the collecting ducts play a major role in maintaining the body’s normal osmolarity. If the blood becomes hyperosmotic, the collecting ducts recover more water to dilute the blood; if the blood becomes hyposmotic, the collecting ducts recover less of the water, leading to concentration of the blood. Another way of saying this is: If plasma osmolarity rises, more water is recovered and urine volume decreases; if plasma osmolarity decreases, less water is recovered and urine volume increases. This function is regulated by the posterior pituitary hormone ADH (vasopressin). With mild dehydration, plasma osmolarity rises slightly. This increase is detected by osmoreceptors in the hypothalamus, which stimulates the release of ADH from the posterior pituitary. If plasma osmolarity decreases slightly, the opposite occurs."
+  },
+  {
+    "id": "ch25_q030",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Regulation of Renal Blood Flow",
+    "question": "Vasodilation of blood vessels to the kidneys is due to ________.",
+    "options": {
+      "a": "more frequent action potentials",
+      "b": "less frequent action potentials"
+    },
+    "answer": "b",
+    "source_image": "ch25_q030.jpeg",
+    "passage": "The kidneys are innervated by the sympathetic neurons of the autonomic nervous system via the celiac plexus and splanchnic nerves. Reduction of sympathetic stimulation results in vasodilation and increased blood flow through the kidneys during resting conditions. When the frequency of action potentials increases, the arteriolar smooth muscle constricts (vasoconstriction), resulting in diminished glomerular flow, so less filtration occurs. Under conditions of stress, sympathetic nervous activity increases, resulting in the direct vasoconstriction of afferent arterioles (norepinephrine effect) as well as stimulation of the adrenal medulla. The adrenal medulla, in turn, produces a generalized vasoconstriction through the release of epinephrine. This includes vasoconstriction of the afferent arterioles, further reducing the volume of blood flowing through the kidneys. This process redirects blood to other organs with more immediate needs. If blood pressure falls, the sympathetic nerves will also stimulate the release of renin."
+  },
+  {
+    "id": "ch25_q031",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Regulation of Renal Blood Flow",
+    "question": "When blood pressure increases, blood vessels supplying the kidney will ________ to mount a steady rate of filtration.",
+    "options": {
+      "a": "contract",
+      "b": "relax"
+    },
+    "answer": "a",
+    "source_image": "ch25_q031.jpeg",
+    "passage": "The tubuloglomerular feedback mechanism involves the JGA and a paracrine signaling mechanism utilizing ATP, adenosine, and nitric oxide (NO). This mechanism stimulates either contraction or relaxation of afferent arteriolar smooth muscle cells ( ). Recall that the DCT is in intimate contact with the afferent and efferent arterioles of the glomerulus. Specialized macula densa cells in this segment of the tubule respond to changes in the fluid flow rate and Na + concentration. As GFR increases, there is less time for NaCl to be reabsorbed in the PCT, resulting in higher osmolarity in the filtrate. The increased fluid movement more strongly deflects single nonmotile cilia on macula densa cells. This increased osmolarity of the forming urine, and the greater flow rate within the DCT, activates macula densa cells to respond by releasing ATP and adenosine (a metabolite of ATP). ATP and adenosine act locally as paracrine factors to stimulate the myogenic juxtaglomerular cells of the afferent arteriole to constrict, slowing blood flow and reducing GFR."
+  },
+  {
+    "id": "ch25_q032",
+    "explanation": "",
+    "definition": "",
+    "fun_fact": "",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Regulation of Renal Blood Flow",
+    "question": "Which of these three paracrine chemicals cause vasodilation?",
+    "options": {
+      "a": "ATP",
+      "b": "adenosine",
+      "c": "nitric oxide"
+    },
+    "answer": "c",
+    "source_image": "ch25_q032.jpeg",
+    "passage": "The tubuloglomerular feedback mechanism involves the JGA and a paracrine signaling mechanism utilizing ATP, adenosine, and nitric oxide (NO). This mechanism stimulates either contraction or relaxation of afferent arteriolar smooth muscle cells ( ). Recall that the DCT is in intimate contact with the afferent and efferent arterioles of the glomerulus. Specialized macula densa cells in this segment of the tubule respond to changes in the fluid flow rate and Na + concentration. As GFR increases, there is less time for NaCl to be reabsorbed in the PCT, resulting in higher osmolarity in the filtrate. The increased fluid movement more strongly deflects single nonmotile cilia on macula densa cells. This increased osmolarity of the forming urine, and the greater flow rate within the DCT, activates macula densa cells to respond by releasing ATP and adenosine (a metabolite of ATP). ATP and adenosine act locally as paracrine factors to stimulate the myogenic juxtaglomerular cells of the afferent arteriole to constrict, slowing blood flow and reducing GFR."
+  },
+  {
+    "id": "ch25_q016",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Endocrine Regulation of Kidney Function",
+    "question": "What hormone directly opposes the actions of natriuretic hormones?",
+    "options": {
+      "a": "renin",
+      "b": "nitric oxide",
+      "c": "dopamine",
+      "d": "aldosterone"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Natriuretic hormones are peptides that stimulate the kidneys to excrete sodium—an effect opposite that of aldosterone. Natriuretic hormones act by inhibiting aldosterone release and therefore inhibiting Na + recovery in the collecting ducts. If Na + remains in the forming urine, its osmotic force will cause a concurrent loss of water. Natriuretic hormones also inhibit ADH release, which of course will result in less water recovery. Therefore, natriuretic peptides inhibit both Na + and water recovery. One example from this family of hormones is atrial natriuretic hormone (ANH), a 28-amino acid peptide produced by heart atria in response to over-stretching of the atrial wall. The over-stretching occurs in persons with elevated blood pressure or heart failure. It increases GFR through concurrent vasodilation of the afferent arteriole and vasoconstriction of the efferent arteriole. These events lead to an increased loss of water and sodium in the forming urine. It also decreases sodium reabsorption in the DCT."
+  },
+  {
+    "id": "ch25_q017",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Endocrine Regulation of Kidney Function",
+    "question": "Which of these is a vasoconstrictor?",
+    "options": {
+      "a": "nitric oxide",
+      "b": "natriuretic hormone",
+      "c": "bradykinin",
+      "d": "angiotensin II"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Angiotensin II is a potent vasoconstrictor that plays an immediate role in the regulation of blood pressure. It acts systemically to cause vasoconstriction as well as constriction of both the afferent and efferent arterioles of the glomerulus. In instances of blood loss or dehydration, it reduces both GFR and renal blood flow, thereby limiting fluid loss and preserving blood volume. Its release is usually stimulated by decreases in blood pressure, and so the preservation of adequate blood pressure is its primary role."
+  },
+  {
+    "id": "ch25_q018",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Endocrine Regulation of Kidney Function",
+    "question": "What signal causes the heart to secrete atrial natriuretic hormone?",
+    "options": {
+      "a": "increased blood pressure",
+      "b": "decreased blood pressure",
+      "c": "increased Na + levels",
+      "d": "decreased Na + levels"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch25_q018.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch25_q019",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Regulation of Fluid Volume and Composition",
+    "question": "Which of these beverages does not have a diuretic effect?",
+    "options": {
+      "a": "tea",
+      "b": "coffee",
+      "c": "alcohol",
+      "d": "milk"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q019.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch25_q020",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Regulation of Fluid Volume and Composition",
+    "question": "Progesterone can bind to receptors for which hormone that, when released, activates water retention?",
+    "options": {
+      "a": "aldosterone",
+      "b": "ADH",
+      "c": "PTH",
+      "d": "ANH"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch25_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Aldosterone, often called the “salt-retaining hormone,” is released from the adrenal cortex in response to angiotensin II or directly in response to increased plasma K + . It promotes Na + reabsorption by the nephron, promoting the retention of water. It is also important in regulating K + , promoting its excretion. (This dual effect on two minerals and its origin in the adrenal cortex explains its designation as a mineralocorticoid.) As a result, renin has an immediate effect on blood pressure due to angiotensin II–stimulated vasoconstriction and a prolonged effect through Na + recovery due to aldosterone. At the same time that aldosterone causes increased recovery of Na + , it also causes greater loss of K + . Progesterone is a steroid that is structurally similar to aldosterone. It binds to the aldosterone receptor and weakly stimulates Na + reabsorption and increased water recovery. This process is unimportant in males due to low levels of circulating progesterone."
+  },
+  {
+    "id": "ch25_q021",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "Regulation of Fluid Volume and Composition",
+    "question": "Renin is released in response to ________.",
+    "options": {
+      "a": "increased blood pressure",
+      "b": "decreased blood pressure",
+      "c": "ACE",
+      "d": "diuretics"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch25_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Decreased blood pressure is also sensed by the granular cells in the afferent arteriole of the JGA. In response, the enzyme renin is released. You saw earlier in the chapter that renin activity leads to an almost immediate rise in blood pressure as activated angiotensin II produces vasoconstriction. The rise in pressure is sustained by the aldosterone effects initiated by angiotensin II; this includes an increase in Na + retention and water volume. As an aside, late in the menstrual cycle, progesterone has a modest influence on water retention. Due to its structural similarity to aldosterone, progesterone binds to the aldosterone receptor in the collecting duct of the kidney, causing the same, albeit weaker, effect on Na + and water retention."
+  },
+  {
+    "id": "ch25_q022",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "The Urinary System and Homeostasis",
+    "question": "Which step in vitamin D production does the kidney perform?",
+    "options": {
+      "a": "converts cholecalciferol into calcidiol",
+      "b": "converts calcidiol into calcitriol",
+      "c": "stores vitamin D",
+      "d": "none of these"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch25_q022.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch25_q023",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "The Urinary System and Homeostasis",
+    "question": "Which hormone does the kidney produce that stimulates red blood cell production?",
+    "options": {
+      "a": "thrombopoietin",
+      "b": "vitamin D",
+      "c": "EPO",
+      "d": "renin"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch25_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "EPO is a 193-amino acid protein that stimulates the formation of red blood cells in the bone marrow. The kidney produces 85 percent of circulating EPO; the liver, the remainder. If you move to a higher altitude, the partial pressure of oxygen is lower, meaning there is less pressure to push oxygen across the alveolar membrane and into the red blood cell. One way the body compensates is to manufacture more red blood cells by increasing EPO production. If you start an aerobic exercise program, your tissues will need more oxygen to cope, and the kidney will respond with more EPO. If erythrocytes are lost due to severe or prolonged bleeding, or under produced due to disease or severe malnutrition, the kidneys come to the rescue by producing more EPO. Renal failure (loss of EPO production) is associated with anemia, which makes it difficult for the body to cope with increased oxygen demands or to supply oxygen adequately even under normal conditions. Anemia diminishes performance and can be life threatening."
+  },
+  {
+    "id": "ch25_q024",
+    "chapter": 25,
+    "chapter_title": "The Urinary System",
+    "topic": "The Urinary System and Homeostasis",
+    "question": "If there were no aquaporin channels in the collecting duct, ________.",
+    "options": {
+      "a": "you would develop systemic edema",
+      "b": "you would retain excess Na +",
+      "c": "you would lose vitamins and electrolytes",
+      "d": "you would suffer severe dehydration"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch25_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Due to osmosis, water follows where Na + leads. Much of the water the kidneys recover from the forming urine follows the reabsorption of Na + . ADH stimulation of aquaporin channels allows for regulation of water recovery in the collecting ducts. Normally, all of the glucose is recovered, but loss of glucose control (diabetes mellitus) may result in an osmotic dieresis severe enough to produce severe dehydration and death. A loss of renal function means a loss of effective vascular volume control, leading to hypotension (low blood pressure) or hypertension (high blood pressure), which can lead to stroke, heart attack, and aneurysm formation."
+  }
+]

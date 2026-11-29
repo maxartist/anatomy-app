@@ -1,0 +1,138 @@
+{
+  "chapter": 3,
+  "title": "Chapter 3",
+  "part": "Chapter 3",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 3 to earn the chapter badge.",
+  "overview": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value.",
+  "total_questions": 19,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value.",
+      "key_terms": [
+        "Relation",
+        "Ordered",
+        "Pairs",
+        "Collection",
+        "X-Values",
+        "Together"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value.",
+      "key_terms": [
+        "Relation",
+        "Ordered",
+        "Pairs",
+        "Collection",
+        "X-Values",
+        "Together"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "ⓐ Find: f ( 0 ) . ⓑ Find the values for x when f ( x ) = 0 . For the function f ( x ) = 3 x 2 - 2 x + 1 find ⓐ f ( 3 ) ⓑ f ( -2 ) ⓒ f ( t ) ⓓ The value(s) of x that make f ( x ) = 1 .",
+      "key_terms": [
+        "Values",
+        "Value"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A relation is a set of ordered pairs. The set of the first components of each ordered pair is called the domain and the set of the second components of each ordered pair is called the range . Consider the following set of ordered pairs. The first numbers in each pair are the first five natural numbers. The second number in each pair is twice that of the first. The domain is { 1 , 2 , 3 , 4 , 5 } . The range is { 2 , 4 , 6 , 8 , 10 } .",
+      "key_terms": [
+        "Relation",
+        "Ordered",
+        "Pairs",
+        "First",
+        "Components",
+        "Called"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Once we determine that a relationship is a function, we need to display and define the functional relationships so that we can understand and use them, and sometimes also so that we can program them into computers. There are various ways of representing functions. A standard function notation is one representation that facilitates working with functions. To represent “height is a function of age,” we start by identifying the descriptive variables h for height and a for age. The letters f , g , and h are often used to represent functions just as we use x , y , and z to represent numbers and A , B , and C to represent sets.",
+      "key_terms": [
+        "Determine",
+        "Relationship",
+        "Display",
+        "Define",
+        "Functional",
+        "Relationships"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A common method of representing functions is in the form of a table. The table rows or columns display the corresponding input and output values. In some cases, these values represent all we know about the relationship; other times, the table provides a few select examples from a more complete relationship. lists the input number of each month (January = 1, February = 2, and so on) and the output value of the number of days in that month. This information represents all we know about the months and days for a given year (that is not a leap year). Note that, in this table, we define a days-in-a-month function f where D = f ( m ) identifies months by an integer rather than by name.",
+      "key_terms": [
+        "Common",
+        "Method",
+        "Representing",
+        "Table",
+        "Columns",
+        "Display"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "When we know an input value and want to determine the corresponding output value for a function, we evaluate the function. Evaluating will always produce one result because each input value of a function corresponds to exactly one output value. When we know an output value and want to determine the input values that would produce that output value, we set the output equal to the function’s formula and solve for the input. Solving can produce more than one solution because different input values can produce the same output value.",
+      "key_terms": [
+        "Input",
+        "Value",
+        "Determine",
+        "Corresponding",
+        "Output",
+        "Evaluate"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "When we have a function in formula form, it is usually a simple matter to evaluate the function. For example, the function f ( x ) = 5 − 3 x 2 can be evaluated by squaring the input value, multiplying by 3, and then subtracting the product from 5. To evaluate h ( 4 ) , we substitute the value 4 for the input variable p in the given function.",
+      "key_terms": [
+        "Formula",
+        "Usually",
+        "Simple",
+        "Matter",
+        "Evaluate",
+        "Example"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Some functions are defined by mathematical rules or procedures expressed in equation form. If it is possible to express the function output with a formula involving the input quantity, then we can define a function in algebraic form. For example, the equation 2 n + 6 p = 12 expresses a functional relationship between n and p . We can rewrite it to decide if p is a function of n . Given a function in equation form, write its algebraic formula.",
+      "key_terms": [
+        "Defined",
+        "Mathematical",
+        "Rules",
+        "Procedures",
+        "Expressed",
+        "Possible"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "As we saw above, we can represent functions in tables. Conversely, we can use information in tables to write functions, and we can evaluate functions using the tables. For example, how well do our pets recall the fond memories we share with them? There is an urban legend that a goldfish has a memory of 3 seconds, but this is just a myth. Goldfish can remember up to 3 months, while the beta fish has a memory of up to 5 months. And while a puppy’s memory span is no longer than 30 seconds, the adult dog can remember for 5 minutes. This is meager compared to a cat, whose memory span lasts for 16 hours. The function that relates the type of pet to the duration of its memory span is more easily visualized with the use of a table. See . http://www.kgbanswers.com/how-long-is-a-dogs-memory-span/4221590. Accessed 3/24/2014.",
+      "key_terms": [
+        "Above",
+        "Represent",
+        "Tables",
+        "Conversely",
+        "Information",
+        "Write"
+      ],
+      "qa": []
+    }
+  ]
+}

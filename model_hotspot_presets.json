@@ -1,0 +1,1200 @@
+{
+  "1": [
+    {
+      "label": "RA",
+      "title": "Rectus Abdominis",
+      "text": "Major anterior abdominal muscle that flexes the trunk and compresses the abdomen."
+    },
+    {
+      "label": "PM",
+      "title": "Pectoralis Major",
+      "text": "Large chest muscle that adducts and medially rotates the arm."
+    },
+    {
+      "label": "EO",
+      "title": "External Oblique",
+      "text": "Lateral abdominal muscle involved in trunk rotation and compression."
+    },
+    {
+      "label": "D",
+      "title": "Deltoid",
+      "text": "Shoulder muscle responsible for arm abduction, flexion, and extension."
+    },
+    {
+      "label": "BB",
+      "title": "Biceps Brachii",
+      "text": "Flexes the elbow and supinates the forearm."
+    },
+    {
+      "label": "Br",
+      "title": "Brachioradialis",
+      "text": "Forearm muscle that flexes the elbow."
+    },
+    {
+      "label": "RF",
+      "title": "Rectus Femoris",
+      "text": "Quadriceps muscle that extends the knee and flexes the hip."
+    },
+    {
+      "label": "VL",
+      "title": "Vastus Lateralis",
+      "text": "Largest quadriceps muscle responsible for knee extension."
+    },
+    {
+      "label": "VM",
+      "title": "Vastus Medialis",
+      "text": "Quadriceps muscle that stabilizes the patella and extends the knee."
+    },
+    {
+      "label": "AL",
+      "title": "Adductor Longus",
+      "text": "Adducts the thigh toward the midline."
+    },
+    {
+      "label": "Pe",
+      "title": "Pectineus",
+      "text": "Assists in hip flexion and adduction."
+    },
+    {
+      "label": "S",
+      "title": "Sartorius",
+      "text": "Longest muscle in the body; flexes, abducts, and rotates the hip."
+    },
+    {
+      "label": "TA",
+      "title": "Tibialis Anterior",
+      "text": "Dorsiflexes and inverts the foot."
+    },
+    {
+      "label": "Tr",
+      "title": "Trapezius",
+      "text": "Upper back muscle responsible for scapular movement and neck extension."
+    },
+    {
+      "label": "LD",
+      "title": "Latissimus Dorsi",
+      "text": "Extends, adducts, and medially rotates the arm."
+    },
+    {
+      "label": "ES",
+      "title": "Erector Spinae",
+      "text": "Extends and stabilizes the vertebral column."
+    },
+    {
+      "label": "TMa",
+      "title": "Teres Major",
+      "text": "Assists in arm adduction and medial rotation."
+    },
+    {
+      "label": "TMi",
+      "title": "Teres Minor",
+      "text": "Rotator cuff muscle that laterally rotates the arm."
+    },
+    {
+      "label": "In",
+      "title": "Infraspinatus",
+      "text": "Rotator cuff muscle that externally rotates the shoulder."
+    },
+    {
+      "label": "GMa",
+      "title": "Gluteus Maximus",
+      "text": "Primary hip extensor and powerful locomotor muscle."
+    },
+    {
+      "label": "BF",
+      "title": "Biceps Femoris",
+      "text": "Hamstring muscle that flexes the knee and extends the hip."
+    },
+    {
+      "label": "Se",
+      "title": "Semitendinosus",
+      "text": "Hamstring muscle assisting in knee flexion and hip extension."
+    },
+    {
+      "label": "SM",
+      "title": "Semimembranosus",
+      "text": "Deep hamstring muscle aiding knee flexion."
+    },
+    {
+      "label": "Ga",
+      "title": "Gastrocnemius",
+      "text": "Superficial calf muscle responsible for plantar flexion."
+    },
+    {
+      "label": "So",
+      "title": "Soleus",
+      "text": "Deep calf muscle important for posture and standing."
+    },
+    {
+      "label": "A",
+      "title": "Anconeus",
+      "text": "Small posterior elbow muscle that assists with elbow extension and stabilizes the joint."
+    },
+    {
+      "label": "ADM",
+      "title": "Abductor Digiti Minimi",
+      "text": "Moves the little finger away from the hand's midline."
+    },
+    {
+      "label": "AH",
+      "title": "Abductor Hallucis",
+      "text": "Abducts the big toe and helps support the medial arch of the foot."
+    },
+    {
+      "label": "AM",
+      "title": "Adductor Magnus",
+      "text": "Large medial thigh muscle that adducts the hip and assists with extension."
+    },
+    {
+      "label": "AP",
+      "title": "Acromion Process",
+      "text": "Bony projection of the scapula forming the highest point of the shoulder."
+    },
+    {
+      "label": "APB",
+      "title": "Abductor Pollicis Brevis",
+      "text": "Abducts the thumb at the carpometacarpal joint."
+    },
+    {
+      "label": "Apo",
+      "title": "Aponeurosis",
+      "text": "Flat tendon sheet that connects muscles to bones or other muscles."
+    },
+    {
+      "label": "APL",
+      "title": "Abductor Pollicis Longus",
+      "text": "Abducts and extends the thumb."
+    },
+    {
+      "label": "ASIS",
+      "title": "Anterior Superior Iliac Spine",
+      "text": "Prominent pelvic landmark used for anatomical reference and muscle attachment."
+    },
+    {
+      "label": "B",
+      "title": "Brachialis",
+      "text": "Primary elbow flexor located deep to the biceps brachii."
+    },
+    {
+      "label": "Bu",
+      "title": "Buccinator",
+      "text": "Compresses the cheek and assists in chewing."
+    },
+    {
+      "label": "C",
+      "title": "Coracobrachialis",
+      "text": "Flexes and adducts the arm at the shoulder."
+    },
+    {
+      "label": "C7",
+      "title": "Seventh Cervical Vertebra",
+      "text": "Prominent cervical vertebra often used as a surface landmark at the base of the neck."
+    },
+    {
+      "label": "Ca",
+      "title": "Calcaneus",
+      "text": "Heel bone that transmits body weight to the ground."
+    },
+    {
+      "label": "Cl",
+      "title": "Clavicle",
+      "text": "Collarbone that connects the sternum to the scapula and supports shoulder movement."
+    },
+    {
+      "label": "CL",
+      "title": "Clavicles",
+      "text": "Pair of collarbones connecting the sternum to the scapulae."
+    },
+    {
+      "label": "DAB",
+      "title": "Digastric Anterior Belly",
+      "text": "Anterior part of the digastric muscle that helps depress the mandible and elevate the hyoid."
+    },
+    {
+      "label": "DAO",
+      "title": "Depressor Anguli Oris",
+      "text": "Pulls the corners of the mouth downward."
+    },
+    {
+      "label": "DLI",
+      "title": "Depressor Labii Inferioris",
+      "text": "Depresses the lower lip."
+    },
+    {
+      "label": "DPB",
+      "title": "Digastric Posterior Belly",
+      "text": "Posterior part of the digastric muscle that elevates the hyoid during swallowing."
+    },
+    {
+      "label": "DS",
+      "title": "Depressor Supercilii",
+      "text": "Draws the eyebrow downward."
+    },
+    {
+      "label": "ECRB",
+      "title": "Extensor Carpi Radialis Brevis",
+      "text": "Assists in wrist extension and stabilization."
+    },
+    {
+      "label": "ECRL",
+      "title": "Extensor Carpi Radialis Longus",
+      "text": "Extends and abducts the wrist."
+    },
+    {
+      "label": "ECU",
+      "title": "Extensor Carpi Ulnaris",
+      "text": "Extends and adducts the wrist."
+    },
+    {
+      "label": "ED",
+      "title": "Extensor Digitorum",
+      "text": "Extends the fingers and assists with wrist extension."
+    },
+    {
+      "label": "EDB",
+      "title": "Extensor Digitorum Brevis",
+      "text": "Extends the toes on the dorsum of the foot."
+    },
+    {
+      "label": "EDL",
+      "title": "Extensor Digitorum Longus",
+      "text": "Extends the toes and dorsiflexes the foot."
+    },
+    {
+      "label": "EDM",
+      "title": "Extensor Digiti Minimi",
+      "text": "Extends the little finger."
+    },
+    {
+      "label": "EPB",
+      "title": "Extensor Pollicis Brevis",
+      "text": "Extends the thumb at the metacarpophalangeal joint."
+    },
+    {
+      "label": "F",
+      "title": "Frontalis",
+      "text": "Raises the eyebrows and wrinkles the forehead."
+    },
+    {
+      "label": "FCU",
+      "title": "Flexor Carpi Ulnaris",
+      "text": "Flexes and adducts the wrist."
+    },
+    {
+      "label": "FCR",
+      "title": "Flexor Carpi Radialis",
+      "text": "Flexes and abducts the wrist."
+    },
+    {
+      "label": "FDI",
+      "title": "First Dorsal Interosseous",
+      "text": "Abducts the index finger away from the hand's midline."
+    },
+    {
+      "label": "FDL",
+      "title": "Flexor Digitorum Longus",
+      "text": "Flexes the toes and assists in plantar flexion of the foot."
+    },
+    {
+      "label": "FDS",
+      "title": "Flexor Digitorum Superficialis",
+      "text": "Flexes the middle phalanges of the fingers and assists with wrist flexion."
+    },
+    {
+      "label": "Fe",
+      "title": "Femur",
+      "text": "Thigh bone and the longest, strongest bone in the body."
+    },
+    {
+      "label": "FH",
+      "title": "Fibula Head",
+      "text": "Upper part of the fibula located just below the knee on the lateral side."
+    },
+    {
+      "label": "G",
+      "title": "Gracilis",
+      "text": "Medial thigh muscle that adducts the hip and flexes the knee."
+    },
+    {
+      "label": "GMe",
+      "title": "Gluteus Medius",
+      "text": "Abducts the hip and stabilizes the pelvis during walking."
+    },
+    {
+      "label": "GT",
+      "title": "Greater Trochanter",
+      "text": "Large bony prominence of the femur that serves as an attachment site for hip muscles."
+    },
+    {
+      "label": "GTe",
+      "title": "Gastrocnemius Tendon",
+      "text": "Tendon associated with the gastrocnemius that contributes to plantar flexion through the calcaneal attachment."
+    },
+    {
+      "label": "I",
+      "title": "Iliopsoas",
+      "text": "Major hip flexor composed of the iliacus and psoas major muscles."
+    },
+    {
+      "label": "IC",
+      "title": "Iliac Crest",
+      "text": "Superior border of the ilium and an important pelvic surface landmark."
+    },
+    {
+      "label": "IT",
+      "title": "Iliotibial Tract",
+      "text": "Thick band of fascia running along the lateral thigh that stabilizes the knee and hip during movement."
+    },
+    {
+      "label": "LE",
+      "title": "Lateral Epicondyle",
+      "text": "Bony prominence of the humerus where forearm extensor muscles attach."
+    },
+    {
+      "label": "LLS",
+      "title": "Levator Labii Superioris",
+      "text": "Elevates the upper lip."
+    },
+    {
+      "label": "LLSAN",
+      "title": "Levator Labii Superioris Alaeque Nasi",
+      "text": "Elevates the upper lip and dilates the nostrils."
+    },
+    {
+      "label": "LM",
+      "title": "Lateral Malleolus",
+      "text": "Outer ankle prominence formed by the distal fibula."
+    },
+    {
+      "label": "LP",
+      "title": "Platysma",
+      "text": "Superficial neck muscle that tenses the skin of the neck and helps depress the mandible."
+    },
+    {
+      "label": "LS",
+      "title": "Levator Scapulae",
+      "text": "Elevates the scapula and assists in neck lateral flexion."
+    },
+    {
+      "label": "M",
+      "title": "Mylohyoid",
+      "text": "Suprahyoid muscle forming the floor of the mouth and assisting in swallowing."
+    },
+    {
+      "label": "Ma",
+      "title": "Masseter",
+      "text": "Powerful jaw muscle responsible for elevating the mandible during chewing."
+    },
+    {
+      "label": "Man",
+      "title": "Manubrium",
+      "text": "Upper portion of the sternum that articulates with the clavicles and first ribs."
+    },
+    {
+      "label": "ME",
+      "title": "Medial Epicondyle",
+      "text": "Medial bony prominence of the humerus where forearm flexor muscles attach."
+    },
+    {
+      "label": "Men",
+      "title": "Mentalis",
+      "text": "Elevates and protrudes the lower lip."
+    },
+    {
+      "label": "MM",
+      "title": "Medial Malleolus",
+      "text": "Inner ankle prominence formed by the distal tibia."
+    },
+    {
+      "label": "N",
+      "title": "Node",
+      "text": "An anatomical marker or reference point used for orientation on the model."
+    },
+    {
+      "label": "Na",
+      "title": "Nasalis",
+      "text": "Compresses or dilates the nostrils."
+    },
+    {
+      "label": "O",
+      "title": "Olecranon",
+      "text": "Bony projection of the ulna forming the tip of the elbow."
+    },
+    {
+      "label": "Oc",
+      "title": "Occipitalis",
+      "text": "Posterior scalp muscle that retracts the scalp."
+    },
+    {
+      "label": "Om",
+      "title": "Omohyoid",
+      "text": "Infrahyoid muscle that depresses the hyoid bone."
+    },
+    {
+      "label": "OO",
+      "title": "Orbicularis Oris",
+      "text": "Encircles the mouth and controls lip movement."
+    },
+    {
+      "label": "OOc",
+      "title": "Orbicularis Oculi",
+      "text": "Closes the eyelids and enables blinking."
+    },
+    {
+      "label": "P",
+      "title": "Procerus",
+      "text": "Facial muscle that wrinkles the bridge of the nose and draws the eyebrows downward."
+    },
+    {
+      "label": "Pa",
+      "title": "Patella",
+      "text": "Kneecap that protects the knee joint and improves leverage of the quadriceps."
+    },
+    {
+      "label": "PB",
+      "title": "Peroneus Brevis",
+      "text": "Everts the foot and assists in plantar flexion."
+    },
+    {
+      "label": "PL",
+      "title": "Peroneus Longus",
+      "text": "Everts and plantarflexes the foot; helps stabilize the ankle."
+    },
+    {
+      "label": "PLo",
+      "title": "Palmaris Longus",
+      "text": "Weak wrist flexor that tenses the palmar aponeurosis."
+    },
+    {
+      "label": "PS",
+      "title": "Pubic Symphysis",
+      "text": "Midline cartilaginous joint uniting the left and right pubic bones."
+    },
+    {
+      "label": "PSIS",
+      "title": "Posterior Superior Iliac Spine",
+      "text": "Posterior pelvic landmark used for surface anatomy and palpation."
+    },
+    {
+      "label": "PT",
+      "title": "Peroneus Tertius",
+      "text": "Assists with dorsiflexion and eversion of the foot."
+    },
+    {
+      "label": "PTe",
+      "title": "Pronator Teres",
+      "text": "Pronates the forearm and assists with elbow flexion."
+    },
+    {
+      "label": "R",
+      "title": "Rhomboids",
+      "text": "Retract the scapula and stabilize the shoulder blade."
+    },
+    {
+      "label": "SA",
+      "title": "Serratus Anterior",
+      "text": "Protracts the scapula and helps hold it against the thoracic wall."
+    },
+    {
+      "label": "SC",
+      "title": "Splenius Capitis",
+      "text": "Posterior neck muscle that extends and rotates the head."
+    },
+    {
+      "label": "SCa",
+      "title": "Semispinalis Capitis",
+      "text": "Deep posterior neck muscle that extends the head and neck."
+    },
+    {
+      "label": "SM",
+      "title": "Scalenus Medius",
+      "text": "Lateral neck muscle involved in elevating the first rib and assisting in respiration."
+    },
+    {
+      "label": "SMB",
+      "title": "Scapula Medial Border",
+      "text": "Medial border of the scapula used as an important surface landmark."
+    },
+    {
+      "label": "SP",
+      "title": "Styloid Process",
+      "text": "Slender bony projection used as an attachment point for muscles and ligaments."
+    },
+    {
+      "label": "SS",
+      "title": "Scapula Spine",
+      "text": "Prominent ridge on the posterior scapula dividing the supraspinous and infraspinous fossae."
+    },
+    {
+      "label": "St",
+      "title": "Sternohyoid",
+      "text": "Infrahyoid muscle that depresses the hyoid bone."
+    },
+    {
+      "label": "Ste",
+      "title": "Sternocleidomastoid",
+      "text": "Prominent neck muscle that rotates and flexes the head."
+    },
+    {
+      "label": "Ster",
+      "title": "Sternum",
+      "text": "Breastbone located in the midline of the thorax."
+    },
+    {
+      "label": "Sty",
+      "title": "Stylohyoid",
+      "text": "Suprahyoid muscle that elevates and retracts the hyoid."
+    },
+    {
+      "label": "T",
+      "title": "Triceps Brachii",
+      "text": "Primary elbow extensor on the posterior arm."
+    },
+    {
+      "label": "TE",
+      "title": "Thenar Eminence",
+      "text": "Fleshy muscular mound at the base of the thumb."
+    },
+    {
+      "label": "Tem",
+      "title": "Temporalis",
+      "text": "Fan-shaped muscle on the side of the skull that elevates and retracts the mandible."
+    },
+    {
+      "label": "TFL",
+      "title": "Tensor Fasciae Latae",
+      "text": "Stabilizes the hip and knee by tightening the iliotibial tract and assists in hip abduction and flexion."
+    },
+    {
+      "label": "Th",
+      "title": "Thyrohyoid",
+      "text": "Infrahyoid muscle that depresses the hyoid or elevates the larynx."
+    },
+    {
+      "label": "Ti",
+      "title": "Tibia",
+      "text": "Primary weight-bearing bone of the lower leg."
+    },
+    {
+      "label": "TT",
+      "title": "Triceps Tendon",
+      "text": "Connects the triceps muscle to the olecranon of the ulna."
+    },
+    {
+      "label": "U",
+      "title": "Ulna",
+      "text": "Medial forearm bone on the side of the little finger."
+    },
+    {
+      "label": "ZM",
+      "title": "Zygomaticus Minor",
+      "text": "Elevates the upper lip."
+    },
+    {
+      "label": "ZMa",
+      "title": "Zygomaticus Major",
+      "text": "Pulls the corners of the mouth upward during smiling."
+    }
+  ],
+  "7": [
+    {
+      "label": "C7",
+      "title": "Seventh Cervical Vertebra",
+      "text": "Prominent cervical vertebra often used as a surface landmark at the base of the neck."
+    },
+    {
+      "label": "Man",
+      "title": "Manubrium",
+      "text": "Upper portion of the sternum that articulates with the clavicles and first ribs."
+    },
+    {
+      "label": "Ster",
+      "title": "Sternum",
+      "text": "Breastbone located in the midline of the thorax."
+    }
+  ],
+  "8": [
+    {
+      "label": "AP",
+      "title": "Acromion Process",
+      "text": "Bony projection of the scapula forming the highest point of the shoulder."
+    },
+    {
+      "label": "ASIS",
+      "title": "Anterior Superior Iliac Spine",
+      "text": "Prominent pelvic landmark used for anatomical reference and muscle attachment."
+    },
+    {
+      "label": "Ca",
+      "title": "Calcaneus",
+      "text": "Heel bone that transmits body weight to the ground."
+    },
+    {
+      "label": "Cl",
+      "title": "Clavicle",
+      "text": "Collarbone that connects the sternum to the scapula and supports shoulder movement."
+    },
+    {
+      "label": "CL",
+      "title": "Clavicles",
+      "text": "Pair of collarbones connecting the sternum to the scapulae."
+    },
+    {
+      "label": "Fe",
+      "title": "Femur",
+      "text": "Thigh bone and the longest, strongest bone in the body."
+    },
+    {
+      "label": "FH",
+      "title": "Fibula Head",
+      "text": "Upper part of the fibula located just below the knee on the lateral side."
+    },
+    {
+      "label": "GT",
+      "title": "Greater Trochanter",
+      "text": "Large bony prominence of the femur that serves as an attachment site for hip muscles."
+    },
+    {
+      "label": "IC",
+      "title": "Iliac Crest",
+      "text": "Superior border of the ilium and an important pelvic surface landmark."
+    },
+    {
+      "label": "LE",
+      "title": "Lateral Epicondyle",
+      "text": "Bony prominence of the humerus where forearm extensor muscles attach."
+    },
+    {
+      "label": "LM",
+      "title": "Lateral Malleolus",
+      "text": "Outer ankle prominence formed by the distal fibula."
+    },
+    {
+      "label": "ME",
+      "title": "Medial Epicondyle",
+      "text": "Medial bony prominence of the humerus where forearm flexor muscles attach."
+    },
+    {
+      "label": "MM",
+      "title": "Medial Malleolus",
+      "text": "Inner ankle prominence formed by the distal tibia."
+    },
+    {
+      "label": "O",
+      "title": "Olecranon",
+      "text": "Bony projection of the ulna forming the tip of the elbow."
+    },
+    {
+      "label": "Pa",
+      "title": "Patella",
+      "text": "Kneecap that protects the knee joint and improves leverage of the quadriceps."
+    },
+    {
+      "label": "PS",
+      "title": "Pubic Symphysis",
+      "text": "Midline cartilaginous joint uniting the left and right pubic bones."
+    },
+    {
+      "label": "PSIS",
+      "title": "Posterior Superior Iliac Spine",
+      "text": "Posterior pelvic landmark used for surface anatomy and palpation."
+    },
+    {
+      "label": "SMB",
+      "title": "Scapula Medial Border",
+      "text": "Medial border of the scapula used as an important surface landmark."
+    },
+    {
+      "label": "SP",
+      "title": "Styloid Process",
+      "text": "Slender bony projection used as an attachment point for muscles and ligaments."
+    },
+    {
+      "label": "SS",
+      "title": "Scapula Spine",
+      "text": "Prominent ridge on the posterior scapula dividing the supraspinous and infraspinous fossae."
+    },
+    {
+      "label": "Ti",
+      "title": "Tibia",
+      "text": "Primary weight-bearing bone of the lower leg."
+    },
+    {
+      "label": "U",
+      "title": "Ulna",
+      "text": "Medial forearm bone on the side of the little finger."
+    }
+  ],
+  "11": [
+    {
+      "label": "RA",
+      "title": "Rectus Abdominis",
+      "text": "Major anterior abdominal muscle that flexes the trunk and compresses the abdomen."
+    },
+    {
+      "label": "PM",
+      "title": "Pectoralis Major",
+      "text": "Large chest muscle that adducts and medially rotates the arm."
+    },
+    {
+      "label": "EO",
+      "title": "External Oblique",
+      "text": "Lateral abdominal muscle involved in trunk rotation and compression."
+    },
+    {
+      "label": "D",
+      "title": "Deltoid",
+      "text": "Shoulder muscle responsible for arm abduction, flexion, and extension."
+    },
+    {
+      "label": "BB",
+      "title": "Biceps Brachii",
+      "text": "Flexes the elbow and supinates the forearm."
+    },
+    {
+      "label": "Br",
+      "title": "Brachioradialis",
+      "text": "Forearm muscle that flexes the elbow."
+    },
+    {
+      "label": "RF",
+      "title": "Rectus Femoris",
+      "text": "Quadriceps muscle that extends the knee and flexes the hip."
+    },
+    {
+      "label": "VL",
+      "title": "Vastus Lateralis",
+      "text": "Largest quadriceps muscle responsible for knee extension."
+    },
+    {
+      "label": "VM",
+      "title": "Vastus Medialis",
+      "text": "Quadriceps muscle that stabilizes the patella and extends the knee."
+    },
+    {
+      "label": "AL",
+      "title": "Adductor Longus",
+      "text": "Adducts the thigh toward the midline."
+    },
+    {
+      "label": "Pe",
+      "title": "Pectineus",
+      "text": "Assists in hip flexion and adduction."
+    },
+    {
+      "label": "S",
+      "title": "Sartorius",
+      "text": "Longest muscle in the body; flexes, abducts, and rotates the hip."
+    },
+    {
+      "label": "TA",
+      "title": "Tibialis Anterior",
+      "text": "Dorsiflexes and inverts the foot."
+    },
+    {
+      "label": "Tr",
+      "title": "Trapezius",
+      "text": "Upper back muscle responsible for scapular movement and neck extension."
+    },
+    {
+      "label": "LD",
+      "title": "Latissimus Dorsi",
+      "text": "Extends, adducts, and medially rotates the arm."
+    },
+    {
+      "label": "ES",
+      "title": "Erector Spinae",
+      "text": "Extends and stabilizes the vertebral column."
+    },
+    {
+      "label": "TMa",
+      "title": "Teres Major",
+      "text": "Assists in arm adduction and medial rotation."
+    },
+    {
+      "label": "TMi",
+      "title": "Teres Minor",
+      "text": "Rotator cuff muscle that laterally rotates the arm."
+    },
+    {
+      "label": "In",
+      "title": "Infraspinatus",
+      "text": "Rotator cuff muscle that externally rotates the shoulder."
+    },
+    {
+      "label": "GMa",
+      "title": "Gluteus Maximus",
+      "text": "Primary hip extensor and powerful locomotor muscle."
+    },
+    {
+      "label": "BF",
+      "title": "Biceps Femoris",
+      "text": "Hamstring muscle that flexes the knee and extends the hip."
+    },
+    {
+      "label": "Se",
+      "title": "Semitendinosus",
+      "text": "Hamstring muscle assisting in knee flexion and hip extension."
+    },
+    {
+      "label": "SM",
+      "title": "Semimembranosus",
+      "text": "Deep hamstring muscle aiding knee flexion."
+    },
+    {
+      "label": "Ga",
+      "title": "Gastrocnemius",
+      "text": "Superficial calf muscle responsible for plantar flexion."
+    },
+    {
+      "label": "So",
+      "title": "Soleus",
+      "text": "Deep calf muscle important for posture and standing."
+    },
+    {
+      "label": "A",
+      "title": "Anconeus",
+      "text": "Small posterior elbow muscle that assists with elbow extension and stabilizes the joint."
+    },
+    {
+      "label": "ADM",
+      "title": "Abductor Digiti Minimi",
+      "text": "Moves the little finger away from the hand's midline."
+    },
+    {
+      "label": "AH",
+      "title": "Abductor Hallucis",
+      "text": "Abducts the big toe and helps support the medial arch of the foot."
+    },
+    {
+      "label": "AM",
+      "title": "Adductor Magnus",
+      "text": "Large medial thigh muscle that adducts the hip and assists with extension."
+    },
+    {
+      "label": "APB",
+      "title": "Abductor Pollicis Brevis",
+      "text": "Abducts the thumb at the carpometacarpal joint."
+    },
+    {
+      "label": "Apo",
+      "title": "Aponeurosis",
+      "text": "Flat tendon sheet that connects muscles to bones or other muscles."
+    },
+    {
+      "label": "APL",
+      "title": "Abductor Pollicis Longus",
+      "text": "Abducts and extends the thumb."
+    },
+    {
+      "label": "B",
+      "title": "Brachialis",
+      "text": "Primary elbow flexor located deep to the biceps brachii."
+    },
+    {
+      "label": "Bu",
+      "title": "Buccinator",
+      "text": "Compresses the cheek and assists in chewing."
+    },
+    {
+      "label": "C",
+      "title": "Coracobrachialis",
+      "text": "Flexes and adducts the arm at the shoulder."
+    },
+    {
+      "label": "DAB",
+      "title": "Digastric Anterior Belly",
+      "text": "Anterior part of the digastric muscle that helps depress the mandible and elevate the hyoid."
+    },
+    {
+      "label": "DAO",
+      "title": "Depressor Anguli Oris",
+      "text": "Pulls the corners of the mouth downward."
+    },
+    {
+      "label": "DLI",
+      "title": "Depressor Labii Inferioris",
+      "text": "Depresses the lower lip."
+    },
+    {
+      "label": "DPB",
+      "title": "Digastric Posterior Belly",
+      "text": "Posterior part of the digastric muscle that elevates the hyoid during swallowing."
+    },
+    {
+      "label": "DS",
+      "title": "Depressor Supercilii",
+      "text": "Draws the eyebrow downward."
+    },
+    {
+      "label": "ECRB",
+      "title": "Extensor Carpi Radialis Brevis",
+      "text": "Assists in wrist extension and stabilization."
+    },
+    {
+      "label": "ECRL",
+      "title": "Extensor Carpi Radialis Longus",
+      "text": "Extends and abducts the wrist."
+    },
+    {
+      "label": "ECU",
+      "title": "Extensor Carpi Ulnaris",
+      "text": "Extends and adducts the wrist."
+    },
+    {
+      "label": "ED",
+      "title": "Extensor Digitorum",
+      "text": "Extends the fingers and assists with wrist extension."
+    },
+    {
+      "label": "EDB",
+      "title": "Extensor Digitorum Brevis",
+      "text": "Extends the toes on the dorsum of the foot."
+    },
+    {
+      "label": "EDL",
+      "title": "Extensor Digitorum Longus",
+      "text": "Extends the toes and dorsiflexes the foot."
+    },
+    {
+      "label": "EDM",
+      "title": "Extensor Digiti Minimi",
+      "text": "Extends the little finger."
+    },
+    {
+      "label": "EPB",
+      "title": "Extensor Pollicis Brevis",
+      "text": "Extends the thumb at the metacarpophalangeal joint."
+    },
+    {
+      "label": "F",
+      "title": "Frontalis",
+      "text": "Raises the eyebrows and wrinkles the forehead."
+    },
+    {
+      "label": "FCU",
+      "title": "Flexor Carpi Ulnaris",
+      "text": "Flexes and adducts the wrist."
+    },
+    {
+      "label": "FCR",
+      "title": "Flexor Carpi Radialis",
+      "text": "Flexes and abducts the wrist."
+    },
+    {
+      "label": "FDI",
+      "title": "First Dorsal Interosseous",
+      "text": "Abducts the index finger away from the hand's midline."
+    },
+    {
+      "label": "FDL",
+      "title": "Flexor Digitorum Longus",
+      "text": "Flexes the toes and assists in plantar flexion of the foot."
+    },
+    {
+      "label": "FDS",
+      "title": "Flexor Digitorum Superficialis",
+      "text": "Flexes the middle phalanges of the fingers and assists with wrist flexion."
+    },
+    {
+      "label": "G",
+      "title": "Gracilis",
+      "text": "Medial thigh muscle that adducts the hip and flexes the knee."
+    },
+    {
+      "label": "GMe",
+      "title": "Gluteus Medius",
+      "text": "Abducts the hip and stabilizes the pelvis during walking."
+    },
+    {
+      "label": "GTe",
+      "title": "Gastrocnemius Tendon",
+      "text": "Tendon associated with the gastrocnemius that contributes to plantar flexion through the calcaneal attachment."
+    },
+    {
+      "label": "I",
+      "title": "Iliopsoas",
+      "text": "Major hip flexor composed of the iliacus and psoas major muscles."
+    },
+    {
+      "label": "IT",
+      "title": "Iliotibial Tract",
+      "text": "Thick band of fascia running along the lateral thigh that stabilizes the knee and hip during movement."
+    },
+    {
+      "label": "LLS",
+      "title": "Levator Labii Superioris",
+      "text": "Elevates the upper lip."
+    },
+    {
+      "label": "LLSAN",
+      "title": "Levator Labii Superioris Alaeque Nasi",
+      "text": "Elevates the upper lip and dilates the nostrils."
+    },
+    {
+      "label": "LP",
+      "title": "Platysma",
+      "text": "Superficial neck muscle that tenses the skin of the neck and helps depress the mandible."
+    },
+    {
+      "label": "LS",
+      "title": "Levator Scapulae",
+      "text": "Elevates the scapula and assists in neck lateral flexion."
+    },
+    {
+      "label": "M",
+      "title": "Mylohyoid",
+      "text": "Suprahyoid muscle forming the floor of the mouth and assisting in swallowing."
+    },
+    {
+      "label": "Ma",
+      "title": "Masseter",
+      "text": "Powerful jaw muscle responsible for elevating the mandible during chewing."
+    },
+    {
+      "label": "Men",
+      "title": "Mentalis",
+      "text": "Elevates and protrudes the lower lip."
+    },
+    {
+      "label": "N",
+      "title": "Node",
+      "text": "An anatomical marker or reference point used for orientation on the model."
+    },
+    {
+      "label": "Na",
+      "title": "Nasalis",
+      "text": "Compresses or dilates the nostrils."
+    },
+    {
+      "label": "Oc",
+      "title": "Occipitalis",
+      "text": "Posterior scalp muscle that retracts the scalp."
+    },
+    {
+      "label": "Om",
+      "title": "Omohyoid",
+      "text": "Infrahyoid muscle that depresses the hyoid bone."
+    },
+    {
+      "label": "OO",
+      "title": "Orbicularis Oris",
+      "text": "Encircles the mouth and controls lip movement."
+    },
+    {
+      "label": "OOc",
+      "title": "Orbicularis Oculi",
+      "text": "Closes the eyelids and enables blinking."
+    },
+    {
+      "label": "P",
+      "title": "Procerus",
+      "text": "Facial muscle that wrinkles the bridge of the nose and draws the eyebrows downward."
+    },
+    {
+      "label": "PB",
+      "title": "Peroneus Brevis",
+      "text": "Everts the foot and assists in plantar flexion."
+    },
+    {
+      "label": "PL",
+      "title": "Peroneus Longus",
+      "text": "Everts and plantarflexes the foot; helps stabilize the ankle."
+    },
+    {
+      "label": "PLo",
+      "title": "Palmaris Longus",
+      "text": "Weak wrist flexor that tenses the palmar aponeurosis."
+    },
+    {
+      "label": "PT",
+      "title": "Peroneus Tertius",
+      "text": "Assists with dorsiflexion and eversion of the foot."
+    },
+    {
+      "label": "PTe",
+      "title": "Pronator Teres",
+      "text": "Pronates the forearm and assists with elbow flexion."
+    },
+    {
+      "label": "R",
+      "title": "Rhomboids",
+      "text": "Retract the scapula and stabilize the shoulder blade."
+    },
+    {
+      "label": "SA",
+      "title": "Serratus Anterior",
+      "text": "Protracts the scapula and helps hold it against the thoracic wall."
+    },
+    {
+      "label": "SC",
+      "title": "Splenius Capitis",
+      "text": "Posterior neck muscle that extends and rotates the head."
+    },
+    {
+      "label": "SCa",
+      "title": "Semispinalis Capitis",
+      "text": "Deep posterior neck muscle that extends the head and neck."
+    },
+    {
+      "label": "SM",
+      "title": "Scalenus Medius",
+      "text": "Lateral neck muscle involved in elevating the first rib and assisting in respiration."
+    },
+    {
+      "label": "St",
+      "title": "Sternohyoid",
+      "text": "Infrahyoid muscle that depresses the hyoid bone."
+    },
+    {
+      "label": "Ste",
+      "title": "Sternocleidomastoid",
+      "text": "Prominent neck muscle that rotates and flexes the head."
+    },
+    {
+      "label": "Sty",
+      "title": "Stylohyoid",
+      "text": "Suprahyoid muscle that elevates and retracts the hyoid."
+    },
+    {
+      "label": "T",
+      "title": "Triceps Brachii",
+      "text": "Primary elbow extensor on the posterior arm."
+    },
+    {
+      "label": "TE",
+      "title": "Thenar Eminence",
+      "text": "Fleshy muscular mound at the base of the thumb."
+    },
+    {
+      "label": "Tem",
+      "title": "Temporalis",
+      "text": "Fan-shaped muscle on the side of the skull that elevates and retracts the mandible."
+    },
+    {
+      "label": "TFL",
+      "title": "Tensor Fasciae Latae",
+      "text": "Stabilizes the hip and knee by tightening the iliotibial tract and assists in hip abduction and flexion."
+    },
+    {
+      "label": "Th",
+      "title": "Thyrohyoid",
+      "text": "Infrahyoid muscle that depresses the hyoid or elevates the larynx."
+    },
+    {
+      "label": "TT",
+      "title": "Triceps Tendon",
+      "text": "Connects the triceps muscle to the olecranon of the ulna."
+    },
+    {
+      "label": "ZM",
+      "title": "Zygomaticus Minor",
+      "text": "Elevates the upper lip."
+    },
+    {
+      "label": "ZMa",
+      "title": "Zygomaticus Major",
+      "text": "Pulls the corners of the mouth upward during smiling."
+    }
+  ]
+}

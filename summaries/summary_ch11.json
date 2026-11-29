@@ -1,0 +1,231 @@
+{
+  "chapter": 11,
+  "title": "The Muscular System",
+  "part": "Muscular System",
+  "emoji": "🏋️",
+  "badge_msg": "Muscular System mastered — every movement, mapped!",
+  "overview": "Agonist and Antagonist Skeletal Muscle Pairs Agonist Antagonist Movement Biceps brachii: in the anterior compartment of the arm Triceps brachii: in the posterior compartment of the arm The biceps brachii flexes the forearm, whereas the triceps brachii extends it. Hamstrings: group of three muscles in the posterior compartment of the thigh Quadriceps femoris: group of four muscles in the anterior compartment of the thigh The hamstrings flex the leg, whereas the quadriceps femoris extend it.",
+  "total_questions": 27,
+  "total_topics": 6,
+  "topics": [
+    {
+      "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+      "summary": "Parallel muscles have fascicles that are arranged in the same direction as the long axis of the muscle ( ). The majority of skeletal muscles in the body have this type of organization. Some parallel muscles are flat sheets that expand at the ends to make broad attachments. Other parallel muscles are rotund with tendons at one or both ends. Muscles that seem to be plump have a large mass of tissue located in the middle of the muscle, between the insertion and the origin, which is known as the central body. A more common name for this muscle is belly . When a muscle contracts, the contractile fibers shorten it to an even larger bulge. For example, extend and then flex your biceps brachii muscle; the large, middle section is the belly ( ). When a parallel muscle has a central, large belly that is spindle-shaped, meaning it tapers as it extends to its origin and insertion, it sometimes is called fusiform .\n\nMuscles are either axial muscles or appendicular. The axial muscles are grouped based on location, function, or both. Some axial muscles cross over to the appendicular skeleton.",
+      "key_terms": [
+        "Agonist",
+        "Antagonist",
+        "Skeletal",
+        "Muscle",
+        "Pairs",
+        "Movement"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is unique to the muscles of facial expression?",
+          "a": "They insert into the skin.",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        },
+        {
+          "q": "Which of the following helps an agonist work?",
+          "a": "a synergist",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        },
+        {
+          "q": "Which of the following statements is correct about what happens during flexion?",
+          "a": "The angle between bones is decreased.",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        },
+        {
+          "q": "Which is moved the least during muscle contraction?",
+          "a": "the origin",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        },
+        {
+          "q": "Which muscle has a convergent pattern of fascicles?",
+          "a": "pectoralis major",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        },
+        {
+          "q": "A muscle that has a pattern of fascicles running along the long axis of the muscle has which of the following fascicle arrangements?",
+          "a": "parallel",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        },
+        {
+          "q": "Which arrangement best describes a bipennate muscle?",
+          "a": "The muscle fibers feed in on an angle to a long tendon from both sides.",
+          "topic": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems"
+        }
+      ]
+    },
+    {
+      "topic": "Naming Skeletal Muscles",
+      "summary": "The location of a muscle’s attachment can also appear in its name. When the name of a muscle is based on the attachments, the origin is always named first. For instance, the sternocleidomastoid muscle of the neck has a dual origin on the sternum (sterno) and clavicle (cleido), and it inserts on the mastoid process of the temporal bone. The last feature by which to name a muscle is its action. When muscles are named for the movement they produce, one can find action words in their name. Some examples are flexor (decreases the angle at the joint), extensor (increases the angle at the joint), abductor (moves the bone away from the midline), or adductor (moves the bone toward the midline).\n\nThe skeletal muscle’s anatomical location or its relationship to a particular bone often determines its name. For example, the frontalis muscle is located on top of the frontal bone of the skull. Similarly, the shapes of some muscles are very distinctive and the names, such as orbicularis, reflect the shape.",
+      "key_terms": [
+        "Example",
+        "Latin",
+        "Greek",
+        "Translation",
+        "Mnemonic",
+        "Device"
+      ],
+      "qa": [
+        {
+          "q": "The location of a muscle’s insertion and origin can determine ________.",
+          "a": "action",
+          "topic": "Naming Skeletal Muscles"
+        },
+        {
+          "q": "Where is the temporalis muscle located?",
+          "a": "on the side of the head",
+          "topic": "Naming Skeletal Muscles"
+        },
+        {
+          "q": "Which muscle name does not make sense?",
+          "a": "extensor minimus longus",
+          "topic": "Naming Skeletal Muscles"
+        },
+        {
+          "q": "Which of the following terms would be used in the name of a muscle that moves the leg away from the body?",
+          "a": "abductor",
+          "topic": "Naming Skeletal Muscles"
+        }
+      ]
+    },
+    {
+      "topic": "Axial Muscles of the Head, Neck, and Back",
+      "summary": "Muscles are either axial muscles or appendicular. The axial muscles are grouped based on location, function, or both. Some axial muscles cross over to the appendicular skeleton. The muscles of the head and neck are all axial. The muscles in the face create facial expression by inserting into the skin rather than onto bone. Muscles that move the eyeballs are extrinsic, meaning they originate outside of the eye and insert onto it. Tongue muscles are both extrinsic and intrinsic. The genioglossus depresses the tongue and moves it anteriorly; the styloglossus lifts the tongue and retracts it; the palatoglossus elevates the back of the tongue; and the hyoglossus depresses and flattens it. The muscles of the anterior neck facilitate swallowing and speech, stabilize the hyoid bone and position the larynx. The muscles of the neck stabilize and move the head. The sternocleidomastoid divides the neck into anterior and posterior triangles.\n\nA large portion of the face is composed of the buccinator muscle, which compresses the cheek.",
+      "key_terms": [
+        "Muscles",
+        "Move",
+        "Head",
+        "Movement",
+        "Target",
+        "Prime"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is a prime mover in head flexion?",
+          "a": "sternocleidomastoid",
+          "topic": "Axial Muscles of the Head, Neck, and Back"
+        },
+        {
+          "q": "Where is the inferior oblique muscle located?",
+          "a": "in the eye socket",
+          "topic": "Axial Muscles of the Head, Neck, and Back"
+        },
+        {
+          "q": "What is the action of the masseter?",
+          "a": "chewing",
+          "topic": "Axial Muscles of the Head, Neck, and Back"
+        },
+        {
+          "q": "The names of the extrinsic tongue muscles commonly end in ________.",
+          "a": "-glossus",
+          "topic": "Axial Muscles of the Head, Neck, and Back"
+        },
+        {
+          "q": "What is the function of the erector spinae?",
+          "a": "postural support",
+          "topic": "Axial Muscles of the Head, Neck, and Back"
+        }
+      ]
+    },
+    {
+      "topic": "Axial Muscles of the Abdominal Wall, and Thorax",
+      "summary": "Made of skin, fascia, and four pairs of muscle, the anterior abdominal wall protects the organs located in the abdomen and moves the vertebral column. These muscles include the rectus abdominis, which extends through the entire length of the trunk, the external oblique, the internal oblique, and the transversus abdominis. The quadratus lumborum forms the posterior abdominal wall.\n\nThe linea alba is a white, fibrous band that is made of the bilateral rectus sheaths that join at the anterior midline of the body. These enclose the rectus abdominis muscles (a pair of long, linear muscles, commonly called the “sit-up” muscles) that originate at the pubic crest and symphysis, and extend the length of the body’s trunk. Each muscle is segmented by three transverse bands of collagen fibers called the tendinous intersections . This results in the look of “six-pack abs,” as each segment hypertrophies on individuals at the gym who do many sit-ups.\n\nArranged into layers, the muscles of the abdominal wall are the internal and external obliques, which run on diagonals, the rectus abdominis, which run",
+      "key_terms": [
+        "Important",
+        "Finally",
+        "Axial",
+        "Muscles",
+        "Abdominal",
+        "Wall"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following abdominal muscles is not a part of the anterior abdominal wall?",
+          "a": "quadratus lumborum",
+          "topic": "Axial Muscles of the Abdominal Wall, and Thorax"
+        },
+        {
+          "q": "Which muscle pair plays a role in respiration?",
+          "a": "diaphragm, scalene",
+          "topic": "Axial Muscles of the Abdominal Wall, and Thorax"
+        },
+        {
+          "q": "What is the linea alba?",
+          "a": "a long tendon that runs down the middle of the rectus abdominis",
+          "topic": "Axial Muscles of the Abdominal Wall, and Thorax"
+        }
+      ]
+    },
+    {
+      "topic": "Muscles of the Pectoral Girdle and Upper Limbs",
+      "summary": "The clavicle and scapula make up the pectoral girdle, which provides a stable origin for the muscles that move the humerus. The muscles that position and stabilize the pectoral girdle are located on the thorax. The anterior thoracic muscles are the subclavius, pectoralis minor, and the serratus anterior. The posterior thoracic muscles are the trapezius, levator scapulae, rhomboid major, and rhomboid minor. Nine muscles cross the shoulder joint to move the humerus. The ones that originate on the axial skeleton are the pectoralis major and the latissimus dorsi. The deltoid, subscapularis, supraspinatus, infraspinatus, teres major, teres minor, and coracobrachialis originate on the scapula.\n\nThe muscles in the anterior compartment of the forearm (anterior flexor compartment of the forearm) originate on the humerus and insert onto different parts of the hand. These make up the bulk of the forearm. From lateral to medial, the superficial anterior compartment of the forearm includes the flexor carpi radialis , palmaris longus , flexor carpi ulnaris , and flexor digitorum superficialis .",
+      "key_terms": [
+        "Muscles",
+        "Move",
+        "Humerus",
+        "Named",
+        "Perineum",
+        "Common"
+      ],
+      "qa": [
+        {
+          "q": "The rhomboid major and minor muscles are deep to the ________.",
+          "a": "trapezius",
+          "topic": "Muscles of the Pectoral Girdle and Upper Limbs"
+        },
+        {
+          "q": "Which muscle extends the forearm?",
+          "a": "triceps brachii",
+          "topic": "Muscles of the Pectoral Girdle and Upper Limbs"
+        },
+        {
+          "q": "What is the origin of the wrist flexors?",
+          "a": "the medial epicondyle of the humerus",
+          "topic": "Muscles of the Pectoral Girdle and Upper Limbs"
+        },
+        {
+          "q": "Which muscles stabilize the pectoral girdle?",
+          "a": "axial and scapular",
+          "topic": "Muscles of the Pectoral Girdle and Upper Limbs"
+        }
+      ]
+    },
+    {
+      "topic": "Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+      "summary": "The muscles of the anterior compartment of the thigh flex the thigh and extend the leg. This compartment contains the quadriceps femoris group , which actually comprises four muscles that extend and stabilize the knee. The rectus femoris is on the anterior aspect of the thigh, the vastus lateralis is on the lateral aspect of the thigh, the vastus medialis is on the medial aspect of the thigh, and the vastus intermedius is between the vastus lateralis and vastus medialis and deep to the rectus femoris. The tendon common to all four is the quadriceps tendon (patellar tendon), which inserts into the patella and continues below it as the patellar ligament . The patellar ligament attaches to the tibial tuberosity. In addition to the quadriceps femoris, the sartorius is a band-like muscle that extends from the anterior superior iliac spine to the medial side of the proximal tibia. This versatile muscle flexes the leg at the knee and flexes, abducts, and laterally rotates the leg at the hip. This muscle allows us to sit cross-legged.",
+      "key_terms": [
+        "Muscle",
+        "Movement",
+        "Target",
+        "Prime",
+        "Origin",
+        "Insertion"
+      ],
+      "qa": [
+        {
+          "q": "The large muscle group that attaches the leg to the pelvic girdle and produces extension of the hip joint is the ________ group.",
+          "a": "gluteal",
+          "topic": "Appendicular Muscles of the Pelvic Girdle and Lower Limbs"
+        },
+        {
+          "q": "Which muscle produces movement that allows you to cross your legs?",
+          "a": "the sartorius",
+          "topic": "Appendicular Muscles of the Pelvic Girdle and Lower Limbs"
+        },
+        {
+          "q": "What is the largest muscle in the lower leg?",
+          "a": "gastrocnemius",
+          "topic": "Appendicular Muscles of the Pelvic Girdle and Lower Limbs"
+        },
+        {
+          "q": "The vastus intermedius muscle is deep to which of the following muscles?",
+          "a": "rectus femoris",
+          "topic": "Appendicular Muscles of the Pelvic Girdle and Lower Limbs"
+        }
+      ]
+    }
+  ]
+}

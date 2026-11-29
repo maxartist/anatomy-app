@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+#q2d-wrap { max-width:700px; margin:0 auto; }
+#q2d-img-box {
+  width:100%; border-radius:10px; overflow:hidden;
+  background:#0c1208;
+  border:1px solid #2a3820;
+  margin-bottom:14px;
+  text-align:center;
+  min-height:220px;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+}
+#q2d-img-box img {
+  max-width:100%; max-height:340px; object-fit:contain;
+  display:block; margin:0 auto;
+}
+#q2d-fig-caption {
+  font-size:.7rem; color:#6a7a60; font-family:Arial,sans-serif;
+  padding:4px 10px 6px; font-style:italic; text-align:center;
+}
+#q2d-score  { font-size:.76rem; color:#9a8a70; font-family:Arial,sans-serif; text-align:right; margin-bottom:6px; }
+#q2d-prompt {
+  font-size:.88rem; color:#e0d4be; font-family:Arial,sans-serif;
+  background:#111a0e; border:1px solid #2a3820; border-radius:8px;
+  padding:12px 14px; margin-bottom:10px; line-height:1.5;
+}
+#q2d-choices { display:flex; flex-direction:column; gap:7px; margin-bottom:8px; }
+.q2d-choice {
+  width:100%; text-align:left; padding:10px 14px;
+  border-radius:7px; border:1px solid #3a4a30;
+  background:#131f10; color:#c8b89a;
+  font-size:.85rem; font-family:Arial,sans-serif;
+  cursor:pointer; transition:background .12s, border-color .12s;
+}
+.q2d-choice:hover:not(:disabled) { background:#1e2e18; border-color:#7aaa50; }
+.q2d-choice.correct  { background:#1a3010; border-color:#6db56d; color:#9dc66a; font-weight:bold; }
+.q2d-choice.wrong    { background:#2a1210; border-color:#c04040; color:#e07060; }
+.q2d-choice:disabled { cursor:default; opacity:.85; }
+#q2d-result { font-size:.82rem; font-family:Arial,sans-serif; min-height:1.3em; margin-bottom:4px; }
+#q2d-explain {
+  font-size:.78rem; color:#9a8a70; font-family:Arial,sans-serif;
+  background:#0e1a0c; border:1px solid #2a3820; border-radius:6px;
+  padding:8px 12px; display:none; margin-bottom:6px;
+}
+#q2d-btn-next {
+  padding:9px 22px; border-radius:7px; border:none;
+  background:#3a6a28; color:#d4e8c0; font-size:.88rem; font-weight:bold;
+  font-family:Arial,sans-serif; cursor:pointer; display:none;
+  transition:background .12s;
+}
+#q2d-btn-next:hover { background:#4a8a35; }
+#q2d-end {
+  display:none; text-align:center;
+  padding:24px 16px; font-family:Arial,sans-serif;
+}
+#q2d-end h2 { color:#c8b89a; margin-bottom:8px; }
+#q2d-end .score-line { font-size:1.3rem; color:#9dc66a; margin-bottom:10px; }
+#q2d-end .grade-line { font-size:1rem; color:#c8b89a; margin-bottom:16px; }
+#q2d-btn-replay {
+  padding:10px 26px; border-radius:8px; border:none;
+  background:#3a6a28; color:#d4e8c0; font-size:.9rem; font-weight:bold;
+  font-family:Arial,sans-serif; cursor:pointer;
+}
+#q2d-btn-replay:hover { background:#4a8a35; }
+</style>
+
+<div id="q2d-wrap">
+  <div style="margin-bottom:14px;">
+    <a href="{{ url_for('chapters') }}" style="font-size:.82rem; color:var(--muted); text-decoration:none;">← Chapters</a>
+    <h1 style="margin:6px 0 2px; font-size:1.3rem;">🖼 Diagram Quiz — Ch {{ ch_num }}: {{ ch_title }}</h1>
+    <p style="color:var(--muted); font-size:.82rem; margin:0; font-family:Arial,sans-serif;">
+      Chapter review quiz with anatomical diagrams. {{ q_count }} questions.
+    </p>
+  </div>
+
+  <!-- Quiz area -->
+  <div id="q2d-quiz">
+    <div id="q2d-score">Q 0 of {{ q_count }}</div>
+    <div id="q2d-img-box">
+      <img id="q2d-img" src="" alt="Anatomy diagram" />
+      <div id="q2d-fig-caption"></div>
+    </div>
+    <div id="q2d-prompt">Loading…</div>
+    <div id="q2d-choices"></div>
+    <div id="q2d-result"></div>
+    <div id="q2d-explain"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+      <button id="q2d-btn-next">Next →</button>
+    </div>
+  </div>
+
+  <!-- Final score screen -->
+  <div id="q2d-end">
+    <h2>All {{ q_count }} Questions Done!</h2>
+    <div class="score-line" id="q2d-end-score"></div>
+    <div class="grade-line" id="q2d-end-grade"></div>
+    <button id="q2d-btn-replay">🔄 Play Again</button>
+    <div style="margin-top:14px;">
+      <a href="{{ url_for('chapters') }}" style="font-size:.82rem; color:var(--muted); text-decoration:none;">← Back to Chapters</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var QUESTIONS = {{ questions_json | safe }};
+  var CH_NUM    = {{ ch_num }};
+  var pool      = [];
+  var current   = null;
+  var score     = {correct: 0, total: 0};
+  var qNum      = 0;
+  var answered  = false;
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+  }
+
+  function startQuiz() {
+    pool = QUESTIONS.slice();
+    shuffle(pool);
+    score = {correct: 0, total: 0};
+    qNum  = 0;
+    document.getElementById('q2d-quiz').style.display = '';
+    document.getElementById('q2d-end').style.display  = 'none';
+    nextQuestion();
+  }
+
+  function nextQuestion() {
+    if (pool.length === 0) { showEnd(); return; }
+
+    current  = pool.pop();
+    answered = false;
+    qNum++;
+
+    // Score line
+    document.getElementById('q2d-score').textContent =
+      'Q\u00a0' + qNum + '\u00a0of\u00a0' + QUESTIONS.length +
+      '\u2002\u2014\u2002' + score.correct + '\u00a0correct';
+
+    // Image — always present (non-figure questions have been removed)
+    var imgEl  = document.getElementById('q2d-img');
+    var capEl  = document.getElementById('q2d-fig-caption');
+    imgEl.src  = '/static/images/' + current.source_image;
+    imgEl.alt  = current.figure_caption || current.topic || 'Anatomy diagram';
+    capEl.textContent = current.figure_caption ? ('Figure: ' + current.figure_caption) : '';
+    document.getElementById('q2d-img-box').style.display = 'flex';
+
+    // Prompt
+    document.getElementById('q2d-prompt').textContent = current.question;
+
+    // Hide result / explain / next
+    document.getElementById('q2d-result').textContent  = '';
+    document.getElementById('q2d-explain').style.display = 'none';
+    document.getElementById('q2d-btn-next').style.display = 'none';
+
+    // Build choices — shuffle the 4 options
+    var opts = Object.keys(current.options || {});
+    shuffle(opts);
+    var choicesDiv = document.getElementById('q2d-choices');
+    choicesDiv.innerHTML = '';
+    opts.forEach(function(key) {
+      var btn = document.createElement('button');
+      btn.className = 'q2d-choice';
+      btn.textContent = current.options[key];
+      btn.dataset.key  = key;
+      btn.addEventListener('click', function() { handleAnswer(key, btn, choicesDiv); });
+      choicesDiv.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(key, btn, choicesDiv) {
+    if (answered) return;
+    answered = true;
+    score.total++;
+
+    var isCorrect = (key === current.answer);
+    if (isCorrect) {
+      score.correct++;
+      btn.classList.add('correct');
+      document.getElementById('q2d-result').innerHTML =
+        '<span style="color:#9dc66a">\u2713 Correct!</span>';
+    } else {
+      btn.classList.add('wrong');
+      // highlight the right answer
+      choicesDiv.querySelectorAll('.q2d-choice').forEach(function(b) {
+        if (b.dataset.key === current.answer) b.classList.add('correct');
+      });
+      document.getElementById('q2d-result').innerHTML =
+        '<span style="color:#e07060">\u2717 Answer: <strong style="color:#c8b89a">' +
+        current.options[current.answer] + '</strong></span>';
+    }
+
+    // Disable all buttons
+    choicesDiv.querySelectorAll('.q2d-choice').forEach(function(b) { b.disabled = true; });
+
+    // Explanation / passage snippet
+    var explainEl = document.getElementById('q2d-explain');
+    var explainText = current.explanation || '';
+    if (!explainText && current.passage) {
+      // Show first 200 chars of passage as context
+      explainText = current.passage.slice(0, 200).trim();
+      if (current.passage.length > 200) explainText += '…';
+    }
+    if (explainText) {
+      explainEl.textContent = '📖 ' + explainText;
+      explainEl.style.display = 'block';
+    }
+
+    // Update score line
+    document.getElementById('q2d-score').textContent =
+      'Q\u00a0' + qNum + '\u00a0of\u00a0' + QUESTIONS.length +
+      '\u2002\u2014\u2002' + score.correct + '\u00a0correct';
+
+    // Next button
+    var nextBtn = document.getElementById('q2d-btn-next');
+    nextBtn.textContent = pool.length === 0 ? 'See Final Score \u2192' : 'Next \u2192';
+    nextBtn.style.display = 'block';
+  }
+
+  function showEnd() {
+    document.getElementById('q2d-quiz').style.display = 'none';
+    document.getElementById('q2d-end').style.display  = '';
+
+    var total = QUESTIONS.length;
+    var pct   = total > 0 ? Math.round(score.correct / total * 100) : 0;
+    var grade = pct >= 90 ? '\ud83c\udfc6 Excellent!'
+              : pct >= 70 ? '\ud83d\udc4d Good job!'
+              : pct >= 50 ? '\ud83d\udcda Keep studying!'
+              :             '\ud83d\udcaa Keep practicing!';
+
+    document.getElementById('q2d-end-score').textContent =
+      score.correct + ' / ' + total + ' correct (' + pct + '%)';
+    document.getElementById('q2d-end-grade').textContent = grade;
+
+    // Record completion
+    fetch('/api/quiz2d/complete/' + CH_NUM, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({score: score.correct, total: total})
+    }).catch(function() {});
+  }
+
+  document.getElementById('q2d-btn-next').addEventListener('click', nextQuestion);
+  document.getElementById('q2d-btn-replay').addEventListener('click', startQuiz);
+
+  startQuiz();
+})();
+</script>
+
+{% endblock %}

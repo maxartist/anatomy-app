@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.log
+*.bak_*
+*.pre-*
+data/
+avatars/
+progress*.json
+settings.json
+# Large image assets are not stored in git (see ops/static_images_manifest.tsv)
+static/images/

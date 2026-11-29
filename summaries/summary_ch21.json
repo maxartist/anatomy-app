@@ -1,0 +1,280 @@
+{
+  "chapter": 21,
+  "title": "The Lymphatic and Immune System",
+  "part": "Lymph & Immune",
+  "emoji": "🛡️",
+  "badge_msg": "Lymphatic & Immune mastered — your body's defense!",
+  "overview": "body drain into the larger thoracic duct, which drains into the left subclavian vein. The thoracic duct itself begins just beneath the diaphragm in the cisterna chyli, a sac-like chamber that receives lymph from the lower abdomen, pelvis, and lower limbs by way of the left and right lumbar trunks and the intestinal trunk.",
+  "total_questions": 34,
+  "total_topics": 7,
+  "topics": [
+    {
+      "topic": "Anatomy of the Lymphatic and Immune Systems",
+      "summary": "A macrophage is an irregularly shaped phagocyte that is amoeboid in nature and is the most versatile of the phagocytes in the body. Macrophages move through tissues and squeeze through capillary walls using pseudopodia. They not only participate in innate immune responses but have also evolved to cooperate with lymphocytes as part of the adaptive immune response. Macrophages exist in many tissues of the body, either freely roaming through connective tissues or fixed to reticular fibers within specific tissues such as lymph nodes. When pathogens breach the body’s barrier defenses, macrophages are the first line of defense ( ). They are called different names, depending on the tissue: Kupffer cells in the liver, histiocytes in connective tissue, and alveolar macrophages in the lungs.\n\nThe spleen is also divided by trabeculae of connective tissue, and within each splenic nodule is an area of red pulp, consisting of mostly red blood cells, and white pulp, which resembles the lymphoid follicles of the lymph nodes.",
+      "key_terms": [
+        "Major",
+        "Trunks",
+        "Ducts",
+        "Lymphatic",
+        "System",
+        "Anatomy"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following cells is phagocytic?",
+          "a": "macrophage",
+          "topic": "Anatomy of the Lymphatic and Immune Systems"
+        },
+        {
+          "q": "Which structure allows lymph from the lower right limb to enter the bloodstream?",
+          "a": "thoracic duct",
+          "topic": "Anatomy of the Lymphatic and Immune Systems"
+        },
+        {
+          "q": "Which of the following cells is important in the innate immune response?",
+          "a": "macrophages",
+          "topic": "Anatomy of the Lymphatic and Immune Systems"
+        },
+        {
+          "q": "Which of the following cells would be most active in early, antiviral immune responses the first time one is exposed to pathogen?",
+          "a": "natural killer cell",
+          "topic": "Anatomy of the Lymphatic and Immune Systems"
+        },
+        {
+          "q": "Which of the lymphoid nodules is most likely to see food antigens first?",
+          "a": "tonsils",
+          "topic": "Anatomy of the Lymphatic and Immune Systems"
+        }
+      ]
+    },
+    {
+      "topic": "Barrier Defenses and the Innate Immune Response",
+      "summary": "Antigens that cause allergic responses are often referred to as allergens. The specificity of the immediate hypersensitivity response is predicated on the binding of allergen-specific IgE to the mast cell surface. The process of producing allergen-specific IgE is called sensitization, and is a necessary prerequisite for the symptoms of immediate hypersensitivity to occur. Allergies and allergic asthma are mediated by mast cell degranulation that is caused by the crosslinking of the antigen-specific IgE molecules on the mast cell surface. The mediators released have various vasoactive effects already discussed, but the major symptoms of inhaled allergens are the nasal edema and runny nose caused by the increased vascular permeability and increased blood flow of nasal blood vessels. As these mediators are released with mast cell degranulation, type I hypersensitivity reactions are usually rapid and occur within just a few minutes, hence the term immediate hypersensitivity.",
+      "key_terms": [
+        "Mucosa",
+        "Lymphoid",
+        "Tissue",
+        "Nodule",
+        "Micrograph",
+        "Regents"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following signs is not characteristic of inflammation?",
+          "a": "cold",
+          "topic": "Barrier Defenses and the Innate Immune Response"
+        },
+        {
+          "q": "Which of the following is not important in the antiviral innate immune response?",
+          "a": "microphages",
+          "topic": "Barrier Defenses and the Innate Immune Response"
+        },
+        {
+          "q": "Enhanced phagocytosis of a cell by the binding of a specific protein is called ________.",
+          "a": "opsonization",
+          "topic": "Barrier Defenses and the Innate Immune Response"
+        },
+        {
+          "q": "Which of the following leads to the redness of inflammation?",
+          "a": "increased blood flow",
+          "topic": "Barrier Defenses and the Innate Immune Response"
+        }
+      ]
+    },
+    {
+      "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+      "summary": "Mature T cells become activated by recognizing processed foreign antigen in association with a self-MHC molecule and begin dividing rapidly by mitosis. This proliferation of T cells is called clonal expansion and is necessary to make the immune response strong enough to effectively control a pathogen. How does the body select only those T cells that are needed against a specific pathogen? Again, the specificity of a T cell is based on the amino acid sequence and the three-dimensional shape of the antigen-binding site formed by the variable regions of the two chains of the T cell receptor ( ). Clonal selection is the process of antigen binding only to those T cells that have receptors specific to that antigen. Each T cell that is activated has a specific receptor “hard-wired” into its DNA, and all of its progeny will have identical DNA and T cell receptors, forming clones of the original T cell.\n\nClonal selection and expansion work much the same way in B cells as in T cells. Only B cells with appropriate antigen specificity are selected for and expanded ( ).",
+      "key_terms": [
+        "Cellular",
+        "Basis",
+        "Immunological",
+        "Memory",
+        "Thus",
+        "Early"
+      ],
+      "qa": [
+        {
+          "q": "T cells that secrete cytokines that help antibody responses are called ________.",
+          "a": "Th2",
+          "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types"
+        },
+        {
+          "q": "The taking in of antigen and digesting it for later presentation is called ________.",
+          "a": "antigen processing",
+          "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types"
+        },
+        {
+          "q": "Why is clonal expansion so important?",
+          "a": "to increase the numbers of specific cells",
+          "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types"
+        },
+        {
+          "q": "The elimination of self-reactive thymocytes is called ________.",
+          "a": "negative selection.",
+          "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types"
+        },
+        {
+          "q": "Which type of T cell is most effective against viruses?",
+          "a": "cytotoxic T cells",
+          "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types"
+        }
+      ]
+    },
+    {
+      "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+      "summary": "Now that you understand the development of mature, naïve B cells and T cells, and some of their major functions, how do all of these various cells, proteins, and cytokines come together to actually resolve an infection? Ideally, the immune response will rid the body of a pathogen entirely. The adaptive immune response, with its rapid clonal expansion, is well suited to this purpose. Think of a primary infection as a race between the pathogen and the immune system. The pathogen bypasses barrier defenses and starts multiplying in the host’s body. During the first 4 to 5 days, the innate immune response will partially control, but not stop, pathogen growth. As the adaptive immune response gears up, however, it will begin to clear the pathogen from the body, while at the same time becoming stronger and stronger. When following antibody responses in patients with a particular disease such as a virus, this clearance is referred to as seroconversion (sero- = “serum”). Seroconversion is the reciprocal relationship between virus levels in the blood and antibody levels.",
+      "key_terms": [
+        "Terms",
+        "Access",
+        "Thus",
+        "Class",
+        "Additionally",
+        "Finally"
+      ],
+      "qa": [
+        {
+          "q": "Removing functionality from a B cell without killing it is called ________.",
+          "a": "clonal anergy",
+          "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies"
+        },
+        {
+          "q": "Which class of antibody crosses the placenta in pregnant people?",
+          "a": "IgG",
+          "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies"
+        },
+        {
+          "q": "Which class of antibody has no known function other than as an antigen receptor?",
+          "a": "IgD",
+          "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies"
+        },
+        {
+          "q": "When does class switching occur?",
+          "a": "primary response",
+          "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies"
+        },
+        {
+          "q": "Which class of antibody is found in mucus?",
+          "a": "IgA",
+          "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies"
+        }
+      ]
+    },
+    {
+      "topic": "The Immune Response against Pathogens",
+      "summary": "A fourth important lymphocyte is the natural killer cell, a participant in the innate immune response. A natural killer cell (NK) is a circulating blood cell that contains cytotoxic (cell-killing) granules in its extensive cytoplasm. It shares this mechanism with the cytotoxic T cells of the adaptive immune response. NK cells are among the body’s first lines of defense against viruses and certain types of cancer.\n\nEarly childhood is a time when the body develops much of its immunological memory that protects it from diseases in adulthood. The components of the immune response that have the maximum effectiveness against a pathogen are often associated with the class of pathogen involved. Bacteria and fungi are especially susceptible to damage by complement proteins, whereas viruses are taken care of by interferons and cytotoxic T cells. Worms are attacked by eosinophils. Pathogens have shown the ability, however, to evade the body’s immune responses, some leading to chronic infections or even death.",
+      "key_terms": [
+        "Eosinophils",
+        "Mast",
+        "Furthermore",
+        "Defenses",
+        "Viruses",
+        "Antibodies"
+      ],
+      "qa": [
+        {
+          "q": "Which enzymes in macrophages are important for clearing intracellular bacteria?",
+          "a": "lysosomal",
+          "topic": "The Immune Response against Pathogens"
+        },
+        {
+          "q": "What type of chronic lung disease is caused by a Mycobacterium ?",
+          "a": "tuberculosis",
+          "topic": "The Immune Response against Pathogens"
+        },
+        {
+          "q": "Which type of immune response is most directly effective against bacteria?",
+          "a": "complement",
+          "topic": "The Immune Response against Pathogens"
+        },
+        {
+          "q": "What is the reason that you have to be immunized with a new influenza vaccine each year?",
+          "a": "mutation",
+          "topic": "The Immune Response against Pathogens"
+        },
+        {
+          "q": "Which type of immune response works in concert with cytotoxic T cells against virally infected cells?",
+          "a": "natural killer cells",
+          "topic": "The Immune Response against Pathogens"
+        }
+      ]
+    },
+    {
+      "topic": "Diseases Associated with Depressed or Overactive Immune Responses",
+      "summary": "Type II hypersensitivity , which involves IgG-mediated lysis of cells by complement proteins, occurs during mismatched blood transfusions and blood compatibility diseases such as erythroblastosis fetalis (see section on transplantation). Type III hypersensitivity occurs with diseases such as systemic lupus erythematosus, where soluble antigens, mostly DNA and other material from the nucleus, and antibodies accumulate in the blood to the point that the antigen and antibody precipitate along blood vessel linings. These immune complexes often lodge in the kidneys, joints, and other organs where they can activate complement proteins and cause inflammation.\n\nDelayed hypersensitivity , or type IV hypersensitivity, is basically a standard cellular immune response. In delayed hypersensitivity, the first exposure to an antigen is called sensitization , such that on re-exposure, a secondary cellular response results, secreting cytokines that recruit macrophages and other phagocytes to the site. These sensitized T cells, of the Th1 class, will also activate cytotoxic T cells.",
+      "key_terms": [
+        "Others",
+        "Patients",
+        "Diseases",
+        "Associated",
+        "Depressed",
+        "Overactive"
+      ],
+      "qa": [
+        {
+          "q": "Which type of hypersensitivity involves soluble antigen-antibody complexes?",
+          "a": "type III",
+          "topic": "Diseases Associated with Depressed or Overactive Immune Responses"
+        },
+        {
+          "q": "What causes the delay in delayed hypersensitivity?",
+          "a": "recruitment of immune cells",
+          "topic": "Diseases Associated with Depressed or Overactive Immune Responses"
+        },
+        {
+          "q": "Which of the following is a critical feature of immediate hypersensitivity?",
+          "a": "histamine release",
+          "topic": "Diseases Associated with Depressed or Overactive Immune Responses"
+        },
+        {
+          "q": "Which of the following is an autoimmune disease of the heart?",
+          "a": "rheumatic fever",
+          "topic": "Diseases Associated with Depressed or Overactive Immune Responses"
+        },
+        {
+          "q": "What drug is used to counteract the effects of anaphylactic shock?",
+          "a": "epinephrine",
+          "topic": "Diseases Associated with Depressed or Overactive Immune Responses"
+        }
+      ]
+    },
+    {
+      "topic": "Transplantation and Cancer Immunology",
+      "summary": "One disease of transplantation occurs with bone marrow transplants, which are used to treat various diseases, including SCID and leukemia. Because the bone marrow cells being transplanted contain lymphocytes capable of mounting an immune response, and because the recipient’s immune response has been destroyed before receiving the transplant, the donor cells may attack the recipient tissues, causing graft-versus-host disease . Symptoms of this disease, which usually include a rash and damage to the liver and mucosa, are variable, and attempts have been made to moderate the disease by first removing mature T cells from the donor bone marrow before transplanting it.\n\nA few days later, a cluster of eight cases was reported in New York City, also involving young patients, this time exhibiting a rare form of skin cancer known as Kaposi’s sarcoma. This cancer of the cells that line the blood and lymphatic vessels was previously observed as a relatively innocuous disease of the elderly.",
+      "key_terms": [
+        "Additionally",
+        "Finally",
+        "Adaptive",
+        "Immune",
+        "Response",
+        "Functional"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following terms means “many genes”?",
+          "a": "polygeny",
+          "topic": "Transplantation and Cancer Immunology"
+        },
+        {
+          "q": "Why do we have natural antibodies?",
+          "a": "immunity to environmental bacteria",
+          "topic": "Transplantation and Cancer Immunology"
+        },
+        {
+          "q": "Which type of cancer is associated with HIV disease?",
+          "a": "Kaposi’s sarcoma",
+          "topic": "Transplantation and Cancer Immunology"
+        },
+        {
+          "q": "How does cyclosporine A work?",
+          "a": "suppresses T cells",
+          "topic": "Transplantation and Cancer Immunology"
+        },
+        {
+          "q": "What disease is associated with bone marrow transplants?",
+          "a": "graft-versus-host disease",
+          "topic": "Transplantation and Cancer Immunology"
+        }
+      ]
+    }
+  ]
+}

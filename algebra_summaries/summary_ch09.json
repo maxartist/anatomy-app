@@ -1,0 +1,142 @@
+{
+  "chapter": 9,
+  "title": "Chapter 9",
+  "part": "Chapter 9",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 9 to earn the chapter badge.",
+  "overview": "A patient takes a 30 mg antibiotic capsule. At the end of that hour, the amount of antibiotic remaining in her body is only 90% of the amount in the beginning of that hour. The 30mg dose is taken at time t = 1 hour. How much of this dose remains at the end of 1 hour? 2hours? 3 hours? 4 hours? This ordered list of numbers 27, 24.3, 21.87, 19.68, … is a sequence . Each number in the list is a term .",
+  "total_questions": 12,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "A patient takes a 30 mg antibiotic capsule. At the end of that hour, the amount of antibiotic remaining in her body is only 90% of the amount in the beginning of that hour. The 30mg dose is taken at time t = 1 hour. How much of this dose remains at the end of 1 hour? 2hours? 3 hours? 4 hours? This ordered list of numbers 27, 24.3, 21.87, 19.68, … is a sequence . Each number in the list is a term .",
+      "key_terms": [
+        "Patient",
+        "Takes",
+        "Antibiotic",
+        "Capsule",
+        "Amount",
+        "Remaining"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A patient takes a 30 mg antibiotic capsule. At the end of that hour, the amount of antibiotic remaining in her body is only 90% of the amount in the beginning of that hour. The 30mg dose is taken at time t = 1 hour. How much of this dose remains at the end of 1 hour? 2hours? 3 hours? 4 hours? This ordered list of numbers 27, 24.3, 21.87, 19.68, … is a sequence . Each number in the list is a term .",
+      "key_terms": [
+        "Patient",
+        "Takes",
+        "Antibiotic",
+        "Capsule",
+        "Amount",
+        "Remaining"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Write the first five terms of the sequence whose general term is a n = 4 n + 2 . Write the first five terms of the sequence whose general term is a n = 3 n – 1 .",
+      "key_terms": [
+        "Write",
+        "First",
+        "Terms",
+        "Sequence",
+        "Whose",
+        "General"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Sometimes we have a few terms of a sequence and it would be helpful to know the general term or n th term . To find the general term, we look for patterns in the terms . Often the patterns involve multiples or powers. We also look for a pattern in the signs of the terms. Find a general term for the sequence whose first five terms are shown: 8, 16, 24, 32, 40, ... Look for a pattern in the terms Terms: ________________ The general term of the sequence: ________________",
+      "key_terms": [
+        "Sometimes",
+        "Terms",
+        "Sequence",
+        "Would",
+        "Helpful",
+        "General"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Find a general term for the sequence whose first five terms are shown: 8, 16, 24, 32, 40, ... Look for a pattern in the terms Terms: ________________ The general term of the sequence: ________________ Find a general term for the sequence whose first five terms are shown: 1 4 , 1 16 , 1 64 , 1 256 , 1 1024 , . . . Look for a pattern in the terms Terms: ________________ The general term of the sequence: ________________",
+      "key_terms": [
+        "General",
+        "Sequence",
+        "Whose",
+        "First",
+        "Terms",
+        "Shown"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "One way to describe an ordered list of numbers is as a sequence . A sequence is a function whose domain is a subset of the counting numbers. The sequence established by the number of hits on the website is The ellipsis (…) indicates that the sequence continues indefinitely. Each number in the sequence is called a term . The first five terms of this sequence are 2, 4, 8, 16, and 32.",
+      "key_terms": [
+        "Describe",
+        "Ordered",
+        "Numbers",
+        "Sequence",
+        "Whose",
+        "Domain"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Sometimes sequences have terms that are alternate. In fact, the terms may actually alternate in sign. The steps to finding terms of the sequence are the same as if the signs did not alternate. However, the resulting terms will not show increase or decrease as n increases. Let’s take a look at the following sequence. Notice the first term is greater than the second term, the second term is less than the third term, and the third term is greater than the fourth term. This trend continues forever. Do not rearrange the terms in numerical order to interpret the sequence.",
+      "key_terms": [
+        "Sometimes",
+        "Sequences",
+        "Terms",
+        "Alternate",
+        "Actually",
+        "Steps"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "We’ve learned that sequences are functions whose domain is over the positive integers. This is true for other types of functions, including some piecewise functions . Recall that a piecewise function is a function defined by multiple subsections. A different formula might represent each individual subsection. Given an explicit formula for a piecewise function, write the first n terms of a sequence",
+      "key_terms": [
+        "Learned",
+        "Sequences",
+        "Whose",
+        "Domain",
+        "Positive",
+        "Integers"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Thus far, we have been given the explicit formula and asked to find a number of terms of the sequence. Sometimes, the explicit formula for the n th term of a sequence is not given. Instead, we are given several terms from the sequence. When this happens, we can work in reverse to find an explicit formula from the first few terms of a sequence. The key to finding an explicit formula is to look for a pattern in the terms. Keep in mind that the pattern may involve alternating terms, formulas for numerators, formulas for denominators, exponents, or bases. Given the first few terms of a sequence, find an explicit formula for the sequence.",
+      "key_terms": [
+        "Given",
+        "Explicit",
+        "Formula",
+        "Asked",
+        "Number",
+        "Terms"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Sequences occur naturally in the growth patterns of nautilus shells, pinecones, tree branches, and many other natural structures. We may see the sequence in the leaf or branch arrangement, the number of petals of a flower, or the pattern of the chambers in a nautilus shell. Their growth follows the Fibonacci sequence, a famous sequence in which each term can be found by adding the preceding two terms. The numbers in the sequence are 1, 1, 2, 3, 5, 8, 13, 21, 34,…. Other examples from the natural world that exhibit the Fibonacci sequence are the Calla Lily, which has just one petal, the Black-Eyed Susan with 13 petals, and different varieties of daisies that may have 21 or 34 petals. Each term of the Fibonacci sequence depends on the terms that come before it. The Fibonacci sequence cannot easily be written using an explicit formula. Instead, we describe the sequence using a recursive formula , a formula that defines the terms of a sequence using previous terms.",
+      "key_terms": [
+        "Sequences",
+        "Occur",
+        "Naturally",
+        "Growth",
+        "Patterns",
+        "Nautilus"
+      ],
+      "qa": []
+    }
+  ]
+}

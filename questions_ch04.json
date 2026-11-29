@@ -1,0 +1,453 @@
+[
+  {
+    "id": "ch04_q001",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Types of Tissues",
+    "question": "Which of the following is not a type of tissue?",
+    "options": {
+      "a": "muscle",
+      "b": "nervous",
+      "c": "embryonic",
+      "d": "epithelial"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch04_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "All connective tissues derive from the mesodermal layer of the embryo (see ). The first connective tissue to develop in the embryo is mesenchyme , the stem cell line from which all connective tissues are later derived. Clusters of mesenchymal cells are scattered throughout adult tissue and supply the cells needed for replacement and repair after a connective tissue injury. A second type of embryonic connective tissue forms in the umbilical cord, called mucous connective tissue or Wharton’s jelly. This tissue is no longer present after birth, leaving only scattered mesenchymal cells throughout the body."
+  },
+  {
+    "id": "ch04_q002",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Types of Tissues",
+    "question": "The process by which a less specialized cell matures into a more specialized cell is called ________.",
+    "options": {
+      "a": "differentiation",
+      "b": "maturation",
+      "c": "modification",
+      "d": "specialization"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch04_q002.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch04_q003",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Types of Tissues",
+    "question": "Differentiated cells in a developing embryo derive from ________.",
+    "options": {
+      "a": "endothelium, mesothelium, and epithelium",
+      "b": "ectoderm, mesoderm, and endoderm",
+      "c": "connective tissue, epithelial tissue, and muscle tissue",
+      "d": "epidermis, mesoderm, and endothelium"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The study of the shape and arrangement of cells in tissue is called histology. All cells and tissues in the body derive from three germ layers in the embryo: the ectoderm, mesoderm, and endoderm."
+  },
+  {
+    "id": "ch04_q004",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Types of Tissues",
+    "question": "Which of the following lines the body cavities exposed to the external environment?",
+    "options": {
+      "a": "mesothelium",
+      "b": "lamina propria",
+      "c": "mesenteries",
+      "d": "mucosa"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch04_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A tissue membrane is a thin layer or sheet of cells that covers the outside of the body (for example, skin), the organs (for example, pericardium), internal passageways that lead to the exterior of the body (for example, mucosa of stomach), and the lining of the moveable joint cavities. There are two basic types of tissue membranes: connective tissue and epithelial membranes ( )."
+  },
+  {
+    "id": "ch04_q005",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Epithelial Tissue",
+    "question": "In observing epithelial cells under a microscope, the cells are arranged in a single layer and look tall and narrow, and the nucleus is located close to the basal side of the cell. The specimen is what type of epithelial tissue?",
+    "options": {
+      "a": "columnar",
+      "b": "stratified",
+      "c": "squamous",
+      "d": "transitional"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch04_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In simple columnar epithelium , the nucleus of the tall column-like cells tends to be elongated and located in the basal end of the cells. Like the cuboidal epithelia, this epithelium is active in the absorption and secretion of molecules. Simple columnar epithelium forms the lining of some sections of the digestive system and parts of the female reproductive tract. Ciliated columnar epithelium is composed of simple columnar epithelial cells with cilia on their apical surfaces. These epithelial cells are found in the lining of the fallopian tubes and parts of the respiratory system, where the beating of the cilia helps remove particulate matter."
+  },
+  {
+    "id": "ch04_q006",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Epithelial Tissue",
+    "question": "Which of the following is the epithelial tissue that lines the interior of blood vessels?",
+    "options": {
+      "a": "columnar",
+      "b": "pseudostratified",
+      "c": "simple squamous",
+      "d": "transitional"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch04_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The shape of the cells in the single cell layer of simple epithelium reflects the functioning of those cells. The cells in simple squamous epithelium have the appearance of thin scales. Squamous cell nuclei tend to be flat, horizontal, and elliptical, mirroring the form of the cell. The endothelium is the epithelial tissue that lines vessels of the lymphatic and cardiovascular system, and it is made up of a single layer of squamous cells. Simple squamous epithelium, because of the thinness of the cell, is present where rapid passage of chemical compounds is observed. The alveoli of lungs where gases diffuse, segments of kidney tubules, and the lining of capillaries are also made of simple squamous epithelial tissue. The mesothelium is a simple squamous epithelium that forms the surface layer of the serous membrane that lines body cavities and internal organs. Its primary function is to provide a smooth and protective surface. Mesothelial cells are squamous epithelial cells that secrete a fluid that lubricates the mesothelium."
+  },
+  {
+    "id": "ch04_q007",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Epithelial Tissue",
+    "question": "Which type of epithelial tissue specializes in moving particles across its surface?",
+    "options": {
+      "a": "transitional",
+      "b": "stratified columnar",
+      "c": "pseudostratified ciliated columnar",
+      "d": "stratified squamous"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch04_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In simple columnar epithelium , the nucleus of the tall column-like cells tends to be elongated and located in the basal end of the cells. Like the cuboidal epithelia, this epithelium is active in the absorption and secretion of molecules. Simple columnar epithelium forms the lining of some sections of the digestive system and parts of the female reproductive tract. Ciliated columnar epithelium is composed of simple columnar epithelial cells with cilia on their apical surfaces. These epithelial cells are found in the lining of the fallopian tubes and parts of the respiratory system, where the beating of the cilia helps remove particulate matter.\n\nBoth simple and pseudostratified columnar epithelia are heterogeneous epithelia because they include additional types of cells interspersed among the epithelial cells. For example, a goblet cell is a mucous-secreting unicellular “gland” interspersed between the columnar epithelial cells of mucous membranes ( )."
+  },
+  {
+    "id": "ch04_q008",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Epithelial Tissue",
+    "question": "The ________ exocrine gland stores its secretion until the glandular cell ruptures, whereas the ________ gland releases its apical region and reforms.",
+    "options": {
+      "a": "holocrine; apocrine",
+      "b": "eccrine; endocrine",
+      "c": "apocrine; holocrine",
+      "d": "eccrine; apocrine"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch04_q008.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch04_q009",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Connective Tissue Supports and Protects",
+    "question": "Connective tissue is made of which three essential components?",
+    "options": {
+      "a": "cells, ground substance, and carbohydrate fibers",
+      "b": "cells, ground substance, and protein fibers",
+      "c": "collagen, ground substance, and protein fibers",
+      "d": "matrix, ground substance, and fluid"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch04_q010",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Connective Tissue Supports and Protects",
+    "question": "Under the microscope, a tissue specimen shows cells located in spaces scattered in a transparent background. This is probably ________.",
+    "options": {
+      "a": "loose connective tissue",
+      "b": "a tendon",
+      "c": "bone",
+      "d": "hyaline cartilage"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch04_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The three main types of cartilage tissue are hyaline cartilage, fibrocartilage, and elastic cartilage ( ). Hyaline cartilage , the most common type of cartilage in the body, consists of short and dispersed collagen fibers and contains large amounts of proteoglycans. Under the microscope, tissue samples appear clear. The surface of hyaline cartilage is smooth. Both strong and flexible, it is found in the rib cage and nose and covers bones where they meet to form moveable joints. It makes up a template of the embryonic skeleton before bone formation. A plate of hyaline cartilage at the ends of bone allows continued growth until adulthood. Fibrocartilage is tough because it has thick bundles of collagen fibers dispersed through its matrix. Menisci in the knee joint and the intervertebral discs are examples of fibrocartilage. Elastic cartilage contains elastic fibers as well as collagen and proteoglycans. This tissue gives rigid support as well as elasticity. Tug gently at your ear lobes, and notice that the lobes return to their initial shape."
+  },
+  {
+    "id": "ch04_q011",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Connective Tissue Supports and Protects",
+    "question": "Which connective tissue specializes in storage of fat?",
+    "options": {
+      "a": "tendon",
+      "b": "adipose tissue",
+      "c": "reticular tissue",
+      "d": "dense connective tissue"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Adipose tissue consists mostly of fat storage cells, with little extracellular matrix ( ). A large number of capillaries allow rapid storage and mobilization of lipid molecules. White adipose tissue is most abundant. It can appear yellow and owes its color to carotene and related pigments from plant food. White fat contributes mostly to lipid storage and can serve as insulation from cold temperatures and mechanical injuries. White adipose tissue can be found protecting the kidneys and cushioning the back of the eye. Brown adipose tissue is more common in infants, hence the term “baby fat.” In adults, there is a reduced amount of brown fat and it is found mainly in the neck and clavicular regions of the body. The many mitochondria in the cytoplasm of brown adipose tissue help explain its efficiency at metabolizing stored fat. Brown adipose tissue is thermogenic, meaning that as it breaks down fats, it releases metabolic heat, rather than producing adenosine triphosphate (ATP), a key molecule used in metabolism."
+  },
+  {
+    "id": "ch04_q012",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Connective Tissue Supports and Protects",
+    "question": "Ligaments connect bones together and withstand a lot of stress. What type of connective tissue should you expect ligaments to contain?",
+    "options": {
+      "a": "areolar tissue",
+      "b": "adipose tissue",
+      "c": "dense regular connective tissue",
+      "d": "dense irregular connective tissue"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch04_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Dense connective tissue contains more collagen fibers than does loose connective tissue. As a consequence, it displays greater resistance to stretching. There are two major categories of dense connective tissue: regular and irregular. Dense regular connective tissue fibers are parallel to each other, enhancing tensile strength and resistance to stretching in the direction of the fiber orientations. Ligaments and tendons are made of dense regular connective tissue, but in ligaments not all fibers are parallel. Dense regular elastic tissue contains elastin fibers in addition to collagen fibers, which allows the ligament to return to its original length after stretching. The ligaments in the vocal folds and between the vertebrae in the vertebral column are elastic."
+  },
+  {
+    "id": "ch04_q013",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Connective Tissue Supports and Protects",
+    "question": "In adults, new connective tissue cells originate from the ________.",
+    "options": {
+      "a": "mesoderm",
+      "b": "mesenchyme",
+      "c": "ectoderm",
+      "d": "endoderm"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Many different cells contribute to the formation of connective tissues. They originate in the mesodermal germ layer and differentiate from mesenchyme and hematopoietic tissue in the bone marrow. Fibroblasts are the most abundant and secrete many protein fibers, adipocytes specialize in fat storage, hematopoietic cells from the bone marrow give rise to all the blood cells, chondrocytes form cartilage, and osteocytes form bone. The extracellular matrix contains fluid, proteins, polysaccharide derivatives, and, in the case of bone, mineral crystals. Protein fibers fall into three major groups: collagen fibers that are thick, strong, flexible, and resist stretch; reticular fibers that are thin and form a supportive mesh; and elastin fibers that are thin and elastic."
+  },
+  {
+    "id": "ch04_q014",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Connective Tissue Supports and Protects",
+    "question": "In bone, the main cells are ________.",
+    "options": {
+      "a": "fibroblasts",
+      "b": "chondrocytes",
+      "c": "lymphocytes",
+      "d": "osteocytes"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch04_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Bone is the hardest connective tissue. It provides protection to internal organs and supports the body. Bone’s rigid extracellular matrix contains mostly collagen fibers embedded in a mineralized ground substance containing hydroxyapatite, a form of calcium phosphate. Both components of the matrix, organic and inorganic, contribute to the unusual properties of bone. Without collagen, bones would be brittle and shatter easily. Without mineral crystals, bones would flex and provide little support. Osteocytes, bone cells like chondrocytes, are located within lacunae. The histology of transverse tissue from long bone shows a typical arrangement of osteocytes in concentric circles around a central canal. Bone is a highly vascularized tissue. Unlike cartilage, bone tissue can recover from injuries in a relatively short time."
+  },
+  {
+    "id": "ch04_q015",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Muscle Tissue and Motion",
+    "question": "Striations, cylindrical cells, and multiple nuclei are observed in ________.",
+    "options": {
+      "a": "skeletal muscle only",
+      "b": "cardiac muscle only",
+      "c": "smooth muscle only",
+      "d": "skeletal and cardiac muscles"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch04_q015.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch04_q016",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Muscle Tissue and Motion",
+    "question": "The cells of muscles, myocytes, develop from ________.",
+    "options": {
+      "a": "myoblasts",
+      "b": "endoderm",
+      "c": "fibrocytes",
+      "d": "chondrocytes"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch04_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Skeletal muscle is attached to bones and its contraction makes possible locomotion, facial expressions, posture, and other voluntary movements of the body. Forty percent of your body mass is made up of skeletal muscle. Skeletal muscles generate heat as a byproduct of their contraction and thus participate in thermal homeostasis. Shivering is an involuntary contraction of skeletal muscles in response to perceived lower than normal body temperature. The muscle cell, or myocyte , develops from myoblasts derived from the mesoderm. Myocytes and their numbers remain relatively constant throughout life. Skeletal muscle tissue is arranged in bundles surrounded by connective tissue. Under the light microscope, muscle cells appear striated with many nuclei squeezed along the membranes. The striation is due to the regular alternation of the contractile proteins actin and myosin, along with the structural proteins that couple the contractile proteins to connective tissues. The cells are multinucleated as a result of the fusion of the many myoblasts that fuse to form each long muscle fiber."
+  },
+  {
+    "id": "ch04_q017",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Muscle Tissue and Motion",
+    "question": "Skeletal muscle is composed of very hard working cells. Which organelles do you expect to find in abundance in skeletal muscle cell?",
+    "options": {
+      "a": "nuclei",
+      "b": "striations",
+      "c": "golgi bodies",
+      "d": "mitochondria"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch04_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Adipose tissue consists mostly of fat storage cells, with little extracellular matrix ( ). A large number of capillaries allow rapid storage and mobilization of lipid molecules. White adipose tissue is most abundant. It can appear yellow and owes its color to carotene and related pigments from plant food. White fat contributes mostly to lipid storage and can serve as insulation from cold temperatures and mechanical injuries. White adipose tissue can be found protecting the kidneys and cushioning the back of the eye. Brown adipose tissue is more common in infants, hence the term “baby fat.” In adults, there is a reduced amount of brown fat and it is found mainly in the neck and clavicular regions of the body. The many mitochondria in the cytoplasm of brown adipose tissue help explain its efficiency at metabolizing stored fat. Brown adipose tissue is thermogenic, meaning that as it breaks down fats, it releases metabolic heat, rather than producing adenosine triphosphate (ATP), a key molecule used in metabolism."
+  },
+  {
+    "id": "ch04_q018",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Nervous Tissue Mediates Perception and Response",
+    "question": "The cells responsible for the transmission of the nerve impulse are ________.",
+    "options": {
+      "a": "neurons",
+      "b": "oligodendrocytes",
+      "c": "astrocytes",
+      "d": "microglia"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch04_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Neurons display distinctive morphology, well suited to their role as conducting cells, with three main parts. The cell body includes most of the cytoplasm, the organelles, and the nucleus. Dendrites branch off the cell body and appear as thin extensions. A long “tail,” the axon, extends from the neuron body and can be wrapped in an insulating layer known as myelin , which is formed by accessory cells. The synapse is the gap between nerve cells, or between a nerve cell and its target, for example, a muscle or a gland, across which the impulse is transmitted by chemical compounds known as neurotransmitters. Neurons categorized as multipolar neurons have several dendrites and a single prominent axon. Bipolar neurons possess a single dendrite and axon with the cell body, while unipolar neurons have only a single process extending out from the cell body, which divides into a functional dendrite and into a functional axon. When a neuron is sufficiently stimulated, it generates an action potential that propagates down the axon towards the synapse."
+  },
+  {
+    "id": "ch04_q019",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Nervous Tissue Mediates Perception and Response",
+    "question": "The nerve impulse travels down a(n) ________, away from the cell body.",
+    "options": {
+      "a": "dendrite",
+      "b": "axon",
+      "c": "microglia",
+      "d": "collagen fiber"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Neurons display distinctive morphology, well suited to their role as conducting cells, with three main parts. The cell body includes most of the cytoplasm, the organelles, and the nucleus. Dendrites branch off the cell body and appear as thin extensions. A long “tail,” the axon, extends from the neuron body and can be wrapped in an insulating layer known as myelin , which is formed by accessory cells. The synapse is the gap between nerve cells, or between a nerve cell and its target, for example, a muscle or a gland, across which the impulse is transmitted by chemical compounds known as neurotransmitters. Neurons categorized as multipolar neurons have several dendrites and a single prominent axon. Bipolar neurons possess a single dendrite and axon with the cell body, while unipolar neurons have only a single process extending out from the cell body, which divides into a functional dendrite and into a functional axon. When a neuron is sufficiently stimulated, it generates an action potential that propagates down the axon towards the synapse."
+  },
+  {
+    "id": "ch04_q020",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Nervous Tissue Mediates Perception and Response",
+    "question": "Which of the following central nervous system cells regulate ions, regulate the uptake and/or breakdown of some neurotransmitters, and contribute to the formation of the blood-brain barrier?",
+    "options": {
+      "a": "microglia",
+      "b": "neuroglia",
+      "c": "oligodendrocytes",
+      "d": "astrocytes"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch04_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Astrocytes regulate ions and uptake and/or breakdown of some neurotransmitters and contribute to the formation of the blood-brain-barrier."
+  },
+  {
+    "id": "ch04_q021",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Tissue Injury and Aging",
+    "question": "Which of the following processes is not a cardinal sign of inflammation?",
+    "options": {
+      "a": "redness",
+      "b": "heat",
+      "c": "fever",
+      "d": "swelling"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch04_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch04_q022",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Tissue Injury and Aging",
+    "question": "When a mast cell reacts to an irritation, which of the following chemicals does it release?",
+    "options": {
+      "a": "collagen",
+      "b": "histamine",
+      "c": "hyaluronic acid",
+      "d": "meylin"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The mast cell, found in connective tissue proper, has many cytoplasmic granules. These granules contain the chemical signals histamine and heparin. When irritated or damaged, mast cells release histamine, an inflammatory mediator, which causes vasodilation and increased blood flow at a site of injury or infection, along with itching, swelling, and redness you recognize as an allergic response. Like blood cells, mast cells are derived from hematopoietic stem cells and are part of the immune system."
+  },
+  {
+    "id": "ch04_q023",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Tissue Injury and Aging",
+    "question": "Atrophy refers to ________.",
+    "options": {
+      "a": "loss of elasticity",
+      "b": "loss of mass",
+      "c": "loss of rigidity",
+      "d": "loss of permeability"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch04_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Age affects all the tissues and organs of the body. Damaged cells do not regenerate as rapidly as in younger people. Perception of sensation and effectiveness of response are lost in the nervous system. Muscles atrophy, and bones lose mass and become brittle. Collagen decreases in some connective tissue, and joints stiffen."
+  },
+  {
+    "id": "ch04_q024",
+    "chapter": 4,
+    "chapter_title": "The Tissue Level of Organization",
+    "topic": "Tissue Injury and Aging",
+    "question": "Individuals can slow the rate of aging by modifying all of these lifestyle aspects except for ________.",
+    "options": {
+      "a": "diet",
+      "b": "exercise",
+      "c": "genetic factors",
+      "d": "stress"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch04_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The genetic makeup and the lifestyle of each individual are factors which determine the degree of decline in cells, tissues, and organs as an individual ages."
+  }
+]

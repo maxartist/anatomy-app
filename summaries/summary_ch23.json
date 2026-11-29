@@ -1,0 +1,235 @@
+{
+  "chapter": 23,
+  "title": "The Digestive System",
+  "part": "Digestive Tract",
+  "emoji": "🍽️",
+  "badge_msg": "Digestive System mastered — break it down!",
+  "overview": "Contribution of Other Body Systems to the Digestive System Body system Benefits received by the digestive system Cardiovascular Blood supplies digestive organs with oxygen and processed nutrients Endocrine Endocrine hormones help regulate secretion in digestive glands and accessory organs Integumentary Skin helps protect digestive organs and synthesizes vitamin D for calcium absorption Lymphatic Mucosa-associated lymphoid tissue and other lymphatic tissue defend against entry of pathogens; lacteals absorb lipids; and lymphatic vessels transport lipids to bloodstream Muscular Skeletal muscles support and protect abdominal organs Nervous Sensory and motor neurons help regulate secretions and muscle contractions in the digestive tract Respiratory Respiratory organs provide oxygen and remove carbon dioxide Skeletal Bones help protect and support digestive organs Urinary Kidneys convert vitamin D into its active form, allowing calcium absorption in the small intestine TABLE . Digestive System Organs The easiest way to understand the digestive system is to divide its organs into two main categories.",
+  "total_questions": 25,
+  "total_topics": 7,
+  "topics": [
+    {
+      "topic": "Overview of the Digestive System",
+      "summary": "The digestive system includes the organs of the alimentary canal and accessory structures. The alimentary canal forms a continuous tube that is open to the outside environment at both ends. The organs of the alimentary canal are the mouth, pharynx, esophagus, stomach, small intestine, and large intestine. The accessory digestive structures include the teeth, tongue, salivary glands, liver, pancreas, and gallbladder. The wall of the alimentary canal is composed of four basic tissue layers: mucosa, submucosa, muscularis, and serosa. The enteric nervous system provides intrinsic innervation, and the autonomic nervous system provides extrinsic innervation.\n\nThe mucosa of the esophagus is made up of an epithelial lining that contains non-keratinized, stratified squamous epithelium, with a layer of basal and parabasal cells. This epithelium protects against erosion from food particles. The mucosa’s lamina propria contains mucus-secreting glands. The muscularis layer changes according to location: In the upper third of the esophagus, the muscularis is skeletal muscle.",
+      "key_terms": [
+        "Contribution",
+        "Body",
+        "Systems",
+        "Digestive",
+        "System",
+        "Benefits"
+      ],
+      "qa": [
+        {
+          "q": "Which of these organs is not considered an accessory digestive structure?",
+          "a": "mouth",
+          "topic": "Overview of the Digestive System"
+        },
+        {
+          "q": "Which of the following organs is supported by a layer of adventitia rather than serosa?",
+          "a": "esophagus",
+          "topic": "Overview of the Digestive System"
+        },
+        {
+          "q": "Which of the following membranes covers the stomach?",
+          "a": "visceral peritoneum",
+          "topic": "Overview of the Digestive System"
+        }
+      ]
+    },
+    {
+      "topic": "Digestive System Processes and Regulation",
+      "summary": "The walls of the entire alimentary canal are embedded with nerve plexuses that interact with the central nervous system and other nerve plexuses—either within the same digestive organ or in different ones. These interactions prompt several types of reflexes. Extrinsic nerve plexuses orchestrate long reflexes, which involve the central and autonomic nervous systems and work in response to stimuli from outside the digestive system. Short reflexes, on the other hand, are orchestrated by intrinsic nerve plexuses within the alimentary canal wall. These two plexuses and their connections were introduced earlier as the enteric nervous system. Short reflexes regulate activities in one area of the digestive tract and may coordinate local peristaltic movements and stimulate digestive secretions. For example, the sight, smell, and taste of food initiate long reflexes that begin with a sensory neuron delivering a signal to the medulla oblongata. The response to the signal is to stimulate cells in the stomach to begin secreting digestive juices in preparation for incoming food.",
+      "key_terms": [
+        "Digestive",
+        "Processes",
+        "There",
+        "Chewing",
+        "Food",
+        "Watch"
+      ],
+      "qa": [
+        {
+          "q": "Which of these processes occurs in the mouth?",
+          "a": "all of the above",
+          "topic": "Digestive System Processes and Regulation"
+        },
+        {
+          "q": "Which of these processes occurs throughout most of the alimentary canal?",
+          "a": "propulsion",
+          "topic": "Digestive System Processes and Regulation"
+        },
+        {
+          "q": "Which of the following stimuli activates sensors in the walls of digestive organs?",
+          "a": "all of the above",
+          "topic": "Digestive System Processes and Regulation"
+        },
+        {
+          "q": "Which of these statements about reflexes in the GI tract is false?",
+          "a": "Food that distends the stomach initiates long reflexes.",
+          "topic": "Digestive System Processes and Regulation"
+        }
+      ]
+    },
+    {
+      "topic": "The Mouth, Pharynx, and Esophagus",
+      "summary": "In the pharyngeal phase, stimulation of receptors in the oropharynx sends impulses to the deglutition center (a collection of neurons that controls swallowing) in the medulla oblongata. Impulses are then sent back to the uvula and soft palate, causing them to move upward and close off the nasopharynx. The laryngeal muscles also constrict to prevent aspiration of food into the trachea. At this point, deglutition apnea takes place, which means that breathing ceases for a very brief time. Contractions of the pharyngeal constrictor muscles move the bolus through the oropharynx and laryngopharynx. Relaxation of the upper esophageal sphincter then allows food to enter the esophagus.\n\nIn the mouth, the tongue and the teeth begin mechanical digestion, and saliva begins chemical digestion. The pharynx, which plays roles in breathing and vocalization as well as digestion, runs from the nasal and oral cavities superiorly to the esophagus inferiorly (for digestion) and to the larynx anteriorly (for respiration).",
+      "key_terms": [
+        "Watch",
+        "Epithelial",
+        "Meissner",
+        "Valsalva",
+        "Overview",
+        "Digestive"
+      ],
+      "qa": [
+        {
+          "q": "Which of these ingredients in saliva is responsible for activating salivary amylase?",
+          "a": "chloride ions",
+          "topic": "The Mouth, Pharynx, and Esophagus"
+        },
+        {
+          "q": "Which of these statements about the pharynx is true?",
+          "a": "The oropharynx is continuous superiorly with the nasopharynx.",
+          "topic": "The Mouth, Pharynx, and Esophagus"
+        },
+        {
+          "q": "Which structure is located where the esophagus penetrates the diaphragm?",
+          "a": "esophageal hiatus",
+          "topic": "The Mouth, Pharynx, and Esophagus"
+        },
+        {
+          "q": "Which phase of deglutition involves contraction of the longitudinal muscle layer of the muscularis?",
+          "a": "esophageal phase",
+          "topic": "The Mouth, Pharynx, and Esophagus"
+        }
+      ]
+    },
+    {
+      "topic": "The Stomach",
+      "summary": "Although the walls of the gastric pits are made up primarily of mucus cells, the gastric glands are made up of different types of cells. The glands of the cardia and pylorus are composed primarily of mucus-secreting cells. Cells that make up the pyloric antrum secrete mucus and a number of hormones, including the majority of the stimulatory hormone, gastrin . The much larger glands of the fundus and body of the stomach, the site of most chemical digestion, produce most of the gastric secretions. These glands are made up of a variety of secretory cells. These include parietal cells, chief cells, mucous neck cells, and enteroendocrine cells.\n\nParietal cells —Located primarily in the middle region of the gastric glands are parietal cells , which are among the most highly differentiated of the body’s epithelial cells. These relatively large cells produce both hydrochloric acid (HCl) and intrinsic factor . HCl is responsible for the high acidity (pH 1.5 to 3.5) of the stomach contents and is needed to activate the protein-digesting enzyme, pepsin.",
+      "key_terms": [
+        "Although",
+        "Components",
+        "Digestive",
+        "System",
+        "Consider",
+        "Arteries"
+      ],
+      "qa": [
+        {
+          "q": "Which of these cells secrete hormones?",
+          "a": "enteroendocrine cells",
+          "topic": "The Stomach"
+        },
+        {
+          "q": "Where does the majority of chemical digestion in the stomach occur?",
+          "a": "fundus and body",
+          "topic": "The Stomach"
+        },
+        {
+          "q": "During gastric emptying, chyme is released into the duodenum through the ________.",
+          "a": "pyloric sphincter",
+          "topic": "The Stomach"
+        },
+        {
+          "q": "Parietal cells secrete ________.",
+          "a": "hydrochloric acid",
+          "topic": "The Stomach"
+        }
+      ]
+    },
+    {
+      "topic": "The Small and Large Intestines",
+      "summary": "Mechanical digestion in the large intestine includes a combination of three types of movements. The presence of food residues in the colon stimulates a slow-moving haustral contraction . This type of movement involves sluggish segmentation, primarily in the transverse and descending colons. When a haustrum is distended with chyme, its muscle contracts, pushing the residue into the next haustrum. These contractions occur about every 30 minutes, and each last about 1 minute. These movements also mix the food residue, which helps the large intestine absorb water. The second type of movement is peristalsis, which, in the large intestine, is slower than in the more proximal portions of the alimentary canal. The third type is a mass movement . These strong waves start midway through the transverse colon and quickly force the contents toward the rectum. Mass movements usually occur three or four times per day, either while you eat or immediately afterward.",
+      "key_terms": [
+        "Contribution",
+        "Body",
+        "Systems",
+        "Digestive",
+        "System",
+        "Benefits"
+      ],
+      "qa": [
+        {
+          "q": "In which part of the alimentary canal does most digestion occur?",
+          "a": "proximal small intestine",
+          "topic": "The Small and Large Intestines"
+        },
+        {
+          "q": "Which of these is most associated with villi?",
+          "a": "lacteals",
+          "topic": "The Small and Large Intestines"
+        },
+        {
+          "q": "What is the role of the small intestine’s MALT?",
+          "a": "preventing bacteria from entering the bloodstream",
+          "topic": "The Small and Large Intestines"
+        },
+        {
+          "q": "Which part of the large intestine attaches to the appendix?",
+          "a": "cecum",
+          "topic": "The Small and Large Intestines"
+        }
+      ]
+    },
+    {
+      "topic": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
+      "summary": "The pancreas produces over a liter of pancreatic juice each day. Unlike bile, it is clear and composed mostly of water along with some salts, sodium bicarbonate, and several digestive enzymes. Sodium bicarbonate is responsible for the slight alkalinity of pancreatic juice (pH 7.1 to 8.2), which serves to buffer the acidic gastric juice in chyme, inactivate pepsin from the stomach, and create an optimal environment for the activity of pH-sensitive digestive enzymes in the small intestine. Pancreatic enzymes are active in the digestion of sugars, proteins, and fats.\n\nThe mechanical and digestive processes have one goal: to convert food into molecules small enough to be absorbed by the epithelial cells of the intestinal villi. The absorptive capacity of the alimentary canal is almost endless. Each day, the alimentary canal processes up to 10 liters of food, liquids, and GI secretions, yet less than one liter enters the large intestine. Almost all ingested food, 80 percent of electrolytes, and 90 percent of water are absorbed in the small intestine.",
+      "key_terms": [
+        "Contribution",
+        "Body",
+        "Systems",
+        "Digestive",
+        "System",
+        "Benefits"
+      ],
+      "qa": [
+        {
+          "q": "Which of these statements about bile is true?",
+          "a": "Bile salts are recycled.",
+          "topic": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder"
+        },
+        {
+          "q": "Pancreatic juice ________.",
+          "a": "buffers chyme.",
+          "topic": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder"
+        }
+      ]
+    },
+    {
+      "topic": "Chemical Digestion and Absorption: A Closer Look",
+      "summary": "Each accessory digestive organ aids in the breakdown of food ( ). Within the mouth, the teeth and tongue begin mechanical digestion, whereas the salivary glands begin chemical digestion. Once food products enter the small intestine, the gallbladder, liver, and pancreas release secretions—such as bile and enzymes—essential for digestion to continue. Together, these are called accessory organs because they sprout from the lining cells of the developing gut (mucosa) and augment its function; indeed, you could not live without their vital contributions, and many significant diseases result from their malfunction. Even after development is complete, they maintain a connection to the gut by way of ducts.\n\nThe pancreas produces over a liter of pancreatic juice each day. Unlike bile, it is clear and composed mostly of water along with some salts, sodium bicarbonate, and several digestive enzymes. Sodium bicarbonate is responsible for the slight alkalinity of pancreatic juice (pH 7.1 to 8.",
+      "key_terms": [
+        "Mechanical",
+        "Digestion",
+        "Small",
+        "Intestine",
+        "Segmentation",
+        "Instead"
+      ],
+      "qa": [
+        {
+          "q": "Where does the chemical digestion of starch begin?",
+          "a": "mouth",
+          "topic": "Chemical Digestion and Absorption: A Closer Look"
+        },
+        {
+          "q": "Which of these is involved in the chemical digestion of protein?",
+          "a": "trypsin",
+          "topic": "Chemical Digestion and Absorption: A Closer Look"
+        },
+        {
+          "q": "Where are most fat-digesting enzymes produced?",
+          "a": "pancreas",
+          "topic": "Chemical Digestion and Absorption: A Closer Look"
+        },
+        {
+          "q": "Which of these nutrients is absorbed mainly in the duodenum?",
+          "a": "iron",
+          "topic": "Chemical Digestion and Absorption: A Closer Look"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+[
+  {
+    "id": "ch13_q001",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Embryologic Perspective",
+    "question": "Aside from the nervous system, which other organ system develops out of the ectoderm?",
+    "options": {
+      "a": "digestive",
+      "b": "respiratory",
+      "c": "integumentary",
+      "d": "urinary"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch13_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "To begin, a sperm cell and an egg cell fuse to become a fertilized egg. The fertilized egg cell, or zygote, starts dividing to generate the cells that make up an entire organism. Sixteen days after fertilization, the developing embryo’s cells belong to one of three germ layers that give rise to the different tissues in the body. The endoderm, or inner tissue, is responsible for generating the lining tissues of various spaces within the body, such as the mucosae of the digestive and respiratory systems. The mesoderm, or middle tissue, gives rise to most of the muscle and connective tissues. Finally the ectoderm, or outer tissue, develops into the integumentary system (the skin) and the nervous system. It is probably not difficult to see that the outer tissue of the embryo becomes the outer covering of the body. But how is it responsible for the nervous system?"
+  },
+  {
+    "id": "ch13_q002",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Embryologic Perspective",
+    "question": "Which primary vesicle of the embryonic nervous system does not differentiate into more vesicles at the secondary stage?",
+    "options": {
+      "a": "prosencephalon",
+      "b": "mesencephalon",
+      "c": "diencephalon",
+      "d": "rhombencephalon"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch13_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The mesencephalon does not differentiate into any finer divisions. The midbrain is an established region of the brain at the primary vesicle stage of development and remains that way. The rest of the brain develops around it and constitutes a large percentage of the mass of the brain. Dividing the brain into forebrain, midbrain, and hindbrain is useful in considering its developmental pattern, but the midbrain is a small proportion of the entire brain, relatively speaking."
+  },
+  {
+    "id": "ch13_q003",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Embryologic Perspective",
+    "question": "Which adult structure(s) arises from the diencephalon?",
+    "options": {
+      "a": "thalamus, hypothalamus, retina",
+      "b": "midbrain, pons, medulla",
+      "c": "pons and cerebellum",
+      "d": "cerebrum"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch13_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The brain continues to develop, and the vesicles differentiate further (see b ). The three primary vesicles become five secondary vesicles . The prosencephalon enlarges into two new vesicles called the telencephalon and the diencephalon . The telecephalon will become the cerebrum. The diencephalon gives rise to several adult structures; two that will be important are the thalamus and the hypothalamus. In the embryonic diencephalon, a structure known as the eye cup develops, which will eventually become the retina, the nervous tissue of the eye called the retina. This is a rare example of nervous tissue developing as part of the CNS structures in the embryo, but becoming a peripheral structure in the fully formed nervous system."
+  },
+  {
+    "id": "ch13_q004",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Embryologic Perspective",
+    "question": "Which non-nervous tissue develops from the neuroectoderm?",
+    "options": {
+      "a": "respiratory mucosa",
+      "b": "vertebral bone",
+      "c": "digestive lining",
+      "d": "craniofacial bone"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch13_q004.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch13_q005",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Embryologic Perspective",
+    "question": "Which structure is associated with the embryologic development of the peripheral nervous system?",
+    "options": {
+      "a": "neural crest",
+      "b": "neuraxis",
+      "c": "rhombencephalon",
+      "d": "neural tube"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch13_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As the embryo develops, a portion of the ectoderm differentiates into a specialized region of neuroectoderm, which is the precursor for the tissue of the nervous system. Molecular signals induce cells in this region to differentiate into the neuroepithelium, forming a neural plate . The cells then begin to change shape, causing the tissue to buckle and fold inward ( ). A neural groove forms, visible as a line along the dorsal surface of the embryo. The ridge-like edge on either side of the neural groove is referred as the neural fold . As the neural folds come together and converge, the underlying structure forms into a tube just beneath the ectoderm called the neural tube . Cells from the neural folds then separate from the ectoderm to form a cluster of cells referred to as the neural crest , which runs lateral to the neural tube. The neural crest migrates away from the nascent, or embryonic, central nervous system (CNS) that will form along the neural groove and develops into several parts of the peripheral nervous system (PNS), including the enteric nervous tissue."
+  },
+  {
+    "id": "ch13_q006",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Central Nervous System",
+    "question": "Which lobe of the cerebral cortex is responsible for generating motor commands?",
+    "options": {
+      "a": "temporal",
+      "b": "parietal",
+      "c": "occipital",
+      "d": "frontal"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch13_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Anterior to the central sulcus is the frontal lobe, which is primarily associated with motor functions. The precentral gyrus is the primary motor cortex. Cells from this region of the cerebral cortex are the upper motor neurons that instruct cells in the spinal cord to move skeletal muscles. Anterior to this region are a few areas that are associated with planned movements. The premotor area is responsible for thinking of a movement to be made. The frontal eye fields are important in eliciting eye movements and in attending to visual stimuli. Broca’s area is responsible for the production of language, or controlling movements responsible for speech; in the vast majority of people, it is located only on the left side. Anterior to these regions is the prefrontal lobe , which serves cognitive functions that can be the basis of personality, short-term memory, and consciousness. The prefrontal lobotomy is an outdated mode of treatment for personality disorders (psychiatric conditions) that profoundly affected the personality of the patient."
+  },
+  {
+    "id": "ch13_q007",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Central Nervous System",
+    "question": "What region of the diencephalon coordinates homeostasis?",
+    "options": {
+      "a": "thalamus",
+      "b": "epithalamus",
+      "c": "hypothalamus",
+      "d": "subthalamus"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch13_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Inferior and slightly anterior to the thalamus is the hypothalamus , the other major region of the diencephalon. The hypothalamus is a collection of nuclei that are largely involved in regulating homeostasis. The hypothalamus is the executive region in charge of the autonomic nervous system and the endocrine system through its regulation of the anterior pituitary gland. Other parts of the hypothalamus are involved in memory and emotion as part of the limbic system."
+  },
+  {
+    "id": "ch13_q008",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Central Nervous System",
+    "question": "What level of the brain stem is the major input to the cerebellum?",
+    "options": {
+      "a": "midbrain",
+      "b": "pons",
+      "c": "medulla",
+      "d": "spinal cord"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch13_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The word pons comes from the Latin word for bridge. It is visible on the anterior surface of the brain stem as the thick bundle of white matter attached to the cerebellum. The pons is the main connection between the cerebellum and the brain stem. The bridge-like white matter is only the anterior surface of the pons; the gray matter beneath that is a continuation of the tegmentum from the midbrain. Gray matter in the tegmentum region of the pons contains neurons receiving descending input from the forebrain that is sent to the cerebellum."
+  },
+  {
+    "id": "ch13_q009",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Central Nervous System",
+    "question": "What region of the spinal cord contains motor neurons that direct the movement of skeletal muscles?",
+    "options": {
+      "a": "anterior horn",
+      "b": "posterior horn",
+      "c": "lateral horn",
+      "d": "alar plate"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch13_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "These plexuses are described as arising from spinal nerves and giving rise to certain systemic nerves, but they contain fibers that serve sensory functions or fibers that serve motor functions. This means that some fibers extend from cutaneous or other peripheral sensory surfaces and send action potentials into the CNS. Those are axons of sensory neurons in the dorsal root ganglia that enter the spinal cord through the dorsal nerve root. Other fibers are the axons of motor neurons of the anterior horn of the spinal cord, which emerge in the ventral nerve root and send action potentials to cause skeletal muscles to contract in their target regions. For example, the radial nerve contains fibers of cutaneous sensation in the arm, as well as motor fibers that move muscles in the arm."
+  },
+  {
+    "id": "ch13_q010",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Central Nervous System",
+    "question": "Brodmann’s areas map different regions of the ________ to particular functions.",
+    "options": {
+      "a": "cerebellum",
+      "b": "cerebral cortex",
+      "c": "basal forebrain",
+      "d": "corpus callosum"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch13_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Different regions of the cerebral cortex can be associated with particular functions, a concept known as localization of function. In the early 1900s, a German neuroscientist named Korbinian Brodmann performed an extensive study of the microscopic anatomy—the cytoarchitecture—of the cerebral cortex and divided the cortex into 52 separate regions on the basis of the histology of the cortex. His work resulted in a system of classification known as Brodmann’s areas , which is still used today to describe the anatomical distinctions within the cortex ( ). The results from Brodmann’s work on the anatomy align very well with the functional differences within the cortex. Areas 17 and 18 in the occipital lobe are responsible for primary visual perception. That visual information is complex, so it is processed in the temporal and parietal lobes as well."
+  },
+  {
+    "id": "ch13_q011",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "Circulation and the Central Nervous System",
+    "question": "What blood vessel enters the cranium to supply the brain with fresh, oxygenated blood?",
+    "options": {
+      "a": "common carotid artery",
+      "b": "jugular vein",
+      "c": "internal carotid artery",
+      "d": "aorta"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch13_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The internal carotid artery enters the cranium through the carotid canal in the temporal bone. A second set of vessels that supply the CNS are the vertebral arteries , which are protected as they pass through the neck region by the transverse foramina of the cervical vertebrae. The vertebral arteries enter the cranium through the foramen magnum of the occipital bone. Branches off the left and right vertebral arteries merge into the anterior spinal artery supplying the anterior aspect of the spinal cord, found along the anterior median fissure. The two vertebral arteries then merge into the basilar artery , which gives rise to branches to the brain stem and cerebellum. The left and right internal carotid arteries and branches of the basilar artery all become the circle of Willis , a confluence of arteries that can maintain perfusion of the brain even if narrowing or a blockage limits flow through one part ( )."
+  },
+  {
+    "id": "ch13_q012",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "Circulation and the Central Nervous System",
+    "question": "Which layer of the meninges surrounds and supports the sinuses that form the route through which blood drains from the CNS?",
+    "options": {
+      "a": "dura mater",
+      "b": "arachnoid mater",
+      "c": "subarachnoid",
+      "d": "pia mater"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch13_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The blood, now with the reabsorbed CSF, drains out of the cranium through the dural sinuses. The dura mater is the tough outer covering of the CNS, which is anchored to the inner surface of the cranial and vertebral cavities. It surrounds the venous space known as the dural sinuses, which connect to the jugular veins, where blood drains from the head and neck."
+  },
+  {
+    "id": "ch13_q013",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "Circulation and the Central Nervous System",
+    "question": "What type of glial cell is responsible for filtering blood to produce CSF at the choroid plexus?",
+    "options": {
+      "a": "ependymal cell",
+      "b": "astrocyte",
+      "c": "oligodendrocyte",
+      "d": "Schwann cell"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch13_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The ventricular system opens up to the subarachnoid space from the fourth ventricle. The single median aperture and the pair of lateral apertures connect to the subarachnoid space so that CSF can flow through the ventricles and around the outside of the CNS. Cerebrospinal fluid is produced within the ventricles by a type of specialized membrane called a choroid plexus . Ependymal cells (one of the types of glial cells described in the introduction to the nervous system) surround blood capillaries and filter the blood to make CSF. The fluid is a clear solution with a limited amount of the constituents of blood. It is essentially water, small molecules, and electrolytes. Oxygen and carbon dioxide are dissolved into the CSF, as they are in blood, and can diffuse between the fluid and the nervous tissue."
+  },
+  {
+    "id": "ch13_q014",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "Circulation and the Central Nervous System",
+    "question": "Which portion of the ventricular system is found within the diencephalon?",
+    "options": {
+      "a": "lateral ventricles",
+      "b": "third ventricle",
+      "c": "cerebral aqueduct",
+      "d": "fourth ventricle"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch13_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The diencephalon is deep beneath the cerebrum and constitutes the walls of the third ventricle. The diencephalon can be described as any region of the brain with “thalamus” in its name. The two major regions of the diencephalon are the thalamus itself and the hypothalamus ( ). There are other structures, such as the epithalamus , which contains the pineal gland, or the subthalamus , which includes the subthalamic nucleus that is part of the basal nuclei."
+  },
+  {
+    "id": "ch13_q015",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "Circulation and the Central Nervous System",
+    "question": "What condition causes a stroke?",
+    "options": {
+      "a": "inflammation of meninges",
+      "b": "lumbar puncture",
+      "c": "infection of cerebral spinal fluid",
+      "d": "disruption of blood to the brain"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch13_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The common name for a disruption of blood supply to the brain is a stroke. It is caused by a blockage to an artery in the brain. The blockage is from some type of embolus: a blood clot, a fat embolus, or an air bubble. When the blood cannot travel through the artery, the surrounding tissue that is deprived starves and dies. Strokes will often result in the loss of very specific functions. A stroke in the lateral medulla, for example, can cause a loss in the ability to swallow. Sometimes, seemingly unrelated functions will be lost because they are dependent on structures in the same region. Along with the swallowing in the previous example, a stroke in that region could affect sensory functions from the face or extremities because important white matter pathways also pass through the lateral medulla. Loss of blood flow to specific regions of the cortex can lead to the loss of specific higher functions, from the ability to recognize faces to the ability to move a particular region of the body. Severe or limited memory loss can be the result of a temporal lobe stroke."
+  },
+  {
+    "id": "ch13_q016",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Peripheral Nervous System",
+    "question": "What type of ganglion contains neurons that control homeostatic mechanisms of the body?",
+    "options": {
+      "a": "sensory ganglion",
+      "b": "dorsal root ganglion",
+      "c": "autonomic ganglion",
+      "d": "cranial nerve ganglion"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch13_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The other major category of ganglia are those of the autonomic nervous system, which is divided into the sympathetic and parasympathetic nervous systems. The sympathetic chain ganglia constitute a row of ganglia along the vertebral column that receive central input from the lateral horn of the thoracic and upper lumbar spinal cord. Superior to the chain ganglia are three paravertebral ganglia in the cervical region. Three other autonomic ganglia that are related to the sympathetic chain are the prevertebral ganglia , which are located outside of the chain but have similar functions. They are referred to as prevertebral because they are anterior to the vertebral column. The neurons of these autonomic ganglia are multipolar in shape, with dendrites radiating out around the cell body where synapses from the spinal cord neurons are made. The neurons of the chain, paravertebral, and prevertebral ganglia then project to organs in the head and neck, thoracic, abdominal, and pelvic cavities to regulate the sympathetic aspect of homeostatic mechanisms."
+  },
+  {
+    "id": "ch13_q017",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Peripheral Nervous System",
+    "question": "Which ganglion is responsible for cutaneous sensations of the face?",
+    "options": {
+      "a": "otic ganglion",
+      "b": "vestibular ganglion",
+      "c": "geniculate ganglion",
+      "d": "trigeminal ganglion"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch13_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Another type of sensory ganglion is a cranial nerve ganglion . This is analogous to the dorsal root ganglion, except that it is associated with a cranial nerve instead of a spinal nerve . The roots of cranial nerves are within the cranium, whereas the ganglia are outside the skull. For example, the trigeminal ganglion is superficial to the temporal bone whereas its associated nerve is attached to the mid-pons region of the brain stem. The neurons of cranial nerve ganglia are also unipolar in shape with associated satellite cells."
+  },
+  {
+    "id": "ch13_q018",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Peripheral Nervous System",
+    "question": "What is the name for a bundle of axons within a nerve?",
+    "options": {
+      "a": "fascicle",
+      "b": "tract",
+      "c": "nerve root",
+      "d": "epineurium"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch13_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The endoneurium surrounding individual nerve fibers is comparable to the endomysium surrounding myofibrils, the perineurium bundling axons into fascicles is comparable to the perimysium bundling muscle fibers into fascicles, and the epineurium surrounding the whole nerve is comparable to the epimysium surrounding the muscle."
+  },
+  {
+    "id": "ch13_q019",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Peripheral Nervous System",
+    "question": "Which cranial nerve does not control functions in the head and neck?",
+    "options": {
+      "a": "olfactory",
+      "b": "trochlear",
+      "c": "glossopharyngeal",
+      "d": "vagus"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch13_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Three of the cranial nerves also contain autonomic fibers, and a fourth is almost purely a component of the autonomic system. The oculomotor, facial, and glossopharyngeal nerves contain fibers that contact autonomic ganglia. The oculomotor fibers initiate pupillary constriction, whereas the facial and glossopharyngeal fibers both initiate salivation. The vagus nerve primarily targets autonomic ganglia in the thoracic and upper abdominal cavities."
+  },
+  {
+    "id": "ch13_q020",
+    "chapter": 13,
+    "chapter_title": "Anatomy of the Nervous System",
+    "topic": "The Peripheral Nervous System",
+    "question": "Which of these structures is not under direct control of the peripheral nervous system?",
+    "options": {
+      "a": "trigeminal ganglion",
+      "b": "gastric plexus",
+      "c": "sympathetic chain ganglia",
+      "d": "cervical plexus"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch13_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Terminal ganglia below the head and neck are often incorporated into the wall of the target organ as a plexus . A plexus, in a general sense, is a network of fibers or vessels. This can apply to nervous tissue (as in this instance) or structures containing blood vessels (such as a choroid plexus). For example, the enteric plexus is the extensive network of axons and neurons in the wall of the small and large intestines. The enteric plexus is actually part of the enteric nervous system, along with the gastric plexuses and the esophageal plexus . Though the enteric nervous system receives input originating from central neurons of the autonomic nervous system, it does not require CNS input to function. In fact, it operates independently to regulate the digestive system."
+  }
+]

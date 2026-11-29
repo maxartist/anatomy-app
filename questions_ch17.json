@@ -1,0 +1,608 @@
+[
+  {
+    "id": "ch17_q001",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "An Overview of the Endocrine System",
+    "question": "Endocrine glands ________.",
+    "options": {
+      "a": "secrete hormones that travel through a duct to the target organs",
+      "b": "release neurotransmitters into the synaptic cleft",
+      "c": "secrete chemical messengers that travel in the bloodstream",
+      "d": "include sebaceous glands and sweat glands"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The beta cells produce the hormone insulin, which is important in the regulation of blood glucose levels. All insulin-dependent cells of the body require insulin in order to take up glucose from the bloodstream. Destruction of the beta cells would result in an inability to produce and secrete insulin, leading to abnormally high blood glucose levels and the disease called type 1 diabetes mellitus.\n\nYou may never have thought of it this way, but when you send a text message to two friends to meet you at the dining hall at six, you’re sending digital signals that (you hope) will affect their behavior—even though they are some distance away. Similarly, certain cells send chemical signals to other cells in the body that influence their behavior. This long-distance intercellular communication, coordination, and control is critical for homeostasis, and it is the fundamental function of the endocrine system.\n\nCompare and contrast the signaling events involved with the second messengers cAMP and IP 3 ."
+  },
+  {
+    "id": "ch17_q002",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "An Overview of the Endocrine System",
+    "question": "Chemical signaling that affects neighboring cells is called ________.",
+    "options": {
+      "a": "autocrine",
+      "b": "paracrine",
+      "c": "endocrine",
+      "d": "neuron"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Local intercellular communication is the province of the paracrine , also called a paracrine factor, which is a chemical that induces a response in neighboring cells. Although paracrines may enter the bloodstream, their concentration is generally too low to elicit a response from distant tissues. A familiar example to those with asthma is histamine, a paracrine that is released by immune cells in the bronchial tree. Histamine causes the smooth muscle cells of the bronchi to constrict, narrowing the airways. Another example is the neurotransmitters of the nervous system, which act only locally within the synaptic cleft."
+  },
+  {
+    "id": "ch17_q003",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Hormones",
+    "question": "A newly developed pesticide has been observed to bind to an intracellular hormone receptor. If ingested, residue from this pesticide could disrupt levels of ________.",
+    "options": {
+      "a": "melatonin",
+      "b": "thyroid hormone",
+      "c": "growth hormone",
+      "d": "insulin"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Intracellular hormone receptors are located inside the cell. Hormones that bind to this type of receptor must be able to cross the cell membrane. Steroid hormones are derived from cholesterol and therefore can readily diffuse through the lipid bilayer of the cell membrane to reach the intracellular receptor ( ). Thyroid hormones, cross the cell membrane by a specific carrier-mediated mechanism that is energy and Na + dependent."
+  },
+  {
+    "id": "ch17_q004",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Hormones",
+    "question": "A small molecule binds to a G protein, preventing its activation. What direct effect will this have on signaling that involves cAMP?",
+    "options": {
+      "a": "The hormone will not be able to bind to the hormone receptor.",
+      "b": "Adenylyl cyclase will not be activated.",
+      "c": "Excessive quantities of cAMP will be produced.",
+      "d": "The phosphorylation cascade will be initiated."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q004.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch17_q005",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Hormones",
+    "question": "A student is in a car accident, and although not hurt, immediately experiences pupil dilation, increased heart rate, and rapid breathing. What type of endocrine system stimulus did the student receive?",
+    "options": {
+      "a": "humoral",
+      "b": "hormonal",
+      "c": "neural",
+      "d": "positive feedback"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The secretion of medullary epinephrine and norepinephrine is controlled by a neural pathway that originates from the hypothalamus in response to danger or stress (the SAM pathway). Both epinephrine and norepinephrine signal the liver and skeletal muscle cells to convert glycogen into glucose, resulting in increased blood glucose levels. These hormones increase the heart rate, pulse, and blood pressure to prepare the body to fight the perceived threat or flee from it. In addition, the pathway dilates the airways, raising blood oxygen levels. It also prompts vasodilation, further increasing the oxygenation of important organs such as the lungs, brain, heart, and skeletal muscle. At the same time, it triggers vasoconstriction to blood vessels serving less essential organs such as the gastrointestinal tract, kidneys, and skin, and downregulates some components of the immune system. Other effects include a dry mouth, loss of appetite, pupil dilation, and a loss of peripheral vision. The major hormones of the adrenal glands are summarized in ."
+  },
+  {
+    "id": "ch17_q006",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Pituitary Gland and Hypothalamus",
+    "question": "The hypothalamus is functionally and anatomically connected to the posterior pituitary lobe by a bridge of ________.",
+    "options": {
+      "a": "blood vessels",
+      "b": "nerve axons",
+      "c": "cartilage",
+      "d": "bone"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The anterior lobe of the pituitary gland is connected to the hypothalamus by vasculature, which allows regulating hormones from the hypothalamus to travel to the anterior pituitary. In contrast, the posterior lobe is connected to the hypothalamus by a bridge of nerve axons called the hypothalamic–hypophyseal tract, along which the hypothalamus sends hormones produced by hypothalamic nerve cell bodies to the posterior pituitary for storage and release into the circulation."
+  },
+  {
+    "id": "ch17_q007",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Pituitary Gland and Hypothalamus",
+    "question": "Which of the following is an anterior pituitary hormone?",
+    "options": {
+      "a": "ADH",
+      "b": "oxytocin",
+      "c": "TSH",
+      "d": "cortisol"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The anterior pituitary produces seven hormones. These are the growth hormone (GH), thyroid-stimulating hormone (TSH), adrenocorticotropic hormone (ACTH), follicle-stimulating hormone (FSH), luteinizing hormone (LH), beta endorphin, and prolactin. Of the hormones of the anterior pituitary, TSH, ACTH, FSH, and LH are collectively referred to as tropic hormones (trope- = “turning”) because they turn on or off the function of other endocrine glands."
+  },
+  {
+    "id": "ch17_q008",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Pituitary Gland and Hypothalamus",
+    "question": "How many hormones are produced by the posterior pituitary?",
+    "options": {
+      "a": "0",
+      "b": "1",
+      "c": "2",
+      "d": "6"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch17_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Like cholesterol, steroid hormones are not soluble in water (they are hydrophobic). Because blood is water-based, lipid-derived hormones must travel to their target cell bound to a transport protein. This more complex structure extends the half-life of steroid hormones much longer than that of hormones derived from amino acids. A hormone’s half-life is the time required for half the concentration of the hormone to be degraded. For example, the lipid-derived hormone cortisol has a half-life of approximately 60 to 90 minutes. In contrast, the amino acid–derived hormone epinephrine has a half-life of approximately one minute."
+  },
+  {
+    "id": "ch17_q009",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Pituitary Gland and Hypothalamus",
+    "question": "Which of the following hormones contributes to the regulation of the body’s fluid and electrolyte balance?",
+    "options": {
+      "a": "adrenocorticotropic hormone",
+      "b": "antidiuretic hormone",
+      "c": "luteinizing hormone",
+      "d": "all of the above"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Examples of peptide hormones include antidiuretic hormone (ADH), a pituitary hormone important in fluid balance, and atrial-natriuretic peptide, which is produced by the heart and helps to decrease blood pressure. Some examples of protein hormones include growth hormone, which is produced by the pituitary gland, and follicle-stimulating hormone (FSH), which has an attached carbohydrate group and is thus classified as a glycoprotein. FSH helps stimulate the maturation of eggs in the ovaries and sperm in the testes."
+  },
+  {
+    "id": "ch17_q010",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Thyroid Gland",
+    "question": "Which of the following statements about the thyroid gland is true?",
+    "options": {
+      "a": "It is located anterior to the trachea and inferior to the larynx.",
+      "b": "The parathyroid glands are embedded within it.",
+      "c": "It manufactures three hormones.",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch17_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As discussed above, dietary iodine is required for the synthesis of T 3 and T 4 . But for much of the world’s population, foods do not provide adequate levels of this mineral, because the amount varies according to the level in the soil in which the food was grown, as well as the irrigation and fertilizers used. Marine fish and shrimp tend to have high levels because they concentrate iodine from seawater, but many people in landlocked regions lack access to seafood. Thus, the primary source of dietary iodine in many countries is iodized salt. Fortification of salt with iodine began in the United States in 1924, and international efforts to iodize salt in the world’s poorest nations continue today."
+  },
+  {
+    "id": "ch17_q011",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Thyroid Gland",
+    "question": "The secretion of thyroid hormones is controlled by ________.",
+    "options": {
+      "a": "TSH from the hypothalamus",
+      "b": "TSH from the anterior pituitary",
+      "c": "thyroxine from the anterior pituitary",
+      "d": "thyroglobulin from the thyroid’s parafollicular cells"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The release of T 3 and T 4 from the thyroid gland is regulated by thyroid-stimulating hormone (TSH). As shown in , low blood levels of T 3 and T 4 stimulate the release of thyrotropin-releasing hormone (TRH) from the hypothalamus, which triggers secretion of TSH from the anterior pituitary. In turn, TSH stimulates the thyroid gland to secrete T 3 and T 4 . The levels of TRH, TSH, T 3 , and T 4 are regulated by a negative feedback system in which increasing levels of T 3 and T 4 decrease the production and secretion of TSH."
+  },
+  {
+    "id": "ch17_q012",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Thyroid Gland",
+    "question": "The development of a goiter indicates that ________.",
+    "options": {
+      "a": "the anterior pituitary is abnormally enlarged",
+      "b": "there is hypertrophy of the thyroid’s follicle cells",
+      "c": "there is an excessive accumulation of colloid in the thyroid follicles",
+      "d": "the anterior pituitary is secreting excessive growth hormone"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Dietary iodine deficiency can result in the impaired ability to synthesize T 3 and T 4 , leading to a variety of severe disorders. When T 3 and T 4 cannot be produced, TSH is secreted in increasing amounts. As a result of this hyperstimulation, thyroglobulin accumulates in the thyroid gland follicles, increasing their deposits of colloid. The accumulation of colloid increases the overall size of the thyroid gland, a condition called a goiter ( ). A goiter is only a visible indication of the deficiency. Other iodine deficiency disorders include impaired growth and development, decreased fertility, and prenatal and infant death. Moreover, iodine deficiency is the primary cause of preventable intellectual disabilies worldwide. Neonatal hypothyroidism (cretinism) is characterized by cognitive deficits, short stature, and sometimes deafness and muteness in children and adults born to mothers who were iodine-deficient during pregnancy."
+  },
+  {
+    "id": "ch17_q013",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Thyroid Gland",
+    "question": "Iodide ions cross from the bloodstream into follicle cells via ________.",
+    "options": {
+      "a": "simple diffusion",
+      "b": "facilitated diffusion",
+      "c": "active transport",
+      "d": "osmosis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The parathyroid glands produce and secrete PTH, a peptide hormone, in response to low blood calcium levels ( ). PTH secretion causes the release of calcium from the bones by stimulating osteoclasts, which secrete enzymes that degrade bone and release calcium into the interstitial fluid. PTH also inhibits osteoblasts, the cells involved in bone deposition, thereby sparing blood calcium. PTH causes increased reabsorption of calcium (and magnesium) in the kidney tubules from the urine filtrate. In addition, PTH initiates the production of the steroid hormone calcitriol (also known as 1,25-dihydroxyvitamin D), which is the active form of vitamin D 3 , in the kidneys. Calcitriol then stimulates increased absorption of dietary calcium by the intestines. A negative feedback loop regulates the levels of PTH, with rising blood calcium levels inhibiting further release of PTH.\n\nThe endocrine system consists of cells, tissues, and organs that secrete hormones as a primary or secondary function. The endocrine gland is the major player in this system."
+  },
+  {
+    "id": "ch17_q014",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Parathyroid Glands",
+    "question": "When blood calcium levels are low, PTH stimulates ________.",
+    "options": {
+      "a": "urinary excretion of calcium by the kidneys",
+      "b": "a reduction in calcium absorption from the intestines",
+      "c": "the activity of osteoblasts",
+      "d": "the activity of osteoclasts"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch17_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "When blood calcium levels are high, calcitonin is produced and secreted by the parafollicular cells of the thyroid gland. As discussed earlier, calcitonin inhibits the activity of osteoclasts, reduces the absorption of dietary calcium in the intestine, and signals the kidneys to reabsorb less calcium, resulting in larger amounts of calcium excreted in the urine."
+  },
+  {
+    "id": "ch17_q015",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Parathyroid Glands",
+    "question": "Which of the following can result from hyperparathyroidism?",
+    "options": {
+      "a": "increased bone deposition",
+      "b": "fractures",
+      "c": "convulsions",
+      "d": "all of the above"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Abnormally high activity of the parathyroid gland can cause hyperparathyroidism , a disorder caused by an overproduction of PTH that results in excessive calcium reabsorption from bone. Hyperparathyroidism can significantly decrease bone density, leading to spontaneous fractures or deformities. As blood calcium levels rise, cell membrane permeability to sodium is decreased, and the responsiveness of the nervous system is reduced. At the same time, calcium deposits may collect in the body’s tissues and organs, impairing their functioning."
+  },
+  {
+    "id": "ch17_q016",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Adrenal Glands",
+    "question": "The adrenal glands are attached superiorly to which organ?",
+    "options": {
+      "a": "thyroid",
+      "b": "liver",
+      "c": "kidneys",
+      "d": "hypothalamus"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The adrenal glands are wedges of glandular and neuroendocrine tissue adhering to the top of the kidneys by a fibrous capsule ( ). The adrenal glands have a rich blood supply and experience one of the highest rates of blood flow in the body. They are served by several arteries branching off the aorta, including the suprarenal and renal arteries. Blood flows to each adrenal gland at the adrenal cortex and then drains into the adrenal medulla. Adrenal hormones are released into the circulation via the left and right suprarenal veins."
+  },
+  {
+    "id": "ch17_q017",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Adrenal Glands",
+    "question": "What secretory cell type is found in the adrenal medulla?",
+    "options": {
+      "a": "chromaffin cells",
+      "b": "neuroglial cells",
+      "c": "follicle cells",
+      "d": "oxyphil cells"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch17_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The medullary tissue is composed of unique postganglionic SNS neurons called chromaffin cells, which are large and irregularly shaped, and produce the neurotransmitters epinephrine (also called adrenaline) and norepinephrine (or noradrenaline). Epinephrine is produced in greater quantities—approximately a 4 to 1 ratio with norepinephrine—and is the more powerful hormone. Because the chromaffin cells release epinephrine and norepinephrine into the systemic circulation, where they travel widely and exert effects on distant cells, they are considered hormones. Derived from the amino acid tyrosine, they are chemically classified as catecholamines."
+  },
+  {
+    "id": "ch17_q018",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Adrenal Glands",
+    "question": "Cushing’s disease is a disorder caused by ________.",
+    "options": {
+      "a": "abnormally low levels of cortisol",
+      "b": "abnormally high levels of cortisol",
+      "c": "abnormally low levels of aldosterone",
+      "d": "abnormally high levels of aldosterone"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q018.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch17_q019",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Adrenal Glands",
+    "question": "Which of the following responses is not part of the fight-or-flight response?",
+    "options": {
+      "a": "pupil dilation",
+      "b": "increased oxygen supply to the lungs",
+      "c": "suppressed digestion",
+      "d": "reduced mental activity"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch17_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In areas of the world with access to iodized salt, dietary deficiency is rare. Instead, inflammation of the thyroid gland is the more common cause of low blood levels of thyroid hormones. Called hypothyroidism , the condition is characterized by a low metabolic rate, weight gain, cold extremities, constipation, reduced libido, menstrual irregularities, and reduced mental activity. In contrast, hyperthyroidism —an abnormally elevated blood level of thyroid hormones—is often caused by a pituitary or thyroid tumor. In Graves’ disease, the hyperthyroid state results from an autoimmune reaction in which antibodies overstimulate the follicle cells of the thyroid gland. Hyperthyroidism can lead to an increased metabolic rate, excessive body heat and sweating, diarrhea, weight loss, tremors, and increased heart rate. The person’s eyes may bulge (called exophthalmos) as antibodies produce inflammation in the soft tissues of the orbits. The person may also develop a goiter."
+  },
+  {
+    "id": "ch17_q020",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Pineal Gland",
+    "question": "What cells secrete melatonin?",
+    "options": {
+      "a": "melanocytes",
+      "b": "pinealocytes",
+      "c": "suprachiasmatic nucleus cells",
+      "d": "retinal cells"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The pineal gland is an endocrine structure of the diencephalon of the brain, and is located inferior and posterior to the thalamus. It is made up of pinealocytes. These cells produce and secrete the hormone melatonin in response to low light levels. High blood levels of melatonin induce drowsiness. Jet lag, caused by traveling across several time zones, occurs because melatonin synthesis takes several days to readjust to the light-dark patterns in the new environment."
+  },
+  {
+    "id": "ch17_q021",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Pineal Gland",
+    "question": "The production of melatonin is inhibited by ________.",
+    "options": {
+      "a": "declining levels of light",
+      "b": "exposure to bright light",
+      "c": "the secretion of serotonin",
+      "d": "the activity of pinealocytes"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The cells in the zone between the pituitary lobes secrete a hormone known as melanocyte-stimulating hormone (MSH) that is formed by cleavage of the pro-opiomelanocortin (POMC) precursor protein. Local production of MSH in the skin is responsible for melanin production in response to UV light exposure. The role of MSH made by the pituitary is more complicated. For instance, people with lighter skin generally have the same amount of MSH as people with darker skin. Nevertheless, this hormone is capable of darkening of the skin by inducing melanin production in the skin’s melanocytes. People also show increased MSH production during pregnancy; in combination with estrogens, it can lead to darker skin pigmentation, especially the skin of the areolas and labia minora. is a summary of the pituitary hormones and their principal effects."
+  },
+  {
+    "id": "ch17_q022",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Gonadal and Placental Hormones",
+    "question": "The gonads produce what class of hormones?",
+    "options": {
+      "a": "amine hormones",
+      "b": "peptide hormones",
+      "c": "steroid hormones",
+      "d": "catecholamines"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The primary hormones derived from lipids are steroids. Steroid hormones are derived from the lipid cholesterol. For example, the reproductive hormones testosterone and the estrogens—which are produced by the gonads (testes and ovaries)—are steroid hormones. The adrenal glands produce the steroid hormone aldosterone, which is involved in osmoregulation, and cortisol, which plays a role in metabolism."
+  },
+  {
+    "id": "ch17_q023",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Gonadal and Placental Hormones",
+    "question": "The production of FSH by the anterior pituitary is reduced by which hormone?",
+    "options": {
+      "a": "estrogens",
+      "b": "progesterone",
+      "c": "relaxin",
+      "d": "inhibin"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch17_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The primary hormone produced by the testes is testosterone , a steroid hormone important in the development of the testicular reproductive system, the maturation of sperm cells, and the development of secondary sex characteristics such as a deepened voice, body hair, and increased muscle mass. Interestingly, testosterone is also produced in the ovaries, but at a much reduced level. In addition, the testes produce the peptide hormone inhibin , which inhibits the secretion of FSH from the anterior pituitary gland. FSH stimulates spermatogenesis."
+  },
+  {
+    "id": "ch17_q024",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Gonadal and Placental Hormones",
+    "question": "The function of the placental hormone human placental lactogen (hPL) is to ________.",
+    "options": {
+      "a": "prepare the breasts for lactation",
+      "b": "nourish the placenta",
+      "c": "regulate the menstrual cycle",
+      "d": "all of the above"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch17_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The body responds in different ways to short-term stress and long-term stress following a pattern known as the general adaptation syndrome (GAS) . Stage one of GAS is called the alarm reaction . This is short-term stress, the fight-or-flight response, mediated by the hormones epinephrine and norepinephrine from the adrenal medulla via the SAM pathway. Their function is to prepare the body for extreme physical exertion. Once this stress is relieved, the body quickly returns to normal. The section on the adrenal medulla covers this response in more detail.\n\nAs its name implies, prolactin (PRL) promotes lactation (milk production). During pregnancy, it contributes to development of the mammary glands, and after birth, it stimulates the mammary glands to produce breast milk. However, the effects of prolactin depend heavily upon the permissive effects of estrogens, progesterone, and other hormones. And as noted earlier, the let-down of milk occurs in response to stimulation from oxytocin."
+  },
+  {
+    "id": "ch17_q025",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Endocrine Pancreas",
+    "question": "If an autoimmune disorder targets the alpha cells, production of which hormone would be directly affected?",
+    "options": {
+      "a": "somatostatin",
+      "b": "pancreatic polypeptide",
+      "c": "insulin",
+      "d": "glucagon"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch17_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Receptors in the pancreas can sense the decline in blood glucose levels, such as during periods of fasting or during prolonged labor or exercise ( ). In response, the alpha cells of the pancreas secrete the hormone glucagon , which has several effects:"
+  },
+  {
+    "id": "ch17_q026",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "The Endocrine Pancreas",
+    "question": "Which of the following statements about insulin is true?",
+    "options": {
+      "a": "Insulin acts as a transport protein, carrying glucose across the cell membrane.",
+      "b": "Insulin facilitates the movement of intracellular glucose transporters to the cell membrane.",
+      "c": "Insulin stimulates the breakdown of stored glycogen into glucose.",
+      "d": "Insulin stimulates the kidneys to reabsorb glucose into the bloodstream."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Intracellular hormone receptors are located inside the cell. Hormones that bind to this type of receptor must be able to cross the cell membrane. Steroid hormones are derived from cholesterol and therefore can readily diffuse through the lipid bilayer of the cell membrane to reach the intracellular receptor ( ). Thyroid hormones, cross the cell membrane by a specific carrier-mediated mechanism that is energy and Na + dependent."
+  },
+  {
+    "id": "ch17_q027",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Organs with Secondary Endocrine Functions",
+    "question": "The walls of the atria produce which hormone?",
+    "options": {
+      "a": "cholecystokinin",
+      "b": "atrial natriuretic peptide",
+      "c": "renin",
+      "d": "calcitriol"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q027.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Some organs have a secondary endocrine function. For example, the walls of the atria of the heart produce the hormone atrial natriuretic peptide (ANP), the gastrointestinal tract produces the hormones gastrin, secretin, and cholecystokinin, which aid in digestion, and the kidneys produce erythropoietin (EPO), which stimulates the formation of red blood cells. Even bone, adipose tissue, and the skin have secondary endocrine functions."
+  },
+  {
+    "id": "ch17_q028",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Organs with Secondary Endocrine Functions",
+    "question": "The end result of the RAAS is to ________.",
+    "options": {
+      "a": "reduce blood volume",
+      "b": "increase blood glucose",
+      "c": "reduce blood pressure",
+      "d": "increase blood pressure"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch17_q028.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "For individuals with hypertension, or high blood pressure, drugs are available that block the production of angiotensin II. These drugs, known as ACE inhibitors, block the ACE enzyme from converting angiotensin I to angiotensin II, thus mitigating the latter’s ability to increase blood pressure."
+  },
+  {
+    "id": "ch17_q029",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Organs with Secondary Endocrine Functions",
+    "question": "Athletes may take synthetic EPO to boost their ________.",
+    "options": {
+      "a": "blood calcium levels",
+      "b": "secretion of growth hormone",
+      "c": "blood oxygen levels",
+      "d": "muscle mass"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch17_q029.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The secretion of medullary epinephrine and norepinephrine is controlled by a neural pathway that originates from the hypothalamus in response to danger or stress (the SAM pathway). Both epinephrine and norepinephrine signal the liver and skeletal muscle cells to convert glycogen into glucose, resulting in increased blood glucose levels. These hormones increase the heart rate, pulse, and blood pressure to prepare the body to fight the perceived threat or flee from it. In addition, the pathway dilates the airways, raising blood oxygen levels. It also prompts vasodilation, further increasing the oxygenation of important organs such as the lungs, brain, heart, and skeletal muscle. At the same time, it triggers vasoconstriction to blood vessels serving less essential organs such as the gastrointestinal tract, kidneys, and skin, and downregulates some components of the immune system. Other effects include a dry mouth, loss of appetite, pupil dilation, and a loss of peripheral vision. The major hormones of the adrenal glands are summarized in ."
+  },
+  {
+    "id": "ch17_q030",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Organs with Secondary Endocrine Functions",
+    "question": "Hormones produced by the thymus play a role in the ________.",
+    "options": {
+      "a": "development of T cells",
+      "b": "preparation of the body for childbirth",
+      "c": "regulation of appetite",
+      "d": "release of hydrochloric acid in the stomach"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch17_q030.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The thymus is an organ of the immune system that is larger and more active during infancy and early childhood, and begins to atrophy as we age. Its endocrine function is the production of a group of hormones called thymosins that contribute to the development and differentiation of T lymphocytes, which are immune cells. Although the role of thymosins is not yet well understood, it is clear that they contribute to the immune response. Thymosins have been found in tissues other than the thymus and have a wide variety of functions, so the thymosins cannot be strictly categorized as thymic hormones."
+  },
+  {
+    "id": "ch17_q031",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Development and Aging of the Endocrine System",
+    "question": "The anterior pituitary gland develops from which embryonic germ layer?",
+    "options": {
+      "a": "oral ectoderm",
+      "b": "neural ectoderm",
+      "c": "mesoderm",
+      "d": "endoderm"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch17_q031.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The endocrine system arises from all three embryonic germ layers. The endocrine glands that produce the steroid hormones, such as the gonads and adrenal cortex, arise from the mesoderm. In contrast, endocrine glands that arise from the endoderm and ectoderm produce the amine, peptide, and protein hormones. The pituitary gland arises from two distinct areas of the ectoderm: the anterior pituitary gland arises from the oral ectoderm, whereas the posterior pituitary gland arises from the neural ectoderm at the base of the hypothalamus. The pineal gland also arises from the ectoderm. The two structures of the adrenal glands arise from two different germ layers: the adrenal cortex from the mesoderm and the adrenal medulla from ectoderm neural cells. The endoderm gives rise to the thyroid and parathyroid glands, as well as the pancreas and the thymus."
+  },
+  {
+    "id": "ch17_q032",
+    "chapter": 17,
+    "chapter_title": "The Endocrine System",
+    "topic": "Development and Aging of the Endocrine System",
+    "question": "In the elderly, decreased thyroid function causes ________.",
+    "options": {
+      "a": "increased tolerance for cold",
+      "b": "decreased basal metabolic rate",
+      "c": "decreased body fat",
+      "d": "osteoporosis"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch17_q032.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hyperthyroidism is an abnormally elevated blood level of thyroid hormones due to an overproduction of T 3 and T 4 . An individual with hyperthyroidism is likely to lose weight because one of the primary roles of thyroid hormones is to increase the body’s basal metabolic rate, increasing the breakdown of nutrients and the production of ATP."
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "chapter": 7,
+  "title": "Chapter 7",
+  "part": "Chapter 7",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 7 to earn the chapter badge.",
+  "overview": "A system of linear equations is a group of two or more linear equations. For example, A solution to a system of linear equations is an ordered pair x,y that is a solution to every equation in the system.",
+  "total_questions": 2,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "A system of linear equations is a group of two or more linear equations. For example, A solution to a system of linear equations is an ordered pair x,y that is a solution to every equation in the system.",
+      "key_terms": [
+        "System",
+        "Linear",
+        "Group",
+        "Example",
+        "Solution",
+        "Ordered"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A system of linear equations is a group of two or more linear equations. For example, A solution to a system of linear equations is an ordered pair x,y that is a solution to every equation in the system.",
+      "key_terms": [
+        "System",
+        "Linear",
+        "Group",
+        "Example",
+        "Solution",
+        "Ordered"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Determine whether the ordered pairs are solutions to the given system.",
+      "key_terms": [
+        "Determine",
+        "Whether",
+        "Ordered",
+        "Pairs",
+        "Solutions",
+        "Given"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Solve a system of linear equations by graphing y = - 2 x + 4 4 x + 2 y = 6 Determine whether the ordered pair is a solution to the given system x - 3 y = - 8 - 3 x - y = 4",
+      "key_terms": [
+        "Solve",
+        "System",
+        "Linear",
+        "Graphing",
+        "Determine",
+        "Whether"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Determine whether the ordered pair is a solution to the given system x - 3 y = - 8 - 3 x - y = 4 Solve the following system by graphing. y = - 1 4 x + 2 x + 4 y = 8",
+      "key_terms": [
+        "Determine",
+        "Whether",
+        "Ordered",
+        "Solution",
+        "Given",
+        "System"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "In order to investigate situations such as that of the skateboard manufacturer, we need to recognize that we are dealing with more than one variable and likely more than one equation. A system of linear equations consists of two or more linear equations made up of two or more variables such that all equations in the system are considered simultaneously. To find the unique solution to a system of linear equations, we must find a numerical value for each variable in the system that will satisfy all equations in the system at the same time. Some linear systems may not have a solution and others may have an infinite number of solutions. In order for a linear system to have a unique solution, there must be at least as many equations as there are variables. Even so, this does not guarantee a unique solution. In this section, we will look at systems of linear equations in two variables, which consist of two equations that contain two different variables. For example, consider the following system of linear equations in two variables.",
+      "key_terms": [
+        "Order",
+        "Investigate",
+        "Situations",
+        "Skateboard",
+        "Manufacturer",
+        "Recognize"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "There are multiple methods of solving systems of linear equations. For a system of linear equations in two variables, we can determine both the type of system and the solution by graphing the system of equations on the same set of axes. Solve the following system of equations by graphing. Identify the type of system.",
+      "key_terms": [
+        "There",
+        "Multiple",
+        "Methods",
+        "Solving",
+        "Systems",
+        "Linear"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Solving a linear system in two variables by graphing works well when the solution consists of integer values, but if our solution contains decimals or fractions, it is not the most precise method. We will consider two more methods of solving a system of linear equations that are more precise than graphing. One such method is solving a system of equations by the substitution method , in which we solve one of the equations for one variable and then substitute the result into the second equation to solve for the second variable. Recall that we can solve for only one variable at a time, which is the reason the substitution method is both valuable and practical. Given a system of two equations in two variables, solve using the substitution method.",
+      "key_terms": [
+        "Solving",
+        "Linear",
+        "System",
+        "Variables",
+        "Graphing",
+        "Works"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A third method of solving systems of linear equations is the addition method . In this method, we add two terms with the same variable, but opposite coefficients, so that the sum is zero. Of course, not all systems are set up with the two terms of one variable having opposite coefficients. Often we must adjust one or both of the equations by multiplication so that one variable will be eliminated by addition. Given a system of equations, solve using the addition method.",
+      "key_terms": [
+        "Third",
+        "Method",
+        "Solving",
+        "Systems",
+        "Linear",
+        "Addition"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Now that we have several methods for solving systems of equations, we can use the methods to identify inconsistent systems. Recall that an inconsistent system consists of parallel lines that have the same slope but different y -intercepts. They will never intersect. When searching for a solution to an inconsistent system, we will come up with a false statement, such as 12 = 0. We can approach this problem in two ways. Because one equation is already solved for x , the most obvious step is to use substitution.",
+      "key_terms": [
+        "Several",
+        "Methods",
+        "Solving",
+        "Systems",
+        "Identify",
+        "Inconsistent"
+      ],
+      "qa": []
+    }
+  ]
+}

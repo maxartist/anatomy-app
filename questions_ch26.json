@@ -1,0 +1,494 @@
+[
+  {
+    "id": "ch26_q001",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Body Fluids and Fluid Compartments",
+    "question": "Solute contributes to the movement of water between cells and the surrounding medium by ________.",
+    "options": {
+      "a": "osmotic pressure",
+      "b": "hydrostatic pressure",
+      "c": "Brownian movement",
+      "d": "random motion"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Sodium is the major cation of the extracellular fluid. It is responsible for one-half of the osmotic pressure gradient that exists between the interior of cells and their surrounding environment. People eating a typical Western diet, which is very high in NaCl, routinely take in 3,400 mg/day of sodium, but humans require less than 2,300 mg/day. This excess sodium appears to be a major factor in hypertension (high blood pressure) in some people. Excretion of sodium is accomplished primarily by the kidneys. Sodium is freely filtered through the glomerular capillaries of the kidneys, and although much of the filtered sodium is reabsorbed in the proximal convoluted tubule, some remains in the filtrate and urine, and is normally excreted."
+  },
+  {
+    "id": "ch26_q002",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Body Fluids and Fluid Compartments",
+    "question": "A cation has a(n) ________ charge.",
+    "options": {
+      "a": "neutral",
+      "b": "positive",
+      "c": "alternating",
+      "d": "negative"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Chloride ions are important in neutralizing positive ion charges in the body. If chloride is lost, the body uses bicarbonate ions in place of the lost chloride ions. Thus, lost chloride results in an increased reabsorption of bicarbonate by the renal system."
+  },
+  {
+    "id": "ch26_q003",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Body Fluids and Fluid Compartments",
+    "question": "Interstitial fluid (IF) is ________.",
+    "options": {
+      "a": "the fluid in the cytosol of the cells",
+      "b": "the fluid component of blood",
+      "c": "the fluid that bathes all of the body’s cells except for blood cells",
+      "d": "the intracellular fluids found between membranes"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The body has other water-based ECF. These include the cerebrospinal fluid that bathes the brain and spinal cord, lymph, the synovial fluid in joints, the pleural fluid in the pleural cavities, the pericardial fluid in the cardiac sac, the peritoneal fluid in the peritoneal cavity, and the aqueous humor of the eye. Because these fluids are outside of cells, these fluids are also considered components of the ECF compartment.\n\nAs with the phosphate buffer, a weak acid or weak base captures the free ions, and a significant change in pH is prevented. Bicarbonate ions and carbonic acid are present in the blood in a 20:1 ratio if the blood pH is within the normal range. With 20 times more bicarbonate than carbonic acid, this capture system is most efficient at buffering changes that would make the blood more acidic. This is useful because most of the body’s metabolic wastes, such as lactic acid and ketone bodies, are acids. Carbonic acid levels in the blood are controlled by the expiration of CO 2 through the lungs."
+  },
+  {
+    "id": "ch26_q004",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Water Balance",
+    "question": "The largest amount of water comes into the body via ________.",
+    "options": {
+      "a": "metabolism",
+      "b": "foods",
+      "c": "liquids",
+      "d": "humidified air"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Homeostasis requires that water intake and output be balanced. Most water intake comes through the digestive tract via liquids and food, but roughly 10 percent of water available to the body is generated at the end of aerobic respiration during cellular metabolism. Urine produced by the kidneys accounts for the largest amount of water leaving the body. The kidneys can adjust the concentration of the urine to reflect the body’s water needs, conserving water if the body is dehydrated or making urine more dilute to expel excess water when necessary. ADH is a hormone that helps the body to retain water by increasing water reabsorption by the kidneys."
+  },
+  {
+    "id": "ch26_q005",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Water Balance",
+    "question": "The largest amount of water leaves the body via ________.",
+    "options": {
+      "a": "the GI tract",
+      "b": "the skin as sweat",
+      "c": "expiration",
+      "d": "urine"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch26_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Homeostasis requires that water intake and output be balanced. Most water intake comes through the digestive tract via liquids and food, but roughly 10 percent of water available to the body is generated at the end of aerobic respiration during cellular metabolism. Urine produced by the kidneys accounts for the largest amount of water leaving the body. The kidneys can adjust the concentration of the urine to reflect the body’s water needs, conserving water if the body is dehydrated or making urine more dilute to expel excess water when necessary. ADH is a hormone that helps the body to retain water by increasing water reabsorption by the kidneys."
+  },
+  {
+    "id": "ch26_q006",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Water Balance",
+    "question": "Insensible water loss is water lost via ________.",
+    "options": {
+      "a": "skin evaporation and in air from the lungs",
+      "b": "urine",
+      "c": "excessive sweating",
+      "d": "vomiting or diarrhea"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "On a typical day, the average adult will take in about 2500 mL (almost 3 quarts) of aqueous fluids. Although most of the intake comes through the digestive tract, about 230 mL (8 ounces) per day is generated metabolically, in the last steps of aerobic respiration. Additionally, each day about the same volume (2500 mL) of water leaves the body by different routes; most of this lost water is removed as urine. The kidneys also can adjust blood volume though mechanisms that draw water out of the filtrate and urine. The kidneys can regulate water levels in the body; they conserve water if you are dehydrated, and they can make urine more dilute to expel excess water if necessary. Water is lost through the skin through evaporation from the skin surface without overt sweating and from air expelled from the lungs. This type of water loss is called insensible water loss because a person is usually unaware of it."
+  },
+  {
+    "id": "ch26_q007",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Water Balance",
+    "question": "How soon after drinking a large glass of water will a person start increasing their urine output?",
+    "options": {
+      "a": "5 minutes",
+      "b": "30 minutes",
+      "c": "1 hour",
+      "d": "3 hours"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The kidneys also must make adjustments in the event of ingestion of too much fluid. Diuresis , which is the production of urine in excess of normal levels, begins about 30 minutes after drinking a large quantity of fluid. Diuresis reaches a peak after about 1 hour, and normal urine production is reestablished after about 3 hours."
+  },
+  {
+    "id": "ch26_q008",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "Bone serves as a mineral reserve for which two ions?",
+    "options": {
+      "a": "sodium and potassium",
+      "b": "calcium and phosphate",
+      "c": "chloride and bicarbonate",
+      "d": "calcium and bicarbonate"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "These six ions aid in nerve excitability, endocrine secretion, membrane permeability, buffering body fluids, and controlling the movement of fluids between compartments. These ions enter the body through the digestive tract. More than 90 percent of the calcium and phosphate that enters the body is incorporated into bones and teeth, with bone serving as a mineral reserve for these ions. In the event that calcium and phosphate are needed for other functions, bone tissue can be broken down to supply the blood and other tissues with these minerals. Phosphate is a normal constituent of nucleic acids; hence, blood levels of phosphate will increase whenever nucleic acids are broken down."
+  },
+  {
+    "id": "ch26_q009",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "Electrolytes are lost mostly through ________.",
+    "options": {
+      "a": "renal function",
+      "b": "sweating",
+      "c": "feces",
+      "d": "respiration"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hypophosphatemia , or abnormally low phosphate blood levels, occurs with heavy use of antacids, during alcohol withdrawal, and during malnourishment. In the face of phosphate depletion, the kidneys usually conserve phosphate, but during starvation, this conservation is impaired greatly. Hyperphosphatemia , or abnormally increased levels of phosphates in the blood, occurs if there is decreased renal function or in cases of acute lymphocytic leukemia. Additionally, because phosphate is a major constituent of the ICF, any significant destruction of cells can result in dumping of phosphate into the ECF."
+  },
+  {
+    "id": "ch26_q010",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "The major cation in extracellular fluid is ________.",
+    "options": {
+      "a": "sodium",
+      "b": "potassium",
+      "c": "chloride",
+      "d": "bicarbonate"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Sodium is the major cation of the extracellular fluid. It is responsible for one-half of the osmotic pressure gradient that exists between the interior of cells and their surrounding environment. People eating a typical Western diet, which is very high in NaCl, routinely take in 3,400 mg/day of sodium, but humans require less than 2,300 mg/day. This excess sodium appears to be a major factor in hypertension (high blood pressure) in some people. Excretion of sodium is accomplished primarily by the kidneys. Sodium is freely filtered through the glomerular capillaries of the kidneys, and although much of the filtered sodium is reabsorbed in the proximal convoluted tubule, some remains in the filtrate and urine, and is normally excreted."
+  },
+  {
+    "id": "ch26_q011",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "The major cation in intracellular fluid is ________.",
+    "options": {
+      "a": "sodium",
+      "b": "potassium",
+      "c": "chloride",
+      "d": "bicarbonate"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Potassium is the major intracellular cation. It helps establish the resting membrane potential in neurons and muscle fibers after membrane depolarization and action potentials. In contrast to sodium, potassium has very little effect on osmotic pressure. The low levels of potassium in blood and CSF are due to the sodium-potassium pumps in cell membranes, which maintain the normal potassium concentration gradients between the ICF and ECF. The recommendation for daily intake/consumption of potassium is 4700 mg. Potassium is excreted, both actively and passively, through the renal tubules, especially the distal convoluted tubule and collecting ducts. Potassium participates in the exchange with sodium in the renal tubules under the influence of aldosterone, which also relies on basolateral sodium-potassium pumps."
+  },
+  {
+    "id": "ch26_q012",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "The major anion in extracellular fluid is ________.",
+    "options": {
+      "a": "sodium",
+      "b": "potassium",
+      "c": "chloride",
+      "d": "bicarbonate"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Chloride is the predominant extracellular anion. Chloride is a major contributor to the osmotic pressure gradient between the ICF and ECF, and plays an important role in maintaining proper hydration. Chloride functions to balance cations in the ECF, maintaining the electrical neutrality of this fluid. The paths of secretion and reabsorption of chloride ions in the renal system follow the paths of sodium ions."
+  },
+  {
+    "id": "ch26_q013",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "Most of the body’s calcium is found in ________.",
+    "options": {
+      "a": "teeth",
+      "b": "bone",
+      "c": "plasma",
+      "d": "extracellular fluids"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Phosphate is present in the body in three ionic forms: H 2 PO 4 , HPO 4 2 − , and PO 4 3 − . The most common form is HPO 4 2 − . Bone and teeth bind up 85 percent of the body’s phosphate as part of calcium-phosphate salts. Phosphate is found in phospholipids, such as those that make up the cell membrane, and in ATP, nucleotides, and buffers."
+  },
+  {
+    "id": "ch26_q014",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "Abnormally increased blood levels of sodium are termed ________.",
+    "options": {
+      "a": "hyperkalemia",
+      "b": "hyperchloremia",
+      "c": "hypernatremia",
+      "d": "hypercalcemia"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hypernatremia is an abnormal increase of blood sodium. It can result from water loss from the blood, resulting in the hemoconcentration of all blood constituents. Hormonal imbalances involving ADH and aldosterone may also result in higher-than-normal sodium values."
+  },
+  {
+    "id": "ch26_q015",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "The ion with the lowest blood level is ________.",
+    "options": {
+      "a": "sodium",
+      "b": "potassium",
+      "c": "chloride",
+      "d": "bicarbonate"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hypokalemia is an abnormally low potassium blood level. Similar to the situation with hyponatremia, hypokalemia can occur because of either an absolute reduction of potassium in the body or a relative reduction of potassium in the blood due to the redistribution of potassium. An absolute loss of potassium can arise from decreased intake, frequently related to starvation. It can also come about from vomiting, diarrhea, or alkalosis."
+  },
+  {
+    "id": "ch26_q016",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Electrolyte Balance",
+    "question": "Which two ions are most affected by aldosterone?",
+    "options": {
+      "a": "sodium and potassium",
+      "b": "chloride and bicarbonate",
+      "c": "calcium and phosphate",
+      "d": "sodium and phosphate"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Most body fluids are neutral in charge. Thus, cations, or positively charged ions, and anions, or negatively charged ions, are balanced in fluids. As seen in the previous graph, sodium (Na + ) ions and chloride (Cl - ) ions are concentrated in the ECF of the body, whereas potassium (K + ) ions are concentrated inside cells. Although sodium and potassium can “leak” through “pores” into and out of cells, respectively, the high levels of potassium and low levels of sodium in the ICF are maintained by sodium-potassium pumps in the cell membranes. These pumps use the energy supplied by ATP to pump sodium out of the cell and potassium into the cell ( )."
+  },
+  {
+    "id": "ch26_q017",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Acid-Base Balance",
+    "question": "Which of the following is the most important buffer inside red blood cells?",
+    "options": {
+      "a": "plasma proteins",
+      "b": "hemoglobin",
+      "c": "phosphate buffers",
+      "d": "bicarbonate: carbonic acid buffer"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hemoglobin is the principal protein inside of red blood cells and accounts for one-third of the mass of the cell. During the conversion of CO 2 into bicarbonate, hydrogen ions liberated in the reaction are buffered by hemoglobin, which is reduced by the dissociation of oxygen. This buffering helps maintain normal pH. The process is reversed in the pulmonary capillaries to re-form CO 2 , which then can diffuse into the air sacs to be exhaled into the atmosphere. This process is discussed in detail in the chapter on the respiratory system."
+  },
+  {
+    "id": "ch26_q018",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Acid-Base Balance",
+    "question": "Which explanation best describes why plasma proteins can function as buffers?",
+    "options": {
+      "a": "Plasma proteins combine with bicarbonate to make a stronger buffer.",
+      "b": "Plasma proteins are immune to damage from acids.",
+      "c": "Proteins have both positive and negative charges on their surface.",
+      "d": "Proteins are alkaline."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Chloride ions are important in neutralizing positive ion charges in the body. If chloride is lost, the body uses bicarbonate ions in place of the lost chloride ions. Thus, lost chloride results in an increased reabsorption of bicarbonate by the renal system.\n\nNormal arterial blood pH is restricted to a very narrow range of 7.35 to 7.45. A person who has a blood pH below 7.35 is considered to be in acidosis (actually, “physiological acidosis,” because blood is not truly acidic until its pH drops below 7), and a continuous blood pH below 7.0 can be fatal. Acidosis has several symptoms, including headache and confusion, and the individual can become lethargic and easily fatigued ( ). A person who has a blood pH above 7.45 is considered to be in alkalosis, and a pH above 7.8 is fatal. Some symptoms of alkalosis include cognitive impairment (which can progress to unconsciousness), tingling or numbness in the extremities, muscle twitching and spasm, and nausea and vomiting. Both acidosis and alkalosis can be caused by either metabolic or respiratory disorders."
+  },
+  {
+    "id": "ch26_q019",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Acid-Base Balance",
+    "question": "The buffer that is adjusted to control acid-base balance is ________.",
+    "options": {
+      "a": "plasma protein",
+      "b": "hemoglobin",
+      "c": "phosphate buffer",
+      "d": "bicarbonate: carbonic acid buffer"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch26_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Metabolic acidosis occurs when the blood is too acidic (pH below 7.35) due to too little bicarbonate, a condition called primary bicarbonate deficiency. At the normal pH of 7.40, the ratio of bicarbonate to carbonic acid buffer is 20:1. If a person’s blood pH drops below 7.35, then the person is in metabolic acidosis. The most common cause of metabolic acidosis is the presence of organic acids or excessive ketone bodies in the blood. lists some other causes of metabolic acidosis."
+  },
+  {
+    "id": "ch26_q020",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Acid-Base Balance",
+    "question": "Carbonic acid levels are controlled through the ________.",
+    "options": {
+      "a": "respiratory system",
+      "b": "renal system",
+      "c": "digestive system",
+      "d": "metabolic rate of cells"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The respiratory system contributes to the balance of acids and bases in the body by regulating the blood levels of carbonic acid ( ). CO 2 in the blood readily reacts with water to form carbonic acid, and the levels of CO 2 and carbonic acid in the blood are in equilibrium. When the CO 2 level in the blood rises (as it does when you hold your breath), the excess CO 2 reacts with water to form additional carbonic acid, lowering blood pH. Increasing the rate and/or depth of respiration (which you might feel the “urge” to do after holding your breath) allows you to exhale more CO 2 . The loss of CO 2 from the body reduces blood levels of carbonic acid and thereby adjusts the pH upward, toward normal levels. As you might have surmised, this process also works in the opposite direction. Excessive deep and rapid breathing (as in hyperventilation) rids the blood of CO 2 and reduces the level of carbonic acid, making the blood too alkaline. This brief alkalosis can be remedied by rebreathing air that has been exhaled into a paper bag."
+  },
+  {
+    "id": "ch26_q021",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Acid-Base Balance",
+    "question": "Bicarbonate ion concentrations in the blood are controlled through the ________.",
+    "options": {
+      "a": "respiratory system",
+      "b": "renal system",
+      "c": "digestive system",
+      "d": "metabolic rate of cells"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Chloride ions are important in neutralizing positive ion charges in the body. If chloride is lost, the body uses bicarbonate ions in place of the lost chloride ions. Thus, lost chloride results in an increased reabsorption of bicarbonate by the renal system."
+  },
+  {
+    "id": "ch26_q022",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Acid-Base Balance",
+    "question": "Which reaction is catalyzed by carbonic anhydrase?",
+    "options": {
+      "a": "HPO 4 2- +H + ↔ H 2 PO 4 –",
+      "b": "CO 2 + H 2 O ↔ H 2 CO 3",
+      "c": "H 2 PO 4 – +OH − ↔ HPO 4 2 − +H 2 O",
+      "d": "H 2 CO 3 ↔ HCO 3 – + H +"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q022.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch26_q023",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Disorders of Acid-Base Balance",
+    "question": "Which of the following is a cause of metabolic acidosis?",
+    "options": {
+      "a": "excessive HCl loss",
+      "b": "increased aldosterone",
+      "c": "diarrhea",
+      "d": "prolonged use of diuretics"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "If adequate fluids are not consumed, dehydration results and a person’s body contains too little water to function correctly. A person who repeatedly vomits or who has diarrhea may become dehydrated, and infants, because their body mass is so low, can become dangerously dehydrated very quickly. Endurance athletes such as distance runners often become dehydrated during long races. Dehydration can be a medical emergency, and a dehydrated person may lose consciousness, become comatose, or die, if their body is not rehydrated quickly."
+  },
+  {
+    "id": "ch26_q024",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Disorders of Acid-Base Balance",
+    "question": "Which of the following is a cause of respiratory acidosis?",
+    "options": {
+      "a": "emphysema",
+      "b": "low blood K +",
+      "c": "increased aldosterone",
+      "d": "increased blood ketones"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch26_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Respiratory acidosis occurs when the blood is overly acidic due to an excess of carbonic acid, resulting from too much CO 2 in the blood. Respiratory acidosis can result from anything that interferes with respiration, such as pneumonia, emphysema, or congestive heart failure."
+  },
+  {
+    "id": "ch26_q025",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Disorders of Acid-Base Balance",
+    "question": "At a pH of 7.40, the carbonic acid ratio is ________.",
+    "options": {
+      "a": "35:1",
+      "b": "4:1",
+      "c": "20:1",
+      "d": "3:1"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch26_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Metabolic acidosis occurs when the blood is too acidic (pH below 7.35) due to too little bicarbonate, a condition called primary bicarbonate deficiency. At the normal pH of 7.40, the ratio of bicarbonate to carbonic acid buffer is 20:1. If a person’s blood pH drops below 7.35, then the person is in metabolic acidosis. The most common cause of metabolic acidosis is the presence of organic acids or excessive ketone bodies in the blood. lists some other causes of metabolic acidosis."
+  },
+  {
+    "id": "ch26_q026",
+    "chapter": 26,
+    "chapter_title": "Fluid, Electrolyte, and Acid-Base Balance",
+    "topic": "Disorders of Acid-Base Balance",
+    "question": "Which of the following is characterized as metabolic alkalosis?",
+    "options": {
+      "a": "increased pH, decreased pCO 2 , decreased HCO 3 –",
+      "b": "increased pH, increased pCO 2 , increased HCO 3 –",
+      "c": "decreased pH, decreased pCO 2 , decreased HCO 3 –",
+      "d": "decreased pH, increased pCO 2 , increased HCO 3 –"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch26_q026.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  }
+]

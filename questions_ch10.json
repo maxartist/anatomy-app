@@ -1,0 +1,487 @@
+[
+  {
+    "id": "ch10_q001",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Overview of Muscle Tissues",
+    "question": "Muscle that has a striped appearance is described as being ________.",
+    "options": {
+      "a": "elastic",
+      "b": "nonstriated",
+      "c": "excitable",
+      "d": "striated"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch this video to learn more about macro- and microstructures of skeletal muscles. (a) What are the names of the “junction points” between sarcomeres? (b) What are the names of the “subunits” within the myofibrils that run the length of skeletal muscle fibers? (c) What is the “double strand of pearls” described in the video? (d) What gives a skeletal muscle fiber its striated appearance?"
+  },
+  {
+    "id": "ch10_q002",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Overview of Muscle Tissues",
+    "question": "Which element is important in directly triggering contraction?",
+    "options": {
+      "a": "sodium (Na + )",
+      "b": "calcium (Ca ++ )",
+      "c": "potassium (K + )",
+      "d": "chloride (Cl - )"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Muscle contraction continues until ATP-dependent calcium pumps actively transport Ca ++ ions back into the SR and out of the cell. However, a low concentration of calcium remains in the sarcoplasm to maintain muscle tone. This remaining calcium keeps the muscle slightly contracted, which is important in certain tracts and around blood vessels."
+  },
+  {
+    "id": "ch10_q003",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Overview of Muscle Tissues",
+    "question": "Which of the following properties is not common to all three muscle tissues?",
+    "options": {
+      "a": "excitability",
+      "b": "the need for ATP",
+      "c": "at rest, uses shielding proteins to cover actin-binding sites",
+      "d": "elasticity"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch10_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although the term excitation-contraction coupling confuses or scares some students, it comes down to this: for a skeletal muscle fiber to contract, its membrane must first be “excited”—in other words, it must be stimulated to fire an action potential. The muscle fiber action potential, which sweeps along the sarcolemma as a wave, is “coupled” to the actual contraction through the release of calcium ions (Ca ++ ) from the SR. Once released, the Ca ++ interacts with the shielding proteins, forcing them to move aside so that the actin-binding sites are available for attachment by myosin heads. The myosin then pulls the actin filaments toward the center, shortening the muscle fiber.\n\nThe sequence of events that result in the contraction of an individual muscle fiber begins with a signal—the neurotransmitter, ACh—from the motor neuron innervating that fiber. The local membrane of the fiber will depolarize as positively charged sodium ions (Na + ) enter, triggering an action potential that spreads to the rest of the membrane which will depolarize, including the T-tubules."
+  },
+  {
+    "id": "ch10_q004",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Skeletal Muscle",
+    "question": "The correct order for the smallest to the largest unit of organization in muscle tissue is ________.",
+    "options": {
+      "a": "fascicle, filament, muscle fiber, myofibril",
+      "b": "filament, myofibril, muscle fiber, fascicle",
+      "c": "muscle fiber, fascicle, filament, myofibril",
+      "d": "myofibril, muscle fiber, filament, fascicle"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q004.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q005",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Skeletal Muscle",
+    "question": "Depolarization of the sarcolemma means ________.",
+    "options": {
+      "a": "the inside of the membrane has become less negative as sodium ions accumulate",
+      "b": "the outside of the membrane has become less negative as sodium ions accumulate",
+      "c": "the inside of the membrane has become more negative as sodium ions accumulate",
+      "d": "the sarcolemma has completely lost any electrical charge"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch10_q005.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q006",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Muscle Fiber Contraction and Relaxation",
+    "question": "In relaxed muscle, the myosin-binding site on actin is blocked by ________.",
+    "options": {
+      "a": "titin",
+      "b": "troponin",
+      "c": "myoglobin",
+      "d": "tropomyosin"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Muscle contraction usually stops when signaling from the motor neuron ends, which repolarizes the sarcolemma and T-tubules, and closes the voltage-gated calcium channels in the SR. Ca ++ ions are then pumped back into the SR, which causes the tropomyosin to reshield (or re-cover) the binding sites on the actin strands. A muscle also can stop contracting when it runs out of ATP and becomes fatigued ( )."
+  },
+  {
+    "id": "ch10_q007",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Muscle Fiber Contraction and Relaxation",
+    "question": "According to the sliding filament model, binding sites on actin open when ________.",
+    "options": {
+      "a": "creatine phosphate levels rise",
+      "b": "ATP levels rise",
+      "c": "acetylcholine levels rise",
+      "d": "calcium ion levels rise"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Muscle contraction is described by the sliding filament model of contraction. ACh is the neurotransmitter that binds at the neuromuscular junction (NMJ) to trigger depolarization, and an action potential travels along the sarcolemma to trigger calcium release from SR. The actin sites are exposed after Ca ++ enters the sarcoplasm from its SR storage to activate the troponin-tropomyosin complex so that the tropomyosin shifts away from the sites. The cross-bridging of myosin heads docking into actin-binding sites is followed by the “power stroke”—the sliding of the thin filaments by thick filaments. The power strokes are powered by ATP. Ultimately, the sarcomeres, myofibrils, and muscle fibers shorten to produce movement."
+  },
+  {
+    "id": "ch10_q008",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Muscle Fiber Contraction and Relaxation",
+    "question": "The cell membrane of a muscle fiber is called ________.",
+    "options": {
+      "a": "myofibril",
+      "b": "sarcolemma",
+      "c": "sarcoplasm",
+      "d": "myofilament"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Signaling begins when a neuronal action potential travels along the axon of a motor neuron, and then along the individual branches to terminate at the NMJ. At the NMJ, the axon terminal releases a chemical messenger, or neurotransmitter , called acetylcholine (ACh) . The ACh molecules diffuse across a minute space called the synaptic cleft and bind to ACh receptors located within the motor end-plate of the sarcolemma on the other side of the synapse. Once ACh binds, a channel in the ACh receptor opens and positively charged ions can pass through into the muscle fiber, causing it to depolarize , meaning that the membrane potential of the muscle fiber becomes less negative (closer to zero.)"
+  },
+  {
+    "id": "ch10_q009",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Muscle Fiber Contraction and Relaxation",
+    "question": "Muscle relaxation occurs when ________.",
+    "options": {
+      "a": "calcium ions are actively transported out of the sarcoplasmic reticulum",
+      "b": "calcium ions diffuse out of the sarcoplasmic reticulum",
+      "c": "calcium ions are actively transported into the sarcoplasmic reticulum",
+      "d": "calcium ions diffuse into the sarcoplasmic reticulum"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch10_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q010",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Muscle Fiber Contraction and Relaxation",
+    "question": "During muscle contraction, the cross-bridge detaches when ________.",
+    "options": {
+      "a": "the myosin head binds to an ADP molecule",
+      "b": "the myosin head binds to an ATP molecule",
+      "c": "calcium ions bind to troponin",
+      "d": "calcium ions bind to actin"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q010.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q011",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Muscle Fiber Contraction and Relaxation",
+    "question": "Thin and thick filaments are organized into functional units called ________.",
+    "options": {
+      "a": "myofibrils",
+      "b": "myofilaments",
+      "c": "T-tubules",
+      "d": "sarcomeres"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Smooth muscle fibers are spindle-shaped (wide in the middle and tapered at both ends, somewhat like a football) and have a single nucleus; they range from about 30 to 200 μ m (thousands of times shorter than skeletal muscle fibers), and they produce their own connective tissue, endomysium. Although they do not have striations and sarcomeres, smooth muscle fibers do have actin and myosin contractile proteins, and thick and thin filaments. These thin filaments are anchored by dense bodies. A dense body is analogous to the Z-discs of skeletal and cardiac muscle fibers and is fastened to the sarcolemma. Calcium ions are supplied by the SR in the fibers and by sequestration from the extracellular fluid through membrane indentations called calveoli."
+  },
+  {
+    "id": "ch10_q012",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Nervous System Control of Muscle Tension",
+    "question": "During which phase of a twitch in a muscle fiber is tension the greatest?",
+    "options": {
+      "a": "resting phase",
+      "b": "repolarization phase",
+      "c": "contraction phase",
+      "d": "relaxation phase"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch10_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The number of cross-bridges formed between actin and myosin determines the amount of tension produced by a muscle. The length of a sarcomere is optimal when the zone of overlap between thin and thick filaments is greatest. Muscles that are stretched or compressed too greatly do not produce maximal amounts of power. A motor unit is formed by a motor neuron and all of the muscle fibers that are innervated by that same motor neuron. A single contraction is called a twitch. A muscle twitch has a latent period, a contraction phase, and a relaxation phase. A graded muscle response allows variation in muscle tension. Summation occurs as successive stimuli are added together to produce a stronger muscle contraction. Tetanus is the fusion of contractions to produce a continuous contraction. Increasing the number of motor neurons involved increases the amount of motor units activated in a muscle, which is called recruitment. Muscle tone is the constant low-level contractions that allow for posture and stability."
+  },
+  {
+    "id": "ch10_q013",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Types of Muscle Fibers",
+    "question": "Muscle fatigue is caused by ________.",
+    "options": {
+      "a": "buildup of ATP and lactic acid levels",
+      "b": "exhaustion of energy reserves and buildup of lactic acid levels",
+      "c": "buildup of ATP and pyruvic acid levels",
+      "d": "exhaustion of energy reserves and buildup of pyruvic acid levels"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q013.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q014",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Types of Muscle Fibers",
+    "question": "A sprinter would experience muscle fatigue sooner than a marathon runner due to ________.",
+    "options": {
+      "a": "anaerobic metabolism in the muscles of the sprinter",
+      "b": "anaerobic metabolism in the muscles of the marathon runner",
+      "c": "aerobic metabolism in the muscles of the sprinter",
+      "d": "glycolysis in the muscles of the marathon runner"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch10_q014.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q015",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Types of Muscle Fibers",
+    "question": "What aspect of creatine phosphate allows it to supply energy to muscles?",
+    "options": {
+      "a": "ATPase activity",
+      "b": "phosphate bonds",
+      "c": "carbon bonds",
+      "d": "hydrogen bonds"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Creatine phosphate is a molecule that can store energy in its phosphate bonds. In a resting muscle, excess ATP transfers its energy to creatine, producing ADP and creatine phosphate. This acts as an energy reserve that can be used to quickly create more ATP. When the muscle starts to contract and needs energy, creatine phosphate transfers its phosphate back to ADP to form ATP and creatine. This reaction is catalyzed by the enzyme creatine kinase and occurs very quickly; thus, creatine phosphate-derived ATP powers the first few seconds of muscle contraction. However, creatine phosphate can only provide approximately 15 seconds worth of energy, at which point another energy source has to be used ( )."
+  },
+  {
+    "id": "ch10_q016",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Types of Muscle Fibers",
+    "question": "Drug X blocks ATP regeneration from ADP and phosphate. How will muscle cells respond to this drug?",
+    "options": {
+      "a": "by absorbing ATP from the bloodstream",
+      "b": "by using ADP as an energy source",
+      "c": "by using glycogen as an energy source",
+      "d": "none of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q016.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q017",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Exercise and Muscle Performance",
+    "question": "The muscles of a professional sprinter are most likely to have ________.",
+    "options": {
+      "a": "80 percent fast-twitch muscle fibers and 20 percent slow-twitch muscle fibers",
+      "b": "20 percent fast-twitch muscle fibers and 80 percent slow-twitch muscle fibers",
+      "c": "50 percent fast-twitch muscle fibers and 50 percent slow-twitch muscle fibers",
+      "d": "40 percent fast-twitch muscle fibers and 60 percent slow-twitch muscle fibers"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch10_q017.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q018",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Exercise and Muscle Performance",
+    "question": "The muscles of a professional marathon runner are most likely to have ________.",
+    "options": {
+      "a": "80 percent fast-twitch muscle fibers and 20 percent slow-twitch muscle fibers",
+      "b": "20 percent fast-twitch muscle fibers and 80 percent slow-twitch muscle fibers",
+      "c": "50 percent fast-twitch muscle fibers and 50 percent slow-twitch muscle fibers",
+      "d": "40 percent fast-twitch muscle fibers and 60 percent slow-twitch muscle fibers"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch10_q018.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch10_q019",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Exercise and Muscle Performance",
+    "question": "Which of the following statements is true ?",
+    "options": {
+      "a": "Fast fibers have a small diameter.",
+      "b": "Fast fibers contain loosely packed myofibrils.",
+      "c": "Fast fibers have large glycogen reserves.",
+      "d": "Fast fibers have many mitochondria."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch10_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Because most smooth muscles must function for long periods without rest, their power output is relatively low, but contractions can continue without using large amounts of energy. Some smooth muscle can also maintain contractions even as Ca ++ is removed and myosin kinase is inactivated/dephosphorylated. This can happen as a subset of cross-bridges between myosin heads and actin, called latch-bridges , keep the thick and thin filaments linked together for a prolonged period, and without the need for ATP. This allows for the maintaining of muscle “tone” in smooth muscle that lines arterioles and other visceral organs with very little energy expenditure.\n\nAs the ATP produced by creatine phosphate is depleted, muscles turn to glycolysis as an ATP source. Glycolysis is an anaerobic (non-oxygen-dependent) process that breaks down glucose (sugar) to produce ATP; however, glycolysis cannot generate ATP as quickly as creatine phosphate. Thus, the switch to glycolysis results in a slower rate of ATP availability to the muscle."
+  },
+  {
+    "id": "ch10_q020",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Exercise and Muscle Performance",
+    "question": "Which of the following statements is false ?",
+    "options": {
+      "a": "Slow fibers have a small network of capillaries.",
+      "b": "Slow fibers contain the pigment myoglobin.",
+      "c": "Slow fibers contain a large number of mitochondria.",
+      "d": "Slow fibers contract for extended periods."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch10_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Skeletal muscles are rarely completely relaxed, or flaccid. Even if a muscle is not producing movement, it is contracted a small amount to maintain its contractile proteins and produce muscle tone . The tension produced by muscle tone allows muscles to continually stabilize joints and maintain posture."
+  },
+  {
+    "id": "ch10_q021",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Cardiac Muscle Tissue",
+    "question": "Cardiac muscles differ from skeletal muscles in that they ________.",
+    "options": {
+      "a": "are striated",
+      "b": "utilize aerobic metabolism",
+      "c": "contain myofibrils",
+      "d": "contain intercalated discs"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Cardiac and skeletal muscle cells both contain ordered myofibrils and are striated. Cardiac muscle cells are branched and contain intercalated discs, which skeletal muscles do not have."
+  },
+  {
+    "id": "ch10_q022",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Cardiac Muscle Tissue",
+    "question": "If cardiac muscle cells were prevented from undergoing aerobic metabolism, they ultimately would ________.",
+    "options": {
+      "a": "undergo glycolysis",
+      "b": "synthesize ATP",
+      "c": "stop contracting",
+      "d": "start contracting"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch10_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Muscle contraction usually stops when signaling from the motor neuron ends, which repolarizes the sarcolemma and T-tubules, and closes the voltage-gated calcium channels in the SR. Ca ++ ions are then pumped back into the SR, which causes the tropomyosin to reshield (or re-cover) the binding sites on the actin strands. A muscle also can stop contracting when it runs out of ATP and becomes fatigued ( )."
+  },
+  {
+    "id": "ch10_q023",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Smooth Muscle",
+    "question": "Smooth muscles differ from skeletal and cardiac muscles in that they ________.",
+    "options": {
+      "a": "lack myofibrils",
+      "b": "are under voluntary control",
+      "c": "lack myosin",
+      "d": "lack actin"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch10_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Cardiac and skeletal muscle cells both contain ordered myofibrils and are striated. Cardiac muscle cells are branched and contain intercalated discs, which skeletal muscles do not have."
+  },
+  {
+    "id": "ch10_q024",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Smooth Muscle",
+    "question": "Which of the following statements describes smooth muscle cells?",
+    "options": {
+      "a": "They are resistant to fatigue.",
+      "b": "They have a rapid onset of contractions.",
+      "c": "They cannot exhibit tetanus.",
+      "d": "They primarily use anaerobic metabolism."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch10_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "FO fibers are sometimes called intermediate fibers because they possess characteristics that are intermediate between fast fibers and slow fibers. They produce ATP relatively quickly, more quickly than SO fibers, and thus can produce relatively high amounts of tension. They are oxidative because they produce ATP aerobically, possess high amounts of mitochondria, and do not fatigue quickly. However, FO fibers do not possess significant myoglobin, giving them a lighter color than the red SO fibers. FO fibers are used primarily for movements, such as walking, that require more energy than postural control but less energy than an explosive movement, such as sprinting. FO fibers are useful for this type of movement because they produce more tension than SO fibers but they are more fatigue-resistant than FG fibers."
+  },
+  {
+    "id": "ch10_q025",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Development and Regeneration of Muscle Tissue",
+    "question": "From which embryonic cell type does muscle tissue develop?",
+    "options": {
+      "a": "ganglion cells",
+      "b": "myotube cells",
+      "c": "myoblast cells",
+      "d": "satellite cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch10_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Most muscle tissue of the body arises from embryonic mesoderm. Paraxial mesodermal cells adjacent to the neural tube form blocks of cells called somites . Skeletal muscles, excluding those of the head and limbs, develop from mesodermal somites, whereas skeletal muscle in the head and limbs develop from general mesoderm. Somites give rise to myoblasts. A myoblast is a muscle-forming stem cell that migrates to different regions in the body and then fuse(s) to form a syncytium, or myotube . As a myotube is formed from many different myoblast cells, it contains many nuclei, but has a continuous cytoplasm. This is why skeletal muscle cells are multinucleate, as the nucleus of each contributing myoblast remains intact in the mature skeletal muscle cell. However, cardiac and smooth muscle cells are not multinucleate because the myoblasts that form their cells do not fuse."
+  },
+  {
+    "id": "ch10_q026",
+    "chapter": 10,
+    "chapter_title": "Muscle Tissue",
+    "topic": "Development and Regeneration of Muscle Tissue",
+    "question": "Which cell type helps to repair injured muscle fibers?",
+    "options": {
+      "a": "ganglion cells",
+      "b": "myotube cells",
+      "c": "myoblast cells",
+      "d": "satellite cells"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch10_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although the number of muscle cells is set during development, satellite cells help to repair skeletal muscle cells. A satellite cell is similar to a myoblast because it is a type of stem cell; however, satellite cells are incorporated into muscle cells and facilitate the protein synthesis required for repair and growth. These cells are located outside the sarcolemma and are stimulated to grow and fuse with muscle cells by growth factors that are released by muscle fibers under certain forms of stress. Satellite cells can regenerate muscle fibers to a very limited extent, but they primarily help to repair damage in living cells. If a cell is damaged to a greater extent than can be repaired by satellite cells, the muscle fibers are replaced by scar tissue in a process called fibrosis . Because scar tissue cannot contract, muscle that has sustained significant damage loses strength and cannot produce the same amount of power or endurance as it could before being damaged."
+  }
+]

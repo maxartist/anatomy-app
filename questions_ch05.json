@@ -1,0 +1,378 @@
+[
+  {
+    "id": "ch05_q001",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Layers of the Skin",
+    "question": "The papillary layer of the dermis is most closely associated with which layer of the epidermis?",
+    "options": {
+      "a": "stratum spinosum",
+      "b": "stratum corneum",
+      "c": "stratum granulosum",
+      "d": "stratum basale"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch05_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The papillary layer is made of loose, areolar connective tissue, which means the collagen and elastin fibers of this layer form a loose mesh. This superficial layer of the dermis projects into the stratum basale of the epidermis to form finger-like dermal papillae (see ). Within the papillary layer are fibroblasts, a small number of fat cells (adipocytes), and an abundance of small blood vessels. In addition, the papillary layer contains phagocytes, defensive cells that help fight bacteria or other infections that have breached the skin. This layer also contains lymphatic capillaries, nerve fibers, and touch receptors called the Meissner corpuscles."
+  },
+  {
+    "id": "ch05_q002",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Layers of the Skin",
+    "question": "Langerhans cells are commonly found in the ________.",
+    "options": {
+      "a": "stratum spinosum",
+      "b": "stratum corneum",
+      "c": "stratum granulosum",
+      "d": "stratum basale"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch05_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Squamous cell carcinoma is a cancer that affects the keratinocytes of the stratum spinosum and presents as lesions commonly found on the scalp, ears, and hands ( ). It is the second most common skin cancer. The American Cancer Society reports that two of 10 skin cancers are squamous cell carcinomas, and it is more aggressive than basal cell carcinoma. If not removed, these carcinomas can metastasize. Surgery and radiation are used to cure squamous cell carcinoma."
+  },
+  {
+    "id": "ch05_q003",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Layers of the Skin",
+    "question": "The papillary and reticular layers of the dermis are composed mainly of ________.",
+    "options": {
+      "a": "melanocytes",
+      "b": "keratinocytes",
+      "c": "connective tissue",
+      "d": "adipose tissue"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Underlying the papillary layer is the much thicker reticular layer , composed of dense, irregular connective tissue. This layer is well vascularized and has a rich sensory and sympathetic nerve supply. The reticular layer appears reticulated (net-like) due to a tight meshwork of fibers. Elastin fibers provide some elasticity to the skin, enabling movement. Collagen fibers provide structure and tensile strength, with strands of collagen extending into both the papillary layer and the hypodermis. In addition, collagen binds water to keep the skin hydrated. Collagen injections and Retin-A creams help restore skin turgor by either introducing collagen externally or stimulating blood flow and repair of the dermis, respectively."
+  },
+  {
+    "id": "ch05_q004",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Layers of the Skin",
+    "question": "Collagen lends ________ to the skin.",
+    "options": {
+      "a": "elasticity",
+      "b": "structure",
+      "c": "color",
+      "d": "UV protection"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch05_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Scars are made of collagen and do not have the cellular structure of normal skin. The tissue is fibrous and does not allow for the regeneration of accessory structures, such as hair follicles, and sweat or sebaceous glands."
+  },
+  {
+    "id": "ch05_q005",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Layers of the Skin",
+    "question": "Which of the following is not a function of the hypodermis?",
+    "options": {
+      "a": "protects underlying organs",
+      "b": "helps maintain body temperature",
+      "c": "source of blood vessels in the epidermis",
+      "d": "a site to long-term energy storage"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The dermis might be considered the “core” of the integumentary system (derma- = “skin”), as distinct from the epidermis (epi- = “upon” or “over”) and hypodermis (hypo- = “below”). It contains blood and lymph vessels, nerves, and other structures, such as hair follicles and sweat glands. The dermis is made of two layers of connective tissue that compose an interconnected mesh of elastin and collagenous fibers, produced by fibroblasts ( )."
+  },
+  {
+    "id": "ch05_q006",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Accessory Structures of the Skin",
+    "question": "In response to stimuli from the sympathetic nervous system, the arrector pili ________.",
+    "options": {
+      "a": "are glands on the skin surface",
+      "b": "can lead to excessive sweating",
+      "c": "are responsible for goose bumps",
+      "d": "secrete sebum"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q006.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch05_q007",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Accessory Structures of the Skin",
+    "question": "The hair matrix contains ________.",
+    "options": {
+      "a": "the hair follicle",
+      "b": "the hair shaft",
+      "c": "the glassy membrane",
+      "d": "a layer of basal cells"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch05_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The skin is composed of two major layers: a superficial epidermis and a deeper dermis. The epidermis consists of several layers beginning with the innermost (deepest) stratum basale (germinatum), followed by the stratum spinosum, stratum granulosum, stratum lucidum (when present), and ending with the outermost layer, the stratum corneum. The topmost layer, the stratum corneum, consists of dead cells that shed periodically and is progressively replaced by cells formed from the basal layer. The stratum basale also contains melanocytes, cells that produce melanin, the pigment primarily responsible for giving skin its color. Melanin is transferred to keratinocytes in the stratum spinosum to protect cells from UV rays."
+  },
+  {
+    "id": "ch05_q008",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Accessory Structures of the Skin",
+    "question": "Eccrine sweat glands ________.",
+    "options": {
+      "a": "are present on hair",
+      "b": "are present in the skin throughout the body and produce watery sweat",
+      "c": "produce sebum",
+      "d": "act as a moisturizer"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch05_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The skin plays important roles in protection, sensing stimuli, thermoregulation, and vitamin D synthesis. It is the first layer of defense to prevent dehydration, infection, and injury to the rest of the body. Sweat glands in the skin allow the skin surface to cool when the body gets overheated. Thermoregulation is also accomplished by the dilation or constriction of heat-carrying blood vessels in the skin. Immune cells present among the skin layers patrol the areas to keep them free of foreign materials. Fat stores in the hypodermis aid in both thermoregulation and protection. Finally, the skin plays a role in the synthesis of vitamin D, which is necessary for our well-being but not easily available in natural foods.\n\nThe integumentary system helps regulate body temperature through its tight association with the sympathetic nervous system, the division of the nervous system involved in our fight-or-flight responses. The sympathetic nervous system is continuously monitoring body temperature and initiating appropriate motor responses."
+  },
+  {
+    "id": "ch05_q009",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Accessory Structures of the Skin",
+    "question": "Sebaceous glands ________.",
+    "options": {
+      "a": "are a type of sweat gland",
+      "b": "are associated with hair follicles",
+      "c": "may function in response to touch",
+      "d": "release a watery solution of salt and metabolic waste"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch05_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Eccrine sweat glands are all over the body, especially the forehead and palms of the hand. They release a watery sweat, mixed with some metabolic waste and antibodies. Apocrine glands are associated with hair follicles. They are larger than eccrine sweat glands and lie deeper in the dermis, sometimes even reaching the hypodermis. They release a thicker sweat that is often decomposed by bacteria on the skin, resulting in an unpleasant odor."
+  },
+  {
+    "id": "ch05_q010",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Accessory Structures of the Skin",
+    "question": "Similar to the hair, nails grow continuously throughout our lives. Which of the following is furthest from the nail growth center?",
+    "options": {
+      "a": "nail bed",
+      "b": "hyponychium",
+      "c": "nail root",
+      "d": "eponychium"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch05_q010.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch05_q011",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Functions of the Integumentary System",
+    "question": "In humans, exposure of the skin to sunlight is required for ________.",
+    "options": {
+      "a": "vitamin D synthesis",
+      "b": "arteriole constriction",
+      "c": "folate production",
+      "d": "thermoregulation"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch05_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The skin plays important roles in protection, sensing stimuli, thermoregulation, and vitamin D synthesis. It is the first layer of defense to prevent dehydration, infection, and injury to the rest of the body. Sweat glands in the skin allow the skin surface to cool when the body gets overheated. Thermoregulation is also accomplished by the dilation or constriction of heat-carrying blood vessels in the skin. Immune cells present among the skin layers patrol the areas to keep them free of foreign materials. Fat stores in the hypodermis aid in both thermoregulation and protection. Finally, the skin plays a role in the synthesis of vitamin D, which is necessary for our well-being but not easily available in natural foods."
+  },
+  {
+    "id": "ch05_q012",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Functions of the Integumentary System",
+    "question": "One of the functions of the integumentary system is protection. Which of the following does not directly contribute to that function?",
+    "options": {
+      "a": "stratum lucidum",
+      "b": "desmosomes",
+      "c": "folic acid synthesis",
+      "d": "Merkel cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Melanin occurs in two primary forms. Eumelanin exists as black and brown, whereas pheomelanin provides a red color. Dark-skinned individuals produce more melanin than those with pale skin. Exposure to the UV rays of the sun or a tanning salon causes melanin to be manufactured and built up in keratinocytes, as sun exposure stimulates keratinocytes to secrete chemicals that stimulate melanocytes. The accumulation of melanin in keratinocytes results in the darkening of the skin, or a tan. This increased melanin accumulation protects the DNA of epidermal cells from UV ray damage and the breakdown of folic acid, a nutrient necessary for our health and well-being. In contrast, too much melanin can interfere with the production of vitamin D, an important nutrient involved in calcium absorption. Thus, the amount of melanin present in our skin is dependent on a balance between available sunlight and folic acid destruction, and protection from UV radiation and vitamin D production."
+  },
+  {
+    "id": "ch05_q013",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Functions of the Integumentary System",
+    "question": "An individual using a sharp knife notices a small amount of blood where he just cut himself. Which of the following layers of skin did he have to cut into in order to bleed?",
+    "options": {
+      "a": "stratum corneum",
+      "b": "stratum basale",
+      "c": "papillary dermis",
+      "d": "stratum granulosum"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Underlying the papillary layer is the much thicker reticular layer , composed of dense, irregular connective tissue. This layer is well vascularized and has a rich sensory and sympathetic nerve supply. The reticular layer appears reticulated (net-like) due to a tight meshwork of fibers. Elastin fibers provide some elasticity to the skin, enabling movement. Collagen fibers provide structure and tensile strength, with strands of collagen extending into both the papillary layer and the hypodermis. In addition, collagen binds water to keep the skin hydrated. Collagen injections and Retin-A creams help restore skin turgor by either introducing collagen externally or stimulating blood flow and repair of the dermis, respectively."
+  },
+  {
+    "id": "ch05_q014",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Functions of the Integumentary System",
+    "question": "As you are walking down the beach, you see a dead, dry, shriveled-up fish. Which layer of your epidermis keeps you from drying out?",
+    "options": {
+      "a": "stratum corneum",
+      "b": "stratum basale",
+      "c": "stratum spinosum",
+      "d": "stratum granulosum"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch05_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A sebaceous gland is a type of oil gland that is found all over the body and helps to lubricate and waterproof the skin and hair. Most sebaceous glands are associated with hair follicles. They generate and excrete sebum , a mixture of lipids, onto the skin surface, thereby naturally lubricating the dry and dead layer of keratinized cells of the stratum corneum, keeping it pliable. The fatty acids of sebum also have antibacterial properties, and prevent water loss from the skin in low-humidity environments. The secretion of sebum is stimulated by hormones, many of which do not become active until puberty. Thus, sebaceous glands are relatively inactive during childhood."
+  },
+  {
+    "id": "ch05_q015",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Functions of the Integumentary System",
+    "question": "If you cut yourself and bacteria enter the wound, which of the following cells would help get rid of the bacteria?",
+    "options": {
+      "a": "Merkel cells",
+      "b": "keratinocytes",
+      "c": "Langerhans cells",
+      "d": "melanocytes"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q015.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch05_q016",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Diseases, Disorders, and Injuries of the Integumentary System",
+    "question": "In general, skin cancers ________.",
+    "options": {
+      "a": "are easily treatable and not a major health concern",
+      "b": "occur due to poor hygiene",
+      "c": "can be reduced by limiting exposure to the sun",
+      "d": "affect only the epidermis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Albinism is a genetic disorder that affects (completely or partially) the coloring of skin, hair, and eyes. The defect is primarily due to the inability of melanocytes to produce melanin. Individuals with albinism tend to appear white or very pale due to the lack of melanin in their skin and hair. Recall that melanin helps protect the skin from the harmful effects of UV radiation. Individuals with albinism tend to need more protection from UV radiation, as they are more prone to sunburns and skin cancer. They also tend to be more sensitive to light and have vision problems due to the lack of pigmentation on the retinal wall. Treatment of this disorder usually involves addressing the symptoms, such as limiting UV light exposure to the skin and eyes. In vitiligo , the melanocytes in certain areas lose their ability to produce melanin, possibly due to an autoimmune reaction. This leads to a loss of color in patches ( ). Neither albinism nor vitiligo directly affects the lifespan of an individual."
+  },
+  {
+    "id": "ch05_q017",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Diseases, Disorders, and Injuries of the Integumentary System",
+    "question": "Bedsores ________.",
+    "options": {
+      "a": "can be treated with topical moisturizers",
+      "b": "can result from deep massages",
+      "c": "are preventable by eliminating pressure points",
+      "d": "are caused by dry skin"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q017.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch05_q018",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Diseases, Disorders, and Injuries of the Integumentary System",
+    "question": "An individual has spent too much time sun bathing. Not only is their skin painful to touch, but small blisters have appeared in the affected area. This indicates that they have damaged which layers of skin?",
+    "options": {
+      "a": "epidermis only",
+      "b": "hypodermis only",
+      "c": "epidermis and hypodermis",
+      "d": "epidermis and dermis"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch05_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Burns are sometimes measured in terms of the size of the total surface area affected. This is referred to as the “rule of nines,” which associates specific anatomical areas with a percentage that is a factor of nine ( ). Burns are also classified by the degree of their severity. A first-degree burn is a superficial burn that affects only the epidermis. Although the skin may be painful and swollen, these burns typically heal on their own within a few days. Mild sunburn fits into the category of a first-degree burn. A second-degree burn goes deeper and affects both the epidermis and a portion of the dermis. These burns result in swelling and a painful blistering of the skin. It is important to keep the burn site clean and sterile to prevent infection. If this is done, the burn will heal within several weeks. A third-degree burn fully extends into the epidermis and dermis, destroying the tissue and affecting the nerve endings and sensory function. These are serious burns that may appear white, red, or black; they require medical attention and will heal slowly without it."
+  },
+  {
+    "id": "ch05_q019",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Diseases, Disorders, and Injuries of the Integumentary System",
+    "question": "After a skin injury, the body initiates a wound-healing response. The first step of this response is the formation of a blood clot to stop bleeding. Which of the following would be the next response?",
+    "options": {
+      "a": "increased production of melanin by melanocytes",
+      "b": "increased production of connective tissue",
+      "c": "an increase in Pacinian corpuscles around the wound",
+      "d": "an increased activity in the stratum lucidum"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch05_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although you may not typically think of the skin as an organ, it is in fact made of tissues that work together as a single structure to perform unique and critical functions. The skin and its accessory structures make up the integumentary system , which provides the body with overall protection. The skin is made of multiple layers of cells and tissues, which are held to underlying structures by connective tissue ( ). The deeper layer of skin is well vascularized (has numerous blood vessels). It also has numerous sensory, and autonomic and sympathetic nerve fibers ensuring communication to and from the brain."
+  },
+  {
+    "id": "ch05_q020",
+    "chapter": 5,
+    "chapter_title": "Support and Movement",
+    "topic": "Diseases, Disorders, and Injuries of the Integumentary System",
+    "question": "Squamous cell carcinomas are the second most common of the skin cancers and are capable of metastasizing if not treated. This cancer affects which cells?",
+    "options": {
+      "a": "basal cells of the stratum basale",
+      "b": "melanocytes of the stratum basale",
+      "c": "keratinocytes of the stratum spinosum",
+      "d": "Langerhans cells of the stratum lucidum"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch05_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Squamous cell carcinoma is a cancer that affects the keratinocytes of the stratum spinosum and presents as lesions commonly found on the scalp, ears, and hands ( ). It is the second most common skin cancer. The American Cancer Society reports that two of 10 skin cancers are squamous cell carcinomas, and it is more aggressive than basal cell carcinoma. If not removed, these carcinomas can metastasize. Surgery and radiation are used to cure squamous cell carcinoma."
+  }
+]

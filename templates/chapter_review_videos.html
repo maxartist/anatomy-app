@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── HEADER ─────────────────────────────────────────────────────────────── -->
+<div style="margin:12px 0 10px;">
+  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+    <div style="font-size:2.8rem; line-height:1;">{{ emoji }}</div>
+    <div style="flex:1; min-width:0;">
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;
+                  text-transform:uppercase; letter-spacing:.07em;">
+        Chapter {{ ch_num }} · Chapter Review &amp; Videos
+      </div>
+      <h1 style="margin:2px 0; font-size:1.25rem; line-height:1.3;">{{ title }}</h1>
+      <div style="display:inline-block; background:#1e2a1a; border:1px solid var(--accent);
+                  color:#a3e8a3; font-size:.72rem; font-family:Arial,sans-serif;
+                  padding:2px 10px; border-radius:20px; margin-top:3px;">
+        🏷 {{ part }}
+      </div>
+    </div>
+    <a href="{{ url_for('chapter_quiz', ch_num=ch_num) }}"
+       onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch_num)|tojson }}, {{ title|tojson }}, {{ chapter_count|int }}, {{ chapter_mastered|int }}, {{ badge_target|int }}, 5);'
+       class="btn btn-primary"
+       style="white-space:nowrap; font-size:.85rem; padding:8px 16px;">
+      ▶ Start Quiz
+    </a>
+  </div>
+</div>
+
+{% if not videos and not review_sections %}
+
+<!-- ── NOTHING BUILT YET ────────────────────────────────────────────────────── -->
+<div class="card" style="text-align:center; padding:30px 20px;">
+  <div style="font-size:2.5rem; margin-bottom:10px;">⏳</div>
+  <div style="font-weight:bold; margin-bottom:8px;">Review &amp; Videos not built yet</div>
+  <div style="color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem;">
+    Run <code>python build_chapter_review_videos.py</code> from the project folder.
+  </div>
+</div>
+
+{% else %}
+
+<!-- ── VIDEO PROGRESS CARD ─────────────────────────────────────────────────── -->
+{% if videos %}
+<div class="card" id="video-progress-card"
+     style="background:linear-gradient(135deg,#0f1a2e,#1a2d3d); border-color:#3a7abf;
+            padding:14px 18px; margin-bottom:12px;">
+  <div style="display:flex; justify-content:space-between; align-items:center;
+              flex-wrap:wrap; gap:8px;">
+    <div>
+      <div style="font-weight:bold; color:#93c5fd; font-size:.95rem;">
+        📺 Video Progress
+        {% if video_star_earned %}
+        &nbsp;<span style="color:#fbbf24; font-weight:bold;">★ Star Earned!</span>
+        {% endif %}
+      </div>
+      <div id="video-progress-text"
+           style="font-size:.78rem; color:#60a5fa; font-family:Arial,sans-serif; margin-top:2px;">
+        {{ video_prog.watched }} / {{ video_prog.total }} videos watched
+      </div>
+    </div>
+    <div id="video-progress-pct"
+         style="font-size:1.2rem; font-weight:bold;
+                color:{% if video_star_earned %}#fbbf24{% else %}#93c5fd{% endif %};">
+      {{ video_prog.pct }}%
+    </div>
+  </div>
+  <div class="progress-wrap" style="margin-top:8px; width:100%;">
+    <div id="video-progress-bar" class="progress-fill"
+         style="width:{{ video_prog.pct }}%;
+                background:{% if video_star_earned %}#fbbf24{% else %}#3b82f6{% endif %};
+                transition:width .4s;"></div>
+  </div>
+</div>
+
+<!-- ── VIDEO CARDS ─────────────────────────────────────────────────────────── -->
+<h2 style="font-size:.85rem; color:var(--muted); text-transform:uppercase;
+           letter-spacing:.06em; font-family:Arial,sans-serif; margin:12px 0 8px;">
+  📺 OpenStax Interactive Videos
+</h2>
+<div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+{% for video in videos %}
+{% set is_watched = video.id in watched_ids %}
+<div id="vcard-{{ video.id }}"
+     class="card"
+     style="padding:12px 14px;
+            border-color:{% if is_watched %}#4caf50{% else %}var(--border){% endif %};
+            background:{% if is_watched %}rgba(27,59,27,.6){% else %}var(--card-bg, #fffdf8){% endif %};
+            transition:background .3s, border-color .3s;">
+  <div style="display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+    <div style="flex:1; min-width:0;">
+      <div class="vcard-badge-{{ video.id }}"
+           style="font-size:.68rem; font-family:Arial,sans-serif; font-weight:bold;
+                  text-transform:uppercase; letter-spacing:.05em; margin-bottom:5px;
+                  color:{% if is_watched %}#6db56d{% else %}var(--accent2){% endif %};">
+        {% if is_watched %}✓ Watched{% else %}▶ Video{% endif %}
+      </div>
+      <div style="font-size:.88rem; line-height:1.55; color:var(--primary);">
+        {{ video.context }}
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0; padding-top:2px;">
+      <a href="{{ video.url }}" target="_blank" rel="noopener noreferrer"
+         class="btn btn-primary"
+         style="font-size:.78rem; padding:7px 14px; white-space:nowrap;">
+        ▶ Open Video
+      </a>
+      <button id="vbtn-{{ video.id }}"
+              onclick="markVideoWatched({{ ch_num }}, {{ video.id | tojson }}, this)"
+              class="btn {% if is_watched %}btn-success{% else %}btn-dark{% endif %}"
+              style="font-size:.78rem; padding:7px 14px; white-space:nowrap;
+                     {% if is_watched %}cursor:default;{% endif %}"
+              {% if is_watched %}disabled{% endif %}>
+        {% if is_watched %}✓ Watched{% else %}Mark Watched{% endif %}
+      </button>
+    </div>
+  </div>
+</div>
+{% endfor %}
+</div>
+
+{% endif %}{# end if videos #}
+
+<!-- ── CHAPTER REVIEW TEXT ─────────────────────────────────────────────────── -->
+{% if review_sections %}
+<h2 style="font-size:.85rem; color:var(--muted); text-transform:uppercase;
+           letter-spacing:.06em; font-family:Arial,sans-serif; margin:12px 0 8px;">
+  📖 Chapter Review (Textbook)
+</h2>
+{% for section in review_sections %}
+<details class="card"
+         style="margin-bottom:8px; padding:0; overflow:hidden;"
+         {% if loop.first %}open{% endif %}>
+  <summary style="padding:12px 14px; font-weight:bold; font-size:.9rem;
+                  color:var(--accent); font-family:Arial,sans-serif;
+                  list-style:none; display:flex; align-items:center; gap:8px;
+                  cursor:pointer; user-select:none;">
+    <span style="color:var(--accent2); font-size:.85rem; flex-shrink:0;">▸</span>
+    {{ section.title }}
+  </summary>
+  <div style="padding:4px 16px 14px; font-size:.88rem; line-height:1.8;
+              color:var(--primary); border-top:1px solid var(--border);">
+    {{ section.text }}
+  </div>
+</details>
+{% endfor %}
+{% endif %}
+
+{% endif %}{# end if videos or review_sections #}
+
+<!-- ── BOTTOM ACTIONS ─────────────────────────────────────────────────────── -->
+<div style="display:flex; gap:8px; margin:16px 0 100px; flex-wrap:wrap;">
+  <a href="{{ url_for('chapter_quiz', ch_num=ch_num) }}"
+     onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch_num)|tojson }}, {{ title|tojson }}, {{ chapter_count|int }}, {{ chapter_mastered|int }}, {{ badge_target|int }}, 5);'
+     class="btn btn-primary" style="flex:1;">▶ Start Quiz</a>
+  <a href="{{ url_for('chapter_summary', ch_num=ch_num) }}"
+     class="btn btn-dark" style="flex:1;">📖 CliffNotes</a>
+  <a href="{{ url_for('chapters') }}"
+     class="btn btn-muted" style="flex:1;">← Chapters</a>
+</div>
+
+<!-- ── TOAST NOTIFICATION ────────────────────────────────────────────────────── -->
+<div id="video-toast"
+     style="display:none; position:fixed; top:20px; left:50%;
+            transform:translateX(-50%); z-index:9999;
+            background:#1b3b1b; border:2px solid #4caf50; border-radius:14px;
+            padding:14px 22px; text-align:center; font-family:Arial,sans-serif;
+            box-shadow:0 6px 24px rgba(0,0,0,.5); min-width:240px; max-width:88vw;">
+  <div id="video-toast-title"
+       style="font-weight:bold; color:#a3e8a3; font-size:1rem; margin-bottom:3px;"></div>
+  <div id="video-toast-msg"
+       style="color:#6db56d; font-size:.83rem;"></div>
+</div>
+
+<!-- ── JAVASCRIPT ────────────────────────────────────────────────────────────── -->
+<script>
+var _videoWatched = {{ watched_ids | tojson }};
+var _totalVideos  = {{ video_prog.total | int }};
+var _watchedCount = {{ video_prog.watched | int }};
+var _chNum        = {{ ch_num | int }};
+
+function markVideoWatched(chNum, videoId, btn) {
+  if (_videoWatched.indexOf(videoId) !== -1) return;
+
+  btn.disabled    = true;
+  btn.textContent = '⏳ Saving…';
+
+  fetch('/api/video_watched', {
+    method:      'POST',
+    credentials: 'same-origin',
+    headers:     {'Content-Type': 'application/json'},
+    body:        JSON.stringify({ch_num: chNum, video_id: videoId})
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(function(d) {
+    if (!d.ok) {
+      btn.disabled    = false;
+      btn.textContent = 'Mark Watched';
+      return;
+    }
+
+    _videoWatched.push(videoId);
+    _watchedCount = d.watched;
+
+    // Update card styling
+    var card = document.getElementById('vcard-' + videoId);
+    if (card) {
+      card.style.borderColor = '#4caf50';
+      card.style.background  = 'rgba(27,59,27,.6)';
+      var badge = card.querySelector('.vcard-badge-' + videoId);
+      if (badge) {
+        badge.textContent  = '✓ Watched';
+        badge.style.color  = '#6db56d';
+      }
+    }
+
+    btn.textContent  = '✓ Watched';
+    btn.className    = 'btn btn-success';
+    btn.style.cursor = 'default';
+
+    // Update progress bar
+    var pct = _totalVideos > 0 ? Math.round(_watchedCount / _totalVideos * 100) : 0;
+    var bar = document.getElementById('video-progress-bar');
+    var txt = document.getElementById('video-progress-text');
+    var pctEl = document.getElementById('video-progress-pct');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = _watchedCount + ' / ' + _totalVideos + ' videos watched';
+    if (pctEl) pctEl.textContent = pct + '%';
+
+    if (d.star_earned && d.star) {
+      if (bar)  { bar.style.background  = '#fbbf24'; }
+      if (pctEl){ pctEl.style.color     = '#fbbf24'; }
+      showVideoToast(
+        d.star.title,
+        (d.star.milestone_title
+          ? d.star.milestone_title + ' — ' + d.star.milestone_msg
+          : d.star.msg)
+      );
+    } else {
+      showVideoToast(
+        '📺 Video Marked!',
+        _watchedCount + ' / ' + _totalVideos + ' videos watched this chapter.'
+      );
+    }
+  })
+  .catch(function() {
+    btn.disabled    = false;
+    btn.textContent = 'Mark Watched';
+  });
+}
+
+function showVideoToast(title, msg) {
+  var toast  = document.getElementById('video-toast');
+  var tTitle = document.getElementById('video-toast-title');
+  var tMsg   = document.getElementById('video-toast-msg');
+  tTitle.textContent = title;
+  tMsg.textContent   = msg;
+  toast.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function() {
+    toast.style.display = 'none';
+  }, 4500);
+}
+
+// Rotate ▸/▾ arrow on details toggle
+document.querySelectorAll('details.card').forEach(function(det) {
+  det.addEventListener('toggle', function() {
+    var arrow = det.querySelector('summary span');
+    if (arrow) arrow.textContent = det.open ? '▾' : '▸';
+  });
+  // Set initial state
+  var arrow = det.querySelector('summary span');
+  if (arrow) arrow.textContent = det.open ? '▾' : '▸';
+});
+</script>
+
+{% endblock %}

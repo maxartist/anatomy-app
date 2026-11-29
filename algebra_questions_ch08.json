@@ -1,0 +1,48 @@
+[
+  {
+    "question": "Use the square root property to solve x2+6x+9=7. Use the steps below to guide your work.",
+    "options": {
+      "a": "ⓐ x2+6x+9 is a perfect square trinomial. Factor it into (_+_)2 .",
+      "b": "ⓑ Take a square root of both sides. Remember to have ± on the right side.",
+      "c": "ⓒ Solve for x."
+    },
+    "answer": "a",
+    "passage": "We say that x2+4x+4 is a ________ square trinomial because x2+4x+4=( + )2 . The square root property states that (x+2)2=9 means that (x+2)= ________ and (x+2)=– ________. Complete the square of a binomial expression. Complete the square of a binomial expression. But what happens if we have to solve an equation where the trinomial is not a perfect square? For example, x2+4x+5=2 ? For these types of equations, we can use a process called completing the square . Recall (x+1)2=(x+1)(x+1)=x2+x+x+1=x2+2+1 . We can use the Binomial Squares Pattern to make a perfect square. Determine what number would have to be added to the given terms to create a perfect square trinomial. Then rewrite as a binomial squared. A circle is all points in a plane that are a fixed distance from a given point in the pla",
+    "id": "alg_ch08_q001"
+  },
+  {
+    "question": "Identify conic sections by their equations.",
+    "options": {
+      "a": "ⓐ x=-y2-2y+3",
+      "b": "ⓑ 9y2-x2+18y-4x-4=0",
+      "c": "ⓒ 9x2+25y2=225",
+      "d": "ⓓ x2+y2-4x+10y-7=0"
+    },
+    "answer": "a",
+    "passage": "If a point ( x , y ) on the Cartesian plane is represented on a new coordinate plane where the axes of rotation are formed by rotating an angle θ from the positive x -axis, then the coordinates of the point with respect to the new axes are ( x ′ , y ′ ) . The following rotations of axes formulas define the relationship between ( x , y ) and ( x ’, y ’): Given the equation of a conic, find a new representation after rotating through an angle. Using rotation of axes formulas: We can identify a conic from its equations by looking at the signs and coefficients of the variables that are squared. Identify conic sections by their equations. As we have seen, conic sections are formed when a plane intersects two right circular cones aligned tip to tip and extending infinitely far in opposite direct",
+    "id": "alg_ch08_q002"
+  },
+  {
+    "question": "Identifying a Conic from Its General Form Identify the graph of each of the following nondegenerate conic sections.",
+    "options": {
+      "a": "ⓐ 4 x 2 −9 y 2 +36x+36y−125=0",
+      "b": "ⓑ 9 y 2 +16x+36y−10=0",
+      "c": "ⓒ 3 x 2 +3 y 2 −2x−6y−4=0",
+      "d": "ⓓ −25 x 2 −4 y 2 +100x+16y+20=0"
+    },
+    "answer": "a",
+    "passage": "If a point ( x , y ) on the Cartesian plane is represented on a new coordinate plane where the axes of rotation are formed by rotating an angle θ from the positive x -axis, then the coordinates of the point with respect to the new axes are ( x ′ , y ′ ) . The following rotations of axes formulas define the relationship between ( x , y ) and ( x ’, y ’): Given the equation of a conic, find a new representation after rotating through an angle. Using rotation of axes formulas: We can identify a conic from its equations by looking at the signs and coefficients of the variables that are squared. Identify conic sections by their equations. As we have seen, conic sections are formed when a plane intersects two right circular cones aligned tip to tip and extending infinitely far in opposite direct",
+    "id": "alg_ch08_q003"
+  },
+  {
+    "question": "Identifying a Conic Given the Polar Form For each of the following equations, identify the conic with focus at the origin, the directrix , and the eccentricity .",
+    "options": {
+      "a": "r= 6 3+2sinθ",
+      "b": "r= 12 4+5cosθ",
+      "c": "r= 7 2−2sinθ"
+    },
+    "answer": "a",
+    "passage": "Most of us are familiar with orbital motion, such as the motion of a planet around the sun or an electron around an atomic nucleus. Within the planetary system, orbits of planets, asteroids, and comets around a larger celestial body are often elliptical. Comets, however, may take on a parabolic or hyperbolic orbit instead. And, in reality, the characteristics of the planets’ orbits may vary over time. Each orbit is tied to the location of the celestial body being orbited and the distance and direction of the planet or other object from that body. As a result, we tend to use polar coordinates to represent these orbits. In an elliptical orbit, the periapsis is the point at which the two objects are closest, and the apoapsis is the point at which they are farthest apart. Generally, the veloci",
+    "id": "alg_ch08_q004"
+  }
+]

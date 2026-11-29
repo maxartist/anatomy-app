@@ -1,0 +1,137 @@
+[
+  {
+    "question": "Derek notices the amount he receives in tips each night is a linear function of the number of tables he waits on. On Friday evening he waits on 22 tables and receives $87 in tips, and on Tuesday evening he waits on 18 tables and receives $73 in tips.",
+    "options": {
+      "a": "ⓐ Record the information given above as two data points.",
+      "b": "ⓑ Find the slope of this linear function in terms of $table .",
+      "c": "ⓒ Write a linear function S(t) that will let him estimate the amount in $ in tips he will receive as a function of tables, t, waited on."
+    },
+    "answer": "a",
+    "passage": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x=0), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0,b ). m=slope= change in outputchange in input=∆y∆x= y2-y1x2-x1 = f(x2)-f(x1)x2-x1=riserun When interpreting slope, it will be important to consider the units of measurement. ",
+    "id": "alg_ch04_q001"
+  },
+  {
+    "question": "Deciding Whether a Function Is Increasing, Decreasing, or Constant Studies from the early 2010s indicated that teens sent about 60 texts a day, while more recent data indicates much higher messaging rates among all users, particularly considering the various apps with which people can communicate. http://www.cbsnews.com/8301-501465_162-57400228-501465/teens-are-sending-60-texts-a-day-study-says/ . For each of the following scenarios, find the linear function that describes the relationship between the input value and the output value. Then, determine whether the graph of the function is increasing, decreasing, or constant.",
+    "options": {
+      "a": "ⓐ The total number of texts a teen sends is considered a function of time in days. The input is the number of days, and output is the total number of texts sent.",
+      "b": "ⓑ A person has a limit of 500 texts per month in their data plan. The input is the number of days, and output is the total number of texts remaining for the month.",
+      "c": "ⓒ A person has an unlimited number of texts in their data plan for a cost of $50 per month. The input is the number of days, and output is the total cost of texting each month."
+    },
+    "answer": "a",
+    "passage": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x=0), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0,b ). m=slope= change in outputchange in input=∆y∆x= y2-y1x2-x1 = f(x2)-f(x1)x2-x1=riserun When interpreting slope, it will be important to consider the units of measurement. ",
+    "id": "alg_ch04_q002"
+  },
+  {
+    "question": "Matching Linear Functions to Their Graphs Match each equation of the linear functions with one of the lines in .",
+    "options": {
+      "a": "ⓐ f(x)=2x+3",
+      "b": "ⓑ g(x)=2x−3",
+      "c": "ⓒ h(x)=−2x+3",
+      "d": "ⓓ j(x)=12x+3"
+    },
+    "answer": "a",
+    "passage": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x=0), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0,b ). m=slope= change in outputchange in input=∆y∆x= y2-y1x2-x1 = f(x2)-f(x1)x2-x1=riserun When interpreting slope, it will be important to consider the units of measurement. ",
+    "id": "alg_ch04_q003"
+  },
+  {
+    "question": "Graph the linear function f where f( x )=ax+b on the same set of axes on a domain of [ −4,4 ] for the following values of a and b.",
+    "options": {
+      "a": "ⓐ a=2;b=3",
+      "b": "ⓑ a=2;b=4",
+      "c": "ⓒ a=2;b=–4",
+      "d": "ⓓ a=2;b=–5"
+    },
+    "answer": "a",
+    "passage": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x=0), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0,b ). m=slope= change in outputchange in input=∆y∆x= y2-y1x2-x1 = f(x2)-f(x1)x2-x1=riserun When interpreting slope, it will be important to consider the units of measurement. ",
+    "id": "alg_ch04_q004"
+  },
+  {
+    "question": "Suppose that average annual income (in dollars) for the years 1990 through 1999 is given by the linear function: I(x)=1054x+23,286, where x is the number of years after 1990. Which of the following interprets the slope in the context of the problem?",
+    "options": {
+      "a": "ⓐ As of 1990, average annual income was $23,286.",
+      "b": "ⓑ In the ten-year period from 1990–1999, average annual income increased by a total of $1,054.",
+      "c": "ⓒ Each year in the decade of the 1990s, average annual income increased by $1,054.",
+      "d": "ⓓ Average annual income rose to a level of $23,286 by the end of 1999."
+    },
+    "answer": "c",
+    "passage": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x=0), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0,b ). m=slope= change in outputchange in input=∆y∆x= y2-y1x2-x1 = f(x2)-f(x1)x2-x1=riserun When interpreting slope, it will be important to consider the units of measurement. ",
+    "id": "alg_ch04_q005"
+  },
+  {
+    "question": "When temperature is 0 degrees Celsius, the Fahrenheit temperature is 32. When the Celsius temperature is 100, the corresponding Fahrenheit temperature is 212. Express the Fahrenheit temperature as a linear function of C, the Celsius temperature, F( C ).",
+    "options": {
+      "a": "ⓐ Find the rate of change of Fahrenheit temperature for each unit change temperature of Celsius.",
+      "b": "ⓑ Find and interpret F(28).",
+      "c": "ⓒ Find and interpret F(–40)."
+    },
+    "answer": "c",
+    "passage": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x=0), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0,b ). m=slope= change in outputchange in input=∆y∆x= y2-y1x2-x1 = f(x2)-f(x1)x2-x1=riserun When interpreting slope, it will be important to consider the units of measurement. ",
+    "id": "alg_ch04_q006"
+  },
+  {
+    "question": "A phone company has a monthly cellular plan where a customer pays a flat monthly fee and then a certain amount of money per minute used for voice or video calling. If a customer uses 410 minutes, the monthly cost will be $71.50. If the customer uses 720 minutes, the monthly cost will be $118.",
+    "options": {
+      "a": "ⓐ Find a linear equation for the monthly cost of the cell plan as a function of x , the number of monthly minutes used.",
+      "b": "ⓑ Interpret the slope and y -intercept of the equation.",
+      "c": "ⓒ Use your equation to find the total monthly cost if 687 minutes are used."
+    },
+    "answer": "c",
+    "passage": "Many real-world applications are modeled by linear functions. We will take a look at a few applications here so you can see how equations written in slope–intercept form describe real world situations. Usually, when a linear function uses real-world data, different letters are used to represent the variables, instead of using only x and y . The variables used remind us of what quantities are being measured. Also, we often will need to adjust the axes in our rectangular coordinate system to different scales to accommodate the data in the application. Since many applications have both independent and dependent variables that are positive our graphs will lie primarily in Quadrant I. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept f",
+    "id": "alg_ch04_q007"
+  },
+  {
+    "question": "A phone company has a monthly cellular data plan where a customer pays a flat monthly fee of $10 and then a certain amount of money per megabyte (MB) of data used on the phone. If a customer uses 20 MB, the monthly cost will be $11.20. If the customer uses 130 MB, the monthly cost will be $17.80.",
+    "options": {
+      "a": "ⓐ Find a linear equation for the monthly cost of the data plan as a function of x, the number of MB used.",
+      "b": "ⓑ Interpret the slope and y -intercept of the equation.",
+      "c": "ⓒ Use your equation to find the total monthly cost if 250 MB are used."
+    },
+    "answer": "b",
+    "passage": "Many real-world applications are modeled by linear functions. We will take a look at a few applications here so you can see how equations written in slope–intercept form describe real world situations. Usually, when a linear function uses real-world data, different letters are used to represent the variables, instead of using only x and y . The variables used remind us of what quantities are being measured. Also, we often will need to adjust the axes in our rectangular coordinate system to different scales to accommodate the data in the application. Since many applications have both independent and dependent variables that are positive our graphs will lie primarily in Quadrant I. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept f",
+    "id": "alg_ch04_q008"
+  },
+  {
+    "question": "The Federal Helium Reserve held about 16 billion cubic feet of helium in 2010 and is being depleted by about 2.1 billion cubic feet each year.",
+    "options": {
+      "a": "ⓐ Give a linear equation for the remaining federal helium reserves, R, in terms of t, the number of years since 2010.",
+      "b": "ⓑ In 2015, what will the helium reserves be?",
+      "c": "ⓒ If the rate of depletion doesn’t change, in what year will the Federal Helium Reserve be depleted?"
+    },
+    "answer": "a",
+    "passage": "Many real-world applications are modeled by linear functions. We will take a look at a few applications here so you can see how equations written in slope–intercept form describe real world situations. Usually, when a linear function uses real-world data, different letters are used to represent the variables, instead of using only x and y . The variables used remind us of what quantities are being measured. Also, we often will need to adjust the axes in our rectangular coordinate system to different scales to accommodate the data in the application. Since many applications have both independent and dependent variables that are positive our graphs will lie primarily in Quadrant I. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept f",
+    "id": "alg_ch04_q009"
+  },
+  {
+    "question": "Suppose the world’s oil reserves in 2014 are 1,820 billion barrels. If, on average, the total reserves are decreasing by 25 billion barrels of oil each year:",
+    "options": {
+      "a": "ⓐ Give a linear equation for the remaining oil reserves, R, in terms of t, the number of years since now.",
+      "b": "ⓑ Seven years from now, what will the oil reserves be?",
+      "c": "ⓒ If the rate at which the reserves are decreasing is constant, when will the world’s oil reserves be depleted?"
+    },
+    "answer": "b",
+    "passage": "Many real-world applications are modeled by linear functions. We will take a look at a few applications here so you can see how equations written in slope–intercept form describe real world situations. Usually, when a linear function uses real-world data, different letters are used to represent the variables, instead of using only x and y . The variables used remind us of what quantities are being measured. Also, we often will need to adjust the axes in our rectangular coordinate system to different scales to accommodate the data in the application. Since many applications have both independent and dependent variables that are positive our graphs will lie primarily in Quadrant I. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept f",
+    "id": "alg_ch04_q010"
+  },
+  {
+    "question": "Assume the population is changing linearly.",
+    "options": {
+      "a": "ⓐ How much did the population grow between the year 2004 and 2012?",
+      "b": "ⓑ What is the average population growth per year?",
+      "c": "ⓒ Find an equation for the population, P , of the school t years after 2004."
+    },
+    "answer": "a",
+    "passage": "In this section we will be plotting collections of data points and looking for patterns in these data sets. A scatterplot is a collection of points plotted on the same coordinate system. When trying to fit a function to a data set it is important to note if there is a pattern to the data set and whether that pattern is linear or nonlinear. If the dependent variable increases as the independent variable increases, we call this a positive association . If the dependent variable decreases as the independent variable increases, we call this a negative association . Plot points in a rectangular coordinate system, then find a line through two of the data points. A professor is attempting to identify trends among final exam scores. His class has a mixture of students, so he wonders if there is an",
+    "id": "alg_ch04_q011"
+  },
+  {
+    "question": "In 2004, a school population was 1250. By 2012 the population had dropped to 875. Assume the population is changing linearly.",
+    "options": {
+      "a": "ⓐ How much did the population drop between the year 2004 and 2012?",
+      "b": "ⓑ What is the average population decline per year?",
+      "c": "ⓒ Find an equation for the population, P , of the school t years after 2004."
+    },
+    "answer": "a",
+    "passage": "In this section we will be plotting collections of data points and looking for patterns in these data sets. A scatterplot is a collection of points plotted on the same coordinate system. When trying to fit a function to a data set it is important to note if there is a pattern to the data set and whether that pattern is linear or nonlinear. If the dependent variable increases as the independent variable increases, we call this a positive association . If the dependent variable decreases as the independent variable increases, we call this a negative association . Plot points in a rectangular coordinate system, then find a line through two of the data points. A professor is attempting to identify trends among final exam scores. His class has a mixture of students, so he wonders if there is an",
+    "id": "alg_ch04_q012"
+  }
+]

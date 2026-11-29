@@ -1,0 +1,402 @@
+[
+  {
+    "id": "q001",
+    "topic": "Cell Biology",
+    "question": "Which organelle is known as the 'powerhouse of the cell' because it produces ATP via cellular respiration?",
+    "options": {
+      "A": "Ribosome",
+      "B": "Mitochondria",
+      "C": "Golgi apparatus",
+      "D": "Lysosome"
+    },
+    "answer": "B",
+    "explanation": "Mitochondria produce ATP through aerobic cellular respiration (the Krebs cycle and oxidative phosphorylation). They contain their own DNA and double membrane, consistent with the endosymbiotic theory.",
+    "source_image": "qimg_q001.jpeg",
+    "definition": "Mitochondria: Membrane-bound organelles that generate ATP through aerobic respiration; have a double membrane with inner folds called cristae where ATP synthesis occurs.",
+    "fun_fact": "⚡ Your mitochondria have their own DNA — separate from your cell's nucleus. Scientists believe mitochondria were once free-living bacteria that got absorbed by a larger cell over 1.5 billion years ago. Every person alive today inherited their mitochondrial DNA exclusively from their mother, making it a perfect genetic trail to trace maternal ancestry back thousands of generations."
+  },
+  {
+    "id": "q002",
+    "topic": "Cell Biology",
+    "question": "Which organelle is responsible for modifying, sorting, and packaging proteins for secretion?",
+    "options": {
+      "A": "Nucleus",
+      "B": "Smooth ER",
+      "C": "Golgi apparatus",
+      "D": "Ribosome"
+    },
+    "answer": "C",
+    "explanation": "The Golgi apparatus (Golgi body) acts like the cell's post office — it receives proteins from the rough ER, processes them, and packages them into vesicles for transport to their final destination (secretion or other organelles).",
+    "source_image": "qimg_q002.jpeg",
+    "definition": "Golgi apparatus: The cell's 'post office' — receives proteins from the rough ER, modifies and packages them into vesicles for transport to their final destination inside or outside the cell.",
+    "fun_fact": "📦 The Golgi apparatus stacks membranes like pancakes and can process over 1 million protein molecules per minute in an active secretory cell. Cells that produce hormones (like insulin) or digestive enzymes have enormous Golgi complexes. Without it, your body couldn't deliver a single hormone to where it needs to go."
+  },
+  {
+    "id": "q003",
+    "topic": "Cell Biology",
+    "question": "What is the function of lysosomes?",
+    "options": {
+      "A": "Synthesize proteins",
+      "B": "Produce ATP",
+      "C": "Digest cellular debris and pathogens using hydrolytic enzymes",
+      "D": "Transport ions across the membrane"
+    },
+    "answer": "C",
+    "explanation": "Lysosomes contain over 40 hydrolytic enzymes at an acidic pH (~4.5) that break down worn-out organelles (autophagy), engulfed pathogens (heterophagy), and cellular debris. They are especially abundant in phagocytic cells like macrophages.",
+    "source_image": "qimg_q003.jpeg",
+    "definition": "Lysosomes: Membrane-bound organelles containing digestive enzymes (at acidic pH) that break down cellular debris, worn-out organelles, and engulfed pathogens.",
+    "fun_fact": "🦠 Lysosomes are so powerful that if they burst inside a cell, they can digest the entire cell from within — a process called autolysis. This is exactly what happens when meat 'ages' after slaughter (the lysosomes break down muscle tissue). Your immune cells weaponize lysosomes to dissolve bacteria they swallow."
+  },
+  {
+    "id": "q004",
+    "topic": "Cell Biology",
+    "question": "During which phase of the cell cycle does DNA replication occur?",
+    "options": {
+      "A": "G1 phase",
+      "B": "S phase",
+      "C": "G2 phase",
+      "D": "M phase"
+    },
+    "answer": "B",
+    "explanation": "DNA replication occurs during the S (synthesis) phase of interphase. The cell doubles its DNA content so each daughter cell will receive a complete genome. G1 is growth before replication; G2 is growth after; M phase is mitosis.",
+    "source_image": "qimg_q004.jpeg",
+    "definition": "Cell cycle phases: G1 = growth before replication; S (synthesis) = DNA replication; G2 = growth after replication; M phase = mitosis (cell division). DNA copies itself during S phase.",
+    "fun_fact": "🧬 Every time one of your cells divides, it copies 3 billion base pairs of DNA — equivalent to typing out 750 megabytes of text. Errors in this process happen about once per billion base pairs, but your DNA repair enzymes catch and fix most mistakes. You make roughly 3.8 million new cells every second."
+  },
+  {
+    "id": "q005",
+    "topic": "Cell Biology",
+    "question": "Which process describes the movement of water across a semipermeable membrane from a region of lower solute concentration to higher solute concentration?",
+    "options": {
+      "A": "Active transport",
+      "B": "Facilitated diffusion",
+      "C": "Osmosis",
+      "D": "Endocytosis"
+    },
+    "answer": "C",
+    "explanation": "Osmosis is the passive movement of water across a selectively permeable membrane down its own concentration gradient — from hypotonic (low solute) to hypertonic (high solute) regions. No energy (ATP) is required.",
+    "source_image": "qimg_q005.jpeg",
+    "definition": "Osmosis: The passive movement of water across a semipermeable membrane from a region of lower solute concentration (hypotonic) to higher solute concentration (hypertonic). No energy required.",
+    "fun_fact": "💧 Osmosis is why you get thirsty after eating salty food — salt draws water out of your cells, shrinking them slightly. Your brain detects this and triggers thirst to restore balance. The same principle is why putting a slug in salt makes it shrivel: water rushes out of its body by osmosis."
+  },
+  {
+    "id": "q006",
+    "topic": "Histology & Tissues",
+    "question": "Which type of tissue covers body surfaces, lines body cavities, and forms glands?",
+    "options": {
+      "A": "Connective tissue",
+      "B": "Epithelial tissue",
+      "C": "Muscle tissue",
+      "D": "Nervous tissue"
+    },
+    "answer": "B",
+    "explanation": "Epithelial tissue forms the outer covering of the body (skin), lines hollow organs and cavities (intestines, lungs), and forms glands (liver, pancreas). It is avascular (no blood vessels) and relies on diffusion from underlying connective tissue.",
+    "source_image": "qimg_q006.jpeg",
+    "definition": "Epithelial tissue: Tissue that covers body surfaces, lines cavities, and forms glands. Characterized by tightly packed cells, little ECM, and no blood vessels (avascular); relies on diffusion for nutrients.",
+    "fun_fact": "🛡️ Your skin — the largest organ — is entirely made of epithelial tissue and replaces itself completely roughly every 27 days. The dust in your home is largely made of shed skin cells. A square centimeter of skin contains about 3 million cells, and you shed around 30,000–40,000 dead skin cells every hour."
+  },
+  {
+    "id": "q007",
+    "topic": "Histology & Tissues",
+    "question": "Pseudostratified ciliated columnar epithelium is characteristic of which location?",
+    "options": {
+      "A": "Small intestine",
+      "B": "Urinary bladder",
+      "C": "Upper respiratory tract (trachea)",
+      "D": "Skin epidermis"
+    },
+    "answer": "C",
+    "explanation": "The trachea and most of the upper respiratory tract are lined with pseudostratified ciliated columnar epithelium with goblet cells. The cilia sweep mucus (and trapped particles) upward toward the pharynx — a process called mucociliary escalator.",
+    "source_image": "qimg_q007.jpeg",
+    "definition": "Pseudostratified ciliated columnar epithelium: Epithelium that appears multi-layered but all cells touch the basement membrane; the ciliated, goblet-cell-rich type lines the trachea and sweeps mucus up and out.",
+    "fun_fact": "🌬️ Your trachea's ciliated epithelium beats up to 1,000 times per minute, creating a 'mucociliary escalator' that moves trapped particles out of your lungs at about 1–2 cm per minute. Smoking paralyzes these cilia, which is why smokers get the 'smoker's cough' — they must physically cough to clear what the cilia normally handle."
+  },
+  {
+    "id": "q008",
+    "topic": "Histology & Tissues",
+    "question": "What feature distinguishes connective tissue from all other tissue types?",
+    "options": {
+      "A": "It is always contractile",
+      "B": "Its cells are embedded in an extracellular matrix (ECM)",
+      "C": "All its cells are tightly packed with no space between them",
+      "D": "It is always avascular"
+    },
+    "answer": "B",
+    "explanation": "The hallmark of connective tissue is that its cells are widely separated by an extracellular matrix (ECM) composed of protein fibers (collagen, elastin, reticulin) and ground substance. This ECM is secreted by the cells themselves (fibroblasts, chondroblasts, osteoblasts, etc.).",
+    "source_image": "qimg_q008.jpeg",
+    "definition": "Extracellular matrix (ECM): The non-cellular material surrounding connective tissue cells, made of protein fibers (collagen, elastin) and gel-like ground substance; the hallmark feature of connective tissue.",
+    "fun_fact": "🏗️ Connective tissue's extracellular matrix is mostly empty space filled with a gel-like ground substance. Tendons — pure dense connective tissue — can withstand a pulling force of 500–1,000 kg before snapping. The Achilles tendon is the thickest and strongest tendon in the body, yet it's one of the most commonly ruptured."
+  },
+  {
+    "id": "q009",
+    "topic": "Histology & Tissues",
+    "question": "Transitional epithelium (urothelium) is found exclusively in which organ system?",
+    "options": {
+      "A": "Digestive system",
+      "B": "Respiratory system",
+      "C": "Urinary system",
+      "D": "Reproductive system"
+    },
+    "answer": "C",
+    "explanation": "Transitional epithelium lines the renal pelvis, ureters, urinary bladder, and proximal urethra. Its unique ability to stretch and relax allows the bladder to expand when filling with urine and contract during voiding.",
+    "source_image": "qimg_q009.jpeg",
+    "definition": "Transitional epithelium (urothelium): A specialized stretchable epithelium found ONLY in the urinary tract (kidney pelvis → bladder → urethra); cells flatten as the bladder fills and round up when empty.",
+    "fun_fact": "🔱 Transitional epithelium in your bladder can stretch to hold up to 600 mL of urine (about 2.5 cups) — roughly doubling its surface area. The cells literally flatten and slide over each other like tiles as the bladder fills. A specialized coating of proteins (uroplakins) makes the bladder wall nearly impermeable to urine."
+  },
+  {
+    "id": "q010",
+    "topic": "Histology & Tissues",
+    "question": "Which connective tissue fiber provides tensile strength and is the most abundant protein in the human body?",
+    "options": {
+      "A": "Elastin",
+      "B": "Reticulin",
+      "C": "Collagen",
+      "D": "Keratin"
+    },
+    "answer": "C",
+    "explanation": "Collagen is the most abundant protein in the body (~30% of total body protein). It forms ropes of tremendous tensile strength found in tendons, ligaments, bone matrix, and skin dermis. Type I collagen is the most common form.",
+    "source_image": "qimg_q010.jpeg",
+    "definition": "Collagen: The most abundant protein in the body; forms strong rope-like fibers providing tensile strength to tendons, ligaments, bone matrix, and skin dermis. Secreted mainly by fibroblasts.",
+    "fun_fact": "💪 Collagen is stronger than steel by weight — a collagen fiber the diameter of a human hair can support 10 kg of weight. The word comes from the Greek kolla meaning 'glue.' When you make bone broth, the collagen from bones dissolves into the water and turns it gel-like when cooled — that gel is pure liquid collagen."
+  },
+  {
+    "id": "q011",
+    "topic": "Integumentary System",
+    "question": "Which layer of the epidermis undergoes mitosis (cell division) to continuously replenish skin cells?",
+    "options": {
+      "A": "Stratum corneum",
+      "B": "Stratum granulosum",
+      "C": "Stratum spinosum",
+      "D": "Stratum basale"
+    },
+    "answer": "D",
+    "explanation": "The stratum basale (basal layer) is the deepest layer of the epidermis. It contains stem cells (basal cells and melanocytes) that constantly undergo mitosis. Newly formed keratinocytes are pushed upward through the layers and eventually shed at the stratum corneum.",
+    "source_image": "qimg_q011.jpeg",
+    "definition": "Epidermal layers (deep to superficial): Stratum BASALE (deepest, stem cells divide here) → spinosum → granulosum → lucidum → corneum (outermost, dead cells). Cell division only in the basale.",
+    "fun_fact": "🌊 Your skin cells go on a 4–6 week journey from the stratum basale to the surface. By the time they reach the stratum corneum they're completely dead, flat, and packed with keratin — essentially a waterproof protein shield. You have about 18–20 layers of dead cells on your fingertips right now protecting the living tissue below."
+  },
+  {
+    "id": "q012",
+    "topic": "Integumentary System",
+    "question": "Which cells in the skin are responsible for producing melanin (skin pigment)?",
+    "options": {
+      "A": "Keratinocytes",
+      "B": "Melanocytes",
+      "C": "Langerhans cells",
+      "D": "Merkel cells"
+    },
+    "answer": "B",
+    "explanation": "Melanocytes reside in the stratum basale and produce melanin in organelles called melanosomes. Melanin is transferred via dendrites to neighboring keratinocytes, forming a 'parasol' over the nucleus to protect DNA from UV radiation.",
+    "source_image": "qimg_q012.jpeg",
+    "definition": "Melanocytes: Specialized cells in the stratum basale that produce melanin pigment inside organelles called melanosomes; melanin is transferred to keratinocytes to color skin and shield DNA from UV damage.",
+    "fun_fact": "☀️ Everyone has roughly the same NUMBER of melanocytes — about 1,000–2,000 per square millimeter of skin. Skin color differences come entirely from how much melanin those melanocytes produce and how widely they distribute it. Melanin is so stable that Egyptian mummies still show traces of it in their preserved skin after 3,000 years."
+  },
+  {
+    "id": "q013",
+    "topic": "Integumentary System",
+    "question": "A patient with a burn that destroys the epidermis and extends into (but not through) the dermis would be classified as which degree of burn?",
+    "options": {
+      "A": "First degree (superficial)",
+      "B": "Second degree (partial thickness)",
+      "C": "Third degree (full thickness)",
+      "D": "Fourth degree"
+    },
+    "answer": "B",
+    "explanation": "Second-degree (partial-thickness) burns destroy all of the epidermis and part of the dermis. They are classified as superficial partial-thickness (painful, blistering) or deep partial-thickness. Because the dermis is not completely destroyed, skin appendages (hair follicles, sweat glands) can regenerate.",
+    "source_image": "qimg_q013.jpeg",
+    "definition": "Burn depth classification: 1st degree = epidermis only (redness, no blisters). 2nd degree (partial thickness) = epidermis + PART of dermis (painful blisters). 3rd degree = full thickness through dermis.",
+    "fun_fact": "🔥 Third-degree burns are often painless at first because the nerve endings in the dermis are completely destroyed. Paradoxically, the most painful burns are first and second degree — because the nerves are still intact and firing. Skin grafts for deep burns use hair follicles as 'islands' of stem cells that can regenerate new skin."
+  },
+  {
+    "id": "q014",
+    "topic": "Integumentary System",
+    "question": "What is the role of the arrector pili muscle in the skin?",
+    "options": {
+      "A": "Secretes sebum onto the skin surface",
+      "B": "Produces a waterproof protein coating on hair",
+      "C": "Causes the hair shaft to stand erect (goosebumps)",
+      "D": "Regulates sweat production"
+    },
+    "answer": "C",
+    "explanation": "The arrector pili is a small smooth muscle attached to each hair follicle. When it contracts (in response to cold or emotion), it pulls the hair follicle upright, causing the skin to dimple around the hair — the 'goosebump' (cutis anserina) effect. In furry animals, this traps air for insulation.",
+    "source_image": "qimg_q014.jpeg",
+    "definition": "Arrector pili: Tiny smooth muscles attached obliquely to each hair follicle; contract in response to cold or fear, pulling the hair erect and creating 'goosebumps' (piloerection) on the skin surface.",
+    "fun_fact": "🐍 The goosebump response (arrector pili contraction) is an evolutionary holdover from when our ancestors had thick fur. In furry animals, piloerection traps a layer of warm air close to the skin for insulation, and makes the animal look bigger to predators. In humans, it does neither — it's a vestigial reflex our genes still carry."
+  },
+  {
+    "id": "q015",
+    "topic": "Integumentary System",
+    "question": "Which vitamin is synthesized in the skin following exposure to ultraviolet (UV-B) radiation?",
+    "options": {
+      "A": "Vitamin A",
+      "B": "Vitamin C",
+      "C": "Vitamin D",
+      "D": "Vitamin E"
+    },
+    "answer": "C",
+    "explanation": "UV-B radiation converts 7-dehydrocholesterol in the skin into previtamin D3, which is then converted to vitamin D3 (cholecalciferol). Further hydroxylation steps in the liver and kidney produce the active form, calcitriol, which is essential for calcium absorption in the gut.",
+    "source_image": "qimg_q015.jpeg",
+    "definition": "Vitamin D production: UV-B converts 7-dehydrocholesterol in the SKIN → previtamin D3 → vitamin D3. Liver then hydroxylates → 25(OH)D. Kidneys complete activation → calcitriol, which promotes intestinal Ca²⁺ absorption.",
+    "fun_fact": "☀️ You only need 10–30 minutes of midday sun on your arms and face 2–3 times per week to make enough vitamin D. Dark-skinned people in northern latitudes often need longer sun exposure because melanin blocks UV-B — this is why vitamin D deficiency is far more common in darker-skinned communities living far from the equator."
+  },
+  {
+    "id": "q016",
+    "topic": "Skeletal System",
+    "question": "Which bone marking describes a large, rounded projection that serves as an attachment point for muscles or tendons?",
+    "options": {
+      "A": "Foramen",
+      "B": "Fossa",
+      "C": "Trochanter/Tuberosity",
+      "D": "Meatus"
+    },
+    "answer": "C",
+    "explanation": "A tuberosity (or trochanter on the femur) is a large, rough, rounded projection. Examples include the greater and lesser trochanters of the femur (attachment for hip muscles) and the tibial tuberosity (attachment for the patellar ligament/quadriceps tendon).",
+    "source_image": "qimg_q016.jpeg",
+    "definition": "Bone surface markings: Tuberosity/Trochanter = large rough projection (muscle/tendon attachment). Foramen = hole (nerves/vessels). Fossa = depression. Meatus = tunnel/canal. Epicondyle = bump above a condyle.",
+    "fun_fact": "⚓ The ridges and bumps on your bones aren't random — every single one marks exactly where a muscle, tendon, or ligament attaches. A forensic anthropologist can reconstruct a person's occupation, dominant hand, and athletic history just by examining the bone surface markings on a skeleton. Heavy use literally sculpts your bones."
+  },
+  {
+    "id": "q017",
+    "topic": "Skeletal System",
+    "question": "What type of bone cell is responsible for bone resorption (breaking down bone matrix)?",
+    "options": {
+      "A": "Osteoblast",
+      "B": "Osteocyte",
+      "C": "Osteoclast",
+      "D": "Chondrocyte"
+    },
+    "answer": "C",
+    "explanation": "Osteoclasts are large, multinucleated cells derived from monocytes (hematopoietic stem cells). They reside in Howship's lacunae and secrete acids and proteases (cathepsin K) to dissolve the hydroxyapatite mineral and digest the organic matrix — releasing calcium into the blood.",
+    "source_image": "qimg_q017.jpeg",
+    "definition": "Osteoclast vs. osteoblast: Osteoclasts (large, multinucleated) BREAK DOWN bone (resorption) by secreting acid and enzymes. Osteoblasts BUILD new bone matrix. The balance between them controls bone mass.",
+    "fun_fact": "⚖️ Your skeleton is being constantly demolished and rebuilt — about 10% of your bone is replaced every year. By the time you're 35, you've cycled through your entire skeleton 3 or 4 times. Astronauts lose up to 1–2% of bone mass per month in microgravity because osteoclasts keep breaking down bone but osteoblasts have less to rebuild without mechanical stress."
+  },
+  {
+    "id": "q018",
+    "topic": "Skeletal System",
+    "question": "The structural unit of compact (cortical) bone is called:",
+    "options": {
+      "A": "Trabecula",
+      "B": "Osteon (Haversian system)",
+      "C": "Lacuna",
+      "D": "Canaliculus"
+    },
+    "answer": "B",
+    "explanation": "The osteon (Haversian system) is the structural unit of compact bone. It consists of concentric lamellae of mineralized matrix surrounding a central Haversian canal (containing blood vessels and nerves). Osteocytes sit in lacunae between lamellae and communicate via canaliculi.",
+    "source_image": "qimg_q018.jpeg",
+    "definition": "Osteon (Haversian system): The structural unit of compact bone; concentric rings (lamellae) of mineralized matrix surround a central Haversian canal containing blood vessels; osteocytes sit in spaces called lacunae.",
+    "fun_fact": "🏛️ The osteon system in your bones is essentially a series of concentric hollow tubes — like tree rings around a central blood vessel. Forensic scientists can estimate a person's age at death by counting osteons in a cross-section of bone under a microscope, because we produce more osteons as we age and the pattern is predictable."
+  },
+  {
+    "id": "q019",
+    "topic": "Skeletal System",
+    "question": "Which hormone increases blood calcium levels by stimulating osteoclast activity and increasing intestinal calcium absorption?",
+    "options": {
+      "A": "Calcitonin",
+      "B": "Parathyroid hormone (PTH)",
+      "C": "Insulin",
+      "D": "Cortisol"
+    },
+    "answer": "B",
+    "explanation": "PTH is released by the parathyroid glands when blood calcium falls. It raises calcium by: (1) stimulating osteoclasts to resorb bone, (2) increasing kidney reabsorption of calcium, and (3) activating vitamin D to boost intestinal calcium absorption. Calcitonin opposes PTH by inhibiting osteoclasts.",
+    "source_image": "qimg_q019.jpeg",
+    "definition": "PTH (parathyroid hormone) vs. Calcitonin: PTH RAISES blood calcium (stimulates osteoclasts, kidney reabsorption, activates vitamin D). Calcitonin LOWERS calcium (inhibits osteoclasts). PTH is the dominant regulator.",
+    "fun_fact": "🥛 You have about 1 kg of calcium in your body — 99% of it in your bones. Your blood calcium level is so tightly controlled (within 1%) that your bones act as a calcium bank: when blood calcium drops, your parathyroid releases PTH within seconds to make withdrawals from bone. Bones are as much a metabolic organ as a structural one."
+  },
+  {
+    "id": "q020",
+    "topic": "Skeletal System",
+    "question": "Which type of joint is found between the bodies of adjacent vertebrae?",
+    "options": {
+      "A": "Synovial joint",
+      "B": "Suture (fibrous joint)",
+      "C": "Symphysis (cartilaginous joint)",
+      "D": "Gomphosis"
+    },
+    "answer": "C",
+    "explanation": "The intervertebral joints between vertebral bodies are symphyses — a type of cartilaginous joint where bones are united by fibrocartilage (the intervertebral discs). This provides limited but resilient movement and shock absorption. Gomphoses are found at tooth sockets; sutures are in the skull.",
+    "source_image": "qimg_q020.jpeg",
+    "definition": "Joint types by movement: Fibrous (suture, gomphosis) = little/no movement. Cartilaginous (synchondrosis, symphysis) = slight movement. Synovial = freely movable. Intervertebral joints are symphyses (fibrocartilage discs).",
+    "fun_fact": "🤸 The intervertebral discs that cushion your spine are 80% water when you wake up — they compress and lose ~1–2 cm of fluid throughout the day as you bear weight. You are measurably shorter at night than in the morning. After sleeping, the discs re-hydrate and you regain that height. Astronauts in space can grow 2–3 inches taller because without gravity, discs don't compress."
+  },
+  {
+    "id": "q021",
+    "topic": "Skeletal System",
+    "question": "The epiphyseal (growth) plate is composed of which type of cartilage?",
+    "options": {
+      "A": "Fibrocartilage",
+      "B": "Elastic cartilage",
+      "C": "Hyaline cartilage",
+      "D": "Bone matrix"
+    },
+    "answer": "C",
+    "explanation": "The epiphyseal plate (growth plate / physis) is made of hyaline cartilage. Chondrocytes near the epiphysis proliferate; those near the diaphysis calcify and are replaced by bone (ossification). When the plate ossifies completely (closure), longitudinal bone growth stops.",
+    "source_image": "qimg_q021.jpeg",
+    "definition": "Cartilage types: Hyaline = most common, glassy-smooth, covers joint surfaces and forms epiphyseal (growth) plates. Fibrocartilage = strongest, withstands compression (intervertebral discs, knee menisci). Elastic = flexible (ear).",
+    "fun_fact": "📏 Your growth plates (hyaline cartilage) determine your final height, and they close at different times in different bones — some as early as age 15, others not until 25. X-rays can determine a teenager's remaining growth potential by checking how open the growth plates are. Gymnasts who train intensely before puberty can actually stunt growth by damaging these cartilage plates."
+  },
+  {
+    "id": "q022",
+    "topic": "Skeletal System",
+    "question": "How many bones are in the adult human skeleton?",
+    "options": {
+      "A": "186",
+      "B": "206",
+      "C": "212",
+      "D": "226"
+    },
+    "answer": "B",
+    "explanation": "The adult human skeleton contains 206 bones. A newborn has about 270–300 separate bone and cartilage elements; many fuse (ossify) during childhood and adolescence, resulting in the 206 adult bones. The number can vary slightly due to sesamoid bones and sutural bones.",
+    "source_image": "qimg_q022.jpeg",
+    "definition": "Human skeleton: A newborn has ~270–300 separate bone elements. By adulthood, many have fused to give exactly 206 bones. This number can vary slightly with extra sesamoid or sutural (Wormian) bones.",
+    "fun_fact": "🦴 A baby is born with about 270–300 individual bones — many of which fuse over childhood to give adults 206. Your skull alone starts as about 45 separate pieces that slowly fuse. Some people are born with extra 'sesamoid' bones in unusual places, and some adults have extra 'sutural' bones in their skull — completely harmless variations."
+  },
+  {
+    "id": "q023",
+    "topic": "Skeletal System",
+    "question": "Which region of the vertebral column is composed of 5 fused vertebrae that form the posterior wall of the pelvis?",
+    "options": {
+      "A": "Lumbar",
+      "B": "Thoracic",
+      "C": "Sacral (sacrum)",
+      "D": "Coccygeal"
+    },
+    "answer": "C",
+    "explanation": "The sacrum consists of 5 fused sacral vertebrae (S1–S5). It wedges between the two hip bones (ilia) at the sacroiliac joints and forms the posterior wall of the pelvic cavity. The coccyx ('tailbone') is formed from 3–5 fused coccygeal vertebrae below the sacrum.",
+    "source_image": "qimg_q023.jpeg",
+    "definition": "Sacrum: A triangular bone formed by fusion of 5 sacral vertebrae (S1–S5) during adolescence; forms the posterior wall of the pelvis and articulates with the ilium at the sacroiliac joints on each side.",
+    "fun_fact": "🦋 The sacrum got its name from the Latin os sacrum — 'sacred bone' — possibly because ancient cultures offered it in animal sacrifices, or because it was thought to house the soul. It's the last bone to fully fuse in the human body, not completing ossification until your mid-20s. It bears virtually all your upper-body weight when you sit."
+  },
+  {
+    "id": "q024",
+    "topic": "Skeletal System",
+    "question": "In synovial joints, what structure produces synovial fluid?",
+    "options": {
+      "A": "Articular cartilage",
+      "B": "Synovial membrane (synovium)",
+      "C": "Fibrous capsule",
+      "D": "Meniscus"
+    },
+    "answer": "B",
+    "explanation": "The synovial membrane (inner layer of the joint capsule) is composed of synoviocytes that secrete synovial fluid. This viscous fluid lubricates the joint, reduces friction, provides nutrients to avascular articular cartilage, and contains phagocytes to remove debris.",
+    "source_image": "qimg_q024.jpeg",
+    "definition": "Synovial joint components: Synovial membrane (inner lining) produces synovial fluid for lubrication. Articular cartilage covers bone ends. Fibrous capsule surrounds the joint. Ligaments reinforce. Menisci absorb shock (in knee).",
+    "fun_fact": "🌊 Synovial fluid is thixotropic — it becomes less viscous (more fluid) the faster it moves. A stationary joint is stiff; a moving joint lubricates itself automatically. When you 'crack' your knuckles, you're collapsing a gas bubble in the synovial fluid (mostly CO₂) — research confirms this is harmless and does not cause arthritis."
+  },
+  {
+    "id": "q025",
+    "topic": "Skeletal System",
+    "question": "Ossification that occurs within a pre-existing cartilage model is called:",
+    "options": {
+      "A": "Intramembranous ossification",
+      "B": "Endochondral ossification",
+      "C": "Appositional growth",
+      "D": "Periosteal ossification"
+    },
+    "answer": "B",
+    "explanation": "Endochondral ossification replaces a hyaline cartilage template with bone. It is responsible for the formation of most bones in the body, including all long bones and the axial skeleton (except the skull vault and clavicle). Intramembranous ossification occurs directly within connective tissue membranes (skull flat bones, clavicle).",
+    "source_image": "qimg_q025.jpeg",
+    "definition": "Ossification types: Intramembranous = bone forms directly in connective tissue (skull flat bones, clavicle). Endochondral = bone replaces a pre-existing HYALINE CARTILAGE model (all long bones, most of skeleton).",
+    "fun_fact": "🦕 Almost every bone in your body formed by replacing a cartilage model — the same process used by every vertebrate for 450 million years of evolution. Your ribcage and breastbone are still partly cartilaginous throughout life. The clavicle (collarbone) is a notable exception: it forms directly without a cartilage template."
+  }
+]

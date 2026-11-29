@@ -1,0 +1,646 @@
+[
+  {
+    "id": "ch21_q001",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Anatomy of the Lymphatic and Immune Systems",
+    "question": "Which of the following cells is phagocytic?",
+    "options": {
+      "a": "plasma cell",
+      "b": "macrophage",
+      "c": "B cell",
+      "d": "NK cell"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A macrophage is an irregularly shaped phagocyte that is amoeboid in nature and is the most versatile of the phagocytes in the body. Macrophages move through tissues and squeeze through capillary walls using pseudopodia. They not only participate in innate immune responses but have also evolved to cooperate with lymphocytes as part of the adaptive immune response. Macrophages exist in many tissues of the body, either freely roaming through connective tissues or fixed to reticular fibers within specific tissues such as lymph nodes. When pathogens breach the body’s barrier defenses, macrophages are the first line of defense ( ). They are called different names, depending on the tissue: Kupffer cells in the liver, histiocytes in connective tissue, and alveolar macrophages in the lungs."
+  },
+  {
+    "id": "ch21_q002",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Anatomy of the Lymphatic and Immune Systems",
+    "question": "Which structure allows lymph from the lower right limb to enter the bloodstream?",
+    "options": {
+      "a": "thoracic duct",
+      "b": "right lymphatic duct",
+      "c": "right lymphatic trunk",
+      "d": "left lymphatic trunk"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch21_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The overall drainage system of the body is asymmetrical (see ). The right lymphatic duct receives lymph from only the upper right side of the body. The lymph from the rest of the body enters the bloodstream through the thoracic duct via all the remaining lymphatic trunks. In general, lymphatic vessels of the subcutaneous tissues of the skin, that is, the superficial lymphatics, follow the same routes as veins, whereas the deep lymphatic vessels of the viscera generally follow the paths of arteries."
+  },
+  {
+    "id": "ch21_q003",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Anatomy of the Lymphatic and Immune Systems",
+    "question": "Which of the following cells is important in the innate immune response?",
+    "options": {
+      "a": "B cells",
+      "b": "T cells",
+      "c": "macrophages",
+      "d": "plasma cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "It is important to keep in mind that although the immune system has evolved to be able to control many pathogens, pathogens themselves have evolved ways to evade the immune response. An example already mentioned is in Mycobacterium tuberculosis , which has evolved a complex cell wall that is resistant to the digestive enzymes of the macrophages that ingest them, and thus persists in the host, causing the chronic disease tuberculosis. This section briefly summarizes other ways in which pathogens can “outwit” immune responses. But keep in mind, although it seems as if pathogens have a will of their own, they do not. All of these evasive “strategies” arose strictly by evolution, driven by selection."
+  },
+  {
+    "id": "ch21_q004",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Anatomy of the Lymphatic and Immune Systems",
+    "question": "Which of the following cells would be most active in early, antiviral immune responses the first time one is exposed to pathogen?",
+    "options": {
+      "a": "macrophage",
+      "b": "T cell",
+      "c": "neutrophil",
+      "d": "natural killer cell"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A fourth important lymphocyte is the natural killer cell, a participant in the innate immune response. A natural killer cell (NK) is a circulating blood cell that contains cytotoxic (cell-killing) granules in its extensive cytoplasm. It shares this mechanism with the cytotoxic T cells of the adaptive immune response. NK cells are among the body’s first lines of defense against viruses and certain types of cancer."
+  },
+  {
+    "id": "ch21_q005",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Anatomy of the Lymphatic and Immune Systems",
+    "question": "Which of the lymphoid nodules is most likely to see food antigens first?",
+    "options": {
+      "a": "tonsils",
+      "b": "Peyer’s patches",
+      "c": "bronchus-associated lymphoid tissue",
+      "d": "mucosa-associated lymphoid tissue"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch21_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Tonsils are lymphoid nodules located along the inner surface of the pharynx and are important in developing immunity to oral pathogens ( ). The tonsil located at the back of the throat, the pharyngeal tonsil, is sometimes referred to as the adenoid when swollen. Such swelling is an indication of an active immune response to infection. Histologically, tonsils do not contain a complete capsule, and the epithelial layer invaginates deeply into the interior of the tonsil to form tonsillar crypts. These structures, which accumulate all sorts of materials taken into the body through eating and breathing, actually “encourage” pathogens to penetrate deep into the tonsillar tissues where they are acted upon by numerous lymphoid follicles and eliminated. This seems to be the major function of tonsils—to help children’s bodies recognize, destroy, and develop immunity to common environmental pathogens so that they will be protected in their later lives."
+  },
+  {
+    "id": "ch21_q006",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Barrier Defenses and the Innate Immune Response",
+    "question": "Which of the following signs is not characteristic of inflammation?",
+    "options": {
+      "a": "redness",
+      "b": "pain",
+      "c": "cold",
+      "d": "swelling"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q006.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch21_q007",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Barrier Defenses and the Innate Immune Response",
+    "question": "Which of the following is not important in the antiviral innate immune response?",
+    "options": {
+      "a": "interferons",
+      "b": "natural killer cells",
+      "c": "complement",
+      "d": "microphages"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q007.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch21_q008",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Barrier Defenses and the Innate Immune Response",
+    "question": "Enhanced phagocytosis of a cell by the binding of a specific protein is called ________.",
+    "options": {
+      "a": "endocytosis",
+      "b": "opsonization",
+      "c": "anaphylaxis",
+      "d": "complement activation"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Early induced proteins are those that are not constitutively present in the body, but are made as they are needed early during the innate immune response. Interferons are an example of early induced proteins. Cells infected with viruses secrete interferons that travel to adjacent cells and induce them to make antiviral proteins. Thus, even though the initial cell is sacrificed, the surrounding cells are protected. Other early induced proteins specific for bacterial cell wall components are mannose-binding protein and C-reactive protein, made in the liver, which bind specifically to polysaccharide components of the bacterial cell wall. Phagocytes such as macrophages have receptors for these proteins, and they are thus able to recognize them as they are bound to the bacteria. This brings the phagocyte and bacterium into close proximity and enhances the phagocytosis of the bacterium by the process known as opsonization. Opsonization is the tagging of a pathogen for phagocytosis by the binding of an antibody or an antimicrobial protein."
+  },
+  {
+    "id": "ch21_q009",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Barrier Defenses and the Innate Immune Response",
+    "question": "Which of the following leads to the redness of inflammation?",
+    "options": {
+      "a": "increased vascular permeability",
+      "b": "anaphylactic shock",
+      "c": "increased blood flow",
+      "d": "complement activation"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Allergists use skin testing to identify allergens in type I hypersensitivity. In skin testing, allergen extracts are injected into the epidermis, and a positive result of a soft, pale swelling at the site surrounded by a red zone (called the wheal and flare response), caused by the release of histamine and the granule mediators, usually occurs within 30 minutes. The soft center is due to fluid leaking from the blood vessels and the redness is caused by the increased blood flow to the area that results from the dilation of local blood vessels at the site."
+  },
+  {
+    "id": "ch21_q010",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+    "question": "T cells that secrete cytokines that help antibody responses are called ________.",
+    "options": {
+      "a": "Th1",
+      "b": "Th2",
+      "c": "regulatory T cells",
+      "d": "thymocytes"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Th2 cells , on the other hand, are cytokine-secreting cells that act on B cells to drive their differentiation into plasma cells that make antibody. In fact, T cell help is required for antibody responses to most protein antigens, and these are called T cell-dependent antigens."
+  },
+  {
+    "id": "ch21_q011",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+    "question": "The taking in of antigen and digesting it for later presentation is called ________.",
+    "options": {
+      "a": "antigen presentation",
+      "b": "antigen processing",
+      "c": "endocytosis",
+      "d": "exocytosis"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although shows T cell receptors interacting with antigenic determinants directly, the mechanism that T cells use to recognize antigens is, in reality, much more complex. T cells do not recognize free-floating or cell-bound antigens as they appear on the surface of the pathogen. They only recognize antigen on the surface of specialized cells called antigen-presenting cells. Antigens are internalized by these cells. Antigen processing is a mechanism that enzymatically cleaves the antigen into smaller pieces. The antigen fragments are then brought to the cell’s surface and associated with a specialized type of antigen-presenting protein known as a major histocompatibility complex (MHC) molecule. The MHC is the cluster of genes that encode these antigen-presenting molecules. The association of the antigen fragments with an MHC molecule on the surface of a cell is known as antigen presentation and results in the recognition of antigen by a T cell. This association of antigen and MHC occurs inside the cell, and it is the complex of the two that is brought to the surface."
+  },
+  {
+    "id": "ch21_q012",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+    "question": "Why is clonal expansion so important?",
+    "options": {
+      "a": "to select for specific cells",
+      "b": "to secrete cytokines",
+      "c": "to kill target cells",
+      "d": "to increase the numbers of specific cells"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Only those clones of lymphocytes whose receptors are activated by the antigen are stimulated to proliferate. Keep in mind that most antigens have multiple antigenic determinants, so a T cell response to a typical antigen involves a polyclonal response. A polyclonal response is the stimulation of multiple T cell clones. Once activated, the selected clones increase in number and make many copies of each cell type, each clone with its unique receptor. By the time this process is complete, the body will have large numbers of specific lymphocytes available to fight the infection (see )."
+  },
+  {
+    "id": "ch21_q013",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+    "question": "The elimination of self-reactive thymocytes is called ________.",
+    "options": {
+      "a": "positive selection.",
+      "b": "negative selection.",
+      "c": "tolerance.",
+      "d": "clonal selection."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "It is tempting to focus on the complexity of the immune system and the problems it causes as a negative. The upside to immunity, however, is so much greater: The benefit of staying alive far outweighs the negatives caused when the system does sometimes go awry. Working on “autopilot,” the immune system helps to maintain your health and kill pathogens. The only time you really miss the immune response is when it is not being effective and illness results, or, as in the extreme case of HIV disease, the immune system is gone completely."
+  },
+  {
+    "id": "ch21_q014",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+    "question": "Which type of T cell is most effective against viruses?",
+    "options": {
+      "a": "Th1",
+      "b": "Th2",
+      "c": "cytotoxic T cells",
+      "d": "regulatory T cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A fourth important lymphocyte is the natural killer cell, a participant in the innate immune response. A natural killer cell (NK) is a circulating blood cell that contains cytotoxic (cell-killing) granules in its extensive cytoplasm. It shares this mechanism with the cytotoxic T cells of the adaptive immune response. NK cells are among the body’s first lines of defense against viruses and certain types of cancer."
+  },
+  {
+    "id": "ch21_q015",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+    "question": "Removing functionality from a B cell without killing it is called ________.",
+    "options": {
+      "a": "clonal selection",
+      "b": "clonal expansion",
+      "c": "clonal deletion",
+      "d": "clonal anergy"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "B cell differentiation and the development of tolerance are not quite as well understood as it is in T cells. Central tolerance is the destruction or inactivation of B cells that recognize self-antigens in the bone marrow, and its role is critical and well established. In the process of clonal deletion , immature B cells that bind strongly to self-antigens expressed on tissues are signaled to induce their own destruction by apoptosis, removing them from the population. In the process of clonal anergy , however, B cells exposed to soluble antigen in the bone marrow are not physically deleted, but become unable to function."
+  },
+  {
+    "id": "ch21_q016",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+    "question": "Which class of antibody crosses the placenta in pregnant people?",
+    "options": {
+      "a": "IgM",
+      "b": "IgA",
+      "c": "IgE",
+      "d": "IgG"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "IgG is a major antibody of late primary responses and the main antibody of secondary responses in the blood. This is because class switching occurs during primary responses. IgG is a monomeric antibody that clears pathogens from the blood and can activate complement proteins (although not as well as IgM), taking advantage of its antibacterial activities. Furthermore, this class of antibody is the one that crosses the placenta to protect the developing fetus from disease exits the blood to the interstitial fluid to fight extracellular pathogens."
+  },
+  {
+    "id": "ch21_q017",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+    "question": "Which class of antibody has no known function other than as an antigen receptor?",
+    "options": {
+      "a": "IgM",
+      "b": "IgA",
+      "c": "IgE",
+      "d": "IgD"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In general, antibodies have two basic functions. They can act as the B cell antigen receptor or they can be secreted, circulate, and bind to a pathogen, often labeling it for identification by other forms of the immune response. Of the five antibody classes, notice that only two can function as the antigen receptor for naïve B cells: IgM and IgD ( ). Mature B cells that leave the bone marrow express both IgM and IgD, but both antibodies have the same antigen specificity. Only IgM is secreted, however, and no other nonreceptor function for IgD has been discovered."
+  },
+  {
+    "id": "ch21_q018",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+    "question": "When does class switching occur?",
+    "options": {
+      "a": "primary response",
+      "b": "secondary response",
+      "c": "tolerance",
+      "d": "memory response"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch21_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "IgM consists of five four-chain structures (20 total chains with 10 identical antigen-binding sites) and is thus the largest of the antibody molecules. IgM is usually the first antibody made during a primary response. Its 10 antigen-binding sites and large shape allow it to bind well to many bacterial surfaces. It is excellent at binding complement proteins and activating the complement cascade, consistent with its role in promoting chemotaxis, opsonization, and cell lysis. Thus, it is a very effective antibody against bacteria at early stages of a primary antibody response. As the primary response proceeds, the antibody produced in a B cell can change to IgG, IgA, or IgE by the process known as class switching. Class switching is the change of one antibody class to another. While the class of antibody changes, the specificity and the antigen-binding sites do not. Thus, the antibodies made are still specific to the pathogen that stimulated the initial IgM response."
+  },
+  {
+    "id": "ch21_q019",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+    "question": "Which class of antibody is found in mucus?",
+    "options": {
+      "a": "IgM",
+      "b": "IgA",
+      "c": "IgE",
+      "d": "IgD"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "There are five different classes of antibody found in humans: IgM, IgD, IgG, IgA, and IgE. Each of these has specific functions in the immune response, so by learning about them, researchers can learn about the great variety of antibody functions critical to many adaptive immune responses."
+  },
+  {
+    "id": "ch21_q020",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Immune Response against Pathogens",
+    "question": "Which enzymes in macrophages are important for clearing intracellular bacteria?",
+    "options": {
+      "a": "metabolic",
+      "b": "mitochondrial",
+      "c": "nuclear",
+      "d": "lysosomal"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Tuberculosis is caused by bacteria resistant to lysosomal enzymes in alveolar macrophages, resulting in chronic infection. The immune response to these bacteria actually causes most of the lung damage that is characteristic of this life-threatening disease."
+  },
+  {
+    "id": "ch21_q021",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Immune Response against Pathogens",
+    "question": "What type of chronic lung disease is caused by a Mycobacterium ?",
+    "options": {
+      "a": "asthma",
+      "b": "emphysema",
+      "c": "tuberculosis",
+      "d": "leprosy"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Tuberculosis is caused by bacteria resistant to lysosomal enzymes in alveolar macrophages, resulting in chronic infection. The immune response to these bacteria actually causes most of the lung damage that is characteristic of this life-threatening disease."
+  },
+  {
+    "id": "ch21_q022",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Immune Response against Pathogens",
+    "question": "Which type of immune response is most directly effective against bacteria?",
+    "options": {
+      "a": "natural killer cells",
+      "b": "complement",
+      "c": "cytotoxic T cells",
+      "d": "helper T cells"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "IgM consists of five four-chain structures (20 total chains with 10 identical antigen-binding sites) and is thus the largest of the antibody molecules. IgM is usually the first antibody made during a primary response. Its 10 antigen-binding sites and large shape allow it to bind well to many bacterial surfaces. It is excellent at binding complement proteins and activating the complement cascade, consistent with its role in promoting chemotaxis, opsonization, and cell lysis. Thus, it is a very effective antibody against bacteria at early stages of a primary antibody response. As the primary response proceeds, the antibody produced in a B cell can change to IgG, IgA, or IgE by the process known as class switching. Class switching is the change of one antibody class to another. While the class of antibody changes, the specificity and the antigen-binding sites do not. Thus, the antibodies made are still specific to the pathogen that stimulated the initial IgM response."
+  },
+  {
+    "id": "ch21_q023",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Immune Response against Pathogens",
+    "question": "What is the reason that you have to be immunized with a new influenza vaccine each year?",
+    "options": {
+      "a": "the vaccine is only protective for a year",
+      "b": "mutation",
+      "c": "macrophage oxidative metabolism",
+      "d": "memory response"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Another method of immune evasion is mutation. Because viruses’ surface molecules mutate continuously, viruses like influenza change enough each year that the flu vaccine for one year may not protect against the flu common to the next. New vaccine formulations must be derived for each flu season."
+  },
+  {
+    "id": "ch21_q024",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "The Immune Response against Pathogens",
+    "question": "Which type of immune response works in concert with cytotoxic T cells against virally infected cells?",
+    "options": {
+      "a": "natural killer cells",
+      "b": "complement",
+      "c": "antibodies",
+      "d": "memory"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch21_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A fourth important lymphocyte is the natural killer cell, a participant in the innate immune response. A natural killer cell (NK) is a circulating blood cell that contains cytotoxic (cell-killing) granules in its extensive cytoplasm. It shares this mechanism with the cytotoxic T cells of the adaptive immune response. NK cells are among the body’s first lines of defense against viruses and certain types of cancer."
+  },
+  {
+    "id": "ch21_q025",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Diseases Associated with Depressed or Overactive Immune Responses",
+    "question": "Which type of hypersensitivity involves soluble antigen-antibody complexes?",
+    "options": {
+      "a": "type I",
+      "b": "type II",
+      "c": "type III",
+      "d": "type IV"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Type II hypersensitivity , which involves IgG-mediated lysis of cells by complement proteins, occurs during mismatched blood transfusions and blood compatibility diseases such as erythroblastosis fetalis (see section on transplantation). Type III hypersensitivity occurs with diseases such as systemic lupus erythematosus, where soluble antigens, mostly DNA and other material from the nucleus, and antibodies accumulate in the blood to the point that the antigen and antibody precipitate along blood vessel linings. These immune complexes often lodge in the kidneys, joints, and other organs where they can activate complement proteins and cause inflammation."
+  },
+  {
+    "id": "ch21_q026",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Diseases Associated with Depressed or Overactive Immune Responses",
+    "question": "What causes the delay in delayed hypersensitivity?",
+    "options": {
+      "a": "inflammation",
+      "b": "cytokine release",
+      "c": "recruitment of immune cells",
+      "d": "histamine release"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A phagocyte is a cell that is able to surround and engulf a particle or cell, a process called phagocytosis . The phagocytes of the immune system engulf other particles or cells, either to clean an area of debris, old cells, or to kill pathogenic organisms such as bacteria. The phagocytes are the body’s fast acting, first line of immunological defense against organisms that have breached barrier defenses and have entered the vulnerable tissues of the body."
+  },
+  {
+    "id": "ch21_q027",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Diseases Associated with Depressed or Overactive Immune Responses",
+    "question": "Which of the following is a critical feature of immediate hypersensitivity?",
+    "options": {
+      "a": "inflammation",
+      "b": "cytotoxic T cells",
+      "c": "recruitment of immune cells",
+      "d": "histamine release"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q027.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The peanuts cause high levels of mast cell degranulation in the throats of these individuals. The histamine released increases vascular permeability, causing edema and (swelling), making breathing difficult. This must be treated with epinephrine as soon as possible.\n\nAllergists use skin testing to identify allergens in type I hypersensitivity. In skin testing, allergen extracts are injected into the epidermis, and a positive result of a soft, pale swelling at the site surrounded by a red zone (called the wheal and flare response), caused by the release of histamine and the granule mediators, usually occurs within 30 minutes. The soft center is due to fluid leaking from the blood vessels and the redness is caused by the increased blood flow to the area that results from the dilation of local blood vessels at the site."
+  },
+  {
+    "id": "ch21_q028",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Diseases Associated with Depressed or Overactive Immune Responses",
+    "question": "Which of the following is an autoimmune disease of the heart?",
+    "options": {
+      "a": "rheumatoid arthritis",
+      "b": "lupus",
+      "c": "rheumatic fever",
+      "d": "Hashimoto’s thyroiditis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch21_q028.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Environmental triggers seem to play large roles in autoimmune responses. One explanation for the breakdown of tolerance is that, after certain bacterial infections, an immune response to a component of the bacterium cross-reacts with a self-antigen. This mechanism is seen in rheumatic fever, a result of infection with Streptococcus bacteria, which causes strep throat. The antibodies to this pathogen’s M protein cross-react with an antigenic component of heart myosin, a major contractile protein of the heart that is critical to its normal function. The antibody binds to these molecules and activates complement proteins, causing damage to the heart, especially to the heart valves. On the other hand, some theories propose that having multiple common infectious diseases actually prevents autoimmune responses. The fact that autoimmune diseases are rare in countries that have a high incidence of infectious diseases supports this idea, another example of the hygiene hypothesis discussed earlier in this chapter."
+  },
+  {
+    "id": "ch21_q029",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Diseases Associated with Depressed or Overactive Immune Responses",
+    "question": "What drug is used to counteract the effects of anaphylactic shock?",
+    "options": {
+      "a": "epinephrine",
+      "b": "antihistamines",
+      "c": "antibiotics",
+      "d": "aspirin"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch21_q029.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Most allergens are in themselves nonpathogenic and therefore innocuous. Some individuals develop mild allergies, which are usually treated with antihistamines. Others develop severe allergies that may cause anaphylactic shock, which can potentially be fatal within 20 to 30 minutes if untreated. This drop in blood pressure (shock) with accompanying contractions of bronchial smooth muscle is caused by systemic mast cell degranulation when an allergen is eaten (for example, shellfish and peanuts), injected (by a bee sting or being administered penicillin), or inhaled (asthma). Because epinephrine raises blood pressure and relaxes bronchial smooth muscle, it is routinely used to counteract the effects of anaphylaxis and can be lifesaving. Patients with known severe allergies are encouraged to keep automatic epinephrine injectors with them at all times, especially when away from easy access to hospitals."
+  },
+  {
+    "id": "ch21_q030",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Transplantation and Cancer Immunology",
+    "question": "Which of the following terms means “many genes”?",
+    "options": {
+      "a": "polymorphism",
+      "b": "polygeny",
+      "c": "polypeptide",
+      "d": "multiple alleles"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q030.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Tissue transplantation is more complicated than blood transfusions because of two characteristics of MHC molecules. These molecules are the major cause of transplant rejection (hence the name “histocompatibility”). MHC polygeny refers to the multiple MHC proteins on cells, and MHC polymorphism refers to the multiple alleles for each individual MHC locus. Thus, there are many alleles in the human population that can be expressed ( and ). When a donor organ expresses MHC molecules that are different from the recipient, the latter will often mount a cytotoxic T cell response to the organ and reject it. Histologically, if a biopsy of a transplanted organ exhibits massive infiltration of T lymphocytes within the first weeks after transplant, it is a sign that the transplant is likely to fail. The response is a classical, and very specific, primary T cell immune response. As far as medicine is concerned, the immune response in this scenario does the patient no good at all and causes significant harm."
+  },
+  {
+    "id": "ch21_q031",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Transplantation and Cancer Immunology",
+    "question": "Why do we have natural antibodies?",
+    "options": {
+      "a": "We don’t know why.",
+      "b": "immunity to environmental bacteria",
+      "c": "immunity to transplants",
+      "d": "from clonal selection"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q031.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Environmental triggers seem to play large roles in autoimmune responses. One explanation for the breakdown of tolerance is that, after certain bacterial infections, an immune response to a component of the bacterium cross-reacts with a self-antigen. This mechanism is seen in rheumatic fever, a result of infection with Streptococcus bacteria, which causes strep throat. The antibodies to this pathogen’s M protein cross-react with an antigenic component of heart myosin, a major contractile protein of the heart that is critical to its normal function. The antibody binds to these molecules and activates complement proteins, causing damage to the heart, especially to the heart valves. On the other hand, some theories propose that having multiple common infectious diseases actually prevents autoimmune responses. The fact that autoimmune diseases are rare in countries that have a high incidence of infectious diseases supports this idea, another example of the hygiene hypothesis discussed earlier in this chapter."
+  },
+  {
+    "id": "ch21_q032",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Transplantation and Cancer Immunology",
+    "question": "Which type of cancer is associated with HIV disease?",
+    "options": {
+      "a": "Kaposi’s sarcoma",
+      "b": "melanoma",
+      "c": "lymphoma",
+      "d": "renal cell carcinoma"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch21_q032.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "It is clear that with some cancers, for example Kaposi’s sarcoma, a healthy immune system does a good job at controlling them ( ). This disease, which is caused by the human herpesvirus, is almost never observed in individuals with strong immune systems, such as the young and immunocompetent. Other examples of cancers caused by viruses include liver cancer caused by the hepatitis B virus and cervical cancer caused by the human papilloma virus. As these last two viruses have vaccines available for them, getting vaccinated can help prevent these two types of cancer by stimulating the immune response."
+  },
+  {
+    "id": "ch21_q033",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Transplantation and Cancer Immunology",
+    "question": "How does cyclosporine A work?",
+    "options": {
+      "a": "suppresses antibodies",
+      "b": "suppresses T cells",
+      "c": "suppresses macrophages",
+      "d": "suppresses neutrophils"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch21_q033.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A phagocyte is a cell that is able to surround and engulf a particle or cell, a process called phagocytosis . The phagocytes of the immune system engulf other particles or cells, either to clean an area of debris, old cells, or to kill pathogenic organisms such as bacteria. The phagocytes are the body’s fast acting, first line of immunological defense against organisms that have breached barrier defenses and have entered the vulnerable tissues of the body."
+  },
+  {
+    "id": "ch21_q034",
+    "chapter": 21,
+    "chapter_title": "The Lymphatic and Immune System",
+    "topic": "Transplantation and Cancer Immunology",
+    "question": "What disease is associated with bone marrow transplants?",
+    "options": {
+      "a": "diabetes mellitus type I",
+      "b": "melanoma",
+      "c": "headache",
+      "d": "graft-versus-host disease"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch21_q034.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "One disease of transplantation occurs with bone marrow transplants, which are used to treat various diseases, including SCID and leukemia. Because the bone marrow cells being transplanted contain lymphocytes capable of mounting an immune response, and because the recipient’s immune response has been destroyed before receiving the transplant, the donor cells may attack the recipient tissues, causing graft-versus-host disease . Symptoms of this disease, which usually include a rash and damage to the liver and mucosa, are variable, and attempts have been made to moderate the disease by first removing mature T cells from the donor bone marrow before transplanting it."
+  }
+]

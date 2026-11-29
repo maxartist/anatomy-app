@@ -1,0 +1,402 @@
+[
+  {
+    "id": "q026",
+    "topic": "Muscular System",
+    "question": "Which protein in skeletal muscle binds Ca²⁺ and triggers the conformational change that exposes myosin-binding sites on actin?",
+    "options": {
+      "A": "Tropomyosin",
+      "B": "Troponin",
+      "C": "Titin",
+      "D": "Myosin"
+    },
+    "answer": "B",
+    "explanation": "Troponin is the Ca²⁺-sensing protein of the thin filament. When Ca²⁺ floods the sarcomere during an action potential, it binds troponin C, causing troponin I to release actin and troponin T to move tropomyosin away from the myosin-binding sites — allowing the cross-bridge cycle to begin.",
+    "source_image": "qimg_q026.jpeg",
+    "definition": "Thin filament regulation: Troponin (Ca²⁺-sensing) and tropomyosin (physically blocks myosin sites) together regulate contraction. Ca²⁺ binds troponin → moves tropomyosin → exposes actin sites → myosin can bind → contraction.",
+    "fun_fact": "🏃 Troponin in the blood is used as an emergency diagnostic test: when heart muscle cells die (during a heart attack), they release troponin into the bloodstream. A blood test can detect heart muscle damage within 3–6 hours of a heart attack with near-perfect accuracy. Athletes sometimes have mildly elevated troponin after extreme endurance events — perfectly normal."
+  },
+  {
+    "id": "q027",
+    "topic": "Muscular System",
+    "question": "During the power stroke of the cross-bridge cycle, myosin pivots and pulls the actin filament toward the center of the sarcomere. Which molecule provides the energy for this movement?",
+    "options": {
+      "A": "ADP + Pi (released from myosin)",
+      "B": "ATP binding to myosin head",
+      "C": "Ca²⁺ binding to troponin",
+      "D": "Na⁺ influx"
+    },
+    "answer": "A",
+    "explanation": "The power (working) stroke is actually powered by the energy stored from the previous ATP hydrolysis. When myosin (M·ADP·Pi) binds actin, it releases ADP and Pi, and the resulting conformational change drives the power stroke — pulling actin toward the M-line. New ATP is then needed to detach myosin from actin.",
+    "source_image": "qimg_q027.jpeg",
+    "definition": "Cross-bridge cycle energy: ATP is hydrolyzed BEFORE the power stroke, cocking the myosin head. The stored energy (ADP + Pi still attached) is RELEASED during the power stroke, driving actin movement. New ATP is needed to detach.",
+    "fun_fact": "🔋 A single muscle fiber can generate about 0.3 micronewtons of force per cross-bridge cycle. Your biceps contains roughly 250,000 muscle fibers, each with thousands of myosin heads. Elite powerlifters can generate over 800 kg of pulling force in their legs — all powered by billions of tiny myosin heads rowing in unison."
+  },
+  {
+    "id": "q028",
+    "topic": "Muscular System",
+    "question": "The functional contractile unit of a skeletal muscle fiber is the:",
+    "options": {
+      "A": "Myofibril",
+      "B": "Sarcomere",
+      "C": "Fascicle",
+      "D": "Motor unit"
+    },
+    "answer": "B",
+    "explanation": "The sarcomere is the basic functional unit of a myofibril, bounded by two Z-discs. It contains overlapping thick (myosin) and thin (actin) filaments. When a sarcomere contracts, the Z-discs are pulled together, shortening the entire muscle fiber.",
+    "source_image": "qimg_q028.jpeg",
+    "definition": "Sarcomere landmarks: Z-disc = borders. A-band = full thick (myosin) filament zone. I-band = thin (actin) only zone. H-zone = thick only (no overlap). M-line = center anchor for myosin. I-band and H-zone shrink during contraction.",
+    "fun_fact": "📐 The sarcomere is one of the most geometrically precise structures in biology — myosin and actin filaments are arranged in a near-perfect hexagonal lattice with nanometer-level precision. This regularity creates the stripes (striations) visible in skeletal muscle under a microscope. Muscle fatigue actually disrupts this lattice — the fibers literally lose their alignment."
+  },
+  {
+    "id": "q029",
+    "topic": "Muscular System",
+    "question": "Which system is primarily used to generate ATP during short, intense bursts of activity (less than 10 seconds)?",
+    "options": {
+      "A": "Aerobic (oxidative) phosphorylation",
+      "B": "ATP-PCr (phosphocreatine) system",
+      "C": "Glycolysis (lactic acid system)",
+      "D": "Beta oxidation of fatty acids"
+    },
+    "answer": "B",
+    "explanation": "The ATP-phosphocreatine (PCr) system immediately regenerates ATP by transferring a phosphate group from creatine phosphate to ADP (catalyzed by creatine kinase). It provides energy for about 10 seconds of maximal effort — sprinting, heavy lifts. No oxygen is required.",
+    "source_image": "qimg_q029.jpeg",
+    "definition": "Energy systems for exercise: ATP-PCr = 0–10 sec, maximal power, no O₂. Glycolysis (lactic acid) = 10 sec–2 min, high intensity. Aerobic oxidation = >2 min, endurance activities. PCr system is the FASTEST, most immediate.",
+    "fun_fact": "⚡ Creatine phosphate — the fuel for your first explosive seconds of effort — can be replenished almost fully in 3–5 minutes of rest. This is literally why weightlifters rest 3–5 minutes between heavy sets: they're waiting for PCr to recharge. Creatine supplements work by increasing the total PCr pool in your muscles by 10–20%."
+  },
+  {
+    "id": "q030",
+    "topic": "Muscular System",
+    "question": "Which type of muscle contraction generates force while the muscle lengthens?",
+    "options": {
+      "A": "Isotonic concentric",
+      "B": "Isotonic eccentric",
+      "C": "Isometric",
+      "D": "Isokinetic"
+    },
+    "answer": "B",
+    "explanation": "In an eccentric contraction, the muscle generates tension while lengthening under an external load (e.g., slowly lowering a dumbbell, walking downhill). Eccentric contractions are more efficient and generate more force per cross-bridge, but cause more muscle damage (DOMS).",
+    "source_image": "qimg_q030.jpeg",
+    "definition": "Contraction types: Concentric = muscle SHORTENS (lifting a weight up). Eccentric = muscle LENGTHENS under load (lowering a weight slowly). Isometric = muscle length UNCHANGED (holding a weight still). Force: eccentric > isometric > concentric.",
+    "fun_fact": "⬇️ Eccentric contractions (lowering weights) generate 20–50% more force than concentric (lifting) ones, using fewer motor units — making them incredibly efficient but also more damaging to muscle fibers. The soreness you feel 24–48 hours after a hard workout (DOMS) is almost entirely from the eccentric portion. Walking downstairs is more damaging to your quads than walking up."
+  },
+  {
+    "id": "q031",
+    "topic": "Muscular System",
+    "question": "Which connective tissue wrapping surrounds an entire skeletal muscle?",
+    "options": {
+      "A": "Endomysium",
+      "B": "Perimysium",
+      "C": "Epimysium",
+      "D": "Fascia"
+    },
+    "answer": "C",
+    "explanation": "The epimysium is the dense irregular connective tissue sheath that surrounds the entire muscle belly. Perimysium wraps individual fascicles (bundles of fibers), and endomysium surrounds each individual muscle fiber. All layers are continuous and merge into the tendon.",
+    "source_image": "qimg_q031.jpeg",
+    "definition": "Muscle connective tissue layers (inside → out): Endomysium wraps each FIBER. Perimysium wraps each FASCICLE (bundle of fibers). Epimysium wraps the entire MUSCLE. All merge into the tendon at each end.",
+    "fun_fact": "🧵 Every muscle in your body is wrapped in three layers of connective tissue — like insulation around a wire — all of which merge and become your tendon. Tendons transmit force so efficiently that a single Achilles tendon handles forces up to 12× your body weight during sprinting. Cut a tendon, and the muscle immediately retracts and curls up because the connective tissue sheaths are under constant tension."
+  },
+  {
+    "id": "q032",
+    "topic": "Muscular System",
+    "question": "A motor unit consists of:",
+    "options": {
+      "A": "One sarcomere and its associated myofibrils",
+      "B": "A single motor neuron and all the muscle fibers it innervates",
+      "C": "A group of motor neurons controlling a single muscle fiber",
+      "D": "The neuromuscular junction only"
+    },
+    "answer": "B",
+    "explanation": "A motor unit is defined as one alpha motor neuron and all of the skeletal muscle fibers it innervates. Muscles requiring fine motor control (e.g., extraocular muscles) have small motor units (1:1–10 ratio); muscles for coarse movements (e.g., gastrocnemius) have large motor units (hundreds to thousands of fibers per neuron).",
+    "source_image": "qimg_q032.jpeg",
+    "definition": "Motor unit: One alpha motor neuron + all muscle fibers it controls. Small motor units (few fibers/neuron) → fine control (eye, fingers). Large motor units (many fibers/neuron) → coarse, powerful movements (gastrocnemius).",
+    "fun_fact": "🎯 Eye muscles have motor units with a 1:3 ratio (one neuron to 3–6 muscle fibers) — the finest motor control in the human body. Your gastrocnemius (calf muscle) has motor units with 1:2,000 ratios. This is why you can move your eyes with sub-millimeter precision, but your calf can only make gross, powerful movements."
+  },
+  {
+    "id": "q033",
+    "topic": "Muscular System",
+    "question": "Which muscle is the prime mover (agonist) for elbow flexion?",
+    "options": {
+      "A": "Triceps brachii",
+      "B": "Biceps brachii",
+      "C": "Deltoid",
+      "D": "Pronator teres"
+    },
+    "answer": "B",
+    "explanation": "The biceps brachii is the primary agonist for elbow flexion, especially when the forearm is supinated. The brachialis (deep to biceps) is actually the strongest elbow flexor regardless of forearm position. The triceps brachii is the antagonist (extends the elbow).",
+    "source_image": "qimg_q033.jpeg",
+    "definition": "Muscle roles: Agonist (prime mover) = main muscle doing the movement. Antagonist = opposes agonist. Synergist = assists agonist. Fixator = stabilizes origin. Biceps = agonist for elbow flexion; triceps = antagonist.",
+    "fun_fact": "💪 The biceps brachii is actually the SECOND strongest elbow flexor — the brachialis underneath it generates more pure flexion force. The biceps is better at supination (rotating your palm up) than flexion. This is why the classic 'curl' exercise is most effective with a supinated grip — you're maximizing the biceps' mechanical advantage."
+  },
+  {
+    "id": "q034",
+    "topic": "Muscular System",
+    "question": "Cardiac muscle differs from skeletal muscle in that cardiac muscle cells:",
+    "options": {
+      "A": "Are multinucleated and very long",
+      "B": "Lack striations",
+      "C": "Are connected by intercalated discs containing gap junctions",
+      "D": "Require direct nervous stimulation for every contraction"
+    },
+    "answer": "C",
+    "explanation": "Cardiac muscle cells (cardiomyocytes) are connected end-to-end by intercalated discs, which contain desmosomes (mechanical coupling) and gap junctions (electrical coupling). Gap junctions allow AP to spread rapidly from cell to cell, enabling the heart to contract as a functional syncytium.",
+    "source_image": "qimg_q034.jpeg",
+    "definition": "Intercalated discs: Unique junctions connecting cardiac muscle cells end-to-end; desmosomes provide mechanical coupling (cells don't pull apart); gap junctions allow electrical coupling (AP spreads cell-to-cell → functional syncytium).",
+    "fun_fact": "❤️ Your heart beats about 100,000 times per day and pumps around 7,570 liters of blood. Each contraction takes less than 0.5 seconds. Intercalated discs allow the electrical signal to travel so fast (4 m/s) that the entire ventricle contracts almost simultaneously — if it didn't, the heart would pump inefficiently, squeezing from one end to the other."
+  },
+  {
+    "id": "q035",
+    "topic": "Muscular System",
+    "question": "Which ion must be released from the sarcoplasmic reticulum to initiate skeletal muscle contraction?",
+    "options": {
+      "A": "Na⁺",
+      "B": "K⁺",
+      "C": "Ca²⁺",
+      "D": "Mg²⁺"
+    },
+    "answer": "C",
+    "explanation": "Ca²⁺ is the 'trigger' for muscle contraction. An action potential travels down the T-tubules and triggers the ryanodine receptors on the sarcoplasmic reticulum (SR) to release Ca²⁺ into the sarcomere. Ca²⁺ binds troponin, enabling cross-bridge formation. The SR Ca²⁺-ATPase pump (SERCA) actively returns Ca²⁺ to the SR for relaxation.",
+    "source_image": "qimg_q035.jpeg",
+    "definition": "Excitation-contraction coupling: Action potential → T-tubules → triggers ryanodine receptors on SR → Ca²⁺ floods sarcomere → binds troponin → tropomyosin shifts → actin exposed → myosin binds → cross-bridge cycling → CONTRACTION.",
+    "fun_fact": "🔬 The sarcoplasmic reticulum releases calcium so fast that intracellular Ca²⁺ levels jump 100-fold in less than a millisecond — triggering the entire contraction cascade. After the signal stops, the SR actively pumps all that calcium back in using 40% of the energy used during relaxation. This is why relaxing a muscle actually costs energy."
+  },
+  {
+    "id": "q036",
+    "topic": "Nervous System",
+    "question": "What is the resting membrane potential of a typical neuron?",
+    "options": {
+      "A": "+35 mV",
+      "B": "0 mV",
+      "C": "-70 mV",
+      "D": "-90 mV"
+    },
+    "answer": "C",
+    "explanation": "The resting membrane potential of most neurons is approximately -70 mV (inside negative relative to outside). This is maintained by the Na⁺/K⁺-ATPase pump (which pumps 3 Na⁺ out and 2 K⁺ in) and the differential permeability of the membrane to K⁺ (high) vs. Na⁺ (low).",
+    "source_image": "qimg_q036.jpeg",
+    "definition": "Resting membrane potential: The electrical voltage across a resting neuron's membrane, typically −70 mV (inside negative). Maintained by Na⁺/K⁺-ATPase pump (3 Na⁺ out, 2 K⁺ in) and high K⁺ permeability at rest.",
+    "fun_fact": "🔋 Your nervous system runs on ion gradients maintained 24/7 by Na⁺/K⁺ pumps. These pumps alone consume 20–40% of the total ATP your brain uses. After death, these pumps stop within seconds, and within hours, the ions equilibrate — erasing the electrical potential that made you conscious. The brain uses more energy per gram than any other organ."
+  },
+  {
+    "id": "q037",
+    "topic": "Nervous System",
+    "question": "During the rising phase of an action potential, which ion rapidly flows INTO the neuron?",
+    "options": {
+      "A": "K⁺",
+      "B": "Cl⁻",
+      "C": "Ca²⁺",
+      "D": "Na⁺"
+    },
+    "answer": "D",
+    "explanation": "When a neuron reaches threshold (~-55 mV), voltage-gated Na⁺ channels open rapidly. Na⁺ rushes INTO the cell down its electrochemical gradient, causing rapid depolarization (the membrane potential shoots toward +30 to +40 mV — the peak of the action potential).",
+    "source_image": "qimg_q037.jpeg",
+    "definition": "Action potential summary: Threshold (~−55 mV) → voltage-gated Na⁺ channels open → Na⁺ rushes IN → depolarization (up to +30 mV). Then Na⁺ channels inactivate → K⁺ channels open → K⁺ rushes OUT → repolarization → brief hyperpolarization.",
+    "fun_fact": "⚡ An action potential travels at up to 120 m/s in the fastest myelinated nerves — from your toe to your brain in about 8 ms. Unmyelinated pain fibers travel at only 0.5–2 m/s, which is why there's a delay between touching something hot and feeling the sharp pain. The first signal you feel is actually temperature; the burning pain arrives slightly later."
+  },
+  {
+    "id": "q038",
+    "topic": "Nervous System",
+    "question": "Which glial cell produces the myelin sheath around axons in the PERIPHERAL nervous system?",
+    "options": {
+      "A": "Oligodendrocyte",
+      "B": "Schwann cell",
+      "C": "Astrocyte",
+      "D": "Microglia"
+    },
+    "answer": "B",
+    "explanation": "Schwann cells myelinate peripheral nerve axons — each Schwann cell wraps one segment of one axon. Oligodendrocytes myelinate axons in the CNS (each oligodendrocyte can myelinate up to 30–50 axon segments). In demyelinating diseases like MS, oligodendrocytes are the primary target.",
+    "source_image": "qimg_q038.jpeg",
+    "definition": "Glial cells: Schwann cells (PNS) myelinate one axon segment each. Oligodendrocytes (CNS) myelinate up to 50 segments each. Astrocytes: support, BBB. Microglia: CNS immune cells. Ependymal cells: line ventricles, produce CSF.",
+    "fun_fact": "🛡️ Myelin is 70% fat — the most lipid-rich structure in the body. This is why omega-3 fatty acids (found in fish) are so important for brain and nerve health. In multiple sclerosis (MS), the immune system destroys myelin sheaths, causing nerve signals to scramble — leading to muscle weakness, vision problems, and cognitive changes."
+  },
+  {
+    "id": "q039",
+    "topic": "Nervous System",
+    "question": "Saltatory conduction refers to:",
+    "options": {
+      "A": "Continuous conduction along unmyelinated axons",
+      "B": "Action potential 'jumping' between nodes of Ranvier on myelinated axons",
+      "C": "Synaptic transmission across a gap junction",
+      "D": "Propagation of action potentials along dendrites"
+    },
+    "answer": "B",
+    "explanation": "In myelinated axons, the myelin sheath acts as electrical insulation. Voltage-gated Na⁺ channels are concentrated only at the nodes of Ranvier (gaps in the myelin). The action potential 'jumps' from node to node — saltatory conduction — which is much faster (up to 120 m/s) and more energy-efficient than continuous conduction.",
+    "source_image": "qimg_q039.jpeg",
+    "definition": "Saltatory conduction: Action potentials 'jump' between nodes of Ranvier (gaps in myelin) rather than spreading continuously; this is much FASTER (up to 120 m/s in myelinated vs. ~0.5 m/s in unmyelinated) and uses less ATP.",
+    "fun_fact": "🚄 Saltatory conduction is literally analogous to a high-speed rail line vs. a local bus: the signal 'jumps' between stops (nodes) rather than crawling continuously. A myelinated nerve 20 μm in diameter conducts as fast as an unmyelinated nerve 500 μm in diameter — achieving the same speed with 1/625th the fiber diameter, saving enormous space in the nervous system."
+  },
+  {
+    "id": "q040",
+    "topic": "Nervous System",
+    "question": "Acetylcholine (ACh) is the primary neurotransmitter released at:",
+    "options": {
+      "A": "Sympathetic postganglionic nerve endings to the heart",
+      "B": "All neuromuscular junctions of skeletal muscle",
+      "C": "Adrenal medulla output only",
+      "D": "Sensory (afferent) nerve endings"
+    },
+    "answer": "B",
+    "explanation": "ACh is released at all neuromuscular junctions (NMJ) of skeletal muscle and binds nicotinic ACh receptors (nAChR) to depolarize the motor end plate. At the NMJ, acetylcholinesterase rapidly breaks down ACh to terminate the signal. ACh is also released by all preganglionic autonomic fibers and parasympathetic postganglionic fibers.",
+    "source_image": "qimg_q040.jpeg",
+    "definition": "Neurotransmitters by location: ACh is released at all NMJ (skeletal muscle), all ANS preganglionic fibers, and all parasympathetic postganglionic fibers. Norepinephrine (NE) is released at most sympathetic postganglionic fibers.",
+    "fun_fact": "💬 Acetylcholine was the first neurotransmitter ever discovered (by Otto Loewi in 1921, in a dream). Without it at the NMJ, no voluntary muscle movement is possible — this is exactly how nerve agents (like sarin) kill: they block acetylcholinesterase, causing ACh to accumulate and muscles to contract uncontrollably until respiratory muscles fail."
+  },
+  {
+    "id": "q041",
+    "topic": "Nervous System",
+    "question": "The cerebellum is primarily responsible for:",
+    "options": {
+      "A": "Conscious thought and decision-making",
+      "B": "Regulating heart rate and breathing",
+      "C": "Coordinating movement, balance, and fine motor control",
+      "D": "Processing visual information"
+    },
+    "answer": "C",
+    "explanation": "The cerebellum ('little brain') receives sensory input from proprioceptors, the vestibular system, and motor cortex, then fine-tunes motor commands to ensure smooth, coordinated movements. Cerebellar damage causes ataxia (loss of coordination), dysmetria, and intention tremor.",
+    "source_image": "qimg_q041.jpeg",
+    "definition": "Brain regions summary: Cerebrum = voluntary movement, cognition. Cerebellum = coordination, balance, fine-tuning movement. Brainstem (midbrain, pons, medulla) = reflexes, vital functions. Hypothalamus = homeostasis, hormone control.",
+    "fun_fact": "🎮 Your cerebellum contains more neurons than the rest of your brain combined — about 69 billion out of roughly 86 billion total neurons. Despite this, it represents only about 10% of brain volume. Pro athletes and musicians develop their cerebellum intensely through practice — the cerebellum literally grows new connections every time you drill a movement."
+  },
+  {
+    "id": "q042",
+    "topic": "Nervous System",
+    "question": "Which division of the autonomic nervous system is responsible for the 'fight-or-flight' response?",
+    "options": {
+      "A": "Parasympathetic (rest-and-digest)",
+      "B": "Somatic nervous system",
+      "C": "Sympathetic nervous system",
+      "D": "Enteric nervous system"
+    },
+    "answer": "C",
+    "explanation": "The sympathetic ('fight-or-flight') division prepares the body for stress: it increases heart rate, dilates airways, redistributes blood to skeletal muscles, dilates pupils, and inhibits digestion. Most postganglionic sympathetic fibers release norepinephrine (NE). The adrenal medulla also releases epinephrine and NE into the bloodstream.",
+    "source_image": "qimg_q042.jpeg",
+    "definition": "Sympathetic vs. Parasympathetic: Sympathetic (fight-or-flight): ↑HR, ↑BP, dilates pupils/airways, ↑blood to muscles, ↓digestion. Parasympathetic (rest-and-digest): ↓HR, ↑digestion, constricts pupils, promotes elimination.",
+    "fun_fact": "⚔️ During a true fight-or-flight response, your body redirects blood so dramatically that digestion nearly completely stops. Adrenaline causes blood vessels in your gut to constrict while dilating those in your muscles — a shift that can happen in under 3 seconds. Chronic stress keeps this system activated, which is exactly why stress causes digestive problems like IBS."
+  },
+  {
+    "id": "q043",
+    "topic": "Nervous System",
+    "question": "The blood-brain barrier (BBB) is formed primarily by:",
+    "options": {
+      "A": "Microglia",
+      "B": "Ependymal cells",
+      "C": "Astrocyte endfeet and tight junctions of brain capillary endothelial cells",
+      "D": "Oligodendrocytes"
+    },
+    "answer": "C",
+    "explanation": "The BBB is created by tight junctions (including claudins and occludins) between capillary endothelial cells in the brain, reinforced by astrocyte endfeet that surround ~99% of the capillary surface. Pericytes also play a regulatory role. The BBB restricts the passage of most molecules, protecting the CNS from toxins, pathogens, and fluctuations in blood composition.",
+    "source_image": "qimg_q043.jpeg",
+    "definition": "Blood-brain barrier: Tight junctions between brain capillary endothelial cells (reinforced by astrocyte endfeet) that restrict which substances can enter the CNS. Lipid-soluble substances (O₂, CO₂, alcohol) cross easily; most others cannot.",
+    "fun_fact": "🧱 The blood-brain barrier is so selective it blocks almost every drug ever developed for brain diseases — which is why treating brain tumors, Alzheimer's, and depression is so difficult. Alcohol, nicotine, and caffeine cross freely because they're small and lipid-soluble. Researchers are experimenting with focused ultrasound to temporarily open the BBB to deliver drugs."
+  },
+  {
+    "id": "q044",
+    "topic": "Nervous System",
+    "question": "A dermatome is:",
+    "options": {
+      "A": "A layer of skin tissue",
+      "B": "An area of skin innervated by a single spinal nerve (dorsal root)",
+      "C": "A muscle innervated by a single motor nerve",
+      "D": "The connective tissue covering a nerve fascicle"
+    },
+    "answer": "B",
+    "explanation": "A dermatome is a specific area of the skin whose sensory neurons (afferents) are carried by a single spinal nerve's dorsal root. Dermatome maps are clinically important for localizing spinal cord or nerve root lesions. For example, a 'band of pain' around the chest corresponds to a thoracic dermatome.",
+    "source_image": "qimg_q044.jpeg",
+    "definition": "Dermatome: A specific region of skin whose sensory neurons feed into a single spinal nerve dorsal root. Clinicians use dermatome maps to locate spinal cord or nerve root damage (e.g., shingles rash follows a dermatomal pattern).",
+    "fun_fact": "🗺️ Dermatome maps were created largely from people with shingles — the herpes zoster virus reactivates in a single dorsal root ganglion and causes a rash that follows that exact dermatome like a stripe around the body. The rash almost never crosses the midline because each dorsal root serves only one side. This is how doctors locate nerve root compression from herniated discs."
+  },
+  {
+    "id": "q045",
+    "topic": "Nervous System",
+    "question": "Which part of the brainstem contains the vital centers for regulating heart rate, blood pressure, and respiratory rhythm?",
+    "options": {
+      "A": "Midbrain (mesencephalon)",
+      "B": "Pons",
+      "C": "Medulla oblongata",
+      "D": "Thalamus"
+    },
+    "answer": "C",
+    "explanation": "The medulla oblongata (medulla) contains the cardiac center, vasomotor center, and respiratory rhythmicity center — making it essential for life. Lesions here are rapidly fatal. The pons also contains a pneumotaxic center that modulates respiratory rhythm. The midbrain controls visual/auditory reflexes.",
+    "source_image": "qimg_q045.jpeg",
+    "definition": "Brainstem vital centers: Medulla oblongata contains the cardiac center (HR), vasomotor center (BP), and respiratory rhythmicity center. The pons modulates breathing pattern. The midbrain controls visual/auditory reflexes.",
+    "fun_fact": "🫀 Your medulla oblongata regulates breathing automatically — you don't have to think about it. Even during sleep, the medulla keeps your heart beating and lungs breathing. Damage to the medulla from a car accident or stroke is immediately fatal. Hiccups are caused by involuntary spasms of the diaphragm — also regulated by the medulla — triggered by irritation of the vagus or phrenic nerves."
+  },
+  {
+    "id": "q046",
+    "topic": "Sensory Systems",
+    "question": "The organ of Corti, which contains the hair cells responsible for hearing, is located within which structure?",
+    "options": {
+      "A": "Semicircular canals",
+      "B": "Utricle",
+      "C": "Cochlea",
+      "D": "Tympanic membrane"
+    },
+    "answer": "C",
+    "explanation": "The cochlea is the spiral, fluid-filled structure in the inner ear that transduces sound vibrations into neural signals. The organ of Corti sits on the basilar membrane inside the cochlea. Hair cells detect basilar membrane movement; the tonotopic organization means different frequencies activate different locations (high frequency at base, low at apex).",
+    "source_image": "qimg_q046.jpeg",
+    "definition": "Inner ear structures: Cochlea = hearing (organ of Corti, basilar membrane). Semicircular canals = rotational balance. Utricle & Saccule (otolith organs) = linear acceleration and gravity. All share endolymph fluid.",
+    "fun_fact": "🎵 Your cochlea is a masterpiece of frequency engineering: the base responds to high-pitched sounds (like a piccolo), the apex to low-pitched sounds (like a bass drum). Each hair cell is tuned to a specific frequency with incredible precision. Hearing loss from loud music always starts at 4,000 Hz — the exact frequency your cochlea amplifies most, making it the most vulnerable."
+  },
+  {
+    "id": "q047",
+    "topic": "Sensory Systems",
+    "question": "Which cells in the retina are responsible for color vision and function best in bright light?",
+    "options": {
+      "A": "Rods",
+      "B": "Cones",
+      "C": "Bipolar cells",
+      "D": "Ganglion cells"
+    },
+    "answer": "B",
+    "explanation": "Cones are the photoreceptors for color (chromatic) vision and visual acuity. There are three types: S-cones (blue, ~420 nm), M-cones (green, ~530 nm), and L-cones (red, ~560 nm). Cones are concentrated at the fovea centralis and require bright light. Rods are for dim-light (scotopic) vision and are achromatic.",
+    "source_image": "qimg_q047.jpeg",
+    "definition": "Retinal photoreceptors: Rods = scattered throughout retina, no color, excellent in dim light (night vision). Cones = concentrated at fovea, 3 types (R/G/B), provide color vision and visual acuity in bright light.",
+    "fun_fact": "👁️ You have about 120 million rod cells but only 6–7 million cone cells. Rods are so sensitive they can detect a single photon of light. Your fovea — a tiny 1.5 mm pit at the center of your retina — contains only cones packed at 200,000 per mm², giving you razor-sharp color vision. Reading this text is entirely your cones doing the work."
+  },
+  {
+    "id": "q048",
+    "topic": "Sensory Systems",
+    "question": "The semicircular canals of the inner ear detect:",
+    "options": {
+      "A": "Linear acceleration and gravity (head tilt)",
+      "B": "Sound vibrations",
+      "C": "Rotational (angular) acceleration of the head",
+      "D": "Static equilibrium only"
+    },
+    "answer": "C",
+    "explanation": "The three semicircular canals (anterior, posterior, lateral) are oriented in three planes and detect angular/rotational acceleration. When the head rotates, endolymph lags behind, deflecting the cupula and bending hair cells in the crista ampullaris — signaling the direction and rate of rotation to the brain.",
+    "source_image": "qimg_q048.jpeg",
+    "definition": "Vestibular system: Semicircular canals (3 planes) detect ROTATIONAL (angular) acceleration — e.g., head spinning. Otolith organs (utricle, saccule) detect LINEAR acceleration and gravity. Hair cells transduce movement into neural signals.",
+    "fun_fact": "🌀 Your inner ear's semicircular canals are filled with endolymph fluid that continues to slosh around for a moment after you stop spinning — which is why you feel dizzy even after you've stopped. Alcohol thins the endolymph, making hair cells hypersensitive to gravity changes — the spinning sensation when drunk is real, measurable inner ear disruption."
+  },
+  {
+    "id": "q049",
+    "topic": "Sensory Systems",
+    "question": "Referred pain from the heart is commonly felt in the left arm and jaw because:",
+    "options": {
+      "A": "The heart's nerves directly innervate the left arm",
+      "B": "Afferent fibers from the heart enter the same spinal segments as those from the left arm and jaw",
+      "C": "The brachial plexus controls both the heart and arm",
+      "D": "It is a purely psychological phenomenon"
+    },
+    "answer": "B",
+    "explanation": "Referred pain occurs because visceral afferents (from the heart, for example) converge on the same second-order neurons in the dorsal horn as somatic afferents from the left arm (C8–T1 dermatomes) and jaw. The brain misinterprets the source of the pain as coming from the skin/muscles rather than the viscera.",
+    "source_image": "qimg_q049.jpeg",
+    "definition": "Referred pain: Pain perceived at a site distant from the actual source because visceral afferent fibers converge on the same spinal cord neurons as somatic afferents from other areas. The brain misinterprets the origin.",
+    "fun_fact": "❤️ Heart attack pain is commonly felt in the left arm, jaw, and shoulder because cardiac pain signals share spinal cord pathways (C8–T1) with arm sensation. Your brain has never 'learned' where the heart is because it's never been touched there before — so it guesses based on the skin dermatomes that share those nerves. Referred pain is your brain making its best wrong guess."
+  },
+  {
+    "id": "q050",
+    "topic": "Sensory Systems",
+    "question": "Which somatosensory receptors are rapidly adapting and respond to light touch and vibration?",
+    "options": {
+      "A": "Merkel discs (type I slowly adapting)",
+      "B": "Ruffini endings (type II slowly adapting)",
+      "C": "Meissner's corpuscles (type I rapidly adapting)",
+      "D": "Nociceptors"
+    },
+    "answer": "C",
+    "explanation": "Meissner's corpuscles are RA1 (rapidly adapting type I) mechanoreceptors concentrated in the fingertips and palm skin. They respond to the onset and offset of touch, fine textures, and low-frequency vibration (~30 Hz). They are especially important for grip control and detecting slippage. Pacinian corpuscles are RA2 and detect high-frequency vibration (~250 Hz).",
+    "source_image": "qimg_q050.jpeg",
+    "definition": "Skin mechanoreceptors: Meissner's corpuscles (RA1) = light touch, low-frequency vibration, grip control; in ridged skin of fingertips. Merkel discs (SA1) = sustained pressure. Pacinian corpuscles (RA2) = deep pressure, high-frequency vibration.",
+    "fun_fact": "✋ Your fingertips have the highest density of Meissner's corpuscles in the body — about 50 per cm². This is why you can read Braille, thread a needle, and feel the difference between silk and cotton. Blind individuals who read Braille develop a measurably thicker cortical area devoted to fingertip sensation — the brain literally rewires itself."
+  }
+]

@@ -1,0 +1,3741 @@
+﻿"""
+Anatomy & Physiology Practice App — Flask Web Version
+Run:  python web_app.py
+Open: http://localhost:5000
+"""
+
+from flask import (Flask, render_template, request,
+                   redirect, url_for, session, jsonify)
+from werkzeug.exceptions import HTTPException
+from werkzeug.utils import secure_filename
+import logic
+import random
+import json
+import os
+import re
+import sys
+import subprocess
+import shutil
+import platform
+import threading
+import time
+import base64
+import hashlib
+import hmac
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from datetime import timedelta, datetime
+
+def _required_env(name):
+    """Return a required secret/config value from the environment (no insecure fallback)."""
+    value = os.environ.get(name, "").strip()
+    if not value:
+        raise RuntimeError(f"Required environment variable {name} is not set (see /opt/anatomy-runtime/.env)")
+    return value
+
+
+app = Flask(__name__)
+app.secret_key = _required_env("APP_SECRET_KEY")
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
+
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+APP_DATA_DIR = os.environ.get("APP_DATA_DIR", "/data" if os.path.isdir("/data") else APP_DIR)
+os.makedirs(APP_DATA_DIR, exist_ok=True)
+# Runtime-mutable files (authored 3D positions) go to the persistent Docker volume
+# so they survive container rebuilds.  The presets file is read-only from the image.
+_PERSIST_DIR = os.environ.get("PERSIST_DIR",
+    "/app/data" if os.path.isdir("/app/data") else
+    "/data"     if os.path.isdir("/data")     else APP_DIR)
+MODEL_HOTSPOTS_PATH         = os.path.join(_PERSIST_DIR,  "model_hotspots.json")
+MODEL_HOTSPOT_PRESETS_PATH  = os.path.join(APP_DATA_DIR,  "model_hotspot_presets.json")
+SETTINGS_PATH               = os.path.join(_PERSIST_DIR,  "settings.json")
+
+# ── Avatar storage ─────────────────────────────────────────────────────────────
+AVATARS_DIR = os.path.join(APP_DIR, "avatars")
+os.makedirs(AVATARS_DIR, exist_ok=True)
+
+_PHOTO_EXTS = {"png", "jpg", "jpeg", "gif", "webp"}
+APP_ACCESS_USERNAME = _required_env("APP_ACCESS_USERNAME")
+APP_ACCESS_PASSWORD = _required_env("APP_ACCESS_PASSWORD")
+APP_ACCESS_MAX_FAILS = int(os.environ.get("APP_ACCESS_MAX_FAILS", "5"))
+APP_ACCESS_LOCK_SECONDS = int(os.environ.get("APP_ACCESS_LOCK_SECONDS", "300"))
+AP_SSO_SHARED_SECRET = os.environ.get("AP_SSO_SHARED_SECRET", "").strip()  # empty disables /sso
+AP_SSO_MAX_AGE_SECONDS = int(os.environ.get("AP_SSO_MAX_AGE_SECONDS", "300"))
+_GOOGLE_PHOTO_HOST_SUFFIXES = (
+    "googleusercontent.com",
+    "ggpht.com",
+    "collegeconnect.biz",
+)
+
+def _load_settings():
+    if not os.path.exists(SETTINGS_PATH):
+        return {}
+    try:
+        with open(SETTINGS_PATH, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+def _save_settings(data):
+    tmp = SETTINGS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2)
+    os.replace(tmp, SETTINGS_PATH)
+
+def _apply_settings_overrides():
+    """Override env-var passwords with any admin-saved values from the persist volume."""
+    global APP_ACCESS_PASSWORD, ADMIN_ACCESS_PASSWORD
+    s = _load_settings()
+    if s.get("app_password"):
+        APP_ACCESS_PASSWORD = s["app_password"]
+    if s.get("admin_password"):
+        ADMIN_ACCESS_PASSWORD = s["admin_password"]
+
+ADMIN_ACCESS_USERNAME   = _required_env("ADMIN_ACCESS_USERNAME")
+ADMIN_ACCESS_PASSWORD   = _required_env("ADMIN_ACCESS_PASSWORD")
+# One-click token for trusted external admin pages (e.g. collegeconnect.biz admin)
+ADMIN_AUTO_LOGIN_TOKEN  = os.environ.get("ADMIN_AUTO_LOGIN_TOKEN", "").strip()  # empty disables auto-login and /admin/api/grant
+
+
+def _admin_token_ok(token):
+    """Constant-time check of the shared admin token; always False when it is not configured."""
+    if not ADMIN_AUTO_LOGIN_TOKEN or not token:
+        return False
+    return hmac.compare_digest(str(token).encode("utf-8"), ADMIN_AUTO_LOGIN_TOKEN.encode("utf-8"))
+
+
+_PASSAGE_STOPWORDS = {
+    "about", "after", "also", "and", "are", "because", "been", "before",
+    "being", "could", "does", "from", "have", "into", "it", "its",
+    "just", "many", "more", "most", "much", "not", "only", "other",
+    "over", "same", "should", "some", "such", "than", "that", "the",
+    "their", "them", "then", "there", "these", "they", "this", "those",
+    "through", "under", "very", "what", "when", "where", "which", "while",
+    "with", "would", "your"
+}
+_AMBIGUOUS_ANSWER_TEXTS = {"all of the above", "none of the above"}
+_ACCESS_ALLOWED_ENDPOINTS = {"access_login", "admin_access_login", "admin_auto_login", "static", "healthz",
+                             "admin_panel", "admin_user_detail", "admin_action", "admin_stats_json",
+                             "api_tts", "admin_api_grant", "sso_login"}
+
+
+def _allowed_photo(filename):
+    return "." in filename and filename.rsplit(".", 1)[-1].lower() in _PHOTO_EXTS
+
+
+def _passage_tokens(text):
+    return {
+        word for word in re.findall(r"\b[a-zA-Z][a-zA-Z\-']{3,}\b", (text or "").lower())
+        if word not in _PASSAGE_STOPWORDS
+    }
+
+
+def _normalize_passage_text(text):
+    return re.sub(r"\s+", " ", (text or "").lower()).strip()
+
+
+def _passage_metrics(question_text, answer_text, passage_text):
+    passage_norm = _normalize_passage_text(passage_text)
+    question_norm = _normalize_passage_text(question_text).replace("________", "").strip(" .?")
+    answer_norm = _normalize_passage_text(answer_text)
+    answer_phrase_supported = bool(
+        answer_norm and answer_norm not in _AMBIGUOUS_ANSWER_TEXTS and answer_norm in passage_norm
+    )
+    requires_direct_answer_support = bool(answer_norm) and answer_norm not in _AMBIGUOUS_ANSWER_TEXTS
+    answer_overlap = len(_passage_tokens(answer_text) & _passage_tokens(passage_text))
+    question_overlap = len(_passage_tokens(question_text) & _passage_tokens(passage_text))
+    passage_token_count = len(_passage_tokens(passage_text))
+    echoes_question = bool(question_norm) and question_norm in passage_norm
+    possible_contradiction = bool(
+        re.search(r"\b(not|never|incapable|cannot|unable|fails?)\b", passage_norm)
+    ) and not answer_phrase_supported and answer_overlap == 0
+    generic_only = (
+        bool(passage_text.strip()) and
+        not answer_phrase_supported and
+        answer_overlap == 0 and
+        question_overlap <= 1 and
+        passage_token_count > 25
+    )
+    too_short = len((passage_text or "").strip()) < 180
+    is_valid = (
+        bool((passage_text or "").strip()) and
+        not echoes_question and
+        not generic_only and
+        not possible_contradiction and
+        ((answer_phrase_supported or answer_overlap > 0) if requires_direct_answer_support else question_overlap > 1) and
+        not (too_short and not answer_phrase_supported and answer_overlap == 0)
+    )
+    score = (
+        int(is_valid),
+        int(answer_phrase_supported),
+        answer_overlap,
+        question_overlap,
+        -int(echoes_question),
+        -int(generic_only),
+        -int(possible_contradiction),
+        len((passage_text or "").strip()),
+    )
+    return {
+        "is_valid": is_valid,
+        "score": score,
+    }
+
+
+def _best_study_passage(q):
+    answer_key = str(q.get("answer", "")).strip().upper()
+    answer_text = q.get("options", {}).get(answer_key, "")
+    candidates = []
+    seen = set()
+
+    for source in (
+        q.get("passage", ""),
+        logic.get_topic_passage(q.get("chapter"), q.get("topic", "")),
+    ):
+        text = (source or "").strip()
+        if not text or text in seen:
+            continue
+        seen.add(text)
+        metrics = _passage_metrics(q.get("question", ""), answer_text, text)
+        candidates.append((metrics["score"], metrics["is_valid"], text))
+
+    # Feature 3 — append MOI clinical passage when keywords match
+    combined_text = " ".join(filter(None, [
+        q.get("question", ""), answer_text, q.get("passage", ""),
+        q.get("explanation", ""), q.get("topic", ""),
+    ]))
+    moi = logic.get_moi_passage(combined_text)
+    if moi:
+        moi_text = f"{moi['label']}\n\n{moi['passage']}"
+        if moi_text not in seen:
+            metrics = _passage_metrics(q.get("question", ""), answer_text, moi_text)
+            candidates.append((metrics["score"], metrics["is_valid"], moi_text))
+
+    if not candidates:
+        return ""
+
+    best_score, is_valid, best_text = max(candidates)
+    return best_text if is_valid else ""
+
+
+def _has_app_access():
+    return bool(session.get("app_access_granted"))
+
+
+def _has_admin_access():
+    return bool(session.get("admin_access_granted"))
+
+
+def _safe_next_url(next_url, fallback):
+    next_url = (next_url or "").strip()
+    if not next_url:
+        return fallback
+    if not next_url.startswith("/"):
+        return fallback
+    if next_url.startswith("//"):
+        return fallback
+    if "\\" in next_url:
+        return fallback
+    return next_url
+
+
+def _clear_user_session():
+    keep = {
+        "app_access_granted": session.get("app_access_granted"),
+        "admin_access_granted": session.get("admin_access_granted"),
+        "subject": session.get("subject"),
+    }
+    session.clear()
+    for key, value in keep.items():
+        if value:
+            session[key] = value
+
+
+def _b64url_decode(text):
+    text = (text or "").strip()
+    if not text:
+        raise ValueError("missing token segment")
+    padding = "=" * (-len(text) % 4)
+    return base64.urlsafe_b64decode(text + padding)
+
+
+def _verify_ap_sso_token(token):
+    if not AP_SSO_SHARED_SECRET:
+        return None
+    token = (token or "").strip()
+    if "." not in token:
+        return None
+    payload_part, sig_part = token.split(".", 1)
+    try:
+        payload_bytes = _b64url_decode(payload_part)
+        got_sig = _b64url_decode(sig_part)
+    except Exception:
+        return None
+
+    expected_sig = hmac.new(
+        AP_SSO_SHARED_SECRET.encode("utf-8"),
+        payload_bytes,
+        hashlib.sha256,
+    ).digest()
+    if not hmac.compare_digest(got_sig, expected_sig):
+        return None
+
+    try:
+        payload = json.loads(payload_bytes.decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+
+    now = int(time.time())
+    exp = int(payload.get("exp") or 0)
+    iat = int(payload.get("iat") or 0)
+    if exp <= now or iat <= 0 or iat > now + 60:
+        return None
+    if (exp - iat) > AP_SSO_MAX_AGE_SECONDS:
+        return None
+
+    name = str(payload.get("name") or "").strip()
+    if not name:
+        return None
+    user_key = str(payload.get("user_key") or "").strip().lower()
+    if user_key and not re.fullmatch(r"[a-z0-9_\-]{8,80}", user_key):
+        return None
+    payload["user_key"] = user_key
+    payload["name"] = name
+    payload["picture"] = str(payload.get("picture") or "").strip()
+    return payload
+
+
+def _sync_avatar_from_google_photo(username, photo_url):
+    username = (username or "").strip()
+    photo_url = (photo_url or "").strip()
+    if not username or not photo_url:
+        return False
+
+    try:
+        parsed = urlparse(photo_url)
+    except Exception:
+        return False
+    if parsed.scheme.lower() != "https":
+        return False
+    host = (parsed.hostname or "").lower()
+    if not any(host == suffix or host.endswith(f".{suffix}") for suffix in _GOOGLE_PHOTO_HOST_SUFFIXES):
+        return False
+
+    try:
+        req = Request(photo_url, headers={"User-Agent": "CollegeConnect-AP-SSO/1.0"})
+        with urlopen(req, timeout=8) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            ext = "jpg"
+            if "png" in ctype:
+                ext = "png"
+            elif "webp" in ctype:
+                ext = "webp"
+            elif "gif" in ctype:
+                ext = "gif"
+
+            data = resp.read(3 * 1024 * 1024 + 1)
+            if not data or len(data) > 3 * 1024 * 1024:
+                return False
+    except Exception:
+        return False
+
+    for old_ext in _PHOTO_EXTS:
+        old = os.path.join(AVATARS_DIR, f"{username}.{old_ext}")
+        if os.path.exists(old):
+            try:
+                os.remove(old)
+            except OSError:
+                pass
+
+    out_path = os.path.join(AVATARS_DIR, f"{username}.{ext}")
+    try:
+        with open(out_path, "wb") as fh:
+            fh.write(data)
+    except OSError:
+        return False
+    return True
+
+
+@app.before_request
+def require_app_access():
+    endpoint = request.endpoint or ""
+    if endpoint.startswith("admin_"):
+        return None
+    if endpoint in _ACCESS_ALLOWED_ENDPOINTS or endpoint.startswith("static"):
+        return None
+    if _has_app_access():
+        return None
+    next_url = request.full_path if request.query_string else request.path
+    return redirect(url_for("access_login", next=next_url))
+
+
+def _require_admin_access():
+    if _has_admin_access():
+        return None
+    next_url = request.full_path if request.query_string else request.path
+    return redirect(url_for("admin_access_login", next=next_url))
+
+
+def _parse_passage_updates(raw_text):
+    raw_text = (raw_text or "").strip()
+    if not raw_text:
+        return {}, []
+
+    try:
+        parsed = json.loads(raw_text)
+        if isinstance(parsed, dict):
+            updates = {}
+            for qid, passage in parsed.items():
+                if isinstance(qid, str) and isinstance(passage, str) and passage.strip():
+                    updates[qid.strip()] = passage.strip()
+            return updates, []
+    except json.JSONDecodeError:
+        pass
+
+    updates = {}
+    errors = []
+    current_id = None
+    buffer = []
+
+    def flush_current():
+        nonlocal current_id, buffer
+        if current_id is None:
+            return
+        text = "\n".join(buffer).strip()
+        if text:
+            updates[current_id] = text
+        else:
+            errors.append(f"{current_id}: missing passage text")
+        current_id = None
+        buffer = []
+
+    for line in raw_text.splitlines():
+        match = re.match(r"^\s*([A-Za-z0-9_]+)\s*:\s*(.*)$", line)
+        if match:
+            candidate_id = match.group(1).strip()
+            remainder = match.group(2)
+            if candidate_id.lower().startswith("ch") or candidate_id.lower().startswith("alg"):
+                flush_current()
+                current_id = candidate_id
+                if remainder.strip():
+                    buffer.append(remainder.strip())
+                continue
+        if current_id is None:
+            if line.strip():
+                errors.append(f"Unrecognized line: {line.strip()}")
+            continue
+        buffer.append(line)
+
+    flush_current()
+    return updates, errors
+
+
+@app.context_processor
+def _inject_avatar():
+    """Make current_avatar_url available in every template."""
+    username = session.get("username", "")
+    if username:
+        for ext in _PHOTO_EXTS:
+            path = os.path.join(AVATARS_DIR, f"{username}.{ext}")
+            if os.path.exists(path):
+                return {"current_avatar_url": url_for("avatar_file", username=username, ext=ext)}
+    return {"current_avatar_url": None}
+
+
+SET_LABELS = logic.SET_LABELS
+BADGE_DATA = logic.BADGE_MILESTONES
+RANK_ICONS = logic.RANK_ICONS
+
+
+# ── Subject helpers ───────────────────────────────────────────────────────────
+
+def _subject():
+    """Return the active subject: 'anatomy' or 'algebra'."""
+    return session.get("subject", "anatomy")
+
+
+def _eff_user(user):
+    """Return effective user namespace for current subject (for progress recording)."""
+    if _subject() == "algebra" or (session.get("quiz_q_ids") and session.get("quiz_subject") == "algebra"):
+        return user.setdefault("algebra", logic._empty_algebra_data())
+    return user
+
+
+def _quiz_subject():
+    """Return the subject tied to the current quiz session."""
+    return session.get("quiz_subject") or _subject()
+
+
+def _subject_chapters_index(subject=None):
+    subject = subject or _subject()
+    if subject == "algebra":
+        return logic.load_algebra_chapters_index()
+    return logic.load_chapters_index()
+
+
+def _subject_chapter_questions(ch_num, subject=None):
+    subject = subject or _subject()
+    if subject == "algebra":
+        return logic.load_algebra_chapter_questions(int(ch_num))
+    return logic.load_chapter_questions(int(ch_num))
+
+
+def _subject_badges(subject=None):
+    subject = subject or _subject()
+    if subject == "algebra":
+        return logic.ALGEBRA_CHAPTER_BADGES
+    return logic.CHAPTER_BADGES
+
+
+def _chapter_badge_target(total_questions, subject=None):
+    subject = subject or _subject()
+    total_questions = int(total_questions or 0)
+    if total_questions <= 0:
+        return 0
+    threshold = (
+        logic.ALGEBRA_CHAPTER_BADGE_THRESHOLD
+        if subject == "algebra"
+        else logic.CHAPTER_BADGE_THRESHOLD
+    )
+    return (total_questions * threshold + 99) // 100
+
+
+def _subject_all_chapter_questions(subject=None):
+    subject = subject or _subject()
+    all_q = []
+    for ch in _subject_chapters_index(subject):
+        all_q.extend(_subject_chapter_questions(ch["chapter"], subject))
+    return all_q
+
+
+def _context_questions(subject=None, set_id=None):
+    subject = subject or _subject()
+    set_id = set_id or _active_set()
+    if set_id == "custom":
+        chapters = session.get("quiz_custom_chapters", [])
+        return [q for ch in chapters for q in _subject_chapter_questions(int(ch), subject)]
+    if set_id.startswith("ch") and set_id[2:].isdigit():
+        return _subject_chapter_questions(int(set_id[2:]), subject)
+    if subject == "algebra":
+        return _subject_all_chapter_questions(subject)
+    if set_id == "final_exam":
+        return []
+    return logic.load_questions(set_id)
+
+
+def _question_set_id(q, subject=None, set_id=None):
+    subject = subject or _subject()
+    set_id = set_id or _active_set()
+    if set_id == "custom":
+        return session.get("quiz_qid_setid", {}).get(q.get("id"), set_id)
+    if set_id.startswith("ch") and set_id[2:].isdigit():
+        return set_id
+    if subject == "algebra":
+        ch_num = q.get("chapter")
+        if ch_num:
+            return f"ch{int(ch_num):02d}"
+    return set_id
+
+
+def _context_stats(user_data, questions, subject=None, set_id=None):
+    subject = subject or _subject()
+    set_id = set_id or _active_set()
+    stats = {}
+    for q in questions:
+        topic = q.get("topic", "General")
+        q_set_id = _question_set_id(q, subject, set_id)
+        st = logic.get_question_progress(user_data, q["id"], q_set_id)
+        stats.setdefault(topic, {"seen": 0, "correct": 0, "mastered": 0, "total": 0})
+        stats[topic]["total"] += 1
+        stats[topic]["seen"] += int(st.get("times_seen", 0))
+        stats[topic]["correct"] += int(st.get("times_correct", 0))
+        if st.get("mastered"):
+            stats[topic]["mastered"] += 1
+    return stats
+
+
+def _subject_rank_data(user, subject=None):
+    subject = subject or _subject()
+    if subject == "algebra":
+        alg = user.setdefault("algebra", logic._empty_algebra_data())
+        rank = alg.get("current_rank", "Algebra Apprentice")
+        return rank, logic.ALGEBRA_RANK_ICONS.get(rank, "📐")
+    rank = user.get("current_rank", "Pre-Physical Therapist Assistant")
+    return rank, RANK_ICONS.get(rank, "📚")
+
+
+# ── Shared helpers ───────────────────────────────────────────────────────────
+
+def _grade_single(q, selected):
+    return selected == q.get("answer"), {}
+
+
+def _has_answer(selected):
+    return bool(selected and selected.strip())
+
+
+def _pretty_correct(q):
+    opts = q.get("options", {})
+    ans  = q.get("answer", "")
+    return f"{ans}. {opts.get(ans, '')}".strip()
+
+
+def _all_question_states(user):
+    out = {}
+    for sid in ("set1", "set2", "set3"):
+        sd  = user.get("sets", {}).get(sid, {})
+        qs  = sd.get("questions", {})
+        if isinstance(qs, dict):
+            for qid, st in qs.items():
+                if isinstance(st, dict):
+                    out[qid] = st
+    fe = user.get("final_exam", {})
+    for qid, st in fe.get("questions", {}).items():
+        if isinstance(st, dict):
+            out[qid] = st
+    return out
+
+
+def _progress():
+    return logic.load_progress()
+
+
+def _get_user():
+    username = session.get("username")
+    if not username:
+        return None, None
+    progress = _progress()
+    user = logic.get_user(progress, username)
+    return progress, user
+
+
+def _save(progress):
+    logic.save_progress(progress)
+
+
+def _load_model_hotspots():
+    if not os.path.exists(MODEL_HOTSPOTS_PATH):
+        return {}
+    try:
+        with open(MODEL_HOTSPOTS_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _save_model_hotspots(data):
+    tmp_path = MODEL_HOTSPOTS_PATH + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2)
+    os.replace(tmp_path, MODEL_HOTSPOTS_PATH)
+
+
+def _load_model_hotspot_presets():
+    if not os.path.exists(MODEL_HOTSPOT_PRESETS_PATH):
+        return {}
+    try:
+        with open(MODEL_HOTSPOT_PRESETS_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _chapter_hotspots(ch_num):
+    data = _load_model_hotspots()
+    items = data.get(str(ch_num), [])
+    return items if isinstance(items, list) else []
+
+
+def _sanitize_hotspot_preset(raw_item):
+    if not isinstance(raw_item, dict):
+        return None
+    label = str(raw_item.get("label", "")).strip()[:24]
+    title = str(raw_item.get("title", "")).strip()[:120]
+    text = str(raw_item.get("text", "")).strip()[:600]
+    if not title:
+        return None
+    return {
+        "label": label,
+        "title": title,
+        "text": text,
+    }
+
+
+def _chapter_hotspot_presets(ch_num):
+    data = _load_model_hotspot_presets()
+    items = data.get(str(ch_num), [])
+    if not isinstance(items, list):
+        return []
+    cleaned = []
+    for raw_item in items:
+        preset = _sanitize_hotspot_preset(raw_item)
+        if preset:
+            cleaned.append(preset)
+    return cleaned
+
+
+# ── Chapter 11 muscle sub-region groupings ──────────────────────────────────
+# Each key is the URL slug; value has a display name, emoji, and the set of
+# muscle *titles* that belong to that region (titles are unique, unlike labels).
+CH11_REGIONS = {
+    "head-neck": {
+        "name":   "Muscles of the Head and Neck",
+        "emoji":  "🗣️",
+        "titles": {
+            "Buccinator", "Digastric Anterior Belly", "Digastric Posterior Belly",
+            "Depressor Anguli Oris", "Depressor Labii Inferioris", "Depressor Supercilii",
+            "Frontalis", "Levator Labii Superioris", "Levator Labii Superioris Alaeque Nasi",
+            "Platysma", "Mylohyoid", "Masseter", "Mentalis", "Nasalis", "Occipitalis",
+            "Omohyoid", "Orbicularis Oris", "Orbicularis Oculi", "Procerus",
+            "Splenius Capitis", "Semispinalis Capitis", "Scalenus Medius",
+            "Sternohyoid", "Sternocleidomastoid", "Stylohyoid", "Levator Scapulae",
+            "Temporalis", "Thyrohyoid", "Trapezius",
+            "Zygomaticus Minor", "Zygomaticus Major",
+        },
+    },
+    "trunk": {
+        "name":   "Muscles of the Trunk",
+        "emoji":  "🫁",
+        "titles": {
+            "Aponeurosis", "External Oblique", "Erector Spinae",
+            "Latissimus Dorsi", "Pectoralis Major", "Rhomboids",
+            "Rectus Abdominis", "Serratus Anterior",
+        },
+    },
+    "upper-limb": {
+        "name":   "Muscles of the Upper Limb",
+        "emoji":  "💪",
+        "titles": {
+            "Anconeus", "Abductor Digiti Minimi", "Abductor Pollicis Brevis",
+            "Abductor Pollicis Longus", "Brachialis", "Biceps Brachii",
+            "Brachioradialis", "Coracobrachialis", "Deltoid",
+            "Extensor Carpi Radialis Brevis", "Extensor Carpi Radialis Longus",
+            "Extensor Carpi Ulnaris", "Extensor Digitorum", "Extensor Digiti Minimi",
+            "Extensor Pollicis Brevis", "Flexor Carpi Radialis", "Flexor Carpi Ulnaris",
+            "First Dorsal Interosseous", "Flexor Digitorum Superficialis",
+            "Infraspinatus", "Palmaris Longus", "Pronator Teres",
+            "Triceps Brachii", "Thenar Eminence", "Teres Major", "Teres Minor",
+            "Triceps Tendon",
+        },
+    },
+    "lower-limb": {
+        "name":   "Muscles of the Lower Limb",
+        "emoji":  "🦵",
+        "titles": {
+            "Abductor Hallucis", "Adductor Longus", "Adductor Magnus",
+            "Biceps Femoris", "Extensor Digitorum Brevis", "Extensor Digitorum Longus",
+            "Flexor Digitorum Longus", "Gracilis", "Gastrocnemius",
+            "Gluteus Medius", "Gluteus Maximus", "Gastrocnemius Tendon",
+            "Iliopsoas", "Iliotibial Tract", "Peroneus Brevis", "Pectineus",
+            "Peroneus Longus", "Peroneus Tertius", "Rectus Femoris", "Sartorius",
+            "Semitendinosus", "Semimembranosus", "Soleus", "Tibialis Anterior",
+            "Tensor Fasciae Latae", "Vastus Lateralis", "Vastus Medialis",
+        },
+    },
+}
+
+# Lazily-computed set of anatomy chapter numbers that have ≥1 verified
+# figure-matched diagram question (same filter used by the /quiz2d route).
+_CHAPTER_2D_CONTENT_CACHE = None
+
+def _chapter_2d_content():
+    """Return the set of chapter nums with ≥1 verified diagram quiz question."""
+    global _CHAPTER_2D_CONTENT_CACHE
+    if _CHAPTER_2D_CONTENT_CACHE is not None:
+        return _CHAPTER_2D_CONTENT_CACHE
+    import re as _re
+    _STOPWORDS_2D = {
+        "muscle","muscles","bone","bones","body","cells","cell","tissue","tissues",
+        "protein","proteins","fluid","fluids","structure","structures","system","systems",
+        "organ","organs","blood","human","figure","anatomy","physiology","nerve","nerves",
+        "following","features","involved","molecules","molecule","called","they","which",
+        "function","functions","role","type","types","found","produce","produced",
+        "release","released","form","forms","primary","main","major","large","small",
+        "contain","contains","result","results","that","this","with","from","into",
+        "about","also","only","most","more","some","both","each","have","been",
+        "their","these","those","through","show","shows","shown","used","using",
+    }
+    def _tw(text):
+        return set(w for w in _re.findall(r'\b[a-z]{4,}\b', text.lower())) - _STOPWORDS_2D
+    text_index_path = os.path.join(app.root_path, "diagram_text_index.json")
+    diagram_text = {}
+    if os.path.exists(text_index_path):
+        with open(text_index_path, encoding="utf-8") as _fi:
+            diagram_text = json.load(_fi)
+    _fig_pat = _re.compile(r'^FIGURE', _re.IGNORECASE)
+    result = set()
+    for ch_num in range(1, 29):
+        qs = logic.load_chapter_questions(ch_num)
+        for q in qs:
+            alt = diagram_text.get(q.get("source_image", ""), "").strip()
+            if not _fig_pat.match(alt):
+                continue
+            title_part = _re.sub(r'^FIGURE\s*[\.\d]*\s*', '', alt, flags=_re.IGNORECASE)
+            m = _re.match(r'^([^.]+)', title_part)
+            fig_title = m.group(1).strip() if m else ""
+            ans_key  = q.get("answer", "")
+            ans_text = q.get("options", {}).get(ans_key, "")
+            q_text   = q.get("question", "") + " " + ans_text
+            if _tw(fig_title) & _tw(q_text):
+                result.add(ch_num)
+                break  # found one match for this chapter, no need to check more
+    _CHAPTER_2D_CONTENT_CACHE = result
+    return result
+
+
+def _sanitize_hotspot(raw_item, fallback_idx):
+    if not isinstance(raw_item, dict):
+        return None
+    label = str(raw_item.get("label", "")).strip()[:24]
+    title = str(raw_item.get("title", "")).strip()[:120]
+    text = str(raw_item.get("text", "")).strip()[:600]
+    if not title:
+        return None
+
+    def _vec3(values):
+        out = []
+        for value in values:
+            try:
+                out.append(round(float(value), 6))
+            except (TypeError, ValueError):
+                return None
+        return out if len(out) == 3 else None
+
+    points = []
+    raw_points = raw_item.get("points")
+    if isinstance(raw_points, list):
+        for point_idx, raw_point in enumerate(raw_points[:25]):
+            if not isinstance(raw_point, dict):
+                continue
+            position = _vec3(raw_point.get("position")) if isinstance(raw_point.get("position"), list) else None
+            eye = _vec3(raw_point.get("eye")) if isinstance(raw_point.get("eye"), list) else None
+            target = _vec3(raw_point.get("target")) if isinstance(raw_point.get("target"), list) else None
+            if position is None or eye is None or target is None:
+                continue
+            points.append({
+                "id": str(raw_point.get("id") or f"{raw_item.get('id') or f'h{fallback_idx + 1}'}-p{point_idx + 1}"),
+                "position": position,
+                "eye": eye,
+                "target": target,
+            })
+
+    if not points:
+        position = _vec3(raw_item.get("position")) if isinstance(raw_item.get("position"), list) else None
+        eye = _vec3(raw_item.get("eye")) if isinstance(raw_item.get("eye"), list) else None
+        target = _vec3(raw_item.get("target")) if isinstance(raw_item.get("target"), list) else None
+        if position is None or eye is None or target is None:
+            return None
+        points.append({
+            "id": f"{raw_item.get('id') or f'h{fallback_idx + 1}'}-p1",
+            "position": position,
+            "eye": eye,
+            "target": target,
+        })
+
+    first_point = points[0]
+    if not first_point:
+        return None
+    return {
+        "id": str(raw_item.get("id") or f"h{fallback_idx + 1}"),
+        "label": label,
+        "title": title,
+        "text": text,
+        "position": first_point["position"],
+        "eye": first_point["eye"],
+        "target": first_point["target"],
+        "points": points,
+    }
+
+
+def _hotspot_merge_key(raw_item):
+    title = re.sub(r"\s+", " ", str((raw_item or {}).get("title", "")).strip().lower())
+    if not title:
+        return ""
+    label = re.sub(r"\s+", " ", str((raw_item or {}).get("label", "")).strip().lower())
+    return f"{label}||{title}"
+
+
+def _hotspot_point_signature(point):
+    return tuple(point.get("position", []) + point.get("eye", []) + point.get("target", []))
+
+
+def _merge_hotspot_items(existing_item, incoming_item):
+    merged_points = []
+    seen = set()
+    for point in (existing_item.get("points") or []) + (incoming_item.get("points") or []):
+        signature = _hotspot_point_signature(point)
+        if signature in seen:
+            continue
+        seen.add(signature)
+        merged_points.append(point)
+
+    merged = {
+        "id": existing_item.get("id") or incoming_item.get("id"),
+        "label": incoming_item.get("label") or existing_item.get("label") or "",
+        "title": incoming_item.get("title") or existing_item.get("title") or "",
+        "text": incoming_item.get("text") or existing_item.get("text") or "",
+        "points": merged_points,
+    }
+    if merged_points:
+        merged["position"] = merged_points[0]["position"]
+        merged["eye"] = merged_points[0]["eye"]
+        merged["target"] = merged_points[0]["target"]
+    return merged
+
+
+def _dedupe_hotspots(items):
+    merged = []
+    key_to_index = {}
+    for item in items:
+        key = _hotspot_merge_key(item)
+        if key and key in key_to_index:
+            target_index = key_to_index[key]
+            merged[target_index] = _merge_hotspot_items(merged[target_index], item)
+            continue
+        key_to_index[key] = len(merged)
+        merged.append(item)
+    return merged
+
+
+def _mastery_bar(correct_count, mastered, set_id="set1"):
+    if mastered:
+        return "MASTERED! ✅"
+    threshold = logic.MASTERY_THRESHOLD.get(set_id, 3)
+    filled = "●" * correct_count
+    empty  = "○" * max(0, threshold - correct_count)
+    return filled + empty + f"  ({correct_count}/{threshold})"
+
+
+def _active_set():
+    return session.get("active_set", "set1")
+
+
+def _q_setid(qid):
+    """For a custom quiz, look up the real chapter set_id for the given question id."""
+    return session.get("quiz_qid_setid", {}).get(qid) or _active_set()
+
+
+def _active_set_label():
+    set_id = _active_set()
+    subject = _subject()
+    if set_id == "evaluation" and subject == "algebra":
+        return "Algebra Evaluation Test"
+    if set_id == "custom":
+        chapters = session.get("quiz_custom_chapters", [])
+        if chapters:
+            return "🧪 Custom Mix — Ch " + ", ".join(str(c) for c in sorted(chapters))
+        return "🧪 Custom Mix Quiz"
+    if set_id.startswith("ch"):
+        try:
+            ch_num = int(set_id[2:])
+            index = _subject_chapters_index(subject)
+            for ch in index:
+                if ch["chapter"] == ch_num:
+                    return f"Chapter {ch_num}: {ch['title']}"
+        except Exception:
+            pass
+        return "Chapter Knowledge"
+    if subject == "algebra":
+        return "All Algebra Chapters"
+    return SET_LABELS.get(set_id, "")
+
+
+def _check_badges_session(user, questions, set_id):
+    new_badges, _ = logic.check_new_badges(user, len(questions), set_id)
+    result = []
+
+    # Chapter body-part badge (awarded at 80% mastery)
+    if set_id.startswith("ch"):
+        try:
+            ch_num = int(set_id[2:])
+            if _quiz_subject() == "algebra" or _subject() == "algebra":
+                body_badge = logic.check_algebra_chapter_badge(user, ch_num, questions)
+            else:
+                body_badge = logic.check_chapter_badge(user, ch_num)
+            if body_badge:
+                result.append({
+                    "type":  "body_part",
+                    "emoji": body_badge["emoji"],
+                    "title": (f"ALGEBRA CHAPTER MASTERED: {body_badge['part'].upper()}"
+                              if (_quiz_subject() == "algebra" or _subject() == "algebra")
+                              else f"BODY PART UNLOCKED: {body_badge['part'].upper()}"),
+                    "color": "#3a7abf" if (_quiz_subject() == "algebra" or _subject() == "algebra") else "#6b8f3e",
+                    "msg":   body_badge["msg"],
+                })
+        except (ValueError, IndexError):
+            pass
+
+    for badge in new_badges:
+        if badge == "trophy":
+            result.append({"type": "trophy", "color": "#fbbf24",
+                           "title": "SET TROPHY 🏆",
+                           "msg": f"ALL {SET_LABELS.get(set_id, set_id).upper()} QUESTIONS MASTERED!"})
+        elif badge in BADGE_DATA:
+            title, color, msg = BADGE_DATA[badge]
+            result.append({"type": "badge", "n": badge, "title": title, "color": color, "msg": msg})
+    return result
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ LOGIN / LOGOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/")
+def index():
+    """Root: show subject selector if no subject chosen, else go to login."""
+    if not session.get("subject"):
+        return render_template("subject_select.html")
+    return redirect(url_for("login"))
+
+
+@app.route("/access", methods=["GET", "POST"])
+def access_login():
+    error = None
+    next_url = _safe_next_url(request.values.get("next"), url_for("index"))
+    now_ts = int(time.time())
+    lock_until = int(session.get("app_access_lock_until", 0) or 0)
+    lock_remaining = max(0, lock_until - now_ts)
+
+    if request.method == "POST":
+        if lock_remaining > 0:
+            mins, secs = divmod(lock_remaining, 60)
+            error = f"Too many failed attempts. Try again in {mins}m {secs:02d}s."
+        else:
+            username = request.form.get("username", "").strip()
+            password = request.form.get("password", "")
+            if username.lower() != APP_ACCESS_USERNAME.lower() or password != APP_ACCESS_PASSWORD:
+                fail_count = int(session.get("app_access_fail_count", 0) or 0) + 1
+                session["app_access_fail_count"] = fail_count
+                attempts_left = max(0, APP_ACCESS_MAX_FAILS - fail_count)
+                if fail_count >= APP_ACCESS_MAX_FAILS:
+                    session["app_access_lock_until"] = now_ts + APP_ACCESS_LOCK_SECONDS
+                    mins, secs = divmod(APP_ACCESS_LOCK_SECONDS, 60)
+                    error = f"Too many failed attempts. Try again in {mins}m {secs:02d}s."
+                else:
+                    plural = "attempt" if attempts_left == 1 else "attempts"
+                    error = f"Incorrect username or password. {attempts_left} {plural} remaining."
+            else:
+                session.permanent = True
+                session["app_access_granted"] = True
+                session.pop("app_access_fail_count", None)
+                session.pop("app_access_lock_until", None)
+                return redirect(next_url)
+
+    if lock_remaining <= 0 and lock_until:
+        session.pop("app_access_lock_until", None)
+
+    lock_remaining = max(0, int(session.get("app_access_lock_until", 0) or 0) - int(time.time()))
+    return render_template(
+        "access_login.html",
+        error=error,
+        next_url=next_url,
+        lock_remaining=lock_remaining,
+    )
+
+
+@app.route("/admin/access", methods=["GET", "POST"])
+def admin_access_login():
+    error = None
+    next_url = request.values.get("next") or url_for("admin_passages")
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        if username.lower() != ADMIN_ACCESS_USERNAME.lower() or password != ADMIN_ACCESS_PASSWORD:
+            error = "Incorrect admin username or password."
+        else:
+            session.permanent = True
+            session["admin_access_granted"] = True
+            session["username"] = ADMIN_ACCESS_USERNAME
+            return redirect(next_url)
+    return render_template("admin_access_login.html", error=error, next_url=next_url)
+
+
+@app.route("/admin/auto-login")
+def admin_auto_login():
+    """One-click admin login via the shared ADMIN_AUTO_LOGIN_TOKEN (used by the collegeconnect.biz admin page).
+    Disabled when ADMIN_AUTO_LOGIN_TOKEN is not set.
+    """
+    token = request.args.get("token", "")
+    if _admin_token_ok(token):
+        session.permanent = True
+        session["admin_access_granted"] = True
+        session["username"] = ADMIN_ACCESS_USERNAME
+        return redirect(url_for("admin_panel"))
+    return redirect(url_for("admin_access_login"))
+
+
+@app.route("/subject/<name>")
+def set_subject(name):
+    """Set the active subject and redirect to login."""
+    if name in ("anatomy", "algebra"):
+        session["subject"] = name
+        for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
+            session.pop(key, None)
+    return redirect(url_for("login"))
+
+
+@app.route("/sso")
+def sso_login():
+    """Signed SSO handoff from College Connect to auto-select the matching A&P student profile."""
+    payload = _verify_ap_sso_token(request.args.get("token", ""))
+    if not payload:
+        return redirect(url_for("access_login", next=url_for("login")))
+
+    display_name = payload.get("name", "").strip()
+    canonical_user_key = (payload.get("user_key") or "").strip().lower()
+    if not canonical_user_key:
+        canonical_user_key = display_name.lower().strip()
+    if not display_name:
+        return redirect(url_for("access_login", next=url_for("login")))
+
+    progress = _progress()
+    users = progress.setdefault("users", {}) if isinstance(progress, dict) else {}
+    target_key = canonical_user_key
+    legacy_key = display_name.lower().strip()
+
+    # Backward-compatible migration: if this is the first SSO login for this identity,
+    # and an old name-based user exists, keep that history instead of creating a duplicate.
+    if target_key not in users and legacy_key in users and isinstance(users.get(legacy_key), dict):
+        legacy_user = users.get(legacy_key, {})
+        bound = str(legacy_user.get("sso_user_key") or "").strip().lower()
+        if not bound or bound == canonical_user_key:
+            target_key = legacy_key
+
+    user = logic.get_user(progress, target_key)
+    user["display_name"] = display_name
+    user["sso_user_key"] = canonical_user_key
+    _save(progress)
+
+    session.permanent = True
+    session["app_access_granted"] = True
+    session["username"] = target_key
+    if not session.get("subject"):
+        session["subject"] = "anatomy"
+
+    _sync_avatar_from_google_photo(target_key, payload.get("picture", ""))
+    return redirect(url_for("home"))
+
+
+@app.route("/switch-to-algebra")
+def switch_to_algebra():
+    """Switch to algebra subject (requires algebra_access permission)."""
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if not user.get("algebra_access"):
+        return redirect(url_for("home"))
+    session["subject"] = "algebra"
+    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
+        session.pop(key, None)
+    return redirect(url_for("home"))
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = None
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        if not name:
+            error = "Please enter your name."
+        else:
+            progress = _progress()
+            logic.get_user(progress, name)
+            # Check blocked status
+            ukey = name.lower().strip()
+            if progress["users"].get(ukey, {}).get("blocked"):
+                error = "This account has been suspended. Please contact your instructor."
+            else:
+                _save(progress)
+                session["username"] = name
+                return redirect(url_for("home"))
+    progress = _progress()
+    user_tmp = None
+    if session.get("username"):
+        user_tmp = logic.get_user(progress, session["username"])
+    subj = _subject()
+    default_quote = ("The human body is a masterpiece. Let\u2019s learn it.", "A&P Practice App") if subj == "anatomy" else ("Algebra is the poetry of reason.", "Sophie Germain")
+    quote, src = logic.get_quote(user_tmp or {}, "general") if user_tmp else default_quote
+    if user_tmp:
+        _save(progress)
+    saved_users = logic.list_users()
+    return render_template("login.html", quote=quote, src=src, error=error,
+                           saved_users=saved_users, subject=subj)
+
+
+@app.route("/pick/<path:name>")
+def pick_user(name):
+    """One-tap login for an existing saved user."""
+    name = name.strip()
+    if not name:
+        return redirect(url_for("login"))
+    progress = _progress()
+    logic.get_user(progress, name)
+    ukey = name.lower().strip()
+    if progress["users"].get(ukey, {}).get("blocked"):
+        return redirect(url_for("login"))
+    _save(progress)
+    session["username"] = name
+    return redirect(url_for("home"))
+
+
+@app.route("/logout")
+def logout():
+    _clear_user_session()
+    return redirect(url_for("index"))
+
+
+@app.route("/admin/passages", methods=["GET", "POST"])
+def admin_passages():
+    access_redirect = _require_admin_access()
+    if access_redirect:
+        return access_redirect
+
+    status = None
+    status_kind = "success"
+    applied_updates = []
+    parse_errors = []
+    raw_input = ""
+
+    if request.method == "POST":
+        raw_input = request.form.get("updates", "")
+        new_updates, parse_errors = _parse_passage_updates(raw_input)
+        if not new_updates and not parse_errors:
+            status_kind = "error"
+            status = "No passage updates were detected."
+        elif parse_errors:
+            status_kind = "error"
+            status = "Some updates could not be parsed."
+        else:
+            overrides = logic.load_passage_overrides().copy()
+            overrides.update(new_updates)
+            logic.save_passage_overrides(overrides)
+            applied_updates = sorted(new_updates.keys())
+            status = f"Applied {len(applied_updates)} passage override(s)."
+            raw_input = ""
+
+    overrides = logic.load_passage_overrides()
+    return render_template(
+        "admin_passages.html",
+        status=status,
+        status_kind=status_kind,
+        applied_updates=applied_updates,
+        parse_errors=parse_errors,
+        raw_input=raw_input,
+        override_count=len(overrides),
+    )
+
+
+# ── Avatar file serving ──────────────────────────────────────────────────────
+
+@app.route("/avatars/<username>.<ext>")
+def avatar_file(username, ext):
+    from flask import send_from_directory
+    return send_from_directory(AVATARS_DIR, f"{username}.{ext}")
+
+
+# ── Profile page ─────────────────────────────────────────────────────────────
+
+@app.route("/profile")
+def profile():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    return render_template("profile.html",
+                           display_name=user.get("display_name", ""),
+                           set_label=_active_set_label())
+
+
+@app.route("/config/upload_photo", methods=["POST"])
+def upload_photo():
+    if not session.get("username"):
+        return redirect(url_for("login"))
+    username = session["username"]
+    if "photo" not in request.files:
+        return redirect(url_for("profile"))
+    f = request.files["photo"]
+    if not f or not f.filename or not _allowed_photo(f.filename):
+        return redirect(url_for("profile"))
+    ext = secure_filename(f.filename).rsplit(".", 1)[-1].lower()
+    # Remove old avatars for this user
+    for old_ext in _PHOTO_EXTS:
+        old = os.path.join(AVATARS_DIR, f"{username}.{old_ext}")
+        if os.path.exists(old):
+            os.remove(old)
+    save_path = os.path.join(AVATARS_DIR, f"{username}.{ext}")
+    f.save(save_path)
+    return redirect(url_for("profile"))
+
+
+@app.route("/config/remove_photo", methods=["POST"])
+def remove_photo():
+    if not session.get("username"):
+        return redirect(url_for("login"))
+    username = session["username"]
+    for ext in _PHOTO_EXTS:
+        path = os.path.join(AVATARS_DIR, f"{username}.{ext}")
+        if os.path.exists(path):
+            os.remove(path)
+    return redirect(url_for("profile"))
+
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ HOME â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/home")
+def home():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    subj = _subject()
+
+    if subj == "algebra":
+        alg = user.setdefault("algebra", logic._empty_algebra_data())
+        new_ranks    = logic.check_algebra_rank_up(alg)
+        quote, src   = logic.get_quote(alg, "general")
+        body_progress = logic.get_algebra_body_progress(alg)
+        earned_badges = alg.get("chapter_badges", [])
+        ch_index      = logic.load_algebra_chapters_index()
+        chapters_prog = alg.get("chapters", {})
+        ch_preview    = []
+        for ch in ch_index:
+            ch_num   = ch["chapter"]
+            ch_key   = f"ch{ch_num:02d}"
+            sd       = chapters_prog.get(ch_key, {})
+            q_st     = sd.get("questions", {})
+            mastered = sum(1 for s in q_st.values() if s.get("mastered"))
+            total    = ch.get("count", 0)
+            badge_target = _chapter_badge_target(total, "algebra")
+            info     = logic.ALGEBRA_CHAPTER_BADGES.get(ch_num, ("?", "\u2753", "", ""))
+            ch_preview.append({
+                "chapter":      ch_num,
+                "title":        ch["title"],
+                "emoji":        ch.get("emoji", info[1]),
+                "pct":          int(mastered / total * 100) if total else 0,
+                "count":        total,
+                "mastered":     mastered,
+                "badge_target": badge_target,
+                "part":         info[0],
+                "badge_earned":  ch_num in earned_badges,
+            })
+        _save(progress)
+        rank         = alg.get("current_rank", "Algebra Apprentice")
+        rank_icon    = logic.ALGEBRA_RANK_ICONS.get(rank, "\U0001f4d0")
+        daily_streak = alg.get("daily_streak", 0)
+        return render_template("home_algebra.html",
+            display_name=user["display_name"],
+            rank=rank, rank_icon=rank_icon,
+            belt=alg.get("belt_earned", False),
+            body_progress=body_progress,
+            ch_preview=ch_preview,
+            quote=quote, src=src,
+            new_ranks=new_ranks,
+            daily_streak=daily_streak)
+
+    # ── Anatomy (default) ─────────────────────────────────────────────────
+    new_ranks = logic.check_rank_up(user)
+    logic.check_final_exam_unlock(user)
+
+    quote, src = logic.get_quote(user, "general")
+
+    # Body progress + chapter preview for home page
+    body_progress  = logic.get_body_progress(user)
+    earned_badges  = user.get("chapter_badges", [])
+    ch_index       = logic.load_chapters_index()
+    chapters_prog  = user.get("chapters", {})
+    ch_preview     = []
+    for ch in ch_index:
+        ch_num  = ch["chapter"]
+        ch_key  = f"ch{ch_num:02d}"
+        sd      = chapters_prog.get(ch_key, {})
+        q_st    = sd.get("questions", {})
+        mastered = sum(1 for s in q_st.values() if s.get("mastered"))
+        total    = ch.get("count", 0)
+        badge_target = _chapter_badge_target(total, "anatomy")
+        info     = logic.CHAPTER_BADGES.get(ch_num, ("?", "\u2753", ""))
+        ch_preview.append({
+            "chapter":     ch_num,
+            "title":       ch["title"],
+            "pct":         int(mastered / total * 100) if total else 0,
+            "count":       total,
+            "mastered":    mastered,
+            "badge_target": badge_target,
+            "part":        info[0],
+            "emoji":       info[1],
+            "badge_earned": ch_num in earned_badges,
+        })
+
+    _save(progress)
+
+    rank        = user.get("current_rank", "Pre-Physical Therapist Assistant")
+    rank_icon   = RANK_ICONS.get(rank, "")
+    daily_streak = user.get("daily_streak", 0)
+
+    return render_template("home.html",
+        display_name=user["display_name"],
+        rank=rank,
+        rank_icon=rank_icon,
+        belt=user.get("belt_earned", False),
+        body_progress=body_progress,
+        ch_preview=ch_preview,
+        quote=quote, src=src,
+        new_ranks=new_ranks,
+        daily_streak=daily_streak,
+        algebra_access=user.get("algebra_access", False) or _is_admin_user(),
+        total_oian_muscles=len(logic.OIAN_MUSCLES))
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ SELECT SET â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/select_set/<set_id>")
+def select_set(set_id):
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if set_id == "final_exam" and not user["final_exam"].get("unlocked"):
+        return redirect(url_for("home"))
+    session["active_set"] = set_id
+    return redirect(url_for("setup"))
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ SETUP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/setup", methods=["GET", "POST"])
+def setup():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    set_id = _active_set()
+
+    # Final Exam: skip setup
+    if set_id == "final_exam":
+        fe = user["final_exam"]
+        if not fe.get("unlocked"):
+            return redirect(url_for("home"))
+        all_q = logic.load_all_questions()
+        q_ids = fe.get("question_ids", [])
+        if not q_ids:
+            q_ids = logic.build_final_exam(user, all_q)
+            _save(progress)
+        all_flat = [q for qs in all_q.values() for q in qs]
+        q_map       = {q["id"]: q for q in all_flat}
+        session_qs  = [q_map[qid] for qid in q_ids if qid in q_map]
+        logic.update_streak(user, set_id="set1")
+        _save(progress)
+        session["quiz_q_ids"]     = [q["id"] for q in session_qs]
+        session["quiz_index"]     = 0
+        session["quiz_score"]     = 0
+        session["quiz_log"]       = []
+        session["quiz_timer"]     = 0
+        session["quiz_state"]     = "asking"
+        session["quiz_feedback"]  = None
+        session["quiz_wrong_ans"] = None
+        return redirect(url_for("prequiz"))
+
+    questions = logic.load_questions(set_id)
+    topics    = logic.get_topics(questions)
+
+    if request.method == "POST":
+        q_count         = int(request.form.get("q_count", 10))
+        timer_seconds   = int(request.form.get("timer_seconds", 0))
+        selected_topics = request.form.getlist("topics")
+        incl_mastered   = "incl_mastered" in request.form
+
+        if not selected_topics:
+            return render_template("setup.html", topics=topics,
+                                   set_label=_active_set_label(),
+                                   error="Please select at least one topic.")
+
+        session_qs = logic.get_session_questions(
+            user, questions, q_count, set_id=set_id,
+            topics=selected_topics, include_mastered=incl_mastered)
+
+        if not session_qs:
+            return render_template("setup.html", topics=topics,
+                                   set_label=_active_set_label(),
+                                   error="No questions found. Try different filters or enable 'Include mastered'.")
+
+        logic.update_streak(user, set_id=set_id)
+        logic.update_global_streak(user)
+        _save(progress)
+
+        session["quiz_q_ids"]     = [q["id"] for q in session_qs]
+        session["quiz_index"]     = 0
+        session["quiz_score"]     = 0
+        session["quiz_log"]       = []
+        session["quiz_timer"]     = timer_seconds
+        session["quiz_state"]     = "asking"
+        session["quiz_feedback"]  = None
+        session["quiz_wrong_ans"] = None
+        return redirect(url_for("prequiz"))
+
+    return render_template("setup.html", topics=topics,
+                           set_label=_active_set_label(), error=None)
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ PRE-QUIZ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/quiz/ready")
+def prequiz():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if not session.get("quiz_q_ids"):
+        return redirect(url_for("setup"))
+    quote_user = _eff_user(user) if _quiz_subject() == "algebra" else user
+    quote, src = logic.get_quote(quote_user, "pre")
+    _save(progress)
+    active = _active_set()
+    ch_num = int(active[2:]) if active and active.startswith("ch") and active[2:].isdigit() else None
+    return render_template("prequiz.html",
+        quote=quote, src=src,
+        set_label=_active_set_label(),
+        q_count=len(session.get("quiz_q_ids", [])),
+        ch_num=ch_num)
+
+
+@app.route("/evaluation")
+def algebra_evaluation():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() != "algebra":
+        return redirect(url_for("home"))
+
+    eff_user = _eff_user(user)
+    session.pop("evaluation_followup", None)
+    session_qs, qid_setid, chapter_nums = logic.build_algebra_evaluation_quiz(count=9)
+    if not session_qs:
+        return redirect(url_for("custom_quiz"))
+
+    for ch_num in chapter_nums:
+        logic.update_streak(eff_user, set_id=f"ch{int(ch_num):02d}")
+    logic.update_global_streak(user)
+    _save(progress)
+
+    session["active_set"] = "evaluation"
+    session["quiz_subject"] = "algebra"
+    session["quiz_qid_setid"] = qid_setid
+    session["quiz_q_ids"] = [q["id"] for q in session_qs]
+    session["quiz_index"] = 0
+    session["quiz_score"] = 0
+    session["quiz_log"] = []
+    session["quiz_timer"] = 0
+    session["quiz_state"] = "asking"
+    session["quiz_feedback"] = None
+    session["quiz_wrong_ans"] = None
+    session["quiz_custom_chapters"] = chapter_nums
+    session.pop("quiz_ch_num", None)
+    return redirect(url_for("prequiz"))
+
+
+@app.route("/evaluation/plan", methods=["GET", "POST"])
+def evaluation_plan():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() != "algebra":
+        return redirect(url_for("home"))
+
+    plan = session.get("evaluation_followup")
+    if not plan:
+        return redirect(url_for("home"))
+
+    user_data = _eff_user(user)
+    error = None
+
+    if request.method == "POST":
+        try:
+            q_count = max(4, min(int(request.form.get("q_count") or plan.get("recommended_count", 9)), 20))
+        except (TypeError, ValueError):
+            q_count = plan.get("recommended_count", 9)
+        try:
+            timer_seconds = int(request.form.get("timer_seconds") or 0)
+        except (TypeError, ValueError):
+            timer_seconds = 0
+        incl_mastered = "incl_mastered" in request.form
+
+        chapter_nums = plan.get("chapter_nums", [])
+        selected_topics = plan.get("topics") or None
+
+        session_qs, qid_setid = logic.build_algebra_custom_quiz(
+            user_data, chapter_nums, q_count,
+            topics=selected_topics,
+            include_mastered=incl_mastered)
+        if not session_qs and selected_topics:
+            session_qs, qid_setid = logic.build_algebra_custom_quiz(
+                user_data, chapter_nums, q_count,
+                topics=None,
+                include_mastered=incl_mastered)
+        if not session_qs and not incl_mastered:
+            session_qs, qid_setid = logic.build_algebra_custom_quiz(
+                user_data, chapter_nums, q_count,
+                topics=selected_topics,
+                include_mastered=True)
+        if not session_qs and selected_topics:
+            session_qs, qid_setid = logic.build_algebra_custom_quiz(
+                user_data, chapter_nums, q_count,
+                topics=None,
+                include_mastered=True)
+
+        if session_qs:
+            for ch_num in chapter_nums:
+                logic.update_streak(user_data, set_id=f"ch{int(ch_num):02d}")
+            _save(progress)
+
+            session["active_set"] = "custom"
+            session["quiz_custom_chapters"] = chapter_nums
+            session["quiz_qid_setid"] = qid_setid
+            session["quiz_subject"] = "algebra"
+            session["quiz_q_ids"] = [q["id"] for q in session_qs]
+            session["quiz_index"] = 0
+            session["quiz_score"] = 0
+            session["quiz_log"] = []
+            session["quiz_timer"] = timer_seconds
+            session["quiz_state"] = "asking"
+            session["quiz_feedback"] = None
+            session["quiz_wrong_ans"] = None
+            session.pop("quiz_ch_num", None)
+            return redirect(url_for("prequiz"))
+
+        error = "No targeted practice questions were available for that plan. Try including mastered questions or rerun the evaluation."
+
+    return render_template("evaluation_plan.html", plan=plan, error=error)
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ QUIZ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/quiz", methods=["GET"])
+def quiz():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    set_id = _active_set()
+    q_ids  = session.get("quiz_q_ids")
+    index  = session.get("quiz_index", 0)
+    state  = session.get("quiz_state", "asking")
+
+    if not q_ids:
+        return redirect(url_for("setup"))
+    if index >= len(q_ids):
+        return redirect(url_for("results"))
+
+    # Load question map — custom quiz pulls from multiple chapters
+    if set_id == "custom":
+        custom_chapters = session.get("quiz_custom_chapters", [])
+        all_ch_qs = [q for ch in custom_chapters
+                     for q in _subject_chapter_questions(int(ch), _quiz_subject())]
+        q_map = {q["id"]: q for q in all_ch_qs}
+    elif session.get("quiz_ch_num"):
+        ch_qs = _subject_chapter_questions(int(session["quiz_ch_num"]), _quiz_subject())
+        q_map = {q["id"]: q for q in ch_qs}
+    else:
+        if _quiz_subject() == "algebra":
+            all_flat = _subject_all_chapter_questions("algebra")
+        else:
+            all_q = logic.load_all_questions()
+            all_flat = [q for qs in all_q.values() for q in qs]
+        q_map    = {q["id"]: q for q in all_flat}
+
+    q = q_map.get(q_ids[index])
+    if not q:
+        return redirect(url_for("results"))
+
+    # For custom quizzes use the per-question chapter bucket for progress display
+    eff_set_id = _q_setid(q["id"]) if set_id in ("custom", "evaluation") else set_id
+
+    total_qs   = len(q_ids)
+    timer_secs = session.get("quiz_timer", 0)
+    progress_user = _eff_user(user) if _quiz_subject() == "algebra" else user
+    qp         = logic.get_question_progress(progress_user, q["id"], eff_set_id)
+    sd         = logic._set_data(progress_user, eff_set_id)
+    mastered_n = sum(1 for qq in sd.get("questions", {}).values() if qq.get("mastered"))
+
+    hint_text  = session.pop("quiz_hint", None)
+
+    if _quiz_subject() == "algebra":
+        passage = q.get("passage", "")
+    else:
+        passage = _best_study_passage(q)
+    img_caption = ""   # diagram_text_index pulled raw PDF review-question text — not useful; passage covers it
+
+    if state == "feedback":
+        fb   = session.get("quiz_feedback", {})
+        opts = q.get("options", {})
+        ans  = q.get("answer", "")
+        fb["explanation"]    = q.get("explanation", "")
+        fb["correct_pretty"] = _pretty_correct(q)
+        fb["correct_key"]    = ans
+        fb["correct_text"]   = opts.get(ans, "")
+        return render_template("quiz.html",
+            mode="feedback", q=q, index=index, total=total_qs,
+            score=session.get("quiz_score", 0),
+            mastered_n=mastered_n, qp=qp,
+            mastery_bar=_mastery_bar(qp["correct_count"], qp["mastered"], eff_set_id),
+            fb=fb, set_label=_active_set_label(), set_id=eff_set_id,
+            hint_text=hint_text, passage=passage, img_caption=img_caption)
+
+    return render_template("quiz.html",
+        mode="question" if state == "asking" else "second_chance",
+        q=q, index=index, total=total_qs,
+        score=session.get("quiz_score", 0),
+        mastered_n=mastered_n, qp=qp,
+        mastery_bar=_mastery_bar(qp["correct_count"], qp["mastered"], eff_set_id),
+        timer_secs=timer_secs,
+        wrong_ans=session.get("quiz_wrong_ans"),
+        fb=None, set_label=_active_set_label(), set_id=eff_set_id,
+        hint_text=hint_text, passage=passage, img_caption=img_caption)
+
+
+@app.route("/quiz/submit", methods=["POST"])
+def quiz_submit():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    set_id = _active_set()
+    q_ids  = session.get("quiz_q_ids", [])
+    index  = session.get("quiz_index", 0)
+    state  = session.get("quiz_state", "asking")
+
+    if not q_ids or index >= len(q_ids):
+        return redirect(url_for("results"))
+
+    # Load question map — custom pulls from multiple chapters; single chapter or sets otherwise
+    if set_id == "custom":
+        custom_chapters = session.get("quiz_custom_chapters", [])
+        all_flat = [q for ch in custom_chapters
+                    for q in _subject_chapter_questions(int(ch), _quiz_subject())]
+        q_map = {q["id"]: q for q in all_flat}
+    elif session.get("quiz_ch_num"):
+        ch_qs = _subject_chapter_questions(int(session["quiz_ch_num"]), _quiz_subject())
+        q_map    = {q["id"]: q for q in ch_qs}
+        all_flat = ch_qs
+    else:
+        if _quiz_subject() == "algebra":
+            all_flat = _subject_all_chapter_questions("algebra")
+        else:
+            all_q = logic.load_all_questions()
+            all_flat = [q for qs in all_q.values() for q in qs]
+        q_map    = {q["id"]: q for q in all_flat}
+
+    q = q_map[q_ids[index]]
+
+    # Resolve effective set_id for progress recording
+    eff_set_id = _q_setid(q["id"]) if set_id in ("custom", "evaluation") else set_id
+
+    timed_out = (request.form.get("timed_out") == "1")
+    selected  = (request.form.get("answer", "") or "").strip()
+
+    questions = all_flat  # used only for badge threshold count
+
+    if timed_out or not _has_answer(selected):
+        eff_u = _eff_user(user)
+        logic.record_answer(eff_u, q["id"], first_attempt_correct=False, set_id=eff_set_id)
+        log = session.get("quiz_log", [])
+        log.append({"q": q["id"], "c": 0})
+        session["quiz_log"]      = log
+        session["quiz_state"]    = "feedback"
+        session["quiz_feedback"] = {
+            "correct": False, "timed_out": True, "second_chance": False,
+            "selected": selected or "—",
+        }
+        _save(progress)
+        _check_badges_session(eff_u, questions, eff_set_id)
+        if session.get("quiz_subject") != "algebra":
+            _handle_exam_complete(user, progress)
+        return redirect(url_for("quiz"))
+
+    correct, _ = _grade_single(q, selected)
+
+    if state == "asking":
+        if correct:
+            eff_u = _eff_user(user)
+            logic.record_answer(eff_u, q["id"], first_attempt_correct=True, set_id=eff_set_id)
+            _save(progress)
+            new_badges = _check_badges_session(eff_u, questions, eff_set_id)
+            if session.get("quiz_subject") == "algebra":
+                new_ranks = logic.check_algebra_rank_up(eff_u)
+            else:
+                new_ranks = logic.check_rank_up(user)
+                logic.check_final_exam_unlock(user)
+                _handle_exam_complete(user, progress)
+            _save(progress)
+            qp = logic.get_question_progress(eff_u, q["id"], eff_set_id)
+            session["quiz_score"] = session.get("quiz_score", 0) + 1
+            log = session.get("quiz_log", [])
+            log.append({"q": q["id"], "c": 1})
+            session["quiz_log"]      = log
+            session["quiz_state"]    = "feedback"
+            session["quiz_feedback"] = {
+                "correct": True, "timed_out": False, "second_chance": False,
+                "selected": selected,
+                "new_badges": new_badges,
+                "new_ranks":  new_ranks,
+                "mastered_now": qp["mastered"],
+            }
+        else:
+            session["quiz_state"]     = "second_chance"
+            session["quiz_wrong_ans"] = selected
+        return redirect(url_for("quiz"))
+
+    elif state == "second_chance":
+        eff_u = _eff_user(user)
+        logic.record_answer(eff_u, q["id"], first_attempt_correct=False, set_id=eff_set_id)
+        if correct:
+            logic.record_second_attempt(eff_u, q["id"], correct=True, set_id=eff_set_id)
+            session["quiz_score"] = session.get("quiz_score", 0) + 1
+        _save(progress)
+        _check_badges_session(eff_u, questions, eff_set_id)
+        if session.get("quiz_subject") != "algebra":
+            _handle_exam_complete(user, progress)
+        log = session.get("quiz_log", [])
+        log.append({"q": q["id"], "c": 0})
+        session["quiz_log"]       = log
+        session["quiz_state"]     = "feedback"
+        session["quiz_wrong_ans"] = None
+        session["quiz_feedback"]  = {
+            "correct": correct, "timed_out": False, "second_chance": True,
+            "selected": selected, "new_badges": [],
+        }
+        return redirect(url_for("quiz"))
+
+    return redirect(url_for("quiz"))
+
+
+def _handle_exam_complete(user, progress):
+    if logic.check_final_exam_complete(user):
+        user["belt_earned"] = True
+        logic.check_rank_up(user)
+        _save(progress)
+
+
+@app.route("/quiz/next", methods=["POST"])
+def quiz_next():
+    session["quiz_index"]     = session.get("quiz_index", 0) + 1
+    session["quiz_state"]     = "asking"
+    session["quiz_feedback"]  = None
+    session["quiz_wrong_ans"] = None
+    session.pop("quiz_hint", None)
+    return redirect(url_for("quiz"))
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ RESULTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/results")
+def results():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    set_id      = _active_set()
+    ch_num      = session.get("quiz_ch_num")
+    subject     = _quiz_subject()
+    user_data   = _eff_user(user) if subject == "algebra" else user
+    session_log = session.get("quiz_log", [])
+    score       = session.get("quiz_score", 0)
+    quiz_q_ids  = session.get("quiz_q_ids", [])
+    total       = len(quiz_q_ids)
+    pct         = int(score / total * 100) if total else 0
+
+    question_lookup = {q["id"]: q for q in _subject_all_chapter_questions(subject)} if subject == "algebra" else {}
+
+    if set_id == "custom":
+        custom_chapters = session.get("quiz_custom_chapters", [])
+        questions = [q for ch in custom_chapters for q in _subject_chapter_questions(int(ch), subject)]
+        stats = _context_stats(user_data, questions, subject, set_id) if questions else {}
+    elif set_id == "evaluation" and subject == "algebra":
+        questions = [question_lookup[qid] for qid in quiz_q_ids if qid in question_lookup]
+        stats = _context_stats(user_data, questions, subject, set_id) if questions else {}
+    elif ch_num:
+        questions = _subject_chapter_questions(int(ch_num), subject)
+        stats = _context_stats(user_data, questions, subject, f"ch{int(ch_num):02d}") if questions else {}
+    elif set_id != "final_exam":
+        questions = _context_questions(subject, set_id)
+        stats = _context_stats(user_data, questions, subject, set_id) if questions else {}
+    else:
+        questions = []
+        stats = {}
+
+    newly_mastered = sum(
+        1 for l in session_log
+        if l.get("c") and logic.get_question_progress(
+            user_data, l.get("q", ""),
+            session.get("quiz_qid_setid", {}).get(l.get("q", ""), set_id)
+        )["mastered"]
+    )
+
+    weak = sorted(
+        [(t, d["correct"] / d["seen"] if d["seen"] > 0 else 0)
+         for t, d in stats.items()],
+        key=lambda x: x[1]
+    )[:3]
+
+    weak_chapters = []
+    evaluation_plan = None
+    if set_id == "evaluation" and subject == "algebra":
+        by_chapter = {}
+        for entry in session_log:
+            q = question_lookup.get(entry.get("q"))
+            if not q:
+                continue
+            ch_val = int(q.get("chapter", 0))
+            bucket = by_chapter.setdefault(ch_val, {
+                "chapter": ch_val,
+                "title": q.get("chapter_title") or next((item["title"] for item in _subject_chapters_index(subject) if int(item["chapter"]) == ch_val), f"Chapter {ch_val}"),
+                "correct": 0,
+                "total": 0,
+            })
+            bucket["total"] += 1
+            bucket["correct"] += 1 if entry.get("c") else 0
+        weak_chapters = sorted(
+            [
+                {**data, "acc": (data["correct"] / data["total"] if data["total"] else 0)}
+                for data in by_chapter.values()
+            ],
+            key=lambda item: (item["acc"], item["chapter"])
+        )[:3]
+
+        chapter_index = {int(item["chapter"]): item for item in _subject_chapters_index(subject)}
+        wrong_questions = [question_lookup[entry["q"]] for entry in session_log if not entry.get("c") and entry.get("q") in question_lookup]
+        target_chapters = []
+        for question in wrong_questions:
+            ch_val = int(question.get("chapter", 0))
+            if ch_val and ch_val not in target_chapters:
+                target_chapters.append(ch_val)
+        for item in weak_chapters:
+            ch_val = int(item["chapter"])
+            if ch_val not in target_chapters:
+                target_chapters.append(ch_val)
+            if len(target_chapters) >= 3:
+                break
+
+        focus_topics = []
+        for question in wrong_questions:
+            topic = (question.get("topic") or "").strip()
+            if topic and topic not in focus_topics:
+                focus_topics.append(topic)
+        if not focus_topics:
+            for topic_name, acc in weak:
+                if acc < 1.0 and topic_name not in focus_topics:
+                    focus_topics.append(topic_name)
+        if not focus_topics:
+            for ch_val in target_chapters:
+                fallback_topic = chapter_index.get(ch_val, {}).get("topic")
+                if fallback_topic and fallback_topic not in focus_topics:
+                    focus_topics.append(fallback_topic)
+
+        chapter_cards = []
+        weak_map = {int(item["chapter"]): item for item in weak_chapters}
+        for ch_val in target_chapters:
+            meta = chapter_index.get(ch_val, {})
+            chapter_cards.append({
+                "chapter": ch_val,
+                "title": meta.get("title", f"Chapter {ch_val}"),
+                "emoji": meta.get("emoji", "📐"),
+                "topic": meta.get("topic", "General"),
+                "acc": weak_map.get(ch_val, {}).get("acc", 0),
+            })
+
+        available_total = sum(int(chapter_index.get(ch_val, {}).get("count", 0)) for ch_val in target_chapters)
+        recommended_count = min(12, max(6, available_total if available_total else len(target_chapters) * 3))
+        evaluation_plan = {
+            "chapter_nums": target_chapters,
+            "chapters": chapter_cards,
+            "topics": focus_topics[:4],
+            "recommended_count": recommended_count,
+        }
+
+    belt_earned = user_data.get("belt_earned", False) and set_id == "final_exam"
+    rank, rank_icon = _subject_rank_data(user, subject)
+    quote, src  = logic.get_quote(user_data, "post")
+
+    if set_id == "evaluation" and subject == "algebra":
+        restart_url = url_for("algebra_evaluation")
+    elif set_id == "custom":
+        restart_url = url_for("custom_quiz")
+    elif ch_num:
+        restart_url = url_for("chapter_quiz", ch_num=int(ch_num))
+    elif set_id == "final_exam":
+        restart_url = url_for("select_set", set_id="final_exam")
+    else:
+        restart_url = url_for("setup")
+
+    # ── Cumulative accuracy tracking ──────────────────────────────────────────
+    user_data["total_correct"]  = user_data.get("total_correct", 0) + score
+    user_data["total_answered"] = user_data.get("total_answered", 0) + total
+    cum_total   = user_data["total_answered"]
+    cum_correct = user_data["total_correct"]
+    cum_pct     = int(cum_correct / cum_total * 100) if cum_total else 0
+    cum_badge_new = False
+    if cum_pct >= 80 and cum_total >= 20 and not user_data.get("cum_badge_80"):
+        user_data["cum_badge_80"] = True
+        cum_badge_new = True
+
+    # ── Chapter mastery badge check ───────────────────────────────────────────
+    new_part_badges = []
+    chapters_to_check = []
+    if ch_num:
+        chapters_to_check = [int(ch_num)]
+    elif set_id == "custom":
+        chapters_to_check = [int(c) for c in session.get("quiz_custom_chapters", [])]
+    elif set_id == "evaluation" and subject == "algebra":
+        chapters_to_check = sorted({int(set_id_val[2:]) for set_id_val in session.get("quiz_qid_setid", {}).values() if set_id_val.startswith("ch")})
+    for _ch in chapters_to_check:
+        if subject == "algebra":
+            badge = logic.check_algebra_chapter_badge(user_data, _ch, _subject_chapter_questions(_ch, subject))
+            if badge:
+                new_part_badges.append({**badge, "ch_num": _ch})
+        else:
+            badge = logic.check_chapter_badge(user, _ch)
+            if badge:
+                new_part_badges.append(badge)
+            for mb in logic.check_chapter_milestones(user, _ch):
+                new_part_badges.append(mb)
+
+    _save(progress)
+
+    # Collect wrong question IDs for mistake review before clearing session
+    wrong_ids = [l["q"] for l in session_log if not l.get("c")]
+    session["review_wrong_ids"] = wrong_ids
+    if evaluation_plan:
+        session["evaluation_followup"] = evaluation_plan
+    else:
+        session.pop("evaluation_followup", None)
+
+    for k in ["quiz_q_ids", "quiz_index", "quiz_score", "quiz_log",
+              "quiz_timer", "quiz_state", "quiz_feedback", "quiz_wrong_ans",
+              "quiz_ch_num", "quiz_qid_setid", "quiz_custom_chapters", "quiz_subject"]:
+        session.pop(k, None)
+
+    return render_template("results.html",
+        score=score, total=total, pct=pct,
+        newly_mastered=newly_mastered,
+        weak=weak,
+        weak_chapters=weak_chapters,
+        evaluation_mode=(set_id == "evaluation" and subject == "algebra"),
+        evaluation_plan=evaluation_plan,
+        wrong_count=len(wrong_ids),
+        quote=quote, src=src,
+        belt_earned=belt_earned,
+        rank=rank, rank_icon=rank_icon,
+        set_label=_active_set_label(),
+        cum_pct=cum_pct, cum_correct=cum_correct, cum_total=cum_total,
+        cum_badge_new=cum_badge_new,
+        new_part_badges=new_part_badges,
+        subject=subject,
+        restart_url=restart_url)
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ MASTERED â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/review/mistakes")
+def review_mistakes():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    wrong_ids = session.get("review_wrong_ids", [])
+    if not wrong_ids:
+        return redirect(url_for("home"))
+
+    subject = _quiz_subject()
+    if subject == "algebra":
+        all_flat = _subject_all_chapter_questions(subject)
+    else:
+        all_q    = logic.load_all_questions()
+        all_flat = [q for qs in all_q.values() for q in qs]
+    q_map    = {q["id"]: q for q in all_flat}
+    valid_ids = [qid for qid in wrong_ids if qid in q_map]
+    if not valid_ids:
+        return redirect(url_for("home"))
+
+    # Tag each question with its real set for progress tracking
+    qid_setid = {}
+    for q in all_flat:
+        if q["id"] in valid_ids:
+            ch = q.get("chapter")
+            if ch:
+                qid_setid[q["id"]] = f"ch{int(ch):02d}"
+
+    session["active_set"]     = "custom"
+    session["quiz_q_ids"]     = valid_ids
+    session["quiz_index"]     = 0
+    session["quiz_score"]     = 0
+    session["quiz_log"]       = []
+    session["quiz_timer"]     = 0
+    session["quiz_state"]     = "asking"
+    session["quiz_feedback"]  = None
+    session["quiz_wrong_ans"] = None
+    session["quiz_qid_setid"] = qid_setid
+    session["quiz_subject"]   = subject
+    session.pop("review_wrong_ids", None)
+    return redirect(url_for("prequiz"))
+
+
+@app.route("/mastered")
+def mastered():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    subject     = _subject()
+    set_id      = _active_set()
+    user_data   = _eff_user(user) if subject == "algebra" else user
+    questions   = _context_questions(subject, set_id)
+    mastered_qs = []
+    for q in questions:
+        q_set_id = _question_set_id(q, subject, set_id)
+        if logic.get_question_progress(user_data, q["id"], q_set_id).get("mastered"):
+            mastered_qs.append(q)
+    by_topic    = {}
+    for q in mastered_qs:
+        by_topic.setdefault(q["topic"], []).append(q)
+    return render_template("mastered.html",
+        by_topic=dict(sorted(by_topic.items())),
+        count=len(mastered_qs),
+        total=len(questions),
+        set_label=_active_set_label(),
+        subject=subject)
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ STATS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/stats")
+def stats():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    subject   = _subject()
+    user_data = _eff_user(user) if subject == "algebra" else user
+    set_id    = _active_set()
+    questions = _context_questions(subject, set_id)
+    raw_stats = _context_stats(user_data, questions, subject, set_id)
+    rows = []
+    for topic, d in sorted(raw_stats.items()):
+        acc = d["correct"] / d["seen"] if d["seen"] > 0 else 0
+        rows.append({
+            "topic":    topic,
+            "seen":     d["seen"],
+            "correct":  d["correct"],
+            "acc_pct":  int(acc * 100),
+            "mastered": d["mastered"],
+            "total":    d["total"],
+            "color":    "green" if acc >= 0.7 else "orange" if acc >= 0.4 else "red",
+        })
+    if subject == "algebra":
+        earned_set = set(user_data.get("chapter_badges", []))
+        body_regions = []
+        body_parts = []
+        for ch in _subject_chapters_index(subject):
+            ch_num = int(ch["chapter"])
+            info = logic.ALGEBRA_CHAPTER_BADGES.get(ch_num, (ch.get("title", f"Chapter {ch_num}"), ch.get("emoji", "📐"), "", ch.get("title", "")))
+            body_parts.append({
+                "ch_num": ch_num,
+                "part": info[0],
+                "emoji": ch.get("emoji", info[1]),
+                "topic": info[3],
+                "earned": ch_num in earned_set,
+            })
+        body_progress = logic.get_algebra_body_progress(user_data)
+        total_earned = len(earned_set)
+    else:
+        earned_set = set(user.get("chapter_badges", []))
+        _body_region_defs = [
+            {"name": "Nervous System", "color": "#7c3aed", "chs": [12,13,14,15,16]},
+            {"name": "Endocrine",      "color": "#0d9488", "chs": [17]},
+            {"name": "Chest",          "color": "#dc2626", "chs": [18,19,20,21,22]},
+            {"name": "Digestion",      "color": "#059669", "chs": [23,24]},
+            {"name": "Pelvis",         "color": "#2563eb", "chs": [25,26,27,28]},
+            {"name": "Muscles",        "color": "#ea580c", "chs": [10,11]},
+            {"name": "Skeleton",       "color": "#78350f", "chs": [5,6,7,8,9]},
+            {"name": "Foundation",     "color": "#374151", "chs": [1,2,3,4]},
+        ]
+        body_regions = []
+        for r in _body_region_defs:
+            earned = sum(1 for c in r["chs"] if c in earned_set)
+            body_regions.append({
+                "name":   r["name"],
+                "color":  r["color"],
+                "earned": earned,
+                "total":  len(r["chs"]),
+                "pct":    int(earned / len(r["chs"]) * 100) if r["chs"] else 0,
+            })
+        body_progress = logic.get_body_progress(user)
+        body_parts    = body_progress["badges"]
+        total_earned = len(earned_set)
+    cum_total   = user_data.get("total_answered", 0)
+    cum_correct = user_data.get("total_correct", 0)
+    cum_pct     = int(cum_correct / cum_total * 100) if cum_total else 0
+    return render_template("stats.html", rows=rows, set_label=_active_set_label(),
+                           body_regions=body_regions, total_earned=total_earned,
+                           body_parts=body_parts,
+                           milestone_earned=body_progress["milestone_earned"],
+                           milestone_total=body_progress["milestone_total"],
+                           cum_pct=cum_pct, cum_correct=cum_correct, cum_total=cum_total,
+                           subject=subject, total_parts=body_progress["total"],
+                           body_progress=body_progress)
+
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ DIAGRAM VIEWER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ CHAPTER QUIZZES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/chapters")
+def chapters():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    if _subject() == "algebra":
+        alg           = _eff_user(user)
+        index         = logic.load_algebra_chapters_index()
+        earned_badges = alg.get("chapter_badges", [])
+        body_progress = logic.get_algebra_body_progress(alg)
+        ch_data       = []
+        chapters_prog = alg.get("chapters", {})
+        for ch in index:
+            ch_num   = ch["chapter"]
+            ch_key   = f"ch{ch_num:02d}"
+            sd       = chapters_prog.get(ch_key, {})
+            q_states = sd.get("questions", {})
+            mastered = sum(1 for st in q_states.values() if st.get("mastered"))
+            total    = ch.get("count", 0)
+            badge_target = _chapter_badge_target(total, "algebra")
+            info     = logic.ALGEBRA_CHAPTER_BADGES.get(ch_num, ("?", "❓", "", ""))
+            ch_data.append({
+                "chapter":      ch_num,
+                "title":        ch["title"],
+                "count":        total,
+                "mastered":     mastered,
+                "badge_target": badge_target,
+                "needed_for_badge": max(badge_target - mastered, 0),
+                "pct":          int(mastered / total * 100) if total else 0,
+                "trophy":       sd.get("trophy_earned", False),
+                "badge_earned": ch_num in earned_badges,
+                "part":         info[0],
+                "emoji":        ch.get("emoji", info[1]),
+            })
+        rank = alg.get("current_rank", "Algebra Apprentice")
+        rank_icon = logic.ALGEBRA_RANK_ICONS.get(rank, "📐")
+        return render_template("chapters.html",
+            chapters=ch_data,
+            body_progress=body_progress,
+            rank=rank, rank_icon=rank_icon,
+            subject="algebra")
+
+    index         = logic.load_chapters_index()
+    earned_badges = user.get("chapter_badges", [])
+    body_progress = logic.get_body_progress(user)
+    ch_data       = []
+    chapters_prog = user.get("chapters", {})
+    for ch in index:
+        ch_num   = ch["chapter"]
+        ch_key   = f"ch{ch_num:02d}"
+        sd       = chapters_prog.get(ch_key, {})
+        q_states = sd.get("questions", {})
+        mastered = sum(1 for st in q_states.values() if st.get("mastered"))
+        total    = ch.get("count", 0)
+        badge_target = _chapter_badge_target(total, "anatomy")
+        info     = logic.CHAPTER_BADGES.get(ch_num, ("?", "❓", ""))
+        ch_data.append({
+            "chapter":        ch_num,
+            "title":          ch["title"],
+            "count":          total,
+            "mastered":       mastered,
+            "badge_target":   badge_target,
+            "needed_for_badge": max(badge_target - mastered, 0),
+            "pct":            int(mastered / total * 100) if total else 0,
+            "trophy":         sd.get("trophy_earned", False),
+            "badge_earned":   ch_num in earned_badges,
+            "part":           info[0],
+            "emoji":          info[1],
+            "video_star":     ch_num in user.get("video_stars", []),
+            "videos_watched": len(user.get("chapter_videos", {}).get(ch_key, [])),
+            "videos_total":   logic.get_chapter_video_count(ch_num),
+            "quiz3d_star":    ch_num in user.get("quiz3d_stars", []),
+            "has_3d":         ch_num in logic.CHAPTER_3D_CONTENT,
+            "quiz2d_star":    ch_num in user.get("quiz2d_stars", []),
+            "has_2d":         ch_num in _chapter_2d_content(),
+        })
+    rank = user.get("current_rank", "Pre-Physical Therapist Assistant")
+    return render_template("chapters.html",
+        chapters=ch_data,
+        body_progress=body_progress,
+        rank=rank,
+        rank_icon=RANK_ICONS.get(rank, "📚"),
+        subject="anatomy")
+@app.route("/api/quiz3d/complete/<int:ch_num>", methods=["POST"])
+def api_quiz3d_complete(ch_num):
+    """Record completion of a 3-D anatomy quiz round for a chapter."""
+    progress, user = _get_user()
+    if not user:
+        return jsonify({"ok": False, "error": "not logged in"}), 401
+    data   = request.get_json(force=True, silent=True) or {}
+    score  = int(data.get("score", 0))
+    total  = int(data.get("total", 10))
+    region = str(data.get("region", "")).strip()
+
+    # For Ch11 sub-region quizzes track each region completion separately.
+    # Award the overall quiz3d star only once all 4 sub-regions are done.
+    if ch_num == 11 and region in CH11_REGIONS:
+        region_key   = f"11:{region}"
+        region_stars = user.setdefault("quiz3d_region_stars", [])
+        if region_key not in region_stars:
+            region_stars.append(region_key)
+        all_done = all(f"11:{slug}" in region_stars for slug in CH11_REGIONS)
+        result   = logic.check_quiz3d_star(user, ch_num, score, total) if all_done else None
+    else:
+        result = logic.check_quiz3d_star(user, ch_num, score, total)
+
+    badge = logic.check_chapter_badge(user, ch_num) if result else None
+    _save(progress)
+    return jsonify({"ok": True, "star_earned": bool(result), "badge": badge,
+                    "region_key": f"11:{region}" if region else None})
+
+
+@app.route("/chapter/<int:ch_num>")
+def chapter_quiz(ch_num):
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    subj = _subject()
+    if subj == "algebra":
+        questions = logic.load_algebra_chapter_questions(ch_num)
+        eff_user  = _eff_user(user)
+    else:
+        questions = logic.load_chapter_questions(ch_num)
+        eff_user  = user
+
+    if not questions:
+        return redirect(url_for("chapters"))
+    try:
+        requested_count = int(request.args.get("q_count") or 5)
+    except (ValueError, TypeError):
+        requested_count = 5
+    q_count = max(1, min(requested_count, len(questions)))
+    set_id = f"ch{ch_num:02d}"
+    session["active_set"]     = set_id
+    session["quiz_ch_num"]    = ch_num
+    session["quiz_subject"]   = subj
+    session_qs = logic.get_session_questions(
+        eff_user, questions, q_count, set_id=set_id,
+        topics=None, include_mastered=True)
+    logic.update_streak(eff_user, set_id=set_id)
+    _save(progress)
+    session["quiz_q_ids"]     = [q["id"] for q in session_qs]
+    session["quiz_index"]     = 0
+    session["quiz_score"]     = 0
+    session["quiz_log"]       = []
+    session["quiz_timer"]     = 0
+    session["quiz_state"]     = "asking"
+    session["quiz_feedback"]  = None
+    session["quiz_wrong_ans"] = None
+    return redirect(url_for("prequiz"))
+
+
+# ─────────────────────── CUSTOM / À LA CARTE QUIZ ───────────────────────────
+
+@app.route("/custom_quiz", methods=["GET", "POST"])
+def custom_quiz():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    subject = _subject()
+    user_data = _eff_user(user) if subject == "algebra" else user
+    if subject == "algebra":
+        ch_index = logic.load_algebra_chapters_index()
+        ch_search_index = logic.build_algebra_chapter_search_index()
+        set_summary = {}
+        fe = {"unlocked": False, "completed": False}
+        chapter_badges = logic.ALGEBRA_CHAPTER_BADGES
+    else:
+        ch_index = logic.load_chapters_index()
+        ch_search_index = logic.build_chapter_search_index()  # {ch_num: text_blob}
+        set_summary = logic.get_set_summary(user)
+        fe = user["final_exam"]
+        chapter_badges = logic.CHAPTER_BADGES
+    _ctx = dict(
+        ch_index=ch_index,
+        chapter_badges=chapter_badges,
+        ch_search_index=ch_search_index,
+        set_summary=set_summary,
+        final_exam_unlocked=fe.get("unlocked", False),
+        final_exam_complete=fe.get("completed", False),
+        subject=subject,
+    )
+
+    if request.method == "GET":
+        # Pre-select chapters sent as ?ch=19&ch=20 etc.
+        preselect = request.args.getlist("ch", type=int)
+        return render_template("custom_quiz.html",
+                               **_ctx,
+                               preselect=preselect,
+                               topics=[],
+                               error=None)
+
+    # ── POST step 1: chapter selection → show topics ─────────────────────────
+    if "load_topics" in request.form:
+        selected_chs = request.form.getlist("chapters", type=int)
+        if not selected_chs:
+            return render_template("custom_quiz.html", **_ctx,
+                                   preselect=[], topics=[],
+                                   error="Pick at least one chapter first.")
+        if subject == "algebra":
+            topics = logic.get_algebra_custom_topics(selected_chs)
+        else:
+            topics = logic.get_custom_topics(selected_chs)
+        return render_template("custom_quiz.html", **_ctx,
+                               preselect=selected_chs, topics=topics, error=None)
+
+    # ── POST step 2: launch the quiz ─────────────────────────────────────────
+    selected_chs    = request.form.getlist("chapters", type=int)
+    selected_topics = request.form.getlist("topic_filter") or None
+    try:
+        q_count = max(1, min(int(request.form.get("q_count") or 5), 100))
+    except (ValueError, TypeError):
+        q_count = 5
+    try:
+        timer_seconds = int(request.form.get("timer_seconds") or 0)
+    except (ValueError, TypeError):
+        timer_seconds = 0
+    incl_mastered   = "incl_mastered" in request.form
+
+    if not selected_chs:
+        return render_template("custom_quiz.html", **_ctx,
+                               preselect=[], topics=[],
+                               error="Pick at least one chapter.")
+
+    if subject == "algebra":
+        session_qs, qid_setid = logic.build_algebra_custom_quiz(
+            user_data, selected_chs, q_count,
+            topics=selected_topics,
+            include_mastered=incl_mastered)
+    else:
+        session_qs, qid_setid = logic.build_custom_quiz(
+            user, selected_chs, q_count,
+            topics=selected_topics,
+            include_mastered=incl_mastered)
+
+    if not session_qs:
+        if subject == "algebra":
+            topics = logic.get_algebra_custom_topics(selected_chs)
+        else:
+            topics = logic.get_custom_topics(selected_chs)
+        return render_template("custom_quiz.html", **_ctx,
+                               preselect=selected_chs, topics=topics,
+                               error="No questions matched those filters. Try including mastered or picking more topics.")
+
+    # Update streak for each involved chapter
+    for ch in selected_chs:
+        logic.update_streak(user_data, set_id=f"ch{int(ch):02d}")
+    _save(progress)
+
+    session["active_set"]          = "custom"
+    session["quiz_custom_chapters"] = selected_chs
+    session["quiz_qid_setid"]      = qid_setid
+    session["quiz_subject"]        = subject
+    session["quiz_q_ids"]          = [q["id"] for q in session_qs]
+    session["quiz_index"]          = 0
+    session["quiz_score"]          = 0
+    session["quiz_log"]            = []
+    session["quiz_timer"]          = timer_seconds
+    session["quiz_state"]          = "asking"
+    session["quiz_feedback"]       = None
+    session["quiz_wrong_ans"]      = None
+    session.pop("quiz_ch_num", None)
+    return redirect(url_for("prequiz"))
+
+
+@app.route("/diagrams")
+def diagrams():
+    if not session.get("username"):
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
+    # Collect all diagrams referenced in questions
+    static_dir  = os.path.join(app.root_path, "static", "images")
+    images = []
+    if os.path.isdir(static_dir):
+        for fname in sorted(os.listdir(static_dir)):
+            if fname.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp")):
+                images.append(fname)
+    all_q        = logic.load_all_questions()
+    diagram_map  = {}
+    # Index set questions
+    for sid, qs in all_q.items():
+        for q in qs:
+            img = q.get("source_image", "")
+            if img:
+                diagram_map[img] = {
+                    "topic":    q.get("topic", ""),
+                    "question": q.get("question", ""),
+                    "fun_fact": q.get("fun_fact", ""),
+                }
+    # Also index chapter questions (they have a much larger image set)
+    chapters_idx = logic.load_chapters_index()
+    for ch in chapters_idx:
+        ch_qs = logic.load_chapter_questions(ch["chapter"])
+        for q in ch_qs:
+            img = q.get("source_image", "")
+            if img and img not in diagram_map:
+                diagram_map[img] = {
+                    "topic":    q.get("topic", ""),
+                    "question": q.get("question", ""),
+                    "fun_fact": q.get("fun_fact", ""),
+                }
+    # Load pre-built diagram text index (PDF page text per image)
+    text_index_path = os.path.join(app.root_path, "diagram_text_index.json")
+    diagram_text = {}
+    if os.path.exists(text_index_path):
+        with open(text_index_path, "r", encoding="utf-8") as _f:
+            diagram_text = json.load(_f)
+
+    return render_template("diagrams.html", images=images,
+                           diagram_map=diagram_map, diagram_text=diagram_text)
+
+
+# ─────────────────────── CHAPTER SUMMARY ────────────────────────────────────
+
+@app.route("/chapter/<int:ch_num>/summary")
+def chapter_summary(ch_num):
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    subject    = _subject()
+    summary    = logic.load_algebra_chapter_summary(ch_num) if subject == "algebra" else logic.load_chapter_summary(ch_num)
+    ch_index   = _subject_chapters_index(subject)
+    ch_info    = next((c for c in ch_index if c["chapter"] == ch_num), {})
+    badge_info = _subject_badges(subject).get(ch_num, ("", "", "", ""))
+    user_data  = _eff_user(user) if subject == "algebra" else user
+    sd         = user_data.get("chapters", {}).get(f"ch{ch_num:02d}", {})
+    mastered   = sum(1 for st in sd.get("questions", {}).values() if st.get("mastered"))
+    total      = ch_info.get("count", 0)
+    rank, rank_icon = _subject_rank_data(user, subject)
+    return render_template("summary.html",
+        ch_num=ch_num,
+        title=ch_info.get("title", f"Chapter {ch_num}"),
+        part=badge_info[0],
+        emoji=ch_info.get("emoji", badge_info[1]),
+        chapter_count=total,
+        chapter_mastered=mastered,
+        badge_target=_chapter_badge_target(total, subject),
+        summary=summary,
+        rank=rank,
+        rank_icon=rank_icon,
+        subject=subject)
+
+
+@app.route("/chapter/<int:ch_num>/review-videos")
+def chapter_review_videos(ch_num):
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    subject    = _subject()
+    ch_index   = _subject_chapters_index(subject)
+    ch_info    = next((c for c in ch_index if c["chapter"] == ch_num), {})
+    badge_info = logic.CHAPTER_BADGES.get(ch_num, ("", "📖", "", ""))
+
+    data         = logic.load_chapter_review_videos(ch_num)
+    if data is None:
+        data = {"ch_num": ch_num, "title": ch_info.get("title", f"Chapter {ch_num}"),
+                "review_sections": [], "videos": []}
+
+    total_videos = len(data["videos"])
+    prog         = logic.get_video_progress(user, ch_num, total_videos)
+
+    # For the Start Quiz modal
+    sd           = user.get("chapters", {}).get(f"ch{ch_num:02d}", {})
+    mastered     = sum(1 for st in sd.get("questions", {}).values() if st.get("mastered"))
+    total_qs     = ch_info.get("count", 0)
+
+    rank, rank_icon = _subject_rank_data(user, subject)
+    return render_template("chapter_review_videos.html",
+        ch_num=ch_num,
+        title=ch_info.get("title", data["title"]),
+        part=badge_info[0],
+        emoji=ch_info.get("emoji", badge_info[1]),
+        review_sections=data["review_sections"],
+        videos=data["videos"],
+        video_prog=prog,
+        watched_ids=prog["watched_ids"],
+        video_star_earned=ch_num in user.get("video_stars", []),
+        chapter_count=total_qs,
+        chapter_mastered=mastered,
+        badge_target=_chapter_badge_target(total_qs, subject),
+        rank=rank, rank_icon=rank_icon,
+        subject=subject)
+
+
+@app.route("/api/video_watched", methods=["POST"])
+def api_video_watched():
+    progress, user = _get_user()
+    if not user:
+        return jsonify({"error": "not logged in"}), 401
+
+    try:
+        body     = request.get_json(force=True) or {}
+        ch_num   = int(body.get("ch_num", 0))
+        video_id = str(body.get("video_id", "")).strip()
+    except (ValueError, TypeError):
+        return jsonify({"error": "bad request"}), 400
+
+    import re as _re
+    if not ch_num or not video_id or not _re.match(r'^[A-Za-z0-9_\-]{1,80}$', video_id):
+        return jsonify({"error": "invalid fields"}), 400
+
+    data         = logic.load_chapter_review_videos(ch_num) or {}
+    total_videos = len(data.get("videos", []))
+
+    logic.record_video_watched(user, ch_num, video_id)
+    star_result = logic.check_chapter_video_star(user, ch_num, total_videos)
+    _save(progress)
+
+    prog = logic.get_video_progress(user, ch_num, total_videos)
+    return jsonify({
+        "ok":          True,
+        "watched":     prog["watched"],
+        "total":       prog["total"],
+        "pct":         prog["pct"],
+        "all_done":    prog["all_done"],
+        "star_earned": star_result is not None,
+        "star":        star_result,
+    })
+
+
+# ─────────────────────────────── AUTO-UPDATE ─────────────────────────────────
+
+@app.route("/update", methods=["POST"])
+def update_app():
+    if not session.get("username"):
+        return jsonify({"error": "not logged in"}), 403
+
+    app_dir       = os.path.dirname(os.path.abspath(__file__))
+    progress_path = os.path.join(app_dir, "progress.json")
+    backup_path   = os.path.join(app_dir, "progress.json.bak")
+
+    # 1) Back up progress data
+    if os.path.exists(progress_path):
+        shutil.copy(progress_path, backup_path)
+
+    # 2) Check git is available
+    if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
+        return jsonify({"output": "❌ git not found on this machine.", "restarting": False})
+
+    # 3) git pull origin main
+    result = subprocess.run(
+        ["git", "pull", "origin", "main"],
+        capture_output=True, text=True, cwd=app_dir
+    )
+    output = (result.stdout + result.stderr).strip()
+
+    # 4) Restore progress data (git pull must not clobber it)
+    if os.path.exists(backup_path):
+        shutil.copy(backup_path, progress_path)
+
+    # 5) Auto-restart on Linux/Android; instruct user to restart on Windows
+    is_linux = platform.system() != "Windows"
+    if is_linux and result.returncode == 0:
+        def _restart():
+            time.sleep(2)
+            os.execv(sys.executable, [sys.executable] + sys.argv)
+        threading.Thread(target=_restart, daemon=True).start()
+
+    return jsonify({"output": output, "restarting": is_linux and result.returncode == 0})
+
+
+# ─────────────────────────── BOOK READER ────────────────────────────────────
+
+@app.route("/quiz2d/<int:ch_num>")
+def quiz2d(ch_num):
+    """2-D diagram quiz page for a single chapter."""
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    questions = logic.load_chapter_questions(ch_num)
+    # Use only questions that have a source image
+    questions = [q for q in questions if q.get("source_image")]
+    if not questions:
+        return redirect(url_for("book_chapter", ch_num=ch_num))
+
+    # Load diagram text index; keep only questions whose source_image is a real
+    # figure AND whose figure title is topically relevant to the question/answer.
+    import re as _re
+    text_index_path = os.path.join(app.root_path, "diagram_text_index.json")
+    diagram_text = {}
+    if os.path.exists(text_index_path):
+        with open(text_index_path, encoding="utf-8") as _fi:
+            diagram_text = json.load(_fi)
+
+    # Words too generic to constitute a meaningful topic match
+    _STOPWORDS = {
+        "muscle","muscles","bone","bones","body","cells","cell","tissue","tissues",
+        "protein","proteins","fluid","fluids","structure","structures","system","systems",
+        "organ","organs","blood","human","figure","anatomy","physiology","nerve","nerves",
+        "following","features","involved","molecules","molecule","called","they","which",
+        "function","functions","role","type","types","found","produce","produced",
+        "release","released","form","forms","primary","main","major","large","small",
+        "contain","contains","result","results","that","this","with","from","into",
+        "about","also","only","most","more","some","both","each","have","been",
+        "their","these","those","through","show","shows","shown","used","using",
+    }
+
+    def _topic_words(text):
+        return set(w for w in _re.findall(r'\b[a-z]{4,}\b', text.lower())) - _STOPWORDS
+
+    _figure_pat = _re.compile(r'^FIGURE', _re.IGNORECASE)
+    matched = []
+    for q in questions:
+        alt = diagram_text.get(q.get("source_image", ""), "").strip()
+        if not _figure_pat.match(alt):
+            continue  # not a real figure image
+        # Extract figure title (first sentence after "FIGURE X. " prefix)
+        title_part = _re.sub(r'^FIGURE\s*[\.\d]*\s*', '', alt, flags=_re.IGNORECASE)
+        m = _re.match(r'^([^.]+)', title_part)
+        fig_title = m.group(1).strip() if m else ""
+        # Require topical overlap between figure title and question+answer text
+        ans_key  = q.get("answer", "")
+        ans_text = q.get("options", {}).get(ans_key, "")
+        q_text   = q.get("question", "") + " " + ans_text
+        if not (_topic_words(fig_title) & _topic_words(q_text)):
+            continue  # figure not relevant to this question
+        q["figure_caption"] = fig_title
+        matched.append(q)
+    questions = matched
+    if not questions:
+        return redirect(url_for("book_chapter", ch_num=ch_num))
+
+    ch_index = logic.get_book_index() or []
+    ch_title = ch_index[ch_num - 1].get("title", f"Chapter {ch_num}") if ch_index else f"Chapter {ch_num}"
+    import json as _json
+    return render_template(
+        "quiz2d.html",
+        ch_num=ch_num,
+        ch_title=ch_title,
+        q_count=len(questions),
+        questions_json=_json.dumps(questions),
+    )
+
+
+@app.route("/api/quiz2d/complete/<int:ch_num>", methods=["POST"])
+def api_quiz2d_complete(ch_num):
+    """Record completion of a 2-D diagram quiz round."""
+    progress, user = _get_user()
+    if not user:
+        return jsonify({"ok": False, "error": "not logged in"}), 401
+    data  = request.get_json(force=True, silent=True) or {}
+    score = int(data.get("score", 0))
+    total = int(data.get("total", 1))
+    result = logic.check_quiz2d_star(user, ch_num, score, total)
+    badge  = logic.check_chapter_badge(user, ch_num) if result else None
+    _save(progress)
+    return jsonify({"ok": True, "star_earned": bool(result), "badge": badge})
+
+
+@app.route("/quiz3d")
+def quiz3d_select():
+    """Chapter selector for the 3-D anatomy quiz."""
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    region_stars = set(user.get("quiz3d_region_stars", []))
+    chapters_with_3d = []
+    for ch_num in sorted(logic.CHAPTER_3D_CONTENT):
+        info = logic.CHAPTER_BADGES.get(ch_num, ("?", "❓", ""))
+        presets = _chapter_hotspot_presets(ch_num)
+        hotspot_count = len(presets) if presets else len(_chapter_hotspots(1))
+        ch_title = (logic.get_book_index() or [{}])[ch_num - 1].get("title", f"Chapter {ch_num}") if logic.get_book_index() else f"Chapter {ch_num}"
+
+        if ch_num == 11:
+            # Expand Ch11 into its sub-region cards instead of one big quiz
+            sub_regions = []
+            for slug, rdef in CH11_REGIONS.items():
+                region_key   = f"11:{slug}"
+                region_count = sum(1 for p in presets if p.get("title", "").strip() in rdef["titles"])
+                sub_regions.append({
+                    "slug":          slug,
+                    "name":          rdef["name"],
+                    "emoji":         rdef["emoji"],
+                    "count":         region_count,
+                    "completed":     region_key in region_stars,
+                    "url":           url_for("book_chapter", ch_num=11) + f"?region={slug}#quiz",
+                })
+            chapters_with_3d.append({
+                "chapter":       ch_num,
+                "title":         ch_title,
+                "part":          info[0],
+                "emoji":         info[1],
+                "hotspot_count": hotspot_count,
+                "quiz3d_star":   ch_num in user.get("quiz3d_stars", []),
+                "sub_regions":   sub_regions,
+            })
+        else:
+            chapters_with_3d.append({
+                "chapter":       ch_num,
+                "title":         ch_title,
+                "part":          info[0],
+                "emoji":         info[1],
+                "hotspot_count": hotspot_count,
+                "quiz3d_star":   ch_num in user.get("quiz3d_stars", []),
+                "sub_regions":   [],
+            })
+    return render_template("quiz3d_select.html", chapters=chapters_with_3d)
+
+
+# ─────────────────── CLINICAL SCENARIO 3D QUIZ ───────────────────────────────
+
+_CLINICAL3D_QUESTIONS = None
+
+def _load_clinical3d_questions():
+    """Load and cache questions_clinical_3d.json."""
+    global _CLINICAL3D_QUESTIONS
+    if _CLINICAL3D_QUESTIONS is None:
+        path = os.path.join(APP_DIR, "questions_clinical_3d.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                _CLINICAL3D_QUESTIONS = json.load(fh)
+        except Exception:
+            _CLINICAL3D_QUESTIONS = []
+    return _CLINICAL3D_QUESTIONS
+
+
+_CLINICAL3D_REGION_META = {
+    "head-neck":  {"name": "Head & Neck",  "emoji": "🗣️"},
+    "trunk":      {"name": "Trunk",        "emoji": "🫁"},
+    "upper-limb": {"name": "Upper Limb",   "emoji": "💪"},
+    "lower-limb": {"name": "Lower Limb",   "emoji": "🦵"},
+}
+
+
+@app.route("/quiz/clinical3d")
+def clinical3d_select():
+    """Region selector for the Clinical Scenario 3D quiz."""
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+
+    questions   = _load_clinical3d_questions()
+    stars       = set(user.get("clinical3d_stars", []))
+    presets_all = _chapter_hotspot_presets(11) or []
+
+    regions = []
+    for slug, meta in _CLINICAL3D_REGION_META.items():
+        region_qs = [q for q in questions if q.get("region") == slug]
+        region_titles = {q["title"] for q in region_qs}
+        structure_count = sum(1 for p in presets_all if p.get("title", "").strip() in region_titles)
+        # Feature 2 — attach spinal roots relevant to this region
+        spinal_roots = logic.MYOTOME_REGION_MAP.get(slug, [])
+        regions.append({
+            "slug":         slug,
+            "name":         meta["name"],
+            "emoji":        meta["emoji"],
+            "count":        len(region_qs),
+            "structures":   structure_count,
+            "completed":    slug in stars,
+            "spinal_roots": spinal_roots,
+        })
+
+    # Build full myotome data for the filter panel
+    myotome_map = {
+        root: {
+            "movements": data["movements"],
+            "muscles":   data["muscles"],
+            "regions":   logic.get_regions_for_root(root),
+            "dermatome": logic.DERMATOME_MAP.get(root, ""),
+        }
+        for root, data in logic.MYOTOME_MAP.items()
+    }
+
+    return render_template("clinical3d_select.html",
+                           regions=regions,
+                           myotome_map_json=json.dumps(myotome_map))
+
+
+@app.route("/quiz/clinical3d/<region>")
+def clinical3d_quiz(region):
+    """Clinical scenario quiz for one body region."""
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if region not in _CLINICAL3D_REGION_META:
+        return redirect(url_for("clinical3d_select"))
+
+    all_questions = _load_clinical3d_questions()
+    region_qs     = [q for q in all_questions if q.get("region") == region]
+    if not region_qs:
+        return redirect(url_for("clinical3d_select"))
+
+    # Build a merged lookup of label+text from ALL preset keys (ch11=muscles,
+    # ch1=bones/landmarks, ch7/ch8=other structures).  This ensures bony
+    # landmarks that are only in key "1" still get their label and text.
+    all_presets_by_title = {}
+    for _key_items in (_load_model_hotspot_presets() or {}).values():
+        if isinstance(_key_items, list):
+            for _p in _key_items:
+                if isinstance(_p, dict) and _p.get("title"):
+                    _t = _p["title"].strip()
+                    if _t not in all_presets_by_title:
+                        all_presets_by_title[_t] = _p
+
+    hotspots_full = _chapter_hotspots(1) or []
+    pos_by_title  = {h["title"]: h for h in hotspots_full if isinstance(h, dict) and h.get("title")}
+    region_titles = {q["title"] for q in region_qs}
+    q_label_map   = {q["title"]: q.get("label", "") for q in region_qs}
+    hotspots = []
+    for title in region_titles:
+        p = all_presets_by_title.get(title)
+        if p is None:
+            continue
+        full  = pos_by_title.get(title, {})
+        entry = dict(p)
+        if not entry.get("label"):
+            entry["label"] = q_label_map.get(title, "")
+        if full.get("points"):
+            entry["points"] = full["points"]
+        hotspots.append(entry)
+
+    meta = _CLINICAL3D_REGION_META[region]
+    return render_template(
+        "clinical3d_quiz.html",
+        region=region,
+        region_name=meta["name"],
+        region_emoji=meta["emoji"],
+        questions_json=json.dumps(region_qs),
+        hotspots_json=json.dumps(hotspots),
+        question_count=len(region_qs),
+        already_completed=region in user.get("clinical3d_stars", []),
+    )
+
+
+@app.route("/api/clinical3d/complete/<region>", methods=["POST"])
+def api_clinical3d_complete(region):
+    """Record completion of a Clinical Scenario 3D quiz for a body region."""
+    progress, user = _get_user()
+    if not user:
+        return jsonify({"ok": False, "error": "not logged in"}), 401
+    if region not in _CLINICAL3D_REGION_META:
+        return jsonify({"ok": False, "error": "unknown region"}), 400
+
+    data  = request.get_json(force=True, silent=True) or {}
+    score = int(data.get("score", 0))
+    total = int(data.get("total", 1))
+
+    result = logic.check_clinical3d_star(user, region, score, total)
+    _save(progress)
+    return jsonify({
+        "ok":         True,
+        "star_earned": bool(result),
+        "star":       result,
+    })
+
+
+@app.route("/book")
+def book():
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("chapters"))
+    return redirect(url_for("book_chapter", ch_num=1))
+
+
+@app.route("/book/<int:ch_num>")
+def book_chapter(ch_num):
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("chapters"))
+
+    book_index = logic.get_book_index()
+    if not book_index:
+        return "Book index not available — cnxml_cache missing.", 503
+
+    ch_num = max(1, min(ch_num, len(book_index)))
+    ch_info = book_index[ch_num - 1]
+
+    # Parse all modules for this chapter into HTML sections
+    sections = []
+    for sec in ch_info["sections"]:
+        mod = logic.cnxml_module_to_html(sec["module_id"])
+        if mod:
+            sections.append({
+                "module_id": sec["module_id"],
+                "label":     sec["label"],
+                "title":     mod.get("title", sec["title"]),
+                "html":      mod.get("html", ""),
+            })
+
+    # Load saved notes from user's progress
+    notes = user.get("book_notes", {})
+    hotspots = _chapter_hotspots(ch_num)
+    hotspot_presets = _chapter_hotspot_presets(ch_num)
+    # If this chapter has no captured hotspots of its own, share chapter 1's
+    # (same physical 3D model is used across chapters)
+    if ch_num in logic.CHAPTER_3D_CONTENT and not hotspots:
+        hotspots = _chapter_hotspots(1)
+        if not hotspot_presets:
+            hotspot_presets = _chapter_hotspot_presets(1)
+    # Filter hotspots to only those that appear in this chapter's preset list
+    if hotspot_presets and hotspots:
+        preset_keys = {
+            (p.get("label", "").strip(), p.get("title", "").strip())
+            for p in hotspot_presets
+        }
+        chapter_hotspots = [
+            h for h in hotspots
+            if (h.get("label", "").strip(), h.get("title", "").strip()) in preset_keys
+        ]
+        if chapter_hotspots:
+            hotspots = chapter_hotspots
+
+    # If hotspots is still empty but presets exist, use presets directly.
+    # The quiz is text-based (definition → name the structure); 3D camera fly-to
+    # is skipped automatically when position data is absent.
+    if not hotspots and hotspot_presets:
+        hotspots = hotspot_presets
+
+    # Optional sub-region filter for Ch11 (passed as ?region=upper-limb etc.)
+    quiz_region_slug = ""
+    quiz_region_name = ""
+    if ch_num == 11:
+        region_slug = request.args.get("region", "").strip()
+        if region_slug in CH11_REGIONS:
+            region_def  = CH11_REGIONS[region_slug]
+            region_titles = region_def["titles"]
+            filtered_presets = [p for p in hotspot_presets if p.get("title", "").strip() in region_titles]
+            filtered_hotspots = [h for h in hotspots if h.get("title", "").strip() in region_titles]
+            if filtered_presets:
+                hotspot_presets  = filtered_presets
+                hotspots         = filtered_hotspots or hotspots
+                quiz_region_slug = region_slug
+                quiz_region_name = region_def["name"]
+
+    return render_template(
+        "book_reader.html",
+        ch_num=ch_num,
+        ch_info=ch_info,
+        sections=sections,
+        book_index=book_index,
+        notes_json=json.dumps(notes),
+        hotspots_json=json.dumps(hotspots),
+        hotspot_presets_json=json.dumps(hotspot_presets),
+        can_edit_hotspots=_has_admin_access(),
+        quiz_region_slug=quiz_region_slug,
+        quiz_region_name=quiz_region_name,
+    )
+
+
+@app.route("/api/book_note", methods=["POST"])
+def api_book_note():
+    """Save or delete a reader note for a specific anchor point."""
+    progress, user = _get_user()
+    if not user:
+        return jsonify({"error": "not logged in"}), 401
+    data = request.get_json(silent=True) or {}
+    note_id  = str(data.get("note_id", "")).strip()[:120]
+    note_text = str(data.get("text", "")).strip()[:1000]
+    if not note_id:
+        return jsonify({"error": "missing note_id"}), 400
+    notes = user.setdefault("book_notes", {})
+    if note_text:
+        notes[note_id] = note_text
+    else:
+        notes.pop(note_id, None)
+    _save(progress)
+    return jsonify({"ok": True, "count": len(notes)})
+
+
+@app.route("/api/model_hotspots/<int:ch_num>", methods=["POST"])
+def api_model_hotspots(ch_num):
+    if not _has_admin_access():
+        return jsonify({"error": "admin access required"}), 403
+
+    payload = request.get_json(silent=True) or {}
+    raw_hotspots = payload.get("hotspots")
+    if not isinstance(raw_hotspots, list):
+        return jsonify({"error": "hotspots must be a list"}), 400
+
+    clean_hotspots = []
+    for idx, item in enumerate(raw_hotspots[:100]):
+        clean_item = _sanitize_hotspot(item, idx)
+        if clean_item:
+            clean_hotspots.append(clean_item)
+    clean_hotspots = _dedupe_hotspots(clean_hotspots)
+
+    data = _load_model_hotspots()
+    data[str(ch_num)] = clean_hotspots
+    _save_model_hotspots(data)
+    return jsonify({"ok": True, "count": len(clean_hotspots)})
+
+
+# ─────────────────────────── ADMIN PANEL ────────────────────────────────────
+
+# ── TTS endpoint ───────────────────────────────────────────────────────────────
+@app.route("/api/tts")
+def api_tts():
+    """Return cached MP3 for text, generating via OpenAI TTS on first request."""
+    if not OPENAI_API_KEY:
+        return jsonify({"error": "TTS not configured"}), 503
+    text  = request.args.get("text", "").strip()[:4000]
+    voice = request.args.get("voice", "coral")  # coral | nova | alloy | echo | fable | onyx | shimmer
+    instructions = request.args.get("instructions", "").strip()[:500]
+    try:
+        speed = float(request.args.get("speed", "1.0"))
+        speed = max(0.25, min(4.0, speed))
+    except ValueError:
+        speed = 1.0
+    if not text:
+        return jsonify({"error": "no text"}), 400
+    import hashlib
+    cache_key  = hashlib.sha256((voice + "|" + f"{speed:.2f}" + "|" + instructions + "|" + text).encode()).hexdigest()[:32]
+    cache_path = os.path.join(TTS_CACHE_DIR, cache_key + ".mp3")
+    if not os.path.exists(cache_path):
+        try:
+            from openai import OpenAI
+            client = OpenAI(api_key=OPENAI_API_KEY)
+            params = dict(
+                model="gpt-4o-mini-tts",
+                voice=voice,
+                input=text,
+                speed=speed,
+            )
+            if instructions:
+                params["instructions"] = instructions
+            response = client.audio.speech.create(**params)
+            tmp = cache_path + ".tmp"
+            response.stream_to_file(tmp)
+            os.replace(tmp, cache_path)
+        except Exception as exc:
+            return jsonify({"error": str(exc)}), 500
+    from flask import send_file
+    return send_file(cache_path, mimetype="audio/mpeg",
+                     as_attachment=False,
+                     conditional=True)
+
+ADMIN_EMAIL        = os.environ.get("ADMIN_EMAIL",        "maxartistinc@gmail.com")
+ADMIN_EMAIL_PASS   = os.environ.get("ADMIN_EMAIL_PASS",   "")   # Gmail app-password (legacy)
+# AWS SES SMTP — same as collegeconnect.biz notification email
+MAIL_SERVER   = os.environ.get("MAIL_SERVER",       "email-smtp.us-east-1.amazonaws.com")
+MAIL_PORT     = int(os.environ.get("MAIL_PORT",     "587"))
+MAIL_USE_TLS  = os.environ.get("MAIL_USE_TLS",      "1") == "1"
+MAIL_USERNAME = os.environ.get("MAIL_USERNAME",     "")
+MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD",     "")
+MAIL_FROM     = os.environ.get("MAIL_FROM_ADDRESS", "noreply@collegeconnect.biz")
+ADMIN_USERNAME_KEY = "maxp"   # only this account sees the Admin tab
+
+# ── OpenAI TTS ─────────────────────────────────────────────────────────────────
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+TTS_CACHE_DIR  = os.path.join(_PERSIST_DIR, "tts_cache")
+os.makedirs(TTS_CACHE_DIR, exist_ok=True)
+
+
+def _is_admin_user():
+    """True if the currently LOGGED-IN user account is the MAXP admin."""
+    return (session.get("username", "").lower() == ADMIN_USERNAME_KEY
+            and _has_admin_access())
+
+
+def _email_configured():
+    """Return True if we have credentials to send email (SES or Gmail)."""
+    return bool(MAIL_USERNAME and MAIL_PASSWORD) or bool(ADMIN_EMAIL_PASS)
+
+
+def _send_email(to_address, subject, html_body):
+    """Send an email via AWS SES SMTP (or Gmail as fallback). Returns (ok, error)."""
+    try:
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = subject
+        msg["To"]      = to_address
+        msg.attach(MIMEText(html_body, "html"))
+
+        if MAIL_USERNAME and MAIL_PASSWORD:
+            # AWS SES SMTP
+            msg["From"] = f"A&P Practice <{MAIL_FROM}>"
+            with smtplib.SMTP(MAIL_SERVER, MAIL_PORT) as srv:
+                if MAIL_USE_TLS:
+                    srv.starttls()
+                srv.login(MAIL_USERNAME, MAIL_PASSWORD)
+                srv.sendmail(MAIL_FROM, to_address, msg.as_string())
+        elif ADMIN_EMAIL_PASS:
+            # Legacy Gmail fallback
+            msg["From"] = ADMIN_EMAIL
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465) as srv:
+                srv.login(ADMIN_EMAIL, ADMIN_EMAIL_PASS)
+                srv.sendmail(ADMIN_EMAIL, to_address, msg.as_string())
+        else:
+            return False, "Email not configured (no MAIL_USERNAME/MAIL_PASSWORD set)."
+        return True, ""
+    except Exception as exc:
+        return False, str(exc)
+
+
+def _admin_user_summary(key, user):
+    """Return a compact stats dict for the admin dashboard."""
+    # Count questions answered correctly at least once — across sets AND chapters
+    def _correct_count(questions_dict):
+        return sum(
+            1 for v in questions_dict.values()
+            if isinstance(v, dict) and v.get("times_correct", 0) > 0
+        )
+
+    sets = user.get("sets", {})
+    total_q = sum(_correct_count(s.get("questions", {})) for s in sets.values())
+    # Also count chapter-mode answers
+    for ch_data in user.get("chapters", {}).values():
+        total_q += _correct_count(ch_data.get("questions", {}))
+
+    all_history = []
+    for s in sets.values():
+        all_history.extend(s.get("session_history", []))
+    last_session = max((h.get("date", "") for h in all_history), default=None)
+    chapter_badges    = user.get("chapter_badges", [])
+    quiz3d_stars      = user.get("quiz3d_stars", [])
+    quiz2d_stars      = user.get("quiz2d_stars", [])
+    clinical3d_stars  = user.get("clinical3d_stars", [])
+    assignments       = user.get("assignments", [])
+    blocked           = user.get("blocked", False)
+    return {
+        "key":              key,
+        "display_name":     user.get("display_name", key),
+        "email":            user.get("email", ""),
+        "mastered":         total_q,
+        "last_session":     last_session,
+        "chapter_badges":   len(chapter_badges),
+        "quiz3d_stars":     len(quiz3d_stars),
+        "quiz2d_stars":     len(quiz2d_stars),
+        "clinical3d_stars": len(clinical3d_stars),
+        "assignments":      assignments,
+        "blocked":          blocked,
+        "rank":             user.get("current_rank", ""),
+        "algebra_access":   user.get("algebra_access", False),
+    }
+
+
+@app.route("/admin/panel")
+def admin_panel():
+    if not _is_admin_user():
+        return redirect(url_for("admin_access_login", next=url_for("admin_panel")))
+    progress = logic.load_progress()
+    users_raw = progress.get("users", {})
+    summaries = [
+        _admin_user_summary(k, u)
+        for k, u in sorted(users_raw.items())
+        if k != ADMIN_USERNAME_KEY          # don't list MAXP itself
+    ]
+    # Chapter list for assignment picker
+    book_index = logic.get_book_index() or []
+    chapters   = [{"num": i + 1, "title": ch.get("title", f"Chapter {i+1}")}
+                  for i, ch in enumerate(book_index)]
+    return render_template("admin_panel.html",
+                           summaries=summaries,
+                           chapters=chapters,
+                           admin_email=ADMIN_EMAIL,
+                           email_configured=_email_configured(),
+                           mail_from=MAIL_FROM)
+
+
+@app.route("/admin/user/<key>")
+def admin_user_detail(key):
+    if not _is_admin_user():
+        return redirect(url_for("admin_panel"))
+    progress  = logic.load_progress()
+    user      = progress["users"].get(key.lower())
+    if not user:
+        return redirect(url_for("admin_panel"))
+    book_index = logic.get_book_index() or []
+    chapters   = [{"num": i + 1, "title": ch.get("title", f"Chapter {i+1}")}
+                  for i, ch in enumerate(book_index)]
+    # Build per-chapter mastery
+    ch_detail = []
+    for ch in chapters:
+        n = ch["num"]
+        ch_qs = logic.load_chapter_questions(n)
+        mastered = 0
+        for q in ch_qs:
+            qid = q.get("id", "")
+            for s in user.get("sets", {}).values():
+                v = s.get("questions", {}).get(qid)
+                if isinstance(v, dict) and v.get("first_try_correct", 0) >= 3:
+                    mastered += 1
+                    break
+        ch_detail.append({
+            "num":     n,
+            "title":   ch["title"],
+            "total":   len(ch_qs),
+            "mastered": mastered,
+            "badge":   n in user.get("chapter_badges", []),
+            "quiz3d":  n in user.get("quiz3d_stars", []),
+            "quiz2d":  n in user.get("quiz2d_stars", []),
+        })
+    # 3D region stars
+    region_stars = user.get("quiz3d_region_stars", [])
+    # Recent sessions
+    all_history = []
+    for s in user.get("sets", {}).values():
+        all_history.extend(s.get("session_history", []))
+    all_history.sort(key=lambda h: h.get("date", ""), reverse=True)
+    summary = _admin_user_summary(key, user)
+    return render_template("admin_user_detail.html",
+                           key=key,
+                           user=user,
+                           summary=summary,
+                           ch_detail=ch_detail,
+                           region_stars=region_stars,
+                           sessions=all_history[:30],
+                           chapters=chapters,
+                           email_configured=_email_configured(),
+                           mail_from=MAIL_FROM)
+
+
+@app.route("/admin/action", methods=["POST"])
+def admin_action():
+    """Handle block/unblock/terminate/assign/email/create_user/update_password actions."""
+    if not _is_admin_user():
+        return jsonify({"ok": False, "error": "unauthorized"}), 403
+    data    = request.get_json(force=True, silent=True) or {}
+    action  = data.get("action", "")
+    target  = data.get("user_key", "").lower().strip()
+    progress = logic.load_progress()
+    users   = progress.get("users", {})
+
+    # ── actions that don't require an existing target user ──────────────────
+    if action == "create_user":
+        new_name = str(data.get("name", "")).strip()
+        if not new_name or len(new_name) > 80:
+            return jsonify({"ok": False, "error": "Name is required (max 80 chars)."})
+        new_key = new_name.lower()
+        if new_key == ADMIN_USERNAME_KEY or new_key in users:
+            return jsonify({"ok": False, "error": f"A user named '{new_name}' already exists."})
+        logic.get_user(progress, new_name)  # creates the user record
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"User '{new_name}' created."})
+
+    elif action == "update_password":
+        global APP_ACCESS_PASSWORD, ADMIN_ACCESS_PASSWORD
+        which  = str(data.get("which", ""))
+        new_pw = str(data.get("password", "")).strip()
+        if len(new_pw) < 4:
+            return jsonify({"ok": False, "error": "Password must be at least 4 characters."})
+        settings = _load_settings()
+        if which == "app":
+            APP_ACCESS_PASSWORD = new_pw
+            settings["app_password"] = new_pw
+        elif which == "admin":
+            ADMIN_ACCESS_PASSWORD = new_pw
+            settings["admin_password"] = new_pw
+        else:
+            return jsonify({"ok": False, "error": "Unknown password type."})
+        _save_settings(settings)
+        return jsonify({"ok": True, "msg": "Password updated."})
+
+    elif action == "send_email" and not target:
+        # Broadcast email — no specific user required
+        subject = str(data.get("subject", "")).strip()[:200]
+        body    = str(data.get("body",    "")).strip()[:4000]
+        to_addr = str(data.get("to",      "")).strip()
+        if to_addr and "@" not in to_addr:
+            return jsonify({"ok": False, "error": "invalid email address"})
+        if not subject or not body:
+            return jsonify({"ok": False, "error": "subject and body required"})
+        html_body = (
+            f"<div style='font-family:Arial,sans-serif;max-width:600px;'>"
+            f"<p>{body.replace(chr(10), '<br>')}</p>"
+            f"<hr style='margin:24px 0;border:none;border-top:1px solid #ddd;'>"
+            f"<p style='font-size:.8rem;color:#888;'>Sent from A&amp;P Practice App — "
+            f"<a href='https://ap.collegeconnect.biz'>ap.collegeconnect.biz</a></p></div>"
+        )
+        if not to_addr:
+            recipients = [u.get("email") for u in progress.get("users", {}).values()
+                          if u.get("email") and "@" in u["email"]]
+            if not recipients:
+                return jsonify({"ok": False, "error": "No users have email addresses on file."})
+            sent, failed = 0, 0
+            for addr in recipients:
+                ok, _ = _send_email(addr, subject, html_body)
+                if ok: sent += 1
+                else:  failed += 1
+            return jsonify({"ok": True, "msg": f"Sent to {sent} users" + (f" ({failed} failed)" if failed else ".")})
+        ok, err = _send_email(to_addr, subject, html_body)
+        return jsonify({"ok": ok, "msg": "Email sent." if ok else None, "error": err if not ok else None})
+
+    # ── actions that require an existing target user ─────────────────────────
+    if target == ADMIN_USERNAME_KEY or target not in users:
+        return jsonify({"ok": False, "error": "user not found"}), 404
+    user = users[target]
+
+    if action == "block":
+        user["blocked"] = True
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"{user['display_name']} blocked."})
+
+    elif action == "unblock":
+        user["blocked"] = False
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"{user['display_name']} unblocked."})
+
+    elif action == "terminate":
+        del users[target]
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"Account deleted."})
+
+    elif action == "assign":
+        ch_nums = [int(c) for c in data.get("chapters", []) if str(c).isdigit()]
+        due     = str(data.get("due", "")).strip()[:20]
+        note    = str(data.get("note", "")).strip()[:200]
+        if not ch_nums:
+            return jsonify({"ok": False, "error": "no chapters selected"})
+        if "assignments" not in user:
+            user["assignments"] = []
+        user["assignments"].append({
+            "id":       f"asgn-{int(time.time())}",
+            "chapters": ch_nums,
+            "due":      due,
+            "note":     note,
+            "assigned": datetime.utcnow().strftime("%Y-%m-%d"),
+            "completed": False,
+        })
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"Assignment created for {user['display_name']}."})
+
+    elif action == "dismiss_assignment":
+        asgn_id = data.get("assignment_id", "")
+        user["assignments"] = [
+            a for a in user.get("assignments", []) if a.get("id") != asgn_id
+        ]
+        logic.save_progress(progress)
+        return jsonify({"ok": True})
+
+    elif action == "send_email":
+        to_addr = str(data.get("to", "")).strip()
+        subject = str(data.get("subject", "")).strip()[:200]
+        body    = str(data.get("body", "")).strip()[:4000]
+        if to_addr and "@" not in to_addr:
+            return jsonify({"ok": False, "error": "invalid email address"})
+        if not subject or not body:
+            return jsonify({"ok": False, "error": "subject and body required"})
+        html_body = (
+            f"<div style='font-family:Arial,sans-serif;max-width:600px;'>"
+            f"<p>{body.replace(chr(10), '<br>')}</p>"
+            f"<hr style='margin:24px 0;border:none;border-top:1px solid #ddd;'>"
+            f"<p style='font-size:.8rem;color:#888;'>Sent from A&amp;P Practice App — "
+            f"<a href='https://ap.collegeconnect.biz'>ap.collegeconnect.biz</a></p></div>"
+        )
+        # If no specific recipient, broadcast to all users who have an email on file
+        if not to_addr:
+            recipients = [u.get("email") for u in progress.get("users", {}).values()
+                          if u.get("email") and "@" in u["email"]]
+            if not recipients:
+                return jsonify({"ok": False, "error": "No users have email addresses on file."})
+            sent, failed = 0, 0
+            for addr in recipients:
+                ok, _ = _send_email(addr, subject, html_body)
+                if ok: sent += 1
+                else:  failed += 1
+            return jsonify({"ok": True, "msg": f"Sent to {sent} users" + (f" ({failed} failed)" if failed else ".")})
+        # Single recipient
+        ok, err = _send_email(to_addr, subject, html_body)
+        if ok:
+            # Store email on user record if we know which user this is
+            if user.get("email") != to_addr:
+                user["email"] = to_addr
+            user.setdefault("email_history", []).append({
+                "date":    datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                "to":      to_addr,
+                "subject": subject,
+            })
+            logic.save_progress(progress)
+            return jsonify({"ok": True, "msg": "Email sent."})
+        else:
+            return jsonify({"ok": False, "error": err})
+
+    elif action == "set_email":
+        email_val = str(data.get("email", "")).strip()[:120]
+        if email_val and "@" not in email_val:
+            return jsonify({"ok": False, "error": "invalid email"})
+        user["email"] = email_val
+        logic.save_progress(progress)
+        return jsonify({"ok": True})
+
+    elif action == "grant_algebra":
+        user["algebra_access"] = True
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"{user['display_name']} granted Algebra access."})
+
+    elif action == "revoke_algebra":
+        user["algebra_access"] = False
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"Algebra access revoked for {user['display_name']}."})
+
+    return jsonify({"ok": False, "error": "unknown action"}), 400
+
+
+@app.route("/admin/api/grant", methods=["GET", "POST"])
+def admin_api_grant():
+    """Token-authenticated API for external systems (e.g. CollegeConnect) to manage student access."""
+    if request.method == "POST":
+        data = request.get_json(force=True, silent=True) or {}
+        token = data.get("token", "")
+        action = data.get("action", "")
+        user_key = str(data.get("user_key", "")).lower().strip()
+    else:
+        token = request.args.get("token", "")
+        action = request.args.get("action", "")
+        user_key = request.args.get("user_key", "").lower().strip()
+
+    if not _admin_token_ok(token):
+        return jsonify({"ok": False, "error": "unauthorized"}), 403
+
+    progress = logic.load_progress()
+    users = progress.get("users", {})
+
+    if action == "list_users":
+        result = [
+            {
+                "key": k,
+                "name": u.get("display_name", k),
+                "algebra_access": bool(u.get("algebra_access")),
+                "ap_access": bool(u.get("ap_access", True)),
+            }
+            for k, u in sorted(users.items())
+            if k != ADMIN_USERNAME_KEY
+        ]
+        return jsonify({"ok": True, "users": result})
+
+    if not user_key:
+        return jsonify({"ok": False, "error": "user_key required"}), 400
+
+    # Create user if they don't exist (for grant_ap pre-enrollment)
+    if action == "create_student":
+        display_name = str(data.get("display_name") or user_key).strip() or user_key
+        algebra = bool(data.get("algebra"))
+        if user_key not in users:
+            logic.get_user(progress, display_name)
+            logic.save_progress(progress)
+            users = progress.get("users", {})
+        actual_key = display_name.lower().strip()
+        if actual_key not in users:
+            actual_key = user_key  # fallback
+        if actual_key not in users:
+            return jsonify({"ok": False, "error": f"Could not create user '{display_name}'."}), 400
+        user = users[actual_key]
+        user["ap_access"] = True
+        if algebra:
+            user["algebra_access"] = True
+        logic.save_progress(progress)
+        extras = " + Algebra" if algebra else ""
+        return jsonify({"ok": True, "msg": f"{user['display_name']} created and granted A&P{extras} access."})
+
+    if user_key not in users and action == "grant_ap":
+        logic.get_user(progress, user_key)
+        logic.save_progress(progress)
+        users = progress.get("users", {})
+
+    if user_key not in users:
+        return jsonify({"ok": False, "error": f"User '{user_key}' not found."}), 404
+
+    user = users[user_key]
+    if action == "grant_ap":
+        user["ap_access"] = True
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"{user['display_name']} granted A&P access."})
+    elif action == "revoke_ap":
+        user["ap_access"] = False
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"A&P access revoked for {user['display_name']}."})
+    elif action == "grant_algebra":
+        user["algebra_access"] = True
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"{user['display_name']} granted Algebra access."})
+    elif action == "revoke_algebra":
+        user["algebra_access"] = False
+        logic.save_progress(progress)
+        return jsonify({"ok": True, "msg": f"Algebra access revoked for {user['display_name']}."})
+    else:
+        return jsonify({"ok": False, "error": "unknown action"}), 400
+
+
+@app.route("/api/admin/stats")
+def admin_stats_json():
+    """JSON summary of all users for admin dashboard refresh."""
+    if not _is_admin_user():
+        return jsonify({"error": "unauthorized"}), 403
+    progress = logic.load_progress()
+    users_raw = progress.get("users", {})
+    summaries = [
+        _admin_user_summary(k, u)
+        for k, u in sorted(users_raw.items())
+        if k != ADMIN_USERNAME_KEY
+    ]
+    return jsonify({"users": summaries})
+
+
+# ─────────────────────────── HEALTH CHECK ───────────────────────────────────
+
+# ─────────────────────── FEATURE 1: OIAN MUSCLE QUIZ ────────────────────────
+
+@app.route("/quiz/oian")
+def oian_quiz():
+    """OIAN (Origin · Insertion · Action · Nerve) muscle quiz."""
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    first_q = logic.generate_oian_question()
+    return render_template(
+        "oian_quiz.html",
+        first_question_json=json.dumps(first_q),
+        total_muscles=len(logic.OIAN_MUSCLES),
+    )
+
+
+@app.route("/api/oian/question", methods=["POST"])
+def api_oian_question():
+    """Return a new OIAN question, optionally excluding already-seen muscles."""
+    _, user = _get_user()
+    if not user:
+        return jsonify({"ok": False}), 401
+    data    = request.get_json(force=True, silent=True) or {}
+    exclude = data.get("exclude", [])
+    q       = logic.generate_oian_question(exclude_muscles=exclude)
+    return jsonify({"ok": True, "question": q})
+
+
+# ─────────────── FEATURE 1b: NERVE-DAMAGE CLINICAL 3D QUIZ ──────────────────
+
+@app.route("/quiz/nerve")
+def nerve_quiz_select():
+    """Region selector for the Nerve-Damage Clinical Scenario 3D quiz."""
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    counts = logic.nerve_quiz_region_counts()
+    regions = []
+    for slug, meta in logic.NERVE_QUIZ_REGIONS.items():
+        regions.append({
+            "slug":  slug,
+            "name":  meta["name"],
+            "emoji": meta["emoji"],
+            "count": counts.get(slug, 0),
+        })
+    return render_template("nerve_quiz_select.html", regions=regions)
+
+
+@app.route("/quiz/nerve/<region>")
+def nerve_quiz(region):
+    """Nerve-damage clinical scenario quiz for one body region.
+
+    Generates questions from OIAN_MUSCLES data and renders them using the
+    existing clinical3d_quiz template with the ch11 muscle 3D model.
+    The same Sketchfab hotspot infrastructure powers both quiz types.
+    """
+    _, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if region not in logic.NERVE_QUIZ_REGIONS:
+        return redirect(url_for("nerve_quiz_select"))
+
+    questions = logic.generate_nerve_quiz_batch(region=region)
+    if not questions:
+        return redirect(url_for("nerve_quiz_select"))
+
+    # Load ch11 muscle hotspot data (same model used by clinical3d_quiz)
+    all_presets_by_title = {}
+    for _key_items in (_load_model_hotspot_presets() or {}).values():
+        if isinstance(_key_items, list):
+            for _p in _key_items:
+                if isinstance(_p, dict) and _p.get("title"):
+                    _t = _p["title"].strip()
+                    if _t not in all_presets_by_title:
+                        all_presets_by_title[_t] = _p
+
+    hotspots_full = _chapter_hotspots(1) or []
+    pos_by_title  = {h["title"]: h for h in hotspots_full
+                     if isinstance(h, dict) and h.get("title")}
+
+    # Build one hotspot entry per question; use hotspot_key to look up
+    # 3D camera position while keeping q["title"] as the display/match key
+    seen_titles = set()
+    hotspots = []
+    for q in questions:
+        title       = q["title"]
+        hkey        = q.get("hotspot_key", title)   # preset name for position
+        if title in seen_titles:
+            continue
+        seen_titles.add(title)
+        p     = all_presets_by_title.get(hkey) or all_presets_by_title.get(title) or {}
+        full  = pos_by_title.get(hkey) or pos_by_title.get(title) or {}
+        entry = {
+            "title": title,
+            "label": q.get("label", ""),
+            "text":  p.get("text", ""),
+        }
+        # Prefer chapter hotspot positions (most accurate), fall back to presets
+        if full.get("points"):
+            entry["points"] = full["points"]
+        elif p.get("points"):
+            entry["points"] = p["points"]
+        hotspots.append(entry)
+
+    meta = logic.NERVE_QUIZ_REGIONS[region]
+    return render_template(
+        "clinical3d_quiz.html",
+        region=region,
+        region_name=meta["name"],
+        region_emoji=meta["emoji"],
+        questions_json=json.dumps(questions),
+        hotspots_json=json.dumps(hotspots),
+        question_count=len(questions),
+        already_completed=False,
+    )
+
+
+@app.route("/healthz")
+def healthz():
+    """Lightweight liveness probe for the watchdog. No auth required."""
+    return jsonify({"status": "ok", "app": "anatomy-physiology"}), 200
+
+
+@app.errorhandler(500)
+def internal_error(exc):
+    import traceback
+    app.logger.error("Unhandled 500:\n%s", traceback.format_exc())
+    return (
+        "<h2 style='font-family:Arial;color:#b03030'>Something went wrong</h2>"
+        "<p style='font-family:Arial'>The error has been logged. "
+        "<a href='/'>Go home</a> or <a href='javascript:history.back()'>go back</a>.</p>",
+        500,
+    )
+
+
+@app.errorhandler(Exception)
+def unhandled_exception(exc):
+    if isinstance(exc, HTTPException):
+        return exc
+    import traceback
+    app.logger.error("Unhandled exception:\n%s", traceback.format_exc())
+    return (
+        "<h2 style='font-family:Arial;color:#b03030'>Something went wrong</h2>"
+        "<p style='font-family:Arial'>The error has been logged. "
+        "<a href='/'>Go home</a> or <a href='javascript:history.back()'>go back</a>.</p>",
+        500,
+    )
+
+
+# ───────────────────────────── MAIN ─────────────────────────────────────────
+
+_apply_settings_overrides()
+
+if __name__ == "__main__":
+    print("\n  Anatomy & Physiology Practice App\n")
+    print("  Local:   http://localhost:5001")
+    print("  Network: http://<your-ip>:5001\n")
+    app.run(host="0.0.0.0", port=5001, debug=False)
+
+

@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── HEADER ─────────────────────────────────────────────────────────────── -->
+<div style="margin:12px 0 10px;">
+  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+    <div style="font-size:2.8rem; line-height:1;">{{ emoji }}</div>
+    <div style="flex:1; min-width:0;">
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;
+                  text-transform:uppercase; letter-spacing:.07em;">
+        Chapter {{ ch_num }} · {% if subject == 'algebra' %}Chapter Review{% else %}CliffNotes{% endif %}
+      </div>
+      <h1 style="margin:2px 0; font-size:1.25rem; line-height:1.3;">{{ title }}</h1>
+      <div style="display:inline-block; background:{% if subject == 'algebra' %}#13233d{% else %}#1e2a1a{% endif %}; border:1px solid {% if subject == 'algebra' %}#3a7abf{% else %}var(--accent){% endif %};
+                  color:{% if subject == 'algebra' %}#93c5fd{% else %}#a3e8a3{% endif %}; font-size:.72rem; font-family:Arial,sans-serif;
+                  padding:2px 10px; border-radius:20px; margin-top:3px;">
+        🏷 {{ part }}
+      </div>
+    </div>
+     <a href="{{ url_for('chapter_quiz', ch_num=ch_num) }}"
+       onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch_num)|tojson }}, {{ title|tojson }}, {{ chapter_count|int }}, {{ chapter_mastered|int }}, {{ badge_target|int }}, 5);'
+       class="btn btn-primary"
+       style="white-space:nowrap; font-size:.85rem; padding:8px 16px;">
+      ▶ Start Quiz
+    </a>
+  </div>
+</div>
+
+{% if not summary %}
+<!-- Summaries not built yet -->
+<div class="card" style="text-align:center; padding:30px 20px;">
+  <div style="font-size:2.5rem; margin-bottom:10px;">⏳</div>
+  <div style="font-weight:bold; margin-bottom:8px;">{% if subject == 'algebra' %}Chapter notes not built yet{% else %}Summaries not built yet{% endif %}</div>
+  <div style="color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem;">
+    {% if subject == 'algebra' %}
+    Algebra chapter review notes have not been generated yet.
+    {% else %}
+    Run <code>python build_summaries.py</code> from the project folder to generate
+    CliffNotes for all 28 chapters.
+    {% endif %}
+  </div>
+</div>
+
+{% else %}
+
+<!-- ── OVERVIEW CARD ──────────────────────────────────────────────────────── -->
+<div class="card" id="tts-content"
+     style="background:linear-gradient(135deg,#f7f4ed,#fffef9);
+            border-color:var(--accent); padding:16px 18px; margin-bottom:12px;">
+  <div style="font-size:.72rem; font-weight:bold; color:var(--accent); font-family:Arial,sans-serif;
+              text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;">
+    📋 Chapter Overview
+  </div>
+  <div id="overview-text" style="font-size:.93rem; line-height:1.7; color:var(--primary);">
+    {{ summary.overview }}
+  </div>
+  <div style="display:flex; gap:12px; margin-top:10px; font-size:.78rem;
+              color:var(--muted); font-family:Arial,sans-serif; flex-wrap:wrap;">
+    <span>📚 {{ summary.total_questions }} questions</span>
+    <span>🗂 {{ summary.total_topics }} topics</span>
+  </div>
+</div>
+
+{% if summary.badge_msg %}
+<div style="background:#1e2a1a; border:1px solid #4caf50; border-radius:10px;
+            padding:10px 14px; margin-bottom:12px; font-size:.82rem;
+            color:#a3e8a3; font-family:Arial,sans-serif;">
+  🏅 <strong>Badge Goal:</strong> {{ summary.badge_msg }}
+</div>
+{% endif %}
+
+<!-- ── TOPIC SECTIONS ─────────────────────────────────────────────────────── -->
+{% for section in summary.topics %}
+<div class="card" style="margin-bottom:10px; padding:14px 16px;"
+     data-topic="{{ loop.index0 }}">
+
+  <!-- Topic header -->
+  <div style="display:flex; align-items:center; justify-content:space-between;
+              flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+    <div>
+      <span style="font-size:.65rem; color:var(--muted); font-family:Arial,sans-serif;
+                   text-transform:uppercase; letter-spacing:.06em;">Topic {{ loop.index }}</span>
+      <div style="font-weight:bold; font-size:.95rem; color:var(--accent);
+                  font-family:Arial,sans-serif; margin-top:1px;">{{ section.topic }}</div>
+    </div>
+    <span style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;
+                 white-space:nowrap;">{{ section.qa | length }} Q&amp;A</span>
+  </div>
+
+  <!-- Summary prose -->
+  {% if section.summary %}
+  <div class="tts-block" style="font-size:.88rem; line-height:1.7; margin-bottom:10px;
+                                 color:var(--primary);">
+    {{ section.summary }}
+  </div>
+  {% endif %}
+
+  <!-- Key terms pills -->
+  {% if section.key_terms %}
+  <div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:5px;">
+    {% for term in section.key_terms %}
+    <span style="background:#f0f7e8; border:1px solid var(--accent); color:var(--accent);
+                 font-size:.72rem; font-family:Arial,sans-serif; font-weight:bold;
+                 padding:2px 9px; border-radius:20px;">{{ term }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Q&A collapsible pairs -->
+  {% if section.qa %}
+  <div style="border-top:1px solid var(--border); padding-top:8px; margin-top:4px;">
+    <div style="font-size:.68rem; font-weight:bold; color:var(--muted); font-family:Arial,sans-serif;
+                text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;">
+      Practice Q&amp;A
+    </div>
+    {% for pair in section.qa %}
+    <details style="margin-bottom:6px; font-family:Arial,sans-serif;">
+      <summary style="font-size:.82rem; cursor:pointer; color:var(--primary); line-height:1.5;
+                      padding:5px 8px; background:#f7f4ed; border-radius:6px;
+                      list-style:none; display:flex; gap:6px; align-items:flex-start;">
+        <span style="color:var(--accent2); font-weight:bold; flex-shrink:0;">Q.</span>
+        <span>{{ pair.q }}</span>
+      </summary>
+      <div style="padding:6px 8px 4px 20px; font-size:.82rem; color:var(--success);
+                  border-left:3px solid var(--success); margin-top:3px; line-height:1.5;">
+        <strong>A.</strong> {{ pair.a }}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+{% endfor %}
+
+{% endif %}{# end if summary #}
+
+<!-- ── BOTTOM ACTIONS ─────────────────────────────────────────────────────── -->
+{% if subject != 'algebra' %}
+<div style="margin-bottom:8px;">
+  <a href="{{ url_for('chapter_review_videos', ch_num=ch_num) }}"
+     class="btn btn-dark" style="width:100%; text-align:center;">📺 Chapter Review &amp; Videos</a>
+</div>
+{% endif %}
+<div style="display:flex; gap:8px; margin:0 0 100px; flex-wrap:wrap;">
+  <a href="{{ url_for('chapter_quiz', ch_num=ch_num) }}"
+    onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch_num)|tojson }}, {{ title|tojson }}, {{ chapter_count|int }}, {{ chapter_mastered|int }}, {{ badge_target|int }}, 5);'
+     class="btn btn-primary" style="flex:1;">▶ Start Quiz</a>
+  <a href="{{ url_for('chapters') }}"
+     class="btn btn-muted" style="flex:1;">← Chapters</a>
+</div>
+
+{% if summary %}
+<!-- ── FIXED TTS PLAYER BAR ───────────────────────────────────────────────── -->
+<div id="tts-bar"
+     style="position:fixed; bottom:0; left:0; right:0; z-index:999;
+            background:var(--primary); color:#f4f1eb;
+            padding:10px 16px; box-shadow:0 -3px 12px rgba(0,0,0,.35);
+            display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+
+  <!-- Controls -->
+  <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+    <button id="tts-play" onclick="ttsPlay()"
+            style="background:var(--accent); color:white; border:none; border-radius:8px;
+                   padding:7px 14px; font-size:.95rem; cursor:pointer; font-weight:bold;">
+      ▶
+    </button>
+    <button id="tts-pause" onclick="ttsPause()" disabled
+            style="background:#4a3f30; color:#c9b99a; border:none; border-radius:8px;
+                   padding:7px 14px; font-size:.95rem; cursor:pointer;">
+      ⏸
+    </button>
+    <button id="tts-stop" onclick="ttsStop()" disabled
+            style="background:#4a3f30; color:#c9b99a; border:none; border-radius:8px;
+                   padding:7px 14px; font-size:.95rem; cursor:pointer;">
+      ⏹
+    </button>
+  </div>
+
+  <!-- Status + voice -->
+  <div style="flex:1; min-width:120px;">
+    <div id="tts-status" style="font-size:.75rem; color:#9dc66a; font-family:Arial,sans-serif;
+                                 white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+      Ready to read aloud
+    </div>
+    <div style="font-size:.65rem; color:#6a9a6a; font-family:Arial,sans-serif; margin-top:3px;">🎙 Voice</div>
+    <select id="tts-voice"
+            style="margin-top:2px; background:#1a2812; color:#d4f0a0; border:2px solid #6b8f3e;
+                   border-radius:6px; font-size:.8rem; font-family:Arial,sans-serif;
+                   padding:4px 8px; width:100%; max-width:260px; cursor:pointer;">
+      <option value="">⏳ Loading voices…</option>
+    </select>
+  </div>
+
+  <!-- Speed -->
+  <div style="display:flex; align-items:center; gap:6px; font-family:Arial,sans-serif;
+              font-size:.72rem; color:#9dc66a; flex-shrink:0;">
+    <span>Speed</span>
+    <input type="range" id="tts-speed" min="0.6" max="1.6" step="0.1" value="0.95"
+           style="width:70px; accent-color:var(--accent);">
+    <span id="tts-speed-label">0.95×</span>
+  </div>
+</div>
+
+<!-- ── TTS SCRIPTS ────────────────────────────────────────────────────────── -->
+<style>
+  .tts-highlight {
+    background: rgba(107,143,62,.25);
+    border-radius: 3px;
+    transition: background .2s;
+  }
+  details > summary::-webkit-details-marker { display:none; }
+</style>
+
+<script>
+// ── Build flat sentence list from all .tts-block elements ─────────────────
+var ttsSentences  = [];   // [{text, el, spanStart, spanEnd}]
+var ttsUtterance  = null;
+var ttsActive     = false;
+var ttsPaused     = false;
+var ttsCharOffset = 0;    // char offset of sentence[0] in full utterance text
+var ttsCurrentIdx = 0;
+var ttsFullText   = "";
+var ttsCharMap    = [];   // charMap[i] = sentence index at char offset i
+
+function buildSentenceList() {
+  ttsSentences = [];
+  var blocks = document.querySelectorAll('.tts-block');
+
+  // Also add overview
+  var ov = document.getElementById('overview-text');
+  if (ov) blocks = [ov].concat(Array.from(blocks));
+
+  blocks.forEach(function(block) {
+    var raw = block.innerText.replace(/\s+/g, ' ').trim();
+    // Split on sentence-ending punctuation
+    var parts = raw.match(/[^.!?]+[.!?]+/g) || [raw];
+    parts.forEach(function(sent) {
+      sent = sent.trim();
+      if (sent.length > 15) {
+        ttsSentences.push({ text: sent, block: block });
+      }
+    });
+  });
+}
+
+function buildFullText() {
+  ttsFullText = "";
+  ttsCharMap  = [];
+  ttsSentences.forEach(function(s, idx) {
+    var start = ttsFullText.length;
+    ttsFullText += s.text + "  ";
+    for (var i = start; i < ttsFullText.length; i++) {
+      ttsCharMap[i] = idx;
+    }
+  });
+}
+
+function highlightSentence(idx) {
+  // Remove previous highlight
+  document.querySelectorAll('.tts-highlight').forEach(function(el) {
+    el.classList.remove('tts-highlight');
+  });
+  if (idx >= 0 && idx < ttsSentences.length) {
+    var block = ttsSentences[idx].block;
+    // Wrap matched text in span for highlighting
+    var escaped = ttsSentences[idx].text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Use a simple class on the block instead
+    block.classList.add('tts-highlight');
+    // Scroll into view
+    block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    var topicName = '';
+    var card = block.closest('[data-topic]');
+    if (card) {
+      var topicEl = card.querySelector('[style*="font-weight:bold"]');
+      if (topicEl) topicName = topicEl.innerText;
+    }
+    document.getElementById('tts-status').textContent =
+      (topicName ? topicName + ' — ' : '') +
+      (idx + 1) + ' / ' + ttsSentences.length + ' sentences';
+  }
+}
+
+// ── Voice Population ──────────────────────────────────────────────────────
+// Quality tiers: 0=best (Google/MS Neural/Apple), 1=ok (MS standard), 2=poor (eSpeak/robot)
+function voiceScore(v) {
+  var n = v.name.toLowerCase();
+  if (n.includes('espeak') || n.includes('festival') || n.includes('flite') ||
+      n.includes('mbrola') || n.includes('pico'))               return 20;
+  if (n.includes('google'))                                      return  0;
+  if (n.includes('natural') || n.includes('neural') ||
+      n.includes('online') || n.includes('enhanced') ||
+      n.includes('premium'))                                     return  1;
+  if (n.includes('microsoft') || n.includes('apple') ||
+      n.includes('siri') || n.includes('samantha') ||
+      n.includes('alex'))                                        return  2;
+  if (v.localService === false)                                  return  3;  // cloud voice
+  return 10;  // unknown local voice — probably basic
+}
+
+function voiceLabel(v) {
+  var score = voiceScore(v);
+  var badge = score <= 1  ? ' ★★★' :
+              score <= 3  ? ' ★★' :
+              score >= 20 ? ' (robot — avoid)' : '';
+  return v.name + badge;
+}
+
+var _bestVoice = null;
+
+function populateVoices() {
+  var sel    = document.getElementById('tts-voice');
+  var voices = window.speechSynthesis.getVoices();
+  var en     = voices.filter(function(v) { return v.lang.startsWith('en'); });
+  if (!en.length) en = voices;
+  if (!en.length) { sel.innerHTML = '<option>No voices available</option>'; return; }
+
+  // Sort: best score first, then alphabetical
+  en.sort(function(a, b) {
+    var d = voiceScore(a) - voiceScore(b);
+    return d !== 0 ? d : a.name.localeCompare(b.name);
+  });
+
+  sel.innerHTML = '';
+  en.forEach(function(v) {
+    var opt = document.createElement('option');
+    opt.value = v.name;
+    opt.textContent = voiceLabel(v);
+    sel.appendChild(opt);
+  });
+
+  // Auto-select best voice (first after sort), skip pure robots
+  var best = en.find(function(v) { return voiceScore(v) < 15; }) || en[0];
+  if (best) { sel.value = best.name; _bestVoice = best.name; }
+}
+
+if (typeof window.speechSynthesis !== 'undefined') {
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+  // Fallback: some browsers never fire onvoiceschanged — poll a few times
+  setTimeout(populateVoices, 200);
+  setTimeout(populateVoices, 800);
+  setTimeout(populateVoices, 2000);
+} else {
+  document.getElementById('tts-status').textContent = '⚠ Audio not supported in this browser';
+  document.getElementById('tts-play').disabled = true;
+}
+
+// ── Speed slider label ─────────────────────────────────────────────────────
+document.getElementById('tts-speed').addEventListener('input', function() {
+  document.getElementById('tts-speed-label').textContent = this.value + '×';
+});
+
+// ── Play ──────────────────────────────────────────────────────────────────
+function ttsPlay() {
+  if (typeof window.speechSynthesis === 'undefined') return;
+
+  if (ttsPaused) {
+    window.speechSynthesis.resume();
+    ttsPaused = false;
+    setButtons(true);
+    document.getElementById('tts-status').textContent = 'Resuming…';
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  buildSentenceList();
+  buildFullText();
+
+  if (!ttsSentences.length) {
+    document.getElementById('tts-status').textContent = 'Nothing to read.';
+    return;
+  }
+
+  ttsUtterance = new SpeechSynthesisUtterance(ttsFullText);
+  ttsUtterance.rate = parseFloat(document.getElementById('tts-speed').value);
+  ttsUtterance.pitch = 1.0;
+
+  // Set selected voice
+  var selName = document.getElementById('tts-voice').value;
+  var voices  = window.speechSynthesis.getVoices();
+  var voice   = voices.find(function(v) { return v.name === selName; });
+  if (voice) ttsUtterance.voice = voice;
+
+  ttsUtterance.onboundary = function(e) {
+    if (e.name === 'word') {
+      var charIdx = e.charIndex;
+      var sentIdx = ttsCharMap[charIdx] !== undefined ? ttsCharMap[charIdx] : ttsCurrentIdx;
+      if (sentIdx !== ttsCurrentIdx) {
+        ttsCurrentIdx = sentIdx;
+        highlightSentence(sentIdx);
+      }
+    }
+  };
+
+  ttsUtterance.onend = function() {
+    ttsActive = false; ttsPaused = false;
+    setButtons(false);
+    document.querySelectorAll('.tts-highlight').forEach(function(el) {
+      el.classList.remove('tts-highlight');
+    });
+    document.getElementById('tts-status').textContent = '✓ Finished';
+  };
+
+  ttsUtterance.onerror = function(e) {
+    if (e.error !== 'interrupted') {
+      document.getElementById('tts-status').textContent = 'Error: ' + e.error;
+    }
+    setButtons(false);
+  };
+
+  ttsCurrentIdx = 0;
+  ttsActive = true;
+  highlightSentence(0);
+  setButtons(true);
+  window.speechSynthesis.speak(ttsUtterance);
+}
+
+// ── Pause ─────────────────────────────────────────────────────────────────
+function ttsPause() {
+  if (!ttsActive) return;
+  window.speechSynthesis.pause();
+  ttsPaused = true;
+  document.getElementById('tts-status').textContent = '⏸ Paused';
+  document.getElementById('tts-play').disabled  = false;
+  document.getElementById('tts-pause').disabled = true;
+}
+
+// ── Stop ──────────────────────────────────────────────────────────────────
+function ttsStop() {
+  window.speechSynthesis.cancel();
+  ttsActive = false; ttsPaused = false;
+  ttsCurrentIdx = 0;
+  document.querySelectorAll('.tts-highlight').forEach(function(el) {
+    el.classList.remove('tts-highlight');
+  });
+  setButtons(false);
+  document.getElementById('tts-status').textContent = 'Ready to read aloud';
+}
+
+function setButtons(playing) {
+  document.getElementById('tts-play').disabled  = playing && !ttsPaused;
+  document.getElementById('tts-pause').disabled = !playing || ttsPaused;
+  document.getElementById('tts-stop').disabled  = !playing;
+
+  document.getElementById('tts-play').style.background  = (!playing || ttsPaused) ? 'var(--accent)' : '#4a6030';
+  document.getElementById('tts-play').style.color       = 'white';
+  document.getElementById('tts-pause').style.background = (playing && !ttsPaused) ? '#c97b2a' : '#4a3f30';
+  document.getElementById('tts-stop').style.background  = playing ? '#8b3a2a' : '#4a3f30';
+  document.getElementById('tts-pause').style.color      = (playing && !ttsPaused) ? 'white' : '#c9b99a';
+  document.getElementById('tts-stop').style.color       = playing ? 'white' : '#c9b99a';
+}
+
+// Stop speech if user navigates away
+window.addEventListener('beforeunload', function() { window.speechSynthesis.cancel(); });
+</script>
+{% endif %}
+
+{% endblock %}

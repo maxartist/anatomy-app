@@ -1,0 +1,211 @@
+{
+  "chapter": 3,
+  "title": "The Cellular Level of Organization",
+  "part": "The Cell",
+  "emoji": "🔬",
+  "badge_msg": "Cellular Level mastered — every structure has a function!",
+  "overview": "Cell Growth and Division The life of cell consists of stages that make up the cell cycle. After a cell is born, it passes through an interphase before it is ready to replicate itself and produce daughter cells.",
+  "total_questions": 24,
+  "total_topics": 6,
+  "topics": [
+    {
+      "topic": "The Cell Membrane",
+      "summary": "The cell membrane provides a barrier around the cell, separating its internal components from the extracellular environment. It is composed of a phospholipid bilayer, with hydrophobic internal lipid “tails” and hydrophilic external phosphate “heads.” Various membrane proteins are scattered throughout the bilayer, both inserted within it and attached to it peripherally. The cell membrane is selectively permeable, allowing only a limited number of materials to diffuse through its lipid bilayer. All materials that cross the membrane do so using passive (non energy-requiring) or active (energy-requiring) transport processes. During passive transport, materials move by simple diffusion or by facilitated diffusion through the membrane, down their concentration gradient. Water passes through the membrane in a diffusion process called osmosis. During active transport, energy is expended to assist material movement across the membrane in a direction against their concentration gradient. Active transport may take place with the help of protein pumps or through the use of vesicles.",
+      "key_terms": [
+        "Cell",
+        "Growth",
+        "Division",
+        "Failures",
+        "Once",
+        "Diffusion"
+      ],
+      "qa": [
+        {
+          "q": "Because they are embedded within the membrane, ion channels are examples of ________.",
+          "a": "integral proteins",
+          "topic": "The Cell Membrane"
+        },
+        {
+          "q": "The diffusion of substances within a solution tends to move those substances ________ their ________ gradient.",
+          "a": "down; concentration",
+          "topic": "The Cell Membrane"
+        },
+        {
+          "q": "Ion pumps and phagocytosis are both examples of ________.",
+          "a": "active transport",
+          "topic": "The Cell Membrane"
+        },
+        {
+          "q": "Choose the answer that best completes the following analogy: Diffusion is to ________ as endocytosis is to ________.",
+          "a": "osmosis; pinocytosis",
+          "topic": "The Cell Membrane"
+        }
+      ]
+    },
+    {
+      "topic": "The Cytoplasm and Cellular Organelles",
+      "summary": "The internal environment of a living cell is made up of a fluid, jelly-like substance called cytosol, which consists mainly of water, but also contains various dissolved nutrients and other molecules. The cell contains an array of cellular organelles, each one performing a unique function and helping to maintain the health and activity of the cell. The cytosol and organelles together compose the cell’s cytoplasm. Most organelles are surrounded by a lipid membrane similar to the cell membrane of the cell. The endoplasmic reticulum (ER), Golgi apparatus, and lysosomes share a functional connectivity and are collectively referred to as the endomembrane system. There are two types of ER: smooth and rough. While the smooth ER performs many functions, including lipid synthesis and ion storage, the rough ER is mainly responsible for protein synthesis using its associated ribosomes. The rough ER sends newly made proteins to the Golgi apparatus where they are modified and packaged for delivery to various locations within or outside of the cell.",
+      "key_terms": [
+        "Diffusion",
+        "Cytoplasm",
+        "Cellular",
+        "Organelles",
+        "Describe",
+        "Golgi"
+      ],
+      "qa": [
+        {
+          "q": "Choose the term that best completes the following analogy: Cytoplasm is to cytosol as a swimming pool containing chlorine and flotation toys is to ________.",
+          "a": "the water",
+          "topic": "The Cytoplasm and Cellular Organelles"
+        },
+        {
+          "q": "The rough ER has its name due to what associated structures?",
+          "a": "ribosomes",
+          "topic": "The Cytoplasm and Cellular Organelles"
+        },
+        {
+          "q": "Which of the following is a function of the rough ER?",
+          "a": "production of proteins",
+          "topic": "The Cytoplasm and Cellular Organelles"
+        },
+        {
+          "q": "Which of the following is a feature common to all three components of the cytoskeleton?",
+          "a": "They are all polymers of protein subunits.",
+          "topic": "The Cytoplasm and Cellular Organelles"
+        },
+        {
+          "q": "Which of the following organelles produces large quantities of ATP when both glucose and oxygen are available to the cell?",
+          "a": "mitochondria",
+          "topic": "The Cytoplasm and Cellular Organelles"
+        }
+      ]
+    },
+    {
+      "topic": "The Nucleus and DNA Replication",
+      "summary": "The genetic instructions that are used to build and maintain an organism are arranged in an orderly manner in strands of DNA. Within the nucleus are threads of chromatin composed of DNA and associated proteins ( ). Along the chromatin threads, the DNA is wrapped around a set of histone proteins. A nucleosome is a single, wrapped DNA-histone complex. Multiple nucleosomes along the entire molecule of DNA appear like a beaded necklace, in which the string is the DNA and the beads are the associated histones. When a cell is in the process of division, the chromatin condenses into chromosomes, so that the DNA can be safely transported to the “daughter cells.” The chromosome is composed of DNA and proteins; it is the condensed form of chromatin. It is estimated that humans have almost 22,000 genes distributed on 46 chromosomes.\n\nPlace the following structures in order from least to most complex organization: chromatin, nucleosome, DNA, chromosome\n\nThe nucleus is the command center of the cell, containing the genetic instructions for all of the materials a cell will make (and thus all of its",
+      "key_terms": [
+        "Active",
+        "Cytoplasm",
+        "Cellular",
+        "Organelles",
+        "Golgi",
+        "Terms"
+      ],
+      "qa": [
+        {
+          "q": "The nucleus and mitochondria share which of the following features?",
+          "a": "a double cell membrane",
+          "topic": "The Nucleus and DNA Replication"
+        },
+        {
+          "q": "Which of the following structures could be found within the nucleolus?",
+          "a": "ribosomes",
+          "topic": "The Nucleus and DNA Replication"
+        },
+        {
+          "q": "Which of the following sequences on a DNA molecule would be complementary to GCTTATAT?",
+          "a": "CGAATATA",
+          "topic": "The Nucleus and DNA Replication"
+        },
+        {
+          "q": "Place the following structures in order from least to most complex organization: chromatin, nucleosome, DNA, chromosome",
+          "a": "DNA, nucleosome, chromatin, chromosome",
+          "topic": "The Nucleus and DNA Replication"
+        },
+        {
+          "q": "Which of the following is part of the elongation step of DNA synthesis?",
+          "a": "attaching complementary nucleotides to the template strand",
+          "topic": "The Nucleus and DNA Replication"
+        }
+      ]
+    },
+    {
+      "topic": "Protein Synthesis",
+      "summary": "Before the mRNA molecule leaves the nucleus and proceeds to protein synthesis, it is modified in a number of ways. For this reason, it is often called a pre-mRNA at this stage. For example, your DNA, and thus complementary mRNA, contains long regions called non-coding regions that do not code for amino acids. Their function is still a mystery, but the process called splicing removes these non-coding regions from the pre-mRNA transcript ( ). A spliceosome —a structure composed of various proteins and other molecules—attaches to the mRNA and “splices” or cuts out the non-coding regions. The removed segment of the transcript is called an intron . The remaining exons are pasted together. An exon is a segment of RNA that remains after splicing. Interestingly, some introns that are removed from mRNA are not always non-coding. When different coding regions of mRNA are spliced out, different variations of the protein will eventually result, with differences in structure and function. This process results in a much larger variety of possible proteins and protein functions.",
+      "key_terms": [
+        "Finally",
+        "Gene",
+        "Transcription",
+        "Active",
+        "Cytoplasm",
+        "Cellular"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is not a difference between DNA and RNA?",
+          "a": "DNA contains alternating sugar-phosphate molecules whereas RNA does not contain sugars",
+          "topic": "Protein Synthesis"
+        },
+        {
+          "q": "Transcription and translation take place in the ________ and ________, respectively.",
+          "a": "nucleus; cytoplasm",
+          "topic": "Protein Synthesis"
+        },
+        {
+          "q": "How many “letters” of an RNA molecule, in sequence, does it take to provide the code for a single amino acid?",
+          "a": "3",
+          "topic": "Protein Synthesis"
+        },
+        {
+          "q": "Which of the following is not entirely or mostly made out of RNA?",
+          "a": "the ribosome",
+          "topic": "Protein Synthesis"
+        }
+      ]
+    },
+    {
+      "topic": "Cell Growth and Division",
+      "summary": "In addition to cyclins, a class of proteins that are encoded by genes called proto-oncogenes provide important signals that regulate the cell cycle and move it forward. Examples of proto-oncogene products include cell-surface receptors for growth factors, or cell-signaling molecules, two classes of molecules that can promote DNA replication and cell division. In contrast, a second class of genes known as tumor suppressor genes sends stop signals during a cell cycle. For example, certain protein products of tumor suppressor genes signal potential problems with the DNA and thus stop the cell from dividing, while other proteins signal the cell to die if it is damaged beyond repair. Some tumor suppressor proteins also signal a sufficient surrounding cellular density, which indicates that the cell need not presently divide. The latter function is uniquely important in preventing tumor growth: normal cells exhibit a phenomenon called “contact inhibition;” thus, extensive cellular contact with neighboring cells causes a signal that stops further cell division.",
+      "key_terms": [
+        "Cell",
+        "Cycle",
+        "Interphase",
+        "Mitosis",
+        "Cytokinesis",
+        "Cruise"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following phases is characterized by preparation for DNA synthesis?",
+          "a": "G 1",
+          "topic": "Cell Growth and Division"
+        },
+        {
+          "q": "A mutation in the gene for a cyclin protein might result in which of the following?",
+          "a": "any of the above",
+          "topic": "Cell Growth and Division"
+        },
+        {
+          "q": "What is a primary function of tumor suppressor genes?",
+          "a": "stop certain cells from dividing",
+          "topic": "Cell Growth and Division"
+        }
+      ]
+    },
+    {
+      "topic": "Cellular Differentiation",
+      "summary": "Arrange the following terms in order of increasing specialization: oligopotency, pleuripotency, unipotency, multipotency.\n\nThe mechanisms that induce a non-differentiated cell to become a specialized cell are poorly understood. In a laboratory setting, it is possible to induce stem cells to differentiate into specialized cells by changing the physical and chemical conditions of growth. Several sources of stem cells are used experimentally and are classified according to their origin and potential for differentiation. Human embryonic stem cells (hESCs) are extracted from embryos and are pluripotent. The adult stem cells that are present in many organs and differentiated tissues, such as bone marrow and skin, are multipotent, being limited in differentiation to the types of cells found in those tissues. The stem cells isolated from umbilical cord blood are also multipotent, as are cells from deciduous teeth (baby teeth). Researchers have recently developed induced pluripotent stem cells (iPSCs) from mouse and human adult stem cells.",
+      "key_terms": [
+        "Finally"
+      ],
+      "qa": [
+        {
+          "q": "Arrange the following terms in order of increasing specialization: oligopotency, pleuripotency, unipotency, multipotency.",
+          "a": "pleuripotency, multipotency, oligopotency, unipotency",
+          "topic": "Cellular Differentiation"
+        },
+        {
+          "q": "Which type of stem cell gives rise to red and white blood cells?",
+          "a": "hematopoietic",
+          "topic": "Cellular Differentiation"
+        },
+        {
+          "q": "What multipotent stem cells from children sometimes banked by parents?",
+          "a": "cells from the umbilical cord and from baby teeth",
+          "topic": "Cellular Differentiation"
+        }
+      ]
+    }
+  ]
+}

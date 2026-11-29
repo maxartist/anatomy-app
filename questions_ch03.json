@@ -1,0 +1,451 @@
+[
+  {
+    "id": "ch03_q001",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cell Membrane",
+    "question": "Because they are embedded within the membrane, ion channels are examples of ________.",
+    "options": {
+      "a": "receptor proteins",
+      "b": "integral proteins",
+      "c": "peripheral proteins",
+      "d": "glycoproteins"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The lipid bilayer forms the basis of the cell membrane, but it is peppered throughout with various proteins. Two different types of proteins that are commonly associated with the cell membrane are the integral proteins and peripheral protein ( ). As its name suggests, an integral protein is a protein that is embedded in the membrane. A channel protein is an example of an integral protein that selectively allows particular materials, such as certain ions, to pass into or out of the cell."
+  },
+  {
+    "id": "ch03_q002",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cell Membrane",
+    "question": "The diffusion of substances within a solution tends to move those substances ________ their ________ gradient.",
+    "options": {
+      "a": "up; electrical",
+      "b": "up; electrochemical",
+      "c": "down; pressure",
+      "d": "down; concentration"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch03_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In order to understand how substances move passively across a cell membrane, it is necessary to understand concentration gradients and diffusion. A concentration gradient is the difference in concentration of a substance across a space. Molecules (or ions) will spread/diffuse from where they are more concentrated to where they are less concentrated until they are equally distributed in that space. (When molecules move in this way, they are said to move down their concentration gradient.) Diffusion is the movement of particles from an area of higher concentration to an area of lower concentration. A couple of common examples will help to illustrate this concept. Imagine being inside a closed bathroom. If a bottle of perfume were sprayed, the scent molecules would naturally diffuse from the spot where they left the bottle to all corners of the bathroom, and this diffusion would go on until no more concentration gradient remains. Another example is a spoonful of sugar placed in a cup of tea. Eventually the sugar will diffuse throughout the tea until no concentration gradient remains."
+  },
+  {
+    "id": "ch03_q003",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cell Membrane",
+    "question": "Ion pumps and phagocytosis are both examples of ________.",
+    "options": {
+      "a": "endocytosis",
+      "b": "passive transport",
+      "c": "active transport",
+      "d": "facilitated diffusion"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "One of the most common types of active transport involves proteins that serve as pumps. The word “pump” probably conjures up thoughts of using energy to pump up the tire of a bicycle or a basketball. Similarly, energy from ATP is required for these membrane proteins to transport substances—molecules or ions—across the membrane, usually against their concentration gradients (from an area of low concentration to an area of high concentration)."
+  },
+  {
+    "id": "ch03_q004",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cell Membrane",
+    "question": "Choose the answer that best completes the following analogy: Diffusion is to ________ as endocytosis is to ________.",
+    "options": {
+      "a": "filtration; phagocytosis",
+      "b": "osmosis; pinocytosis",
+      "c": "solutes; fluid",
+      "d": "gradient; chemical energy"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Water also can move freely across the cell membrane of all cells, either through protein channels or by slipping between the lipid tails of the membrane itself. Osmosis is the diffusion of water through a semipermeable membrane ( )."
+  },
+  {
+    "id": "ch03_q005",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cytoplasm and Cellular Organelles",
+    "question": "Choose the term that best completes the following analogy: Cytoplasm is to cytosol as a swimming pool containing chlorine and flotation toys is to ________.",
+    "options": {
+      "a": "the walls of the pool",
+      "b": "the pool water containing chlorine",
+      "c": "the flotation toys",
+      "d": "the water"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch03_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A single phospholipid molecule has a phosphate group on one end, called the “head,” and two side-by-side chains of fatty acids that make up the lipid tails ( ). The phosphate group is negatively charged, making the head polar and hydrophilic—or “water loving.” A hydrophilic molecule (or region of a molecule) is one that is attracted to water. The phosphate heads are thus attracted to the water molecules of both the extracellular and intracellular environments. The lipid tails, on the other hand, are uncharged, or nonpolar, and are hydrophobic—or “water fearing.” A hydrophobic molecule (or region of a molecule) repels and is repelled by water. Some lipid tails consist of saturated fatty acids and some contain unsaturated fatty acids. This combination adds to the fluidity of the tails that are constantly in motion. Phospholipids are thus amphipathic molecules. An amphipathic molecule is one that contains both a hydrophilic and a hydrophobic region. In fact, soap works to remove oil and grease stains because it has amphipathic properties."
+  },
+  {
+    "id": "ch03_q006",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cytoplasm and Cellular Organelles",
+    "question": "The rough ER has its name due to what associated structures?",
+    "options": {
+      "a": "Golgi apparatus",
+      "b": "ribosomes",
+      "c": "lysosomes",
+      "d": "proteins"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Endoplasmic reticulum can exist in two forms: rough ER and smooth ER. These two types of ER perform some very different functions and can be found in very different amounts depending on the type of cell. Rough ER (RER) is so-called because its membrane is dotted with embedded granules—organelles called ribosomes, giving the RER a bumpy appearance. A ribosome is an organelle that serves as the site of protein synthesis. It is composed of two ribosomal RNA subunits that wrap around mRNA to start the process of translation, followed by protein synthesis. Smooth ER (SER) lacks these ribosomes."
+  },
+  {
+    "id": "ch03_q007",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cytoplasm and Cellular Organelles",
+    "question": "Which of the following is a function of the rough ER?",
+    "options": {
+      "a": "production of proteins",
+      "b": "detoxification of certain substances",
+      "c": "synthesis of steroid hormones",
+      "d": "regulation of intracellular calcium concentration"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch03_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Peripheral proteins are typically found on the inner or outer surface of the lipid bilayer but can also be attached to the internal or external surface of an integral protein. These proteins typically perform a specific function for the cell. Some peripheral proteins on the surface of intestinal cells, for example, act as digestive enzymes to break down nutrients to sizes that can pass through the cells and into the bloodstream."
+  },
+  {
+    "id": "ch03_q008",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cytoplasm and Cellular Organelles",
+    "question": "Which of the following is a feature common to all three components of the cytoskeleton?",
+    "options": {
+      "a": "They all serve to scaffold the organelles within the cell.",
+      "b": "They are all characterized by roughly the same diameter.",
+      "c": "They are all polymers of protein subunits.",
+      "d": "They all help the cell resist compression and tension."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The interpretation of genes works in the following way. Recall that proteins are polymers, or chains, of many amino acid building blocks. The sequence of bases in a gene (that is, its sequence of A, T, C, G nucleotides) translates to an amino acid sequence. A triplet is a section of three DNA bases in a row that codes for a specific amino acid. Similar to the way in which the three-letter code d-o-g signals the image of a dog, the three-letter DNA base code signals the use of a particular amino acid. For example, the DNA triplet CAC (cytosine, adenine, and cytosine) specifies the amino acid valine. Therefore, a gene, which is composed of multiple triplets in a unique sequence, provides the code to build an entire protein, with multiple amino acids in the proper sequence ( ). The mechanism by which cells turn the DNA code into a protein product is a two-step process, with an RNA molecule as the intermediate.\n\nWatch this video to learn about ribosomes. The ribosome binds to the mRNA molecule to start translation of its code into a protein."
+  },
+  {
+    "id": "ch03_q009",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Cytoplasm and Cellular Organelles",
+    "question": "Which of the following organelles produces large quantities of ATP when both glucose and oxygen are available to the cell?",
+    "options": {
+      "a": "mitochondria",
+      "b": "peroxisomes",
+      "c": "lysosomes",
+      "d": "ER"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch03_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A mitochondrion (plural = mitochondria) is a membranous, bean-shaped organelle that is the “energy transformer” of the cell. Mitochondria consist of an outer lipid bilayer membrane as well as an additional inner lipid bilayer membrane ( ). The inner membrane is highly folded into winding structures with a great deal of surface area, called cristae. It is along this inner membrane that a series of proteins, enzymes, and other molecules perform the biochemical reactions of cellular respiration. These reactions convert energy stored in nutrient molecules (such as glucose) into adenosine triphosphate (ATP), which provides usable cellular energy to the cell. Cells use ATP constantly, and so the mitochondria are constantly at work. Oxygen molecules are required during cellular respiration, which is why you must constantly breathe it in. One of the organ systems in the body that uses huge amounts of ATP is the muscular system because ATP is required to sustain muscle contraction. As a result, muscle cells are packed full of mitochondria."
+  },
+  {
+    "id": "ch03_q010",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Nucleus and DNA Replication",
+    "question": "The nucleus and mitochondria share which of the following features?",
+    "options": {
+      "a": "protein-lined membrane pores",
+      "b": "a double cell membrane",
+      "c": "the synthesis of ribosomes",
+      "d": "the production of cellular energy"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Despite differences in structure and function, all living cells in multicellular organisms have a surrounding cell membrane. As the outer layer of your skin separates your body from its environment, the cell membrane (also known as the plasma membrane) separates the inner contents of a cell from its exterior environment. This cell membrane provides a protective barrier around the cell and regulates which materials can pass in or out.\n\nA DNA molecule is made of two strands that “complement” each other in the sense that the molecules that compose the strands fit together and bind to each other, creating a double-stranded molecule that looks much like a long, twisted ladder. This double helix can be constructed easily because the two strands are antiparallel, meaning the two strands run in opposite directions. Each side rail of the DNA ladder is composed of alternating sugar and phosphate groups ( ). The two sides of the ladder are not identical, but are complementary."
+  },
+  {
+    "id": "ch03_q011",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Nucleus and DNA Replication",
+    "question": "Which of the following structures could be found within the nucleolus?",
+    "options": {
+      "a": "chromatin",
+      "b": "histones",
+      "c": "ribosomes",
+      "d": "nucleosomes"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Inside the nuclear envelope is a gel-like nucleoplasm with solutes that include the building blocks of nucleic acids. There also can be a dark-staining mass often visible under a simple light microscope, called a nucleolus (plural = nucleoli). The nucleolus is a region of the nucleus that is responsible for manufacturing the RNA necessary for construction of ribosomes. Once synthesized, newly made ribosomal subunits exit the cell’s nucleus through the nuclear pores."
+  },
+  {
+    "id": "ch03_q012",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Nucleus and DNA Replication",
+    "question": "Which of the following sequences on a DNA molecule would be complementary to GCTTATAT?",
+    "options": {
+      "a": "TAGGCGCG",
+      "b": "ATCCGCGC",
+      "c": "CGAATATA",
+      "d": "TGCCTCTC"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q012.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch03_q013",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Nucleus and DNA Replication",
+    "question": "Place the following structures in order from least to most complex organization: chromatin, nucleosome, DNA, chromosome",
+    "options": {
+      "a": "DNA, nucleosome, chromatin, chromosome",
+      "b": "nucleosome, DNA, chromosome, chromatin",
+      "c": "DNA, chromatin, nucleosome, chromosome",
+      "d": "nucleosome, chromatin, DNA, chromosome"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch03_q013.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch03_q014",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "The Nucleus and DNA Replication",
+    "question": "Which of the following is part of the elongation step of DNA synthesis?",
+    "options": {
+      "a": "pulling apart the two DNA strands",
+      "b": "attaching complementary nucleotides to the template strand",
+      "c": "untwisting the DNA helix",
+      "d": "none of the above"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Stage 2: Elongation. Each strand becomes a template along which a new complementary strand is built. DNA polymerase brings in the correct bases to complement the template strand, synthesizing a new strand base by base. A DNA polymerase is an enzyme that adds free nucleotides to the end of a chain of DNA, making a new double strand. This growing strand continues to be built until it has fully complemented the template strand."
+  },
+  {
+    "id": "ch03_q015",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Protein Synthesis",
+    "question": "Which of the following is not a difference between DNA and RNA?",
+    "options": {
+      "a": "DNA contains thymine whereas RNA contains uracil",
+      "b": "DNA contains deoxyribose and RNA contains ribose",
+      "c": "DNA contains alternating sugar-phosphate molecules whereas RNA does not contain sugars",
+      "d": "RNA is single stranded and DNA is double stranded"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In order to understand how substances move passively across a cell membrane, it is necessary to understand concentration gradients and diffusion. A concentration gradient is the difference in concentration of a substance across a space. Molecules (or ions) will spread/diffuse from where they are more concentrated to where they are less concentrated until they are equally distributed in that space. (When molecules move in this way, they are said to move down their concentration gradient.) Diffusion is the movement of particles from an area of higher concentration to an area of lower concentration. A couple of common examples will help to illustrate this concept. Imagine being inside a closed bathroom. If a bottle of perfume were sprayed, the scent molecules would naturally diffuse from the spot where they left the bottle to all corners of the bathroom, and this diffusion would go on until no more concentration gradient remains. Another example is a spoonful of sugar placed in a cup of tea. Eventually the sugar will diffuse throughout the tea until no concentration gradient remains."
+  },
+  {
+    "id": "ch03_q016",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Protein Synthesis",
+    "question": "Transcription and translation take place in the ________ and ________, respectively.",
+    "options": {
+      "a": "nucleus; cytoplasm",
+      "b": "nucleolus; nucleus",
+      "c": "nucleolus; cytoplasm",
+      "d": "cytoplasm; nucleus"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch03_q016.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch03_q017",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Protein Synthesis",
+    "question": "How many “letters” of an RNA molecule, in sequence, does it take to provide the code for a single amino acid?",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "4"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "So far in this chapter, you have read numerous times of the importance and prevalence of cell division. While there are a few cells in the body that do not undergo cell division (such as gametes, red blood cells, most neurons, and some muscle cells), most somatic cells divide regularly. A somatic cell is a general term for a body cell, and all human cells, except for the cells that produce eggs and sperm (which are referred to as germ cells), are somatic cells. Somatic cells contain two copies of each of their chromosomes (one copy received from each parent). A homologous pair of chromosomes is the two copies of a single chromosome found in each somatic cell. The human is a diploid organism, having 23 pairs of chromosomes in each of the somatic cells. XX individuals have 23 homologous pairs, but XY individuals have 22 homologous pairs plus a pair of sex chromosomes. The condition of having pairs of chromosomes is known as diploidy."
+  },
+  {
+    "id": "ch03_q018",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Protein Synthesis",
+    "question": "Which of the following is not entirely or mostly made out of RNA?",
+    "options": {
+      "a": "the carriers that shuttle amino acids to a growing polypeptide strand",
+      "b": "the ribosome",
+      "c": "the messenger molecule that provides the code for protein synthesis",
+      "d": "the intron"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In contrast with the smooth ER, the primary job of the rough ER is the synthesis and modification of proteins destined for the cell membrane or for export from the cell. For this protein synthesis, many ribosomes attach to the ER (giving it the studded appearance of rough ER). Typically, a protein is synthesized within the ribosome and released inside the channel of the rough ER, where sugars can be added to it (by a process called glycosylation) before it is transported within a vesicle to the next stage in the packaging and shipping process: the Golgi apparatus."
+  },
+  {
+    "id": "ch03_q019",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Cell Growth and Division",
+    "question": "Which of the following phases is characterized by preparation for DNA synthesis?",
+    "options": {
+      "a": "G 0",
+      "b": "G 1",
+      "c": "G 2",
+      "d": "S"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The life of cell consists of stages that make up the cell cycle. After a cell is born, it passes through an interphase before it is ready to replicate itself and produce daughter cells. This interphase includes two gap phases (G 1 and G 2 ), as well as an S phase, during which its DNA is replicated in preparation for cell division. The cell cycle is under precise regulation by chemical messengers both inside and outside the cell that provide “stop” and “go” signals for movement from one phase to the next. Failures of these signals can result in cells that continue to divide uncontrollably, which can lead to cancer."
+  },
+  {
+    "id": "ch03_q020",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Cell Growth and Division",
+    "question": "A mutation in the gene for a cyclin protein might result in which of the following?",
+    "options": {
+      "a": "a cell with additional genetic material than normal",
+      "b": "cancer",
+      "c": "a cell with less genetic material than normal",
+      "d": "any of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch03_q020.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch03_q021",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Cell Growth and Division",
+    "question": "What is a primary function of tumor suppressor genes?",
+    "options": {
+      "a": "stop all cells from dividing",
+      "b": "stop certain cells from dividing",
+      "c": "help oncogenes produce oncoproteins",
+      "d": "allow the cell to skip certain phases of the cell cycle"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch03_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch03_q022",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Cellular Differentiation",
+    "question": "Arrange the following terms in order of increasing specialization: oligopotency, pleuripotency, unipotency, multipotency.",
+    "options": {
+      "a": "multipotency, pleuripotency, oligopotency, unipotency",
+      "b": "pleuripotency, oligopotency, multipotency unipotency",
+      "c": "oligopotency, pleuripotency, unipotency, multipotency",
+      "d": "pleuripotency, multipotency, oligopotency, unipotency"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch03_q022.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch03_q023",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Cellular Differentiation",
+    "question": "Which type of stem cell gives rise to red and white blood cells?",
+    "options": {
+      "a": "endothelial",
+      "b": "epithelial",
+      "c": "hematopoietic",
+      "d": "mesenchymal"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Stem cells are unique in that they can also continually divide and regenerate new stem cells instead of further specializing. There are different stem cells present at different stages of a human’s life. They include the embryonic stem cells of the embryo, fetal stem cells of the fetus, and adult stem cells in the adult. One type of adult stem cell is the epithelial stem cell, which gives rise to the keratinocytes in the multiple layers of epithelial cells in the epidermis of skin. Adult bone marrow has three distinct types of stem cells: hematopoietic stem cells, which give rise to red blood cells, white blood cells, and platelets ( ); endothelial stem cells, which give rise to the endothelial cell types that line blood and lymph vessels; and mesenchymal stem cells, which give rise to the different types of muscle cells."
+  },
+  {
+    "id": "ch03_q024",
+    "chapter": 3,
+    "chapter_title": "The Cellular Level of Organization",
+    "topic": "Cellular Differentiation",
+    "question": "What multipotent stem cells from children sometimes banked by parents?",
+    "options": {
+      "a": "fetal stem cells",
+      "b": "embryonic stem cells",
+      "c": "cells from the umbilical cord and from baby teeth",
+      "d": "hematopoietic stem cells from red and white blood cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch03_q024.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  }
+]

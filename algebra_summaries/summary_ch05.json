@@ -1,0 +1,142 @@
+{
+  "chapter": 5,
+  "title": "Chapter 5",
+  "part": "Chapter 5",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 5 to earn the chapter badge.",
+  "overview": "A quadratic function is a function that can be written in the general form f ( x ) = a x 2 + b x + c , where a, b , and c are real numbers and a≠0. The graph of quadratic function is called a parabola . Parabolas are symmetric around a line (also called an axis) and have the highest (maximum) or the lowest (minimum) point that is called a vertex . We can graph quadratic function f ( x ) = x 2 by making a table and plotting points.",
+  "total_questions": 5,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "A quadratic function is a function that can be written in the general form f ( x ) = a x 2 + b x + c , where a, b , and c are real numbers and a≠0. The graph of quadratic function is called a parabola . Parabolas are symmetric around a line (also called an axis) and have the highest (maximum) or the lowest (minimum) point that is called a vertex . We can graph quadratic function f ( x ) = x 2 by making a table and plotting points.",
+      "key_terms": [
+        "Quadratic",
+        "Written",
+        "General",
+        "Numbers",
+        "Graph",
+        "Called"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A quadratic function is a function that can be written in the general form f ( x ) = a x 2 + b x + c , where a, b , and c are real numbers and a≠0. The graph of quadratic function is called a parabola . Parabolas are symmetric around a line (also called an axis) and have the highest (maximum) or the lowest (minimum) point that is called a vertex . We can graph quadratic function f ( x ) = x 2 by making a table and plotting points.",
+      "key_terms": [
+        "Quadratic",
+        "Written",
+        "General",
+        "Numbers",
+        "Graph",
+        "Called"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "We can graph quadratic function f ( x ) = x 2 by making a table and plotting points.",
+      "key_terms": [
+        "Graph",
+        "Quadratic",
+        "Making",
+        "Table",
+        "Plotting",
+        "Points"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Graph quadratic function by making a table and plotting points. ⓐ Choose integer values for x , substitute them into the equation and simplify to find f ( x ) . Record the values of the ordered pairs in the chart.",
+      "key_terms": [
+        "Graph",
+        "Quadratic",
+        "Making",
+        "Table",
+        "Plotting",
+        "Points"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "ⓓ Find and plot 2 more points and symmetrical points. x f(x) ⓒ Is there a connection between the equation of the function and coordinates of the vertex? Explain.",
+      "key_terms": [
+        "Points",
+        "Symmetrical",
+        "There",
+        "Connection",
+        "Between",
+        "Coordinates"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "The graph of a quadratic function is a U-shaped curve called a parabola . One important feature of the graph is that it has an extreme point, called the vertex . If the parabola opens up, the vertex represents the lowest point on the graph, or the minimum value of the quadratic function. If the parabola opens down, the vertex represents the highest point on the graph, or the maximum value . In either case, the vertex is a turning point on the graph. The graph is also symmetric with a vertical line drawn through the vertex, called the axis of symmetry . These features are illustrated in . The y -intercept is the point at which the parabola crosses the y -axis. The x -intercepts are the points at which the parabola crosses the x -axis. If they exist, the x -intercepts represent the zeros , or roots , of the quadratic function, the values of x at which y = 0.",
+      "key_terms": [
+        "Graph",
+        "Quadratic",
+        "U-Shaped",
+        "Curve",
+        "Called",
+        "Parabola"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "The general form of a quadratic function presents the function in the form where a , b , and c are real numbers and a ≠ 0. If a > 0 , the parabola opens upward. If a < 0 , the parabola opens downward. We can use the general form of a parabola to find the equation for the axis of symmetry.",
+      "key_terms": [
+        "General",
+        "Quadratic",
+        "Presents",
+        "Numbers",
+        "Parabola",
+        "Opens"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Any number can be the input value of a quadratic function. Therefore, the domain of any quadratic function is all real numbers. Because parabolas have a maximum or a minimum point, the range is restricted. Since the vertex of a parabola will be either a maximum or a minimum, the range will consist of all y -values greater than or equal to the y -coordinate at the turning point or less than or equal to the y -coordinate at the turning point, depending on whether the parabola opens up or down. The domain of any quadratic function is all real numbers unless the context of the function presents some restrictions.",
+      "key_terms": [
+        "Number",
+        "Input",
+        "Value",
+        "Quadratic",
+        "Therefore",
+        "Domain"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "The output of the quadratic function at the vertex is the maximum or minimum value of the function, depending on the orientation of the parabola . We can see the maximum and minimum values in . There are many real-world scenarios that involve finding the maximum or minimum value of a quadratic function, such as applications involving area and revenue.",
+      "key_terms": [
+        "Output",
+        "Quadratic",
+        "Vertex",
+        "Maximum",
+        "Minimum",
+        "Value"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Finding the",
+      "summary": "Much as we did in the application problems above, we also need to find intercepts of quadratic equations for graphing parabolas. Recall that we find the y - intercept of a quadratic by evaluating the function at an input of zero, and we find the x - intercepts at locations where the output is zero. Notice in that the number of x - intercepts can vary depending upon the location of the graph. Given a quadratic function f ( x ) , find the y - and x -intercepts.",
+      "key_terms": [
+        "Application",
+        "Problems",
+        "Above",
+        "Intercepts",
+        "Quadratic",
+        "Graphing"
+      ],
+      "qa": []
+    }
+  ]
+}

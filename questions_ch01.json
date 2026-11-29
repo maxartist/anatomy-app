@@ -1,0 +1,416 @@
+[
+  {
+    "id": "ch01_q001",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Overview of Anatomy and Physiology",
+    "question": "Which of the following specialties might focus on studying all of the structures of the ankle and foot?",
+    "options": {
+      "a": "microscopic anatomy",
+      "b": "muscle anatomy",
+      "c": "regional anatomy",
+      "d": "systemic anatomy"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Anatomists take two general approaches to the study of the body’s structures: regional and systemic. Regional anatomy is the study of the interrelationships of all of the structures in a specific body region, such as the abdomen. Studying regional anatomy helps us appreciate the interrelationships of body structures, such as how muscles, nerves, blood vessels, and other structures work together to serve a particular body region. In contrast, systemic anatomy is the study of the structures that make up a discrete body system—that is, a group of structures that work together to perform a unique body function. For example, a systemic anatomical study of the muscular system would consider all of the skeletal muscles of the body."
+  },
+  {
+    "id": "ch01_q002",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Overview of Anatomy and Physiology",
+    "question": "A scientist wants to study how the body uses foods and fluids during a marathon run. This scientist is most likely a(n) ________.",
+    "options": {
+      "a": "exercise physiologist",
+      "b": "microscopic anatomist",
+      "c": "regional physiologist",
+      "d": "systemic anatomist"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch01_q002.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch01_q003",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Structural Organization of the Human Body",
+    "question": "The smallest independently functioning biological unit of an organism is a(n) ________.",
+    "options": {
+      "a": "cell",
+      "b": "molecule",
+      "c": "organ",
+      "d": "tissue"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch01_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A cell is the smallest independently functioning unit of a living organism. Even bacteria, which are extremely small, independently-living organisms, have a cellular structure. Each bacterium is a single cell. All living structures of human anatomy contain cells, and almost all functions of human physiology are performed in cells or are initiated by cells."
+  },
+  {
+    "id": "ch01_q004",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Structural Organization of the Human Body",
+    "question": "A collection of similar tissues that performs a specific function is an ________.",
+    "options": {
+      "a": "organ",
+      "b": "organelle",
+      "c": "organism",
+      "d": "organ system"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch01_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A human cell typically consists of flexible membranes that enclose cytoplasm, a water-based cellular fluid together with a variety of tiny functioning units called organelles . In humans, as in all organisms, cells perform all functions of life. A tissue is a group of many similar cells (though sometimes composed of a few related types) that work together to perform a specific function. An organ is an anatomically distinct structure of the body composed of two or more tissue types. Each organ performs one or more specific physiological functions. An organ system is a group of organs that work together to perform major functions or meet physiological needs of the body."
+  },
+  {
+    "id": "ch01_q005",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Structural Organization of the Human Body",
+    "question": "The body system responsible for structural support and movement is the ________.",
+    "options": {
+      "a": "cardiovascular system",
+      "b": "endocrine system",
+      "c": "muscular system",
+      "d": "skeletal system"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch01_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Organs that work together are grouped into organ systems. The skeletal system supports the body and, along with the muscular system, enables movement. The skeletal system includes the bones, joints, and cartilage that provide the body's structural framework while allowing movement."
+  },
+  {
+    "id": "ch01_q006",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Functions of Human Life",
+    "question": "Metabolism can be defined as the ________.",
+    "options": {
+      "a": "adjustment by an organism to external or internal changes",
+      "b": "process whereby all unspecialized cells become specialized to perform distinct functions",
+      "c": "process whereby new cells are formed to replace worn-out cells",
+      "d": "sum of all chemical reactions in an organism"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch01_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "You have probably seen news stories about athletes who died of heat stroke, or hikers who died of exposure to cold. Such deaths occur because the chemical reactions upon which the body depends can only take place within a narrow range of body temperature, from just below to just above 37°C (98.6°F). When body temperature rises well above or drops well below normal, certain proteins (enzymes) that facilitate chemical reactions lose their normal structure and their ability to function and the chemical reactions of metabolism cannot proceed."
+  },
+  {
+    "id": "ch01_q007",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Functions of Human Life",
+    "question": "Adenosine triphosphate (ATP) is an important molecule because it ________.",
+    "options": {
+      "a": "is the result of catabolism",
+      "b": "releases energy in uncontrolled bursts",
+      "c": "stores energy for use by body cells",
+      "d": "All of the above"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Before you begin to study the different structures and functions of the human body, it is helpful to consider its basic architecture; that is, how its smallest parts are assembled into larger structures. It is convenient to consider the structures of the body in terms of fundamental levels of organization that increase in complexity: subatomic particles, atoms, molecules, organelles, cells, tissues, organs, organ systems, organisms and biosphere ( ).\n\nThe body can also respond effectively to short-term exposure to cold. One response to cold is shivering, which is random muscle movement that generates heat. Another response is increased breakdown of stored energy to generate heat. When that energy reserve is depleted, however, and the core temperature begins to drop significantly, red blood cells will lose their ability to give up oxygen, denying the brain of this critical component of ATP production. This lack of oxygen can cause confusion, lethargy, and eventually loss of consciousness and death."
+  },
+  {
+    "id": "ch01_q008",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Functions of Human Life",
+    "question": "Cancer cells can be characterized as “generic” cells that perform no specialized body function. Thus cancer cells lack ________.",
+    "options": {
+      "a": "differentiation",
+      "b": "reproduction",
+      "c": "responsiveness",
+      "d": "both reproduction and responsiveness"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch01_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Development is all of the changes the body goes through in life. Development includes the process of differentiation , in which unspecialized cells become specialized in structure and function to perform certain tasks in the body. Development also includes the processes of growth and repair, both of which involve cell differentiation."
+  },
+  {
+    "id": "ch01_q009",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Requirements for Human Life",
+    "question": "Humans have the most urgent need for a continuous supply of ________.",
+    "options": {
+      "a": "food",
+      "b": "nitrogen",
+      "c": "oxygen",
+      "d": "water"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Atmospheric air is only about 20 percent oxygen, but that oxygen is a key component of the chemical reactions that keep the body alive, including the reactions that produce ATP. Brain cells are especially sensitive to lack of oxygen because of their requirement for a high-and-steady production of ATP. Brain damage is likely within five minutes without oxygen, and death is likely within ten minutes."
+  },
+  {
+    "id": "ch01_q010",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Requirements for Human Life",
+    "question": "Which of the following statements about nutrients is true?",
+    "options": {
+      "a": "All classes of nutrients are essential to human survival.",
+      "b": "Because the body cannot store any micronutrients, they need to be consumed nearly every day.",
+      "c": "Carbohydrates, lipids, and proteins are micronutrients.",
+      "d": "Macronutrients are vitamins and minerals."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch01_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Maintaining homeostasis requires that the body continuously monitor its internal conditions. From body temperature to blood pressure to levels of certain nutrients, each physiological condition has a particular set point. A set point is the physiological value around which the normal range fluctuates. A normal range is the restricted set of values that is optimally healthful and stable. For example, the set point for normal human body temperature is approximately 37°C (98.6°F) Physiological parameters, such as body temperature and blood pressure, tend to fluctuate within a normal range a few degrees above and below that point. Control centers in the brain and other parts of the body monitor and react to deviations from homeostasis using negative feedback. Negative feedback is a mechanism that reverses a deviation from the set point. Therefore, negative feedback maintains body parameters within their normal range."
+  },
+  {
+    "id": "ch01_q011",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Requirements for Human Life",
+    "question": "C.J. is stuck in their car during a bitterly cold blizzard. Their body responds to the cold by ________.",
+    "options": {
+      "a": "increasing the blood to the hands and feet",
+      "b": "becoming lethargic to conserve heat",
+      "c": "breaking down stored energy",
+      "d": "significantly increasing blood oxygen levels"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The energy-yielding nutrients are primarily carbohydrates and lipids, while proteins mainly supply the amino acids that are the building blocks of the body itself. You ingest these in plant and animal foods and beverages, and the digestive system breaks them down into molecules small enough to be absorbed. The breakdown products of carbohydrates and lipids can then be used in the metabolic processes that convert them to ATP. Although you might feel as if you are starving after missing a single meal, you can survive without consuming the energy-yielding nutrients for at least several weeks.\n\nWater and the energy-yielding nutrients are also referred to as macronutrients because the body needs them in large amounts. In contrast, micronutrients are vitamins and minerals. These elements and compounds participate in many essential chemical reactions and processes, such as nerve impulses, and some, such as calcium, also contribute to the body’s structure."
+  },
+  {
+    "id": "ch01_q012",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Homeostasis",
+    "question": "After you eat lunch, nerve cells in your stomach respond to the distension (the stimulus) resulting from the food. They relay this information to ________.",
+    "options": {
+      "a": "a control center",
+      "b": "a set point",
+      "c": "effectors",
+      "d": "sensors"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch01_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The four components of a negative feedback loop are: stimulus, sensor, control center, and effector. If too great a quantity of the chemical were excreted, sensors would activate a control center, which would in turn activate an effector. In this case, the effector (the secreting cells) would be adjusted downward."
+  },
+  {
+    "id": "ch01_q013",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Homeostasis",
+    "question": "Stimulation of the heat-loss center causes ________.",
+    "options": {
+      "a": "blood vessels in the skin to constrict",
+      "b": "breathing to become slow and shallow",
+      "c": "sweat glands to increase their output",
+      "d": "All of the above"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "When the brain's temperature regulation center detects that body temperature is above its normal range, it stimulates the heat-loss center. Blood vessels in the skin dilate, sweat glands are activated to increase their output, and respiration deepens. As sweat evaporates from the skin surface, it carries heat away from the body, increasing heat loss."
+  },
+  {
+    "id": "ch01_q014",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Homeostasis",
+    "question": "Which of the following is an example of a normal physiologic process that uses a positive feedback loop?",
+    "options": {
+      "a": "blood pressure regulation",
+      "b": "childbirth",
+      "c": "regulation of fluid balance",
+      "d": "temperature regulation"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch01_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Childbirth at full term is an example of a situation in which the maintenance of the existing body state is not desired. Enormous changes in a person’s body are required to expel the baby at the end of pregnancy. And the events of childbirth, once begun, must progress rapidly to a conclusion or the life of a person giving birth and the baby are at risk. The extreme muscular work of labor and delivery are the result of a positive feedback system ( )."
+  },
+  {
+    "id": "ch01_q015",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Anatomical Terminology",
+    "question": "What is the position of the body when it is in the “normal anatomical position?”",
+    "options": {
+      "a": "The person is prone with upper limbs, including palms, touching sides and lower limbs touching at sides.",
+      "b": "The person is standing facing the observer, with upper limbs extended out at a ninety-degree angle from the torso and lower limbs in a wide stance with feet pointing laterally",
+      "c": "The person is supine with upper limbs, including palms, touching sides and lower limbs touching at sides.",
+      "d": "None of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch01_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Pressure is a force exerted by a substance that is in contact with another substance. Atmospheric pressure is pressure exerted by the mixture of gases (primarily nitrogen and oxygen) in the Earth’s atmosphere. Although you may not perceive it, atmospheric pressure is constantly pressing down on your body. This pressure keeps gases within your body, such as the gaseous nitrogen in body fluids, dissolved. If you were suddenly ejected from a space ship above Earth’s atmosphere, you would go from a situation of normal pressure to one of very low pressure. The pressure of the nitrogen gas in your blood would be much higher than the pressure of nitrogen in the space surrounding your body. As a result, the nitrogen gas in your blood would expand, forming bubbles that could block blood vessels and even cause cells to break apart."
+  },
+  {
+    "id": "ch01_q016",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Anatomical Terminology",
+    "question": "To make a banana split, you halve a banana into two long, thin, right and left sides along the ________.",
+    "options": {
+      "a": "coronal plane",
+      "b": "longitudinal plane",
+      "c": "midsagittal plane",
+      "d": "transverse plane"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q016.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch01_q017",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Anatomical Terminology",
+    "question": "The lumbar region is ________.",
+    "options": {
+      "a": "inferior to the gluteal region",
+      "b": "inferior to the umbilical region",
+      "c": "superior to the cervical region",
+      "d": "superior to the popliteal region"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch01_q017.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch01_q018",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Anatomical Terminology",
+    "question": "The heart is within the ________.",
+    "options": {
+      "a": "cranial cavity",
+      "b": "mediastinum",
+      "c": "posterior (dorsal) cavity",
+      "d": "All of the above"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch01_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The anterior (ventral) cavity has two main subdivisions: the thoracic cavity and the abdominopelvic cavity (see ). The thoracic cavity is the more superior subdivision of the anterior cavity, and it is enclosed by the rib cage. The thoracic cavity contains the lungs and the heart, which is located in the mediastinum. The diaphragm forms the floor of the thoracic cavity and separates it from the more inferior abdominopelvic cavity. The abdominopelvic cavity is the largest cavity in the body. Although no membrane physically divides the abdominopelvic cavity, it can be useful to distinguish between the abdominal cavity, the division that houses the digestive organs, and the pelvic cavity, the division that houses the organs of reproduction."
+  },
+  {
+    "id": "ch01_q019",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Medical Imaging",
+    "question": "In 1901, Wilhelm Röntgen was the first person to win the Nobel Prize for physics. For what discovery did he win?",
+    "options": {
+      "a": "nuclear physics",
+      "b": "radiopharmaceuticals",
+      "c": "the link between radiation and cancer",
+      "d": "X-rays"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch01_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "German physicist Wilhelm Röntgen (1845–1923) was experimenting with electrical current when he discovered that a mysterious and invisible “ray” would pass through his flesh but leave an outline of his bones on a screen coated with a metal compound. In 1895, Röntgen made the first durable record of the internal parts of a living human: an “X-ray” image (as it came to be called) of his wife’s hand. Scientists around the world quickly began their own experiments with X-rays, and by 1900, X-rays were widely used to detect a variety of injuries and diseases. In 1901, Röntgen was awarded the first Nobel Prize for physics for his work in this field."
+  },
+  {
+    "id": "ch01_q020",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Medical Imaging",
+    "question": "Which of the following imaging techniques would be best to use to study the uptake of nutrients by rapidly multiplying cancer cells?",
+    "options": {
+      "a": "CT",
+      "b": "MRI",
+      "c": "PET",
+      "d": "ultrasonography"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Positron emission tomography (PET) is a medical imaging technique involving the use of so-called radiopharmaceuticals, substances that emit radiation that is short-lived and therefore relatively safe to administer to the body. Although the first PET scanner was introduced in 1961, it took 15 more years before radiopharmaceuticals were combined with the technique and revolutionized its potential. The main advantage is that PET (see c ) can illustrate physiologic activity—including nutrient metabolism and blood flow—of the organ or organs being targeted, whereas CT and MRI scans can only show static images. PET is widely used to diagnose a multitude of conditions, such as heart disease, the spread of cancer, certain forms of infection, brain abnormalities, bone disease, and thyroid disease."
+  },
+  {
+    "id": "ch01_q021",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Medical Imaging",
+    "question": "Which of the following imaging studies can be used most safely during pregnancy?",
+    "options": {
+      "a": "CT scans",
+      "b": "PET scans",
+      "c": "ultrasounds",
+      "d": "X-rays"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch01_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch01_q022",
+    "chapter": 1,
+    "chapter_title": "Levels of Organization",
+    "topic": "Medical Imaging",
+    "question": "What are two major disadvantages of MRI scans?",
+    "options": {
+      "a": "release of radiation and poor quality images",
+      "b": "high cost and the need for shielding from the magnetic signals",
+      "c": "can only view metabolically active tissues and inadequate availability of equipment",
+      "d": "release of radiation and the need for a patient to be confined to metal tube for up to 30 minutes"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch01_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Anatomical terms are made up of roots, prefixes, and suffixes. The root of a term often refers to an organ, tissue, or condition, whereas the prefix or suffix often describes the root. For example, in the disorder hypertension, the prefix “hyper-” means “high” or “over,” and the root word “tension” refers to pressure, so the word “hypertension” refers to abnormally high blood pressure.\n\nThe magnets induce tissue to emit radio signals that can show differences between different types of tissue."
+  }
+]

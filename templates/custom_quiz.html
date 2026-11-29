@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:860px; margin:0 auto;">
+
+  <div style="margin-bottom:14px;">
+    <h1 style="margin-bottom:2px;">{% if subject == 'algebra' %}📐 Algebra Practice{% else %}🧪 Study{% endif %}</h1>
+    <p style="color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem;">
+      {% if subject == 'algebra' %}
+      Build a custom mix from any algebra chapters.
+      {% else %}
+      Pick a study set or build a custom mix from any chapters.
+      {% endif %}
+    </p>
+  </div>
+
+  {% if subject != 'algebra' %}
+  <!-- ── Study Sets ──────────────────────────────────────────── -->
+  <h2 style="margin-top:0; margin-bottom:6px; font-size:.82rem; color:var(--muted);
+             text-transform:uppercase; letter-spacing:.06em; font-family:Arial,sans-serif;">
+    Study Sets
+  </h2>
+
+  {% set set_info = [
+    ("set1", "A&P 1 — Part 1",  "🦴", "Cells · Tissues · Skin · Skeletal",       set_summary.set1),
+    ("set2", "A&P 1 — Part 2",  "🧠", "Muscular · Nervous · Sensory",             set_summary.set2),
+    ("set3", "A&P 2",           "❤️", "Cardio · Respiratory · Digestive · Renal", set_summary.set3),
+  ] %}
+  <div style="display:flex; flex-direction:column; gap:5px; margin-bottom:10px;">
+  {% for sid, label, icon, subtitle, s in set_info %}
+  <a href="{{ url_for('select_set', set_id=sid) }}" style="text-decoration:none;">
+    <div style="display:flex; align-items:center; gap:10px; padding:8px 12px;
+                background:var(--card-bg);
+                border:1px solid {% if s.trophy %}var(--success){% else %}var(--border){% endif %};
+                border-radius:10px; cursor:pointer;">
+      <div style="font-size:1.3rem; flex-shrink:0;">{{ icon }}</div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-weight:bold; font-size:.88rem; line-height:1.3;">{{ label }}</div>
+        <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">{{ subtitle }}</div>
+      </div>
+      <div style="flex-shrink:0; text-align:right;">
+        {% if s.trophy %}
+          <span style="color:var(--success); font-size:.75rem; font-weight:bold;">✅</span>
+        {% else %}
+          <div style="font-size:.7rem; color:var(--muted); font-family:Arial,sans-serif; white-space:nowrap;">
+            {{ s.mastered }}/{{ s.total }}
+          </div>
+          <div style="width:60px; height:4px; background:var(--border); border-radius:2px; margin-top:3px;">
+            <div style="height:4px; border-radius:2px; background:var(--accent);
+                 width:{{ ((s.mastered / s.total) * 100) | int if s.total else 0 }}%;"></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+
+  <!-- Final Exam row -->
+  {% if final_exam_unlocked %}
+  <a href="{{ url_for('select_set', set_id='final_exam') }}" style="text-decoration:none;">
+    <div style="display:flex; align-items:center; gap:10px; padding:8px 12px;
+                background:{% if final_exam_complete %}linear-gradient(90deg,#2a1f0e,#1b2e15){% else %}#1e2a1a{% endif %};
+                border:1px solid {% if final_exam_complete %}#c97b2a{% else %}var(--accent2){% endif %};
+                border-radius:10px; cursor:pointer;">
+      <div style="font-size:1.3rem; flex-shrink:0;">{% if final_exam_complete %}🏆{% else %}🩺{% endif %}</div>
+      <div style="flex:1;">
+        <div style="font-weight:bold; font-size:.88rem;
+             color:{% if final_exam_complete %}#fbbf24{% else %}#c9e6a3{% endif %};">Final Exam</div>
+        <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">
+          {% if final_exam_complete %}Complete — Board-Ready!{% else %}30 Hardest Questions{% endif %}
+        </div>
+      </div>
+      <div style="color:{% if final_exam_complete %}#fbbf24{% else %}var(--accent2){% endif %}; font-size:.8rem;">▶</div>
+    </div>
+  </a>
+  {% else %}
+  <div style="display:flex; align-items:center; gap:10px; padding:8px 12px;
+              background:var(--card-bg); border:1px solid var(--border);
+              border-radius:10px; opacity:0.5;">
+    <div style="font-size:1.3rem;">🔒</div>
+    <div>
+      <div style="font-size:.88rem; color:var(--muted); font-weight:bold;">Final Exam — Locked</div>
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">Master all 3 sets to unlock</div>
+    </div>
+  </div>
+  {% endif %}
+  </div>
+  {% endif %}
+
+  <h2 style="margin-top:4px; margin-bottom:6px; font-size:.82rem; color:var(--muted);
+             text-transform:uppercase; letter-spacing:.06em; font-family:Arial,sans-serif;">
+    Custom Mix
+  </h2>
+
+  {% if error %}
+  <div style="background:#fdf0ef; border:1px solid var(--danger); border-radius:8px;
+              padding:10px 14px; margin-bottom:14px; color:var(--danger); font-size:.9rem; font-family:Arial,sans-serif;">
+    ⚠️ {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="POST" id="mainForm">
+
+    {# ── STEP 1: Chapter picker ─────────────────────────────────────────── #}
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">📖 Step 1 — Choose Chapters</h2>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="selectVisible()" class="btn btn-muted"
+                  style="padding:6px 12px; font-size:.8rem;">Select All</button>
+          <button type="button" onclick="clearAll()" class="btn btn-muted"
+                  style="padding:6px 12px; font-size:.8rem;">Clear</button>
+        </div>
+      </div>
+
+      {# Chapter search bar #}
+      <div style="position:relative; margin-bottom:10px;">
+        <span style="position:absolute; left:10px; top:50%; transform:translateY(-50%);
+                     font-size:1rem; pointer-events:none; color:var(--muted);">🔍</span>
+        <input type="text" id="chapterSearch" placeholder="{% if subject == 'algebra' %}Search chapters by name, skill, or keyword…{% else %}Search chapters by name, body part, or keyword…{% endif %}"
+               oninput="filterChapters()"
+               style="padding-left:34px; margin-bottom:0; font-size:.9rem;">
+      </div>
+      <div id="noChResults" style="display:none; text-align:center; padding:14px;
+           color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem;">
+        No chapters match your search.
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px;" id="chapterGrid">
+        {% for ch in ch_index %}
+        {% set info = chapter_badges.get(ch.chapter, ("?", "❓", "")) %}
+        <label style="display:flex; align-items:flex-start; gap:8px; padding:8px 10px;
+                      border-radius:8px; border:2px solid var(--border); cursor:pointer;
+                      background:var(--card); transition:border-color .15s;"
+               class="ch-label"
+               data-ch="{{ ch.chapter }}"
+               data-title="{{ ch.title | lower }}"
+               data-part="{{ info[0] | lower }}"
+               data-emoji="{{ info[1] }}">
+          <input type="checkbox" name="chapters" value="{{ ch.chapter }}"
+                 {% if ch.chapter in preselect %}checked{% endif %}
+                 onchange="onChapterChange()"
+                 style="width:auto; margin-top:3px; flex-shrink:0;">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:.78rem; color:var(--muted); font-family:Arial,sans-serif; line-height:1.1;">
+              Ch {{ ch.chapter }} · {{ info[1] }}
+            </div>
+            <div style="font-size:.84rem; font-weight:bold; line-height:1.3; word-break:break-word;" class="ch-title-text">
+              {{ ch.title }}
+            </div>
+            <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">
+              {{ ch.count }} questions
+            </div>
+          </div>
+        </label>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+        <button type="submit" name="load_topics" value="1" class="btn btn-dark"
+                style="padding:9px 22px; font-size:.9rem;">
+          🔍 Load Topics for Selected Chapters →
+        </button>
+      </div>
+    </div>
+
+    {# ── STEP 2: Topic filter (only visible when topics are loaded) ────── #}
+    {% if topics %}
+    <div class="card" style="margin-bottom:12px;">
+      <h2 style="margin-bottom:10px;">🏷️ Step 2 — Filter by Topic <span style="font-size:.75rem; color:var(--muted); font-weight:normal;">(optional — leave all unchecked to include every topic)</span></h2>
+
+      {# Topic search bar #}
+      <div style="position:relative; margin-bottom:8px;">
+        <span style="position:absolute; left:10px; top:50%; transform:translateY(-50%);
+                     font-size:1rem; pointer-events:none; color:var(--muted);">🔍</span>
+        <input type="text" id="topicSearch" placeholder="Search topics…"
+               oninput="filterTopics()"
+               style="padding-left:34px; margin-bottom:0; font-size:.88rem;">
+      </div>
+
+      <div class="check-group" id="topicGroup">
+        {% for t in topics %}
+        <label data-topic-name="{{ t | lower }}">
+          <input type="checkbox" name="topic_filter" value="{{ t }}" checked>
+          {{ t }}
+        </label>
+        {% endfor %}
+      </div>
+      <div id="noTopicResults" style="display:none; padding:8px 0;
+           color:var(--muted); font-family:Arial,sans-serif; font-size:.88rem;">
+        No topics match your search.
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button type="button" onclick="topicAll(true)"  class="btn btn-muted" style="padding:5px 12px; font-size:.78rem;">All</button>
+        <button type="button" onclick="topicAll(false)" class="btn btn-muted" style="padding:5px 12px; font-size:.78rem;">None</button>
+        <button type="button" onclick="topicSelectVisible(true)" class="btn btn-muted" style="padding:5px 12px; font-size:.78rem;">Select Filtered</button>
+      </div>
+    </div>
+    {% endif %}
+
+    {# ── STEP 3: Quiz settings ───────────────────────────────────────────── #}
+    {% if topics is defined %}
+    <div class="card" style="margin-bottom:12px;">
+      <h2 style="margin-bottom:12px;">⚙️ Step {{ 3 if topics else 2 }} — Quiz Settings</h2>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div>
+          <label for="q_count">Number of Questions</label>
+          <input type="number" id="q_count" name="q_count"
+                 min="1" max="100" value="5"
+                 style="font-size:1.1rem; font-weight:bold; text-align:center;">
+          <div style="font-size:.75rem; color:var(--muted); font-family:Arial,sans-serif; margin-top:-6px;">
+            1 – 100 questions
+          </div>
+        </div>
+        <div>
+          <label for="timer_seconds">Timer per Question (seconds)</label>
+          <select id="timer_seconds" name="timer_seconds">
+            <option value="0">No timer</option>
+            <option value="20">20 s</option>
+            <option value="30">30 s</option>
+            <option value="45">45 s</option>
+            <option value="60">60 s</option>
+            <option value="90">90 s</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label style="display:flex; align-items:center; gap:10px; font-weight:normal; cursor:pointer;">
+          <input type="checkbox" name="incl_mastered" value="1" checked
+                 style="width:auto; margin:0;">
+          <span style="font-family:Arial,sans-serif; font-size:.95rem;">
+            Include already-mastered questions
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-full"
+            style="font-size:1.1rem; padding:14px; margin-top:4px;">
+      🚀 Start Custom Quiz →
+    </button>
+    {% endif %}
+
+  </form>
+</div>
+
+<script>
+// Deep search index: {ch_num: full text blob of all questions/options/explanations}
+const CH_INDEX = {{ ch_search_index | tojson }};
+
+// ── Chapter filtering ──────────────────────────────────────────────────────
+function filterChapters() {
+  const q = document.getElementById('chapterSearch').value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.ch-label').forEach(el => {
+    const chNum  = parseInt(el.dataset.ch);
+    const title  = el.dataset.title || '';
+    const part   = el.dataset.part  || '';
+    // Deep search: also look inside all question text for this chapter
+    const deep   = CH_INDEX[chNum] || '';
+    const match  = !q
+      || title.includes(q)
+      || part.includes(q)
+      || String(chNum) === q
+      || deep.includes(q);
+    el.style.display = match ? '' : 'none';
+    if (match) {
+      visible++;
+      // Show a hint badge when the match is from deep content, not the headline
+      const deepOnly = q && !title.includes(q) && !part.includes(q) && String(chNum) !== q && deep.includes(q);
+      let badge = el.querySelector('.deep-match-badge');
+      if (deepOnly) {
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.className = 'deep-match-badge';
+          badge.style.cssText = 'font-size:.65rem;color:var(--accent2);font-family:Arial,sans-serif;margin-top:2px;';
+          badge.textContent = '📄 found in questions';
+          el.querySelector('div').appendChild(badge);
+        }
+      } else if (badge) {
+        badge.remove();
+      }
+    } else {
+      const badge = el.querySelector('.deep-match-badge');
+      if (badge) badge.remove();
+    }
+  });
+  document.getElementById('noChResults').style.display = visible === 0 ? 'block' : 'none';
+}
+
+function selectVisible() {
+  document.querySelectorAll('.ch-label').forEach(el => {
+    if (el.style.display !== 'none') {
+      el.querySelector('input[type=checkbox]').checked = true;
+    }
+  });
+  highlightChecked();
+}
+
+function clearAll() {
+  document.querySelectorAll('input[name="chapters"]').forEach(cb => cb.checked = false);
+  highlightChecked();
+}
+
+function onChapterChange() { highlightChecked(); }
+
+function highlightChecked() {
+  document.querySelectorAll('.ch-label').forEach(el => {
+    const cb = el.querySelector('input[type=checkbox]');
+    el.style.borderColor = cb.checked ? 'var(--accent)' : 'var(--border)';
+    el.style.background  = cb.checked ? '#eef4e6' : 'var(--card)';
+  });
+}
+
+// ── Topic filtering ─────────────────────────────────────────────────────────
+function filterTopics() {
+  const q = document.getElementById('topicSearch');
+  if (!q) return;
+  const val = q.value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('#topicGroup label').forEach(el => {
+    const name  = el.dataset.topicName || '';
+    const match = !val || name.includes(val);
+    el.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  const none = document.getElementById('noTopicResults');
+  if (none) none.style.display = visible === 0 ? 'block' : 'none';
+}
+
+function topicAll(state) {
+  document.querySelectorAll('input[name="topic_filter"]').forEach(cb => cb.checked = state);
+}
+
+function topicSelectVisible(state) {
+  document.querySelectorAll('#topicGroup label').forEach(el => {
+    if (el.style.display !== 'none') {
+      el.querySelector('input[type=checkbox]').checked = state;
+    }
+  });
+}
+
+// Highlight pre-selected chapters on page load
+highlightChecked();
+</script>
+
+{% endblock %}

@@ -1,0 +1,319 @@
+{
+  "chapter": 17,
+  "title": "The Endocrine System",
+  "part": "Endocrine Glands",
+  "emoji": "🦋",
+  "badge_msg": "Endocrine System mastered — hormones in harmony!",
+  "overview": "INTRODUCTION CHAPTER The Endocrine System CHAPTER OBJECTIVES After studying this chapter, you will be able to: • Identify the contributions of the endocrine system to homeostasis • Discuss the chemical composition of hormones and the mechanisms of hormone action • Summarize the site of production, regulation, and effects of the hormones of the pituitary, thyroid, parathyroid, adrenal, and pineal glands • Discuss the hormonal regulation of the reproductive system • Explain the role of the pancreatic endocrine cells in the regulation of blood glucose • Identify the hormones released by the heart, kidneys, and other organs with secondary endocrine functions • Discuss several common diseases associated with endocrine system dysfunction • Discuss the embryonic development of, and the effects of aging on, the endocrine system You may never have thought of it this way, but when you send a text message to two friends to meet you at the dining hall at six, you’re sending digital signals that (you hope) will affect their behavior—even though they are some distance away. Similarly, certain cells send chemical signals to other cells in the body that influence their behavior.",
+  "total_questions": 32,
+  "total_topics": 11,
+  "topics": [
+    {
+      "topic": "An Overview of the Endocrine System",
+      "summary": "The endocrine system consists of cells, tissues, and organs that secrete hormones critical to homeostasis. The body coordinates its functions through two major types of communication: neural and endocrine. Neural communication includes both electrical and chemical signaling between neurons and target cells. Endocrine communication involves chemical signaling via the release of hormones into the extracellular fluid. From there, hormones diffuse into the bloodstream and may travel to distant body regions, where they elicit a response in target cells. Endocrine glands are ductless glands that secrete hormones. Many organs of the body with other primary functions—such as the heart, stomach, and kidneys—also have hormone-secreting cells.\n\nThe nervous system uses two types of intercellular communication—electrical and chemical signaling—either by the direct action of an electrical potential, or in the latter case, through the action of chemical neurotransmitters such as serotonin or norepinephrine. Neurotransmitters act locally and rapidly.",
+      "key_terms": [
+        "Endocrine",
+        "System",
+        "Identify",
+        "Discuss",
+        "Summarize",
+        "Explain"
+      ],
+      "qa": [
+        {
+          "q": "Endocrine glands ________.",
+          "a": "secrete chemical messengers that travel in the bloodstream",
+          "topic": "An Overview of the Endocrine System"
+        },
+        {
+          "q": "Chemical signaling that affects neighboring cells is called ________.",
+          "a": "paracrine",
+          "topic": "An Overview of the Endocrine System"
+        }
+      ]
+    },
+    {
+      "topic": "Hormones",
+      "summary": "The second messenger used by most hormones is cyclic adenosine monophosphate (cAMP) . In the cAMP second messenger system, a water-soluble hormone binds to its receptor in the cell membrane (Step 1 in ). This receptor is associated with an intracellular component called a G protein , and binding of the hormone activates the G-protein component (Step 2). The activated G protein in turn activates an enzyme called adenylyl cyclase , also known as adenylate cyclase (Step 3), which converts adenosine triphosphate (ATP) to cAMP (Step 4). As the second messenger, cAMP activates a type of enzyme called a protein kinase that is present in the cytosol (Step 5). Activated protein kinases initiate a phosphorylation cascade , in which multiple protein kinases phosphorylate (add a phosphate group to) numerous and various cellular proteins, including other enzymes (Step 6).\n\nNot all water-soluble hormones initiate the cAMP second messenger system. One common alternative system uses calcium ions as a second messenger.",
+      "key_terms": [
+        "Hormones",
+        "Adenylyl"
+      ],
+      "qa": [
+        {
+          "q": "A newly developed pesticide has been observed to bind to an intracellular hormone receptor. If ingested, residue from this pesticide could disrupt levels of ________.",
+          "a": "thyroid hormone",
+          "topic": "Hormones"
+        },
+        {
+          "q": "A small molecule binds to a G protein, preventing its activation. What direct effect will this have on signaling that involves cAMP?",
+          "a": "Adenylyl cyclase will not be activated.",
+          "topic": "Hormones"
+        },
+        {
+          "q": "A student is in a car accident, and although not hurt, immediately experiences pupil dilation, increased heart rate, and rapid breathing. What type of endocrine system stimulus did the student receive?",
+          "a": "neural",
+          "topic": "Hormones"
+        }
+      ]
+    },
+    {
+      "topic": "The Pituitary Gland and Hypothalamus",
+      "summary": "The hypothalamus–pituitary complex is located in the diencephalon of the brain. The hypothalamus and the pituitary gland are connected by a structure called the infundibulum, which contains vasculature and nerve axons. The pituitary gland is divided into two distinct structures with different embryonic origins. The posterior lobe houses the axon terminals of hypothalamic neurons. It stores and releases into the bloodstream two hypothalamic hormones: oxytocin and antidiuretic hormone (ADH). The anterior lobe is connected to the hypothalamus by vasculature in the infundibulum and produces and secretes six hormones. Their secretion is regulated, however, by releasing and inhibiting hormones from the hypothalamus. The six anterior pituitary hormones are: growth hormone (GH), thyroid-stimulating hormone (TSH), adrenocorticotropic hormone (ACTH), follicle-stimulating hormone (FSH), luteinizing hormone (LH), and prolactin (PRL).\n\nThe anterior lobe of the pituitary gland is connected to the hypothalamus by vasculature, which allows regulating hormones from the hypothalamus to travel to the an",
+      "key_terms": [
+        "Negative",
+        "Feedback",
+        "Loop",
+        "Role",
+        "Endocrine",
+        "Gland"
+      ],
+      "qa": [
+        {
+          "q": "The hypothalamus is functionally and anatomically connected to the posterior pituitary lobe by a bridge of ________.",
+          "a": "nerve axons",
+          "topic": "The Pituitary Gland and Hypothalamus"
+        },
+        {
+          "q": "Which of the following is an anterior pituitary hormone?",
+          "a": "TSH",
+          "topic": "The Pituitary Gland and Hypothalamus"
+        },
+        {
+          "q": "How many hormones are produced by the posterior pituitary?",
+          "a": "0",
+          "topic": "The Pituitary Gland and Hypothalamus"
+        },
+        {
+          "q": "Which of the following hormones contributes to the regulation of the body’s fluid and electrolyte balance?",
+          "a": "antidiuretic hormone",
+          "topic": "The Pituitary Gland and Hypothalamus"
+        }
+      ]
+    },
+    {
+      "topic": "The Thyroid Gland",
+      "summary": "A butterfly-shaped organ, the thyroid gland is located anterior to the trachea, just inferior to the larynx ( ). The medial region, called the isthmus, is flanked by wing-shaped left and right lobes. Each of the thyroid lobes are embedded with parathyroid glands, primarily on their posterior surfaces. The tissue of the thyroid gland is composed mostly of thyroid follicles. The follicles are made up of a central cavity filled with a sticky fluid called colloid . Surrounded by a wall of epithelial follicle cells, the colloid is the center of thyroid hormone production, and that production is dependent on the hormones’ essential and unique component: iodine.\n\nThe hypothalamus–pituitary complex is located in the diencephalon of the brain. The hypothalamus and the pituitary gland are connected by a structure called the infundibulum, which contains vasculature and nerve axons. The pituitary gland is divided into two distinct structures with different embryonic origins. The posterior lobe houses the axon terminals of hypothalamic neurons.",
+      "key_terms": [
+        "Factors",
+        "Affecting",
+        "Target",
+        "Cell",
+        "Response",
+        "Binding"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following statements about the thyroid gland is true?",
+          "a": "all of the above",
+          "topic": "The Thyroid Gland"
+        },
+        {
+          "q": "The secretion of thyroid hormones is controlled by ________.",
+          "a": "TSH from the anterior pituitary",
+          "topic": "The Thyroid Gland"
+        },
+        {
+          "q": "The development of a goiter indicates that ________.",
+          "a": "there is an excessive accumulation of colloid in the thyroid follicles",
+          "topic": "The Thyroid Gland"
+        },
+        {
+          "q": "Iodide ions cross from the bloodstream into follicle cells via ________.",
+          "a": "active transport",
+          "topic": "The Thyroid Gland"
+        }
+      ]
+    },
+    {
+      "topic": "The Parathyroid Glands",
+      "summary": "The parathyroid glands produce and secrete PTH, a peptide hormone, in response to low blood calcium levels ( ). PTH secretion causes the release of calcium from the bones by stimulating osteoclasts, which secrete enzymes that degrade bone and release calcium into the interstitial fluid. PTH also inhibits osteoblasts, the cells involved in bone deposition, thereby sparing blood calcium. PTH causes increased reabsorption of calcium (and magnesium) in the kidney tubules from the urine filtrate. In addition, PTH initiates the production of the steroid hormone calcitriol (also known as 1,25-dihydroxyvitamin D), which is the active form of vitamin D 3 , in the kidneys. Calcitriol then stimulates increased absorption of dietary calcium by the intestines. A negative feedback loop regulates the levels of PTH, with rising blood calcium levels inhibiting further release of PTH.\n\nAbnormally high activity of the parathyroid gland can cause hyperparathyroidism , a disorder caused by an overproduction of PTH that results in excessive calcium reabsorption from bone.",
+      "key_terms": [
+        "Micrograph",
+        "Regents",
+        "University",
+        "Michigan",
+        "Medical",
+        "School"
+      ],
+      "qa": [
+        {
+          "q": "When blood calcium levels are low, PTH stimulates ________.",
+          "a": "the activity of osteoclasts",
+          "topic": "The Parathyroid Glands"
+        },
+        {
+          "q": "Which of the following can result from hyperparathyroidism?",
+          "a": "fractures",
+          "topic": "The Parathyroid Glands"
+        }
+      ]
+    },
+    {
+      "topic": "The Adrenal Glands",
+      "summary": "In areas of the world with access to iodized salt, dietary deficiency is rare. Instead, inflammation of the thyroid gland is the more common cause of low blood levels of thyroid hormones. Called hypothyroidism , the condition is characterized by a low metabolic rate, weight gain, cold extremities, constipation, reduced libido, menstrual irregularities, and reduced mental activity. In contrast, hyperthyroidism —an abnormally elevated blood level of thyroid hormones—is often caused by a pituitary or thyroid tumor. In Graves’ disease, the hyperthyroid state results from an autoimmune reaction in which antibodies overstimulate the follicle cells of the thyroid gland. Hyperthyroidism can lead to an increased metabolic rate, excessive body heat and sweating, diarrhea, weight loss, tremors, and increased heart rate. The person’s eyes may bulge (called exophthalmos) as antibodies produce inflammation in the soft tissues of the orbits. The person may also develop a goiter.\n\nThe secretion of medullary epinephrine and norepinephrine is controlled by a neural pathway that originates from the hypo",
+      "key_terms": [
+        "Iodide",
+        "Hormones",
+        "Adrenal",
+        "Glands",
+        "Associated",
+        "Chemical"
+      ],
+      "qa": [
+        {
+          "q": "The adrenal glands are attached superiorly to which organ?",
+          "a": "kidneys",
+          "topic": "The Adrenal Glands"
+        },
+        {
+          "q": "What secretory cell type is found in the adrenal medulla?",
+          "a": "chromaffin cells",
+          "topic": "The Adrenal Glands"
+        },
+        {
+          "q": "Cushing’s disease is a disorder caused by ________.",
+          "a": "abnormally high levels of cortisol",
+          "topic": "The Adrenal Glands"
+        },
+        {
+          "q": "Which of the following responses is not part of the fight-or-flight response?",
+          "a": "reduced mental activity",
+          "topic": "The Adrenal Glands"
+        }
+      ]
+    },
+    {
+      "topic": "The Pineal Gland",
+      "summary": "The pineal gland is an endocrine structure of the diencephalon of the brain, and is located inferior and posterior to the thalamus. It is made up of pinealocytes. These cells produce and secrete the hormone melatonin in response to low light levels. High blood levels of melatonin induce drowsiness. Jet lag, caused by traveling across several time zones, occurs because melatonin synthesis takes several days to readjust to the light-dark patterns in the new environment.\n\nSAD is thought to occur in part because low levels and duration of sunlight allow excessive and prolonged secretion of melatonin. Light therapy—daytime exposure to very bright lighting—is one common therapy.\n\nThe secretion of melatonin varies according to the level of light received from the environment. When photons of light stimulate the retinas of the eyes, a nerve impulse is sent to a region of the hypothalamus called the suprachiasmatic nucleus (SCN), which is important in regulating biological rhythms.",
+      "key_terms": [
+        "Hormones",
+        "Adrenal",
+        "Glands",
+        "Associated",
+        "Chemical",
+        "Effect"
+      ],
+      "qa": [
+        {
+          "q": "What cells secrete melatonin?",
+          "a": "pinealocytes",
+          "topic": "The Pineal Gland"
+        },
+        {
+          "q": "The production of melatonin is inhibited by ________.",
+          "a": "exposure to bright light",
+          "topic": "The Pineal Gland"
+        }
+      ]
+    },
+    {
+      "topic": "Gonadal and Placental Hormones",
+      "summary": "The primary hormones produced by the ovaries are estrogens , which include estradiol, estriol, and estrone. Estrogens play an important role in a larger number of physiological processes, including the development of the ovarian reproductive system, regulation of the menstrual cycle, the development of secondary sex characteristics such as increased adipose tissue and the development of breast tissue, and the maintenance of pregnancy. Another significant ovarian hormone is progesterone , which contributes to regulation of the menstrual cycle and is important in preparing the body for pregnancy as well as maintaining pregnancy. In addition, the granulosa cells of the ovarian follicles produce inhibin, which inhibits the secretion of FSH.During the initial stages of pregnancy, an organ called the placenta develops within the uterus. The placenta supplies oxygen and nutrients to the fetus, excretes waste products, and produces and secretes estrogens and progesterone. The placenta produces human chorionic gonadotropin (hCG) as well.",
+      "key_terms": [
+        "Traveling",
+        "Gonadal",
+        "Placental",
+        "Hormones",
+        "Identify",
+        "Name"
+      ],
+      "qa": [
+        {
+          "q": "The gonads produce what class of hormones?",
+          "a": "steroid hormones",
+          "topic": "Gonadal and Placental Hormones"
+        },
+        {
+          "q": "The production of FSH by the anterior pituitary is reduced by which hormone?",
+          "a": "inhibin",
+          "topic": "Gonadal and Placental Hormones"
+        },
+        {
+          "q": "The function of the placental hormone human placental lactogen (hPL) is to ________.",
+          "a": "prepare the breasts for lactation",
+          "topic": "Gonadal and Placental Hormones"
+        }
+      ]
+    },
+    {
+      "topic": "The Endocrine Pancreas",
+      "summary": "Precisely how insulin facilitates glucose uptake is not entirely clear. However, insulin appears to activate a tyrosine kinase receptor, triggering the phosphorylation of many substrates within the cell. These multiple biochemical reactions converge to support the movement of intracellular vesicles containing facilitative glucose transporters to the cell membrane. In the absence of insulin, these transport proteins are normally recycled slowly between the cell membrane and cell interior. Insulin triggers the rapid movement of a pool of glucose transporter vesicles to the cell membrane, where they fuse and expose the glucose transporters to the extracellular fluid. The transporters then move glucose by facilitated diffusion into the cell interior.\n\nThe pancreas has both exocrine and endocrine functions. The pancreatic islet cell types include alpha cells, which produce glucagon; beta cells, which produce insulin; delta cells, which produce somatostatin; and PP cells, which produce pancreatic polypeptide. Insulin and glucagon are involved in the regulation of glucose metabolism.",
+      "key_terms": [
+        "Once",
+        "Precisely",
+        "However"
+      ],
+      "qa": [
+        {
+          "q": "If an autoimmune disorder targets the alpha cells, production of which hormone would be directly affected?",
+          "a": "glucagon",
+          "topic": "The Endocrine Pancreas"
+        },
+        {
+          "q": "Which of the following statements about insulin is true?",
+          "a": "Insulin facilitates the movement of intracellular glucose transporters to the cell membrane.",
+          "topic": "The Endocrine Pancreas"
+        }
+      ]
+    },
+    {
+      "topic": "Organs with Secondary Endocrine Functions",
+      "summary": "When the body experiences an increase in blood volume or pressure, the cells of the heart’s atrial wall stretch. In response, specialized cells in the wall of the atria produce and secrete the peptide hormone atrial natriuretic peptide (ANP) . ANP signals the kidneys to reduce sodium reabsorption, thereby decreasing the amount of water reabsorbed from the urine filtrate and reducing blood volume. Other actions of ANP include the inhibition of renin secretion, thus inhibition of the renin-angiotensin-aldosterone system (RAAS) and vasodilation. Therefore, ANP aids in decreasing blood pressure, blood volume, and blood sodium levels.\n\nThe kidneys participate in several complex endocrine pathways and produce certain hormones. A decline in blood flow to the kidneys stimulates them to release the enzyme renin, triggering the renin-angiotensin-aldosterone (RAAS) system, and stimulating the reabsorption of sodium and water. The reabsorption increases blood flow and blood pressure.",
+      "key_terms": [
+        "Terms",
+        "Access",
+        "Neural",
+        "Endocrine",
+        "Signaling",
+        "Neurotransmitters"
+      ],
+      "qa": [
+        {
+          "q": "The walls of the atria produce which hormone?",
+          "a": "atrial natriuretic peptide",
+          "topic": "Organs with Secondary Endocrine Functions"
+        },
+        {
+          "q": "The end result of the RAAS is to ________.",
+          "a": "increase blood pressure",
+          "topic": "Organs with Secondary Endocrine Functions"
+        },
+        {
+          "q": "Athletes may take synthetic EPO to boost their ________.",
+          "a": "blood oxygen levels",
+          "topic": "Organs with Secondary Endocrine Functions"
+        },
+        {
+          "q": "Hormones produced by the thymus play a role in the ________.",
+          "a": "development of T cells",
+          "topic": "Organs with Secondary Endocrine Functions"
+        }
+      ]
+    },
+    {
+      "topic": "Development and Aging of the Endocrine System",
+      "summary": "As the body ages, the thyroid gland produces less of the thyroid hormones, causing a gradual decrease in the basal metabolic rate. The lower metabolic rate reduces the production of body heat and increases levels of body fat. Parathyroid hormones, on the other hand, increase with age. This may be because of reduced dietary calcium levels, causing a compensatory increase in parathyroid hormone. However, increased parathyroid hormone levels combined with decreased levels of calcitonin (and estrogens in females) can lead to osteoporosis as PTH stimulates demineralization of bones to increase blood calcium levels. Notice that osteoporosis is common in all elderly people regardless of sex.\n\nThe endocrine system arises from all three embryonic germ layers. The endocrine glands that produce the steroid hormones, such as the gonads and adrenal cortex, arise from the mesoderm. In contrast, endocrine glands that arise from the endoderm and ectoderm produce the amine, peptide, and protein hormones.",
+      "key_terms": [
+        "Organ",
+        "Major",
+        "Effects",
+        "Liver",
+        "Insulin",
+        "Stimulates"
+      ],
+      "qa": [
+        {
+          "q": "The anterior pituitary gland develops from which embryonic germ layer?",
+          "a": "oral ectoderm",
+          "topic": "Development and Aging of the Endocrine System"
+        },
+        {
+          "q": "In the elderly, decreased thyroid function causes ________.",
+          "a": "decreased basal metabolic rate",
+          "topic": "Development and Aging of the Endocrine System"
+        }
+      ]
+    }
+  ]
+}

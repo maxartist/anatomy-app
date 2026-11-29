@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="margin-top:12px;">📋 Session Results</h1>
+{% if set_label %}
+<div style="color:var(--muted); font-size:.9rem; margin-bottom:12px; font-family:Arial,sans-serif;">{{ set_label }}</div>
+{% endif %}
+
+<!-- Score card -->
+<div class="card" style="text-align:center;">
+  <div style="font-size:2.5rem; font-weight:bold; color:
+    {% if pct >= 80 %}var(--success){% elif pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};">
+    {{ score }} / {{ total }}
+  </div>
+  <div style="font-size:1.1rem; color:var(--muted); margin-bottom:10px; font-family:Arial,sans-serif;">
+    {{ pct }}% correct
+  </div>
+  <div class="progress-wrap" style="max-width:300px; margin:0 auto 10px;">
+    <div class="progress-fill" style="width:{{ pct }}%;
+         background:{% if pct >= 80 %}var(--success){% elif pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};"></div>
+  </div>
+  {% if newly_mastered > 0 %}
+  <div style="color:var(--success); font-weight:bold; font-size:.95rem;">
+    ⭐ {{ newly_mastered }} question{% if newly_mastered != 1 %}s{% endif %} newly mastered!
+  </div>
+  {% endif %}
+  {% if belt_earned %}
+  <div style="margin-top:12px; background:linear-gradient(135deg,#c97b2a,#6b8f3e); color:white;
+              border-radius:10px; padding:14px;">
+    <div style="font-size:1.5rem;">{% if subject == 'algebra' %}🎓{% else %}🩺{% endif %}</div>
+    {% if subject == 'algebra' %}
+    <strong>CALCULUS-READY SCHOLAR!</strong><br>You completed the full algebra progression. Outstanding!
+    {% else %}
+    <strong>BOARD-READY CLINICIAN!</strong><br>You completed the Final Exam. Outstanding!
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<!-- Chapter mastery badges + milestone structure badges newly earned -->
+{% if new_part_badges %}
+{% for b in new_part_badges %}
+{% if b.milestone %}
+<div class="card" style="text-align:center; background:linear-gradient(135deg,#0f1f30,#1a3548);
+     border-color:#3a7abf; animation:fadeIn .6s ease;">
+  <div style="font-size:2.8rem; margin-bottom:4px;">{{ b.emoji }}</div>
+  <div style="color:#a3d4f7; font-weight:bold; font-size:1.05rem;">🧩 Structure Unlocked!</div>
+  <div style="color:#f4f1eb; font-size:1.5rem; margin:6px 0; font-weight:bold;">{{ b.part }}</div>
+  <div style="color:#6aaddc; font-size:.78rem; font-family:Arial,sans-serif; margin-bottom:4px;">Ch {{ b.ch_num }} · {{ b.threshold }} correct answers</div>
+  <div style="color:#8ac8f5; font-size:.85rem; font-family:Arial,sans-serif;">{{ b.msg }}</div>
+</div>
+{% else %}
+<div class="card" style="text-align:center; background:linear-gradient(135deg,#1a2e0f,#2a4416);
+     border-color:#6a9e3a; animation:fadeIn .6s ease;">
+  <div style="font-size:2.8rem; margin-bottom:4px;">{{ b.emoji }}</div>
+  <div style="color:#c9e6a3; font-weight:bold; font-size:1.1rem;">{% if subject == 'algebra' %}📐 Algebra Chapter Badge Earned!{% else %}🦴 Anatomy Part Unlocked!{% endif %}</div>
+  <div style="color:#f4f1eb; font-size:1.5rem; margin:6px 0; font-weight:bold;">{{ b.part }}</div>
+  <div style="color:#9dc66a; font-size:.78rem; font-family:Arial,sans-serif; margin-bottom:4px;">Ch {{ b.ch if b.ch is defined else b.ch_num }}{% if b.topic %} · {{ b.topic }}{% endif %}</div>
+  <div style="color:#a8d678; font-size:.85rem; font-family:Arial,sans-serif;">{{ b.msg }}</div>
+</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+
+<!-- Cumulative accuracy -->
+{% if cum_total and cum_total > 0 %}
+<div class="card" style="padding:12px 18px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+    <div>
+      <div style="font-weight:bold; font-size:.95rem;">📈 Overall Accuracy</div>
+      <div style="font-size:.8rem; color:var(--muted); font-family:Arial,sans-serif;">
+        {{ cum_correct }} correct out of {{ cum_total }} total questions answered
+      </div>
+    </div>
+    <div style="font-size:1.4rem; font-weight:bold;
+         color:{% if cum_pct >= 80 %}var(--success){% elif cum_pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};">
+      {{ cum_pct }}%
+      {% if cum_badge_new %}<span style="font-size:1rem;">🏆</span>{% endif %}
+    </div>
+  </div>
+  <div class="progress-wrap" style="margin-top:8px;">
+    <div class="progress-fill" style="width:{{ cum_pct }}%;
+         background:{% if cum_pct >= 80 %}var(--success){% elif cum_pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};"></div>
+  </div>
+  {% if cum_badge_new %}
+  <div style="margin-top:8px; color:#fbbf24; font-weight:bold; font-size:.95rem; text-align:center;">
+    🏆 Achievement: 80% Overall Accuracy reached!
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- Rank -->
+<div class="card" style="text-align:center;">
+  <div style="font-size:1.2rem;">{{ rank_icon }} Current Rank: <strong>{{ rank }}</strong></div>
+</div>
+
+{% if evaluation_mode %}
+<div class="card">
+  <h2 style="margin-bottom:10px;">🧭 Evaluation Summary</h2>
+  <div style="font-family:Arial,sans-serif; color:var(--muted); margin-bottom:10px;">
+    This baseline check uses short representative questions across the full algebra sequence.
+  </div>
+  {% if weak_chapters %}
+  {% for item in weak_chapters %}
+  <div style="margin-bottom:8px; font-family:Arial,sans-serif;">
+    <div style="display:flex; justify-content:space-between; font-size:.9rem; gap:8px;">
+      <span>Chapter {{ item.chapter }}: {{ item.title }}</span>
+      <span style="color:var(--muted);">{{ (item.acc * 100) | int }}%</span>
+    </div>
+    <div class="progress-wrap" style="margin-top:4px;">
+      <div class="progress-fill"
+           style="width:{{ (item.acc * 100) | int }}%;
+                  background:{% if item.acc >= 0.7 %}var(--success){% elif item.acc >= 0.4 %}var(--warn){% else %}var(--danger){% endif %};"></div>
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if evaluation_plan %}
+  <a href="{{ url_for('evaluation_plan') }}" class="btn btn-primary btn-full" style="margin-top:10px;">
+    Build Follow-Up Study Plan →
+  </a>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- Weak topics -->
+{% if weak %}
+<div class="card">
+  <h2 style="margin-bottom:10px;">📉 Weakest Topics This Session</h2>
+  {% for topic, acc in weak %}
+  {% if acc < 1.0 %}
+  <div style="margin-bottom:8px; font-family:Arial,sans-serif;">
+    <div style="display:flex; justify-content:space-between; font-size:.9rem;">
+      <span>{{ topic }}</span>
+      <span style="color:var(--muted);">{{ (acc * 100) | int }}%</span>
+    </div>
+    <div class="progress-wrap" style="margin-top:4px;">
+      <div class="progress-fill"
+           style="width:{{ (acc * 100) | int }}%;
+                  background:{% if acc >= 0.7 %}var(--success){% elif acc >= 0.4 %}var(--warn){% else %}var(--danger){% endif %};"></div>
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Quote -->
+<div class="quote-box">
+  &ldquo;{{ quote }}&rdquo;<br>
+  <strong style="color:var(--accent2);">— {{ src }}</strong>
+</div>
+
+<!-- Actions -->
+{% if wrong_count and wrong_count > 0 %}
+<a href="{{ url_for('review_mistakes') }}" class="btn btn-full"
+   style="background:linear-gradient(135deg,#3b1f1f,#5c2a2a); border-color:#a03030; color:#f4c2c2; margin-bottom:6px;">
+  🔁 Review {{ wrong_count }} Missed Question{% if wrong_count != 1 %}s{% endif %}
+</a>
+{% endif %}
+<a href="{{ restart_url }}"   class="btn btn-primary btn-full">Study Again →</a>
+<a href="{{ url_for('home') }}"    class="btn btn-dark btn-full">← Home</a>
+<a href="{{ url_for('mastered') }}" class="btn btn-success btn-full">⭐ View Mastered</a>
+
+{% endblock %}

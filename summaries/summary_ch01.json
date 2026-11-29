@@ -1,0 +1,217 @@
+{
+  "chapter": 1,
+  "title": "Levels of Organization",
+  "part": "Cellular Foundation",
+  "emoji": "🧬",
+  "badge_msg": "Levels of Organization mastered — the building blocks of life!",
+  "overview": "Levels of Structural Organization of the Human Body The organization of the body often is discussed in terms of six distinct levels of increasing complexity, from the smallest chemical building blocks to a unique human organism. The Levels of Organization To study the chemical level of organization, scientists consider the simplest building blocks of matter: subatomic particles, atoms and molecules.",
+  "total_questions": 22,
+  "total_topics": 7,
+  "topics": [
+    {
+      "topic": "Overview of Anatomy and Physiology",
+      "summary": "Anatomists take two general approaches to the study of the body’s structures: regional and systemic. Regional anatomy is the study of the interrelationships of all of the structures in a specific body region, such as the abdomen. Studying regional anatomy helps us appreciate the interrelationships of body structures, such as how muscles, nerves, blood vessels, and other structures work together to serve a particular body region. In contrast, systemic anatomy is the study of the structures that make up a discrete body system—that is, a group of structures that work together to perform a unique body function. For example, a systemic anatomical study of the muscular system would consider all of the skeletal muscles of the body.\n\nLike most scientific disciplines, anatomy has areas of specialization. Gross anatomy is the study of the larger structures of the body, those visible without the aid of magnification ( a ). Macro- means “large,” thus, gross anatomy is also referred to as macroscopic anatomy.",
+      "key_terms": [
+        "Overview",
+        "Anatomy",
+        "Physiology"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following specialties might focus on studying all of the structures of the ankle and foot?",
+          "a": "regional anatomy",
+          "topic": "Overview of Anatomy and Physiology"
+        },
+        {
+          "q": "A scientist wants to study how the body uses foods and fluids during a marathon run. This scientist is most likely a(n) ________.",
+          "a": "exercise physiologist",
+          "topic": "Overview of Anatomy and Physiology"
+        }
+      ]
+    },
+    {
+      "topic": "Structural Organization of the Human Body",
+      "summary": "A human cell typically consists of flexible membranes that enclose cytoplasm, a water-based cellular fluid together with a variety of tiny functioning units called organelles . In humans, as in all organisms, cells perform all functions of life. A tissue is a group of many similar cells (though sometimes composed of a few related types) that work together to perform a specific function. An organ is an anatomically distinct structure of the body composed of two or more tissue types. Each organ performs one or more specific physiological functions. An organ system is a group of organs that work together to perform major functions or meet physiological needs of the body.\n\nBefore you begin to study the different structures and functions of the human body, it is helpful to consider its basic architecture; that is, how its smallest parts are assembled into larger structures.",
+      "key_terms": [
+        "Levels",
+        "Structural",
+        "Organization",
+        "Human",
+        "Body",
+        "Atoms"
+      ],
+      "qa": [
+        {
+          "q": "The smallest independently functioning biological unit of an organism is a(n) ________.",
+          "a": "cell",
+          "topic": "Structural Organization of the Human Body"
+        },
+        {
+          "q": "A collection of similar tissues that performs a specific function is an ________.",
+          "a": "organ",
+          "topic": "Structural Organization of the Human Body"
+        },
+        {
+          "q": "The body system responsible for structural support and movement is the ________.",
+          "a": "skeletal system",
+          "topic": "Structural Organization of the Human Body"
+        }
+      ]
+    },
+    {
+      "topic": "Functions of Human Life",
+      "summary": "Development is all of the changes the body goes through in life. Development includes the process of differentiation , in which unspecialized cells become specialized in structure and function to perform certain tasks in the body. Development also includes the processes of growth and repair, both of which involve cell differentiation.\n\nCancer cells can be characterized as “generic” cells that perform no specialized body function. Thus cancer cells lack ________.\n\nLife processes of the human body are maintained at several levels of structural organization. These include the chemical, cellular, tissue, organ, organ system, and the organism level. Higher levels of organization are built from lower levels. Therefore, molecules combine to form cells, cells combine to form tissues, tissues combine to form organs, organs combine to form organ systems, and organ systems combine to form organisms.\n\nA human cell typically consists of flexible membranes that enclose cytoplasm, a water-based cellular fluid together with a variety of tiny functioning units called organelles .",
+      "key_terms": [
+        "Functions",
+        "Human",
+        "Life",
+        "Explain",
+        "Distinguish",
+        "Provide"
+      ],
+      "qa": [
+        {
+          "q": "Metabolism can be defined as the ________.",
+          "a": "sum of all chemical reactions in an organism",
+          "topic": "Functions of Human Life"
+        },
+        {
+          "q": "Adenosine triphosphate (ATP) is an important molecule because it ________.",
+          "a": "stores energy for use by body cells",
+          "topic": "Functions of Human Life"
+        },
+        {
+          "q": "Cancer cells can be characterized as “generic” cells that perform no specialized body function. Thus cancer cells lack ________.",
+          "a": "differentiation",
+          "topic": "Functions of Human Life"
+        }
+      ]
+    },
+    {
+      "topic": "Requirements for Human Life",
+      "summary": "Water and the energy-yielding nutrients are also referred to as macronutrients because the body needs them in large amounts. In contrast, micronutrients are vitamins and minerals. These elements and compounds participate in many essential chemical reactions and processes, such as nerve impulses, and some, such as calcium, also contribute to the body’s structure. Your body can store some of the micronutrients in its tissues, and draw on those reserves if you fail to consume them in your diet for a few days or weeks. Some other micronutrients, such as vitamin C and most of the B vitamins, are water-soluble and cannot be stored, so you need to consume them every day or two.\n\nA nutrient is a substance in foods and beverages that is essential to human survival. The three basic classes of nutrients are water, the energy-yielding and body-building nutrients, and the micronutrients (vitamins and minerals).\n\nHumans cannot survive for more than a few minutes without oxygen, for more than several days without water, and for more than several weeks without carbohydrates, lipids, proteins, vitamins",
+      "key_terms": [
+        "Extreme",
+        "Heat",
+        "Humans",
+        "Savage",
+        "Another",
+        "Marathon"
+      ],
+      "qa": [
+        {
+          "q": "Humans have the most urgent need for a continuous supply of ________.",
+          "a": "oxygen",
+          "topic": "Requirements for Human Life"
+        },
+        {
+          "q": "Which of the following statements about nutrients is true?",
+          "a": "All classes of nutrients are essential to human survival.",
+          "topic": "Requirements for Human Life"
+        },
+        {
+          "q": "C.J. is stuck in their car during a bitterly cold blizzard. Their body responds to the cold by ________.",
+          "a": "breaking down stored energy",
+          "topic": "Requirements for Human Life"
+        }
+      ]
+    },
+    {
+      "topic": "Homeostasis",
+      "summary": "Maintaining homeostasis requires that the body continuously monitor its internal conditions. From body temperature to blood pressure to levels of certain nutrients, each physiological condition has a particular set point. A set point is the physiological value around which the normal range fluctuates. A normal range is the restricted set of values that is optimally healthful and stable. For example, the set point for normal human body temperature is approximately 37°C (98.6°F) Physiological parameters, such as body temperature and blood pressure, tend to fluctuate within a normal range a few degrees above and below that point. Control centers in the brain and other parts of the body monitor and react to deviations from homeostasis using negative feedback. Negative feedback is a mechanism that reverses a deviation from the set point. Therefore, negative feedback maintains body parameters within their normal range.",
+      "key_terms": [
+        "Negative",
+        "Feedback",
+        "System",
+        "Body",
+        "Water",
+        "Watch"
+      ],
+      "qa": [
+        {
+          "q": "After you eat lunch, nerve cells in your stomach respond to the distension (the stimulus) resulting from the food. They relay this information to ________.",
+          "a": "a control center",
+          "topic": "Homeostasis"
+        },
+        {
+          "q": "Stimulation of the heat-loss center causes ________.",
+          "a": "sweat glands to increase their output",
+          "topic": "Homeostasis"
+        },
+        {
+          "q": "Which of the following is an example of a normal physiologic process that uses a positive feedback loop?",
+          "a": "childbirth",
+          "topic": "Homeostasis"
+        }
+      ]
+    },
+    {
+      "topic": "Anatomical Terminology",
+      "summary": "To further increase precision, anatomists standardize the way in which they view the body. Just as maps are normally oriented with north at the top, the standard body “map,” or anatomical position , is that of the body standing upright, with the feet at shoulder width and parallel, toes forward. The upper limbs are held out to each side, and the palms of the hands face forward as illustrated in . Using this standard position reduces confusion. It does not matter how the body being described is oriented, the terms are used as if it is in anatomical position. For example, a scar in the “anterior (front) carpal (wrist) region” would be present on the palm side of the wrist. The term “anterior” would be used even if the hand were palm down on a table.\n\nAncient Greek and Latin words are used to build anatomical terms. A standard reference position for mapping the body’s structures is the normal anatomical position. Regions of the body are identified using terms such as “occipital” that are more precise than common words and phrases such as “the back of the head.",
+      "key_terms": [
+        "Introduction",
+        "Human",
+        "Body",
+        "Distinguish",
+        "Describe",
+        "Identify"
+      ],
+      "qa": [
+        {
+          "q": "What is the position of the body when it is in the “normal anatomical position?”",
+          "a": "None of the above",
+          "topic": "Anatomical Terminology"
+        },
+        {
+          "q": "To make a banana split, you halve a banana into two long, thin, right and left sides along the ________.",
+          "a": "midsagittal plane",
+          "topic": "Anatomical Terminology"
+        },
+        {
+          "q": "The lumbar region is ________.",
+          "a": "superior to the popliteal region",
+          "topic": "Anatomical Terminology"
+        },
+        {
+          "q": "The heart is within the ________.",
+          "a": "mediastinum",
+          "topic": "Anatomical Terminology"
+        }
+      ]
+    },
+    {
+      "topic": "Medical Imaging",
+      "summary": "The X-ray is a form of high energy electromagnetic radiation with a short wavelength capable of penetrating solids and ionizing gases. As they are used in medicine, X-rays are emitted from an X-ray machine and directed toward a specially treated metallic plate placed behind the patient’s body. The beam of radiation results in darkening of the X-ray plate. X-rays are slightly impeded by soft tissues, which show up as gray on the X-ray plate, whereas hard tissues, such as bone, largely block the rays, producing a light-toned “shadow.” Thus, X-rays are best used to visualize hard body structures such as teeth and bones ( ). Like many forms of high energy radiation, however, X-rays are capable of damaging cells and initiating changes that can lead to cancer. This danger of excessive exposure to X-rays was not fully appreciated for many years after their widespread use.\n\nMagnetic resonance imaging (MRI) is a noninvasive medical imaging technique based on a phenomenon of nuclear physics discovered in the 1930s, in which matter exposed to magnetic fields and radio waves was found to emit rad",
+      "key_terms": [
+        "Medical",
+        "Imaging",
+        "Techniques",
+        "Ultrasound",
+        "Akira",
+        "Ohgaki"
+      ],
+      "qa": [
+        {
+          "q": "In 1901, Wilhelm Röntgen was the first person to win the Nobel Prize for physics. For what discovery did he win?",
+          "a": "X-rays",
+          "topic": "Medical Imaging"
+        },
+        {
+          "q": "Which of the following imaging techniques would be best to use to study the uptake of nutrients by rapidly multiplying cancer cells?",
+          "a": "PET",
+          "topic": "Medical Imaging"
+        },
+        {
+          "q": "Which of the following imaging studies can be used most safely during pregnancy?",
+          "a": "ultrasounds",
+          "topic": "Medical Imaging"
+        },
+        {
+          "q": "What are two major disadvantages of MRI scans?",
+          "a": "high cost and the need for shielding from the magnetic signals",
+          "topic": "Medical Imaging"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "chapter": 1,
+    "title": "Prerequisites",
+    "count": 49,
+    "emoji": "🔢",
+    "topic": "Real Numbers & Algebraic Expressions"
+  },
+  {
+    "chapter": 2,
+    "title": "Equations and Inequalities",
+    "count": 8,
+    "emoji": "⚖️",
+    "topic": "Linear & Quadratic Equations"
+  },
+  {
+    "chapter": 3,
+    "title": "Functions",
+    "count": 19,
+    "emoji": "📈",
+    "topic": "Relations, Functions, Graphs"
+  },
+  {
+    "chapter": 4,
+    "title": "Linear Functions",
+    "count": 12,
+    "emoji": "📏",
+    "topic": "Slope, Intercepts, Linear Models"
+  },
+  {
+    "chapter": 5,
+    "title": "Polynomial and Rational Functions",
+    "count": 5,
+    "emoji": "🧮",
+    "topic": "Polynomials, Factoring, Rational Expressions"
+  },
+  {
+    "chapter": 6,
+    "title": "Exponential and Logarithmic Functions",
+    "count": 11,
+    "emoji": "📊",
+    "topic": "Exponential Growth, Logarithms, Natural Log"
+  },
+  {
+    "chapter": 7,
+    "title": "Systems of Equations and Inequalities",
+    "count": 2,
+    "emoji": "🔗",
+    "topic": "Substitution, Elimination, Matrices"
+  },
+  {
+    "chapter": 8,
+    "title": "Analytic Geometry",
+    "count": 4,
+    "emoji": "🌀",
+    "topic": "Conics: Parabola, Circle, Ellipse, Hyperbola"
+  },
+  {
+    "chapter": 9,
+    "title": "Sequences, Probability, and Counting Theory",
+    "count": 12,
+    "emoji": "🔁",
+    "topic": "Sequences, Series, Binomial Theorem"
+  }
+]

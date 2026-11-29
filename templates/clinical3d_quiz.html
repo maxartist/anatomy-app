@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🩺 Clinical Scenarios — {{ region_name }}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a1520;
+      color: #c8b89a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .cq-header {
+      background: #0e1c2a;
+      border-bottom: 1px solid #1a3a50;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .cq-header a {
+      color: #5ab4d8;
+      text-decoration: none;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .cq-header a:hover { color: #4ac8e8; }
+    .cq-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #e0d4be;
+      flex: 1;
+    }
+    .cq-score-bar {
+      font-size: .8rem;
+      color: #9dc66a;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ── Main layout ── */
+    .cq-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      height: calc(100vh - 50px);
+    }
+
+    /* ── Left panel (question + choices) ── */
+    .cq-panel {
+      width: 380px;
+      min-width: 280px;
+      background: #0d1b28;
+      border-right: 1px solid #1a3a48;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .cq-panel-inner {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    /* ── Progress bar ── */
+    .cq-progress-wrap {
+      padding: 8px 16px 4px;
+      background: #0d1b28;
+      border-bottom: 1px solid #1a3a48;
+    }
+    .cq-progress-track {
+      height: 4px;
+      background: #1a3a48;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .cq-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1a7a9a, #4ac8e8);
+      border-radius: 2px;
+      transition: width .3s ease;
+    }
+    .cq-progress-label {
+      font-size: .7rem;
+      color: #4a7a90;
+      margin-top: 4px;
+    }
+
+    /* ── Scenario card ── */
+    .cq-scenario-card {
+      background: #0e2035;
+      border: 1px solid #1a3a55;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .cq-scenario-label {
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #4a9fc0;
+      margin-bottom: 6px;
+    }
+    .cq-scenario-text {
+      font-size: .88rem;
+      color: #d8c9a6;
+      line-height: 1.55;
+    }
+
+    /* ── Attempt indicator ── */
+    .cq-attempts {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cq-attempt-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #2a4a60;
+      border: 1px solid #3a6a80;
+    }
+    .cq-attempt-dot.used { background: #e07060; border-color: #c05050; }
+
+    /* ── MCQ choices ── */
+    .cq-choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .cq-choice {
+      width: 100%;
+      background: #0e2035;
+      border: 1px solid #1e4060;
+      border-radius: 7px;
+      padding: 11px 14px;
+      color: #c8b89a;
+      font-size: .85rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      font-family: Arial, sans-serif;
+    }
+    .cq-choice:hover:not(:disabled) {
+      background: #142535;
+      border-color: #2e6080;
+    }
+    .cq-choice.correct {
+      background: rgba(76,175,80,.15);
+      border-color: #4caf50;
+      color: #9dc66a;
+    }
+    .cq-choice.wrong-once {
+      background: rgba(224,90,60,.1);
+      border-color: #c05040;
+      color: #e07060;
+    }
+    .cq-choice.wrong-final {
+      background: rgba(224,90,60,.15);
+      border-color: #c05040;
+      color: #e07060;
+    }
+    .cq-choice.selected {
+      background: rgba(74,200,232,.14);
+      border-color: #4ac8e8;
+      color: #4ac8e8;
+    }
+    .cq-choice:disabled { cursor: default; opacity: .8; }
+
+    /* ── Result message ── */
+    .cq-result {
+      min-height: 28px;
+      font-size: .88rem;
+      font-weight: bold;
+      color: #9dc66a;
+      margin-bottom: 10px;
+    }
+
+    /* ── Definition reveal ── */
+    .cq-definition {
+      background: #091828;
+      border: 1px solid #1a3a48;
+      border-left: 3px solid #4ac8e8;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: .82rem;
+      color: #b0a090;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .cq-definition.visible { display: block; }
+    .cq-btn-hint {
+      background: transparent;
+      border: 1px solid #2a5a70;
+      color: #4ac8e8;
+      font-size: .78rem;
+      padding: 6px 14px;
+      margin-bottom: 10px;
+      width: auto;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: .85;
+    }
+    .cq-btn-hint:hover { opacity: 1; border-color: #4ac8e8; }
+    .cq-btn-hint.active { background: #0d2535; opacity: 1; }
+
+    /* ── Buttons ── */
+    .cq-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 7px;
+      border: none;
+      font-size: .88rem;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+    .cq-btn-next {
+      background: #1a5a7a;
+      color: #c8e8f8;
+      display: none;
+    }
+    .cq-btn-next:hover { background: #2a7a9a; }
+    .cq-btn-submit {
+      background: rgba(74,200,232,.1);
+      border: 1px solid rgba(74,200,232,.3);
+      color: #4ac8e8;
+      margin-bottom: 8px;
+    }
+    .cq-btn-submit:not(:disabled):hover { background: rgba(74,200,232,.2); }
+    .cq-btn-submit:disabled { opacity: .35; cursor: default; }
+    .cq-btn-start {
+      background: rgba(74,200,232,.12);
+      border: 1px solid rgba(74,200,232,.3);
+      color: #4ac8e8;
+    }
+    .cq-btn-start:hover { background: rgba(74,200,232,.2); }
+
+    /* ── Final score screen ── */
+    .cq-end-screen {
+      text-align: center;
+      padding: 20px 0;
+      display: none;
+    }
+    .cq-end-score {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #9dc66a;
+      margin-bottom: 8px;
+    }
+    .cq-end-msg {
+      font-size: .9rem;
+      color: #9a8a70;
+      margin-bottom: 16px;
+    }
+    .cq-star-banner {
+      background: rgba(76,175,80,.12);
+      border: 1px solid rgba(76,175,80,.35);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 14px;
+      font-size: .88rem;
+      color: #6db56d;
+      display: none;
+    }
+
+    /* ── Right panel (3D model) ── */
+    .cq-model-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #060f18;
+    }
+    .cq-model-hint {
+      padding: 6px 12px;
+      font-size: .72rem;
+      color: #4a7a90;
+      background: #0a1520;
+      border-bottom: 1px solid #1a3a48;
+      flex-shrink: 0;
+    }
+    .cq-model-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    /* ── Spotlight overlay ── */
+    .cq-spotlight {
+      position: absolute;
+      background: rgba(74,200,232,.18);
+      border: 2px solid #4ac8e8;
+      border-radius: 50%;
+      pointer-events: none;
+      display: none;
+      transition: all .3s ease;
+    }
+
+    @media (max-width: 700px) {
+      .cq-body { flex-direction: column; }
+      .cq-panel { width: 100%; min-width: 0; border-right: none; border-bottom: 1px solid #1a3a48; }
+      .cq-model-panel { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cq-header">
+  <a href="{{ url_for('clinical3d_select') }}">← Back</a>
+  <div class="cq-title">{{ region_emoji }} {{ region_name }} — Clinical Scenarios</div>
+  <div class="cq-score-bar" id="cq-score-display">Score: 0 / 0</div>
+  <button id="cq-tts-btn" onclick="cqToggleTts()"
+          style="background:transparent;border:1px solid #2a5a70;color:#5a99a8;border-radius:5px;
+                 padding:4px 9px;font-size:.75rem;cursor:pointer;white-space:nowrap;font-family:Arial,sans-serif;">
+    🔇 Read
+  </button>
+</div>
+
+<div class="cq-body">
+
+  <!-- Left: Question panel -->
+  <div class="cq-panel">
+
+    <div class="cq-progress-wrap">
+      <div class="cq-progress-track">
+        <div class="cq-progress-fill" id="cq-progress-fill" style="width:0;"></div>
+      </div>
+      <div class="cq-progress-label" id="cq-progress-label">0 of 0</div>
+    </div>
+
+    <div class="cq-panel-inner">
+      <!-- Start screen -->
+      <div id="cq-start-screen" style="text-align:center; padding:24px 0;">
+        <div style="font-size:2.4rem; margin-bottom:10px;">{{ region_emoji }}</div>
+        <div style="font-size:1.05rem; font-weight:bold; color:#4ac8e8; margin-bottom:8px;">{{ region_name }}</div>
+        <div style="font-size:.84rem; color:#7a9ab0; margin-bottom:20px; line-height:1.5;">
+          {{ question_count }} clinical scenario{% if question_count != 1 %}s{% endif %} —
+          read the case and identify the correct anatomical structure.<br>
+          You get <strong style="color:#c8b89a;">2 attempts</strong> per question before the answer is revealed.<br>
+          You can also click the highlighted structure on the 3D model.
+        </div>
+        {% if already_completed %}
+        <div style="background:rgba(76,175,80,.1); border:1px solid rgba(76,175,80,.3); border-radius:6px;
+                    padding:8px 12px; font-size:.8rem; color:#6db56d; margin-bottom:16px;">
+          ⭐ You already earned a star for this region — play again to review!
+        </div>
+        {% endif %}
+        <button class="cq-btn cq-btn-start" onclick="cqStart()">🎯 Start Quiz</button>
+      </div>
+
+      <!-- Quiz screen (hidden at start) -->
+      <div id="cq-quiz-screen" style="display:none;">
+        <div class="cq-scenario-card" onclick="cqReadQuestion()" title="Click to read aloud" style="cursor:pointer;">
+          <div class="cq-scenario-label">📋 Clinical Scenario <span style="font-size:.65rem;color:#4a7a90;font-weight:normal;">🔊 click to read</span></div>
+          <div class="cq-scenario-text" id="cq-scenario"></div>
+        </div>
+
+        <div class="cq-attempts" id="cq-attempt-dots">
+          <div class="cq-attempt-dot" id="cq-dot-1"></div>
+          <div class="cq-attempt-dot" id="cq-dot-2"></div>
+          <div style="font-size:.7rem; color:#4a7a90; align-self:center; margin-left:4px;">attempts remaining</div>
+        </div>
+
+        <button class="cq-btn-hint" id="cq-btn-hint" onclick="cqToggleHint()" style="display:none;">💡 Hint</button>
+
+        <div class="cq-choices" id="cq-choices"></div>
+
+        <button class="cq-btn cq-btn-submit" id="cq-btn-submit" onclick="cqSubmit()" disabled>
+          ✓ Submit Answer
+        </button>
+
+        <div class="cq-result" id="cq-result"></div>
+        <div class="cq-definition" id="cq-definition"></div>
+
+        <button class="cq-btn cq-btn-next" id="cq-btn-next" onclick="cqNext()">Next →</button>
+      </div>
+
+      <!-- End screen -->
+      <div class="cq-end-screen" id="cq-end-screen">
+        <div class="cq-end-score" id="cq-end-score"></div>
+        <div class="cq-end-msg" id="cq-end-msg"></div>
+        <div class="cq-star-banner" id="cq-star-banner">⭐ Clinical Scenarios Star earned!</div>
+        <button class="cq-btn cq-btn-start" onclick="location.reload()">🔄 Play Again</button>
+        <br><br>
+        <a href="{{ url_for('clinical3d_select') }}"
+           style="color:#5ab4d8; font-size:.85rem;">← Choose another region</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: 3D Model -->
+  <div class="cq-model-panel">
+    <div class="cq-model-hint" id="cq-model-hint">
+      🧊 3D model loading… Click a numbered marker to answer, or use the buttons on the left.
+    </div>
+    <iframe class="cq-model-frame" id="cq-model-frame"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+            allowfullscreen
+            src="about:blank">
+    </iframe>
+  </div>
+</div>
+
+<!-- Sketchfab API -->
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+
+<script>
+// ── Data ────────────────────────────────────────────────────────────────────
+var _allQuestions   = {{ questions_json | safe }};
+var _allHotspots    = {{ hotspots_json  | safe }};
+var _region         = {{ region | tojson }};
+
+// Build a title → acronym map from all available sources
+var _labelMap = {};
+_allHotspots.forEach(function(h) { if (h.title && h.label) _labelMap[h.title] = h.label; });
+_allQuestions.forEach(function(q) { if (q.title && q.label) _labelMap[q.title] = q.label; });
+
+// ── State ───────────────────────────────────────────────────────────────────
+var _pool           = [];    // shuffled questions
+var _currentQ       = null;
+var _currentChoices = [];    // [{label, title, text, region, question?}]
+var _attempts       = 0;     // 0 = fresh, 1 = used one attempt
+var _answered       = false;
+var _score          = {correct: 0, total: 0};
+var _qIdx           = 0;     // 1-based display counter
+
+// ── 3D model ─────────────────────────────────────────────────────────────────
+var _api            = null;
+var _builtinAnnots  = {};   // normKey → {position, eye, target}
+var _enrichedHots   = [];   // hotspot objects for this region (enriched)
+var _quizAnnotMap   = {};   // sketchfab index → choice title
+var _titleAnnotMap  = {};   // choice title → sketchfab index
+
+function _normKey(s) { return (s || '').trim().toLowerCase().replace(/[\s\-_\.]+/g, ' '); }
+
+function _initModel() {
+  var frame = document.getElementById('cq-model-frame');
+  var uid   = '33162ec759e04d2985dbbdf4ec908d66';
+  var client = new Sketchfab(frame);
+  client.init(uid, {
+    success: function(api) {
+      _api = api;
+      api.addEventListener('viewerready', function() {
+        // Capture built-in annotation positions
+        api.getAnnotationList(function(err, list) {
+          if (!err && list) {
+            list.forEach(function(ann) {
+              if (!ann || !ann.position) return;
+              if (ann.title) _builtinAnnots[_normKey(ann.title)] = { position: ann.position.slice(), eye: ann.eye.slice(), target: ann.target.slice() };
+            });
+          }
+          // Enrich our hotspot list with real 3D positions
+          _enrichedHots = _allHotspots.map(function(h) {
+            var copy = Object.assign({}, h);
+            if (!copy.points || !copy.points.length) {
+              var pos = _builtinAnnots[_normKey(h.title)] || _builtinAnnots[_normKey(h.label)];
+              if (pos) copy.points = [{ id: h.label + '-b', position: pos.position.slice(), eye: pos.eye.slice(), target: pos.target.slice() }];
+            }
+            return copy;
+          });
+          api.removeAllAnnotations(function() {
+            document.getElementById('cq-model-hint').textContent = '🟢 Model ready — click a numbered marker or use the buttons on the left.';
+            // Now that built-in annotations are cleared and enrichedHots is ready,
+            // add choice markers directly (no nested removeAllAnnotations)
+            _doAddAnnotations();
+            // Also fly to correct answer (missed on first load since model wasn't ready)
+            if (_currentQ) _flyTo(_currentQ.title);
+          });
+          // Listen for annotation clicks on the model
+          api.addEventListener('annotationSelect', function(idx) {
+            var title = _quizAnnotMap[idx];
+            if (title) _selectChoice(title);
+          });
+        });
+      });
+      api.start();
+    },
+    error: function() {
+      frame.src = 'https://sketchfab.com/models/' + uid + '/embed?autostart=1&ui_hint=0';
+    },
+    autostart: 1,
+    ui_hint: 0
+  });
+}
+
+// Show numbered markers on model for current choices
+function _doAddAnnotations() {
+  // Add quiz choice annotations (assumes annotations already cleared)
+  _quizAnnotMap  = {};
+  _titleAnnotMap = {};
+  if (!_api || !_currentChoices || !_currentChoices.length) return;
+  var have3D = _currentChoices.some(function(c) { return _getHotspotPos(c.title); });
+  if (!have3D) return;
+  var _annCount = 0;
+  _currentChoices.forEach(function(c, idx) {
+    var pos = _getHotspotPos(c.title);
+    if (!pos) return;
+    _api.addAnnotationFromWorldPosition(
+      pos.position, pos.eye, pos.target,
+      { title: String(idx + 1) },
+      function(err, annotIdx) {
+        if (err) {
+          console.warn('[CQ] addAnnotation err:', err, 'for', c.title);
+        } else if (annotIdx !== undefined) {
+          _quizAnnotMap[annotIdx] = c.title;
+          _titleAnnotMap[c.title] = annotIdx;
+          _annCount++;
+          document.getElementById('cq-model-hint').textContent =
+            '\uD83D\uDFE2 Model ready \u2014 ' + _annCount + ' marker(s) placed. Click a marker or use buttons.';
+        }
+      }
+    );
+  });
+  // Update choice buttons with numbered prefixes
+  var buttons = document.querySelectorAll('.cq-choice');
+  _currentChoices.forEach(function(c, idx) {
+    if (buttons[idx]) {
+      var has3D = !!_getHotspotPos(c.title);
+      var prefix = has3D ? (idx + 1) + '.  ' : '';
+      buttons[idx].setAttribute('data-label-prefix', prefix);
+      var _acr2 = _labelMap[c.title];
+      buttons[idx].textContent = prefix + c.title + (_acr2 ? ' (' + _acr2 + ')' : '');
+    }
+  });
+}
+
+function _syncChoiceAnnotations() {
+  if (!_api) return;
+  _api.removeAllAnnotations(function() {
+    _doAddAnnotations();
+  });
+}
+
+function _getHotspotPos(title) {
+  var h = _enrichedHots.find(function(x) { return x.title === title; });
+  if (!h) return null;
+  if (h.points && h.points.length) {
+    var pt = h.points.find(function(p) { return p.position && p.eye && p.target; });
+    if (pt) return pt;
+  }
+  return _builtinAnnots[_normKey(title)] || null;
+}
+
+function _flyTo(title) {
+  if (!_api) return;
+  var pos = _getHotspotPos(title);
+  if (!pos || !pos.eye || !pos.target) return;
+  _api.setCameraLookAt(pos.eye, pos.target, 1.2, function() {});
+}
+
+// ── TTS / Reading ─────────────────────────────────────────────────────────────
+var _ttsEnabled = false;
+var _ttsAudio   = null;
+
+// Read question aloud on demand (works regardless of TTS toggle)
+function cqReadQuestion() {
+  if (!_currentQ) return;
+  if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio.src = ''; _ttsAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  var audio = new Audio('/api/tts?voice=coral&text=' + encodeURIComponent(_currentQ.question));
+  _ttsAudio = audio;
+  audio.play().catch(function() { _ttsAudio = null; });
+}
+
+function cqToggleTts() {
+  _ttsEnabled = !_ttsEnabled;
+  var btn = document.getElementById('cq-tts-btn');
+  if (btn) btn.textContent = _ttsEnabled ? '🔊 Read' : '🔇 Read';
+  if (!_ttsEnabled) {
+    if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio.src = ''; _ttsAudio = null; }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  } else if (_currentQ) {
+    _ttsSpeak(_currentQ.question);
+  }
+}
+
+function _ttsSpeak(text) {
+  if (!_ttsEnabled || !text) return;
+  if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio.src = ''; _ttsAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  var audio = new Audio('/api/tts?voice=coral&text=' + encodeURIComponent(text));
+  _ttsAudio = audio;
+  audio.play().catch(function() { _ttsAudio = null; });
+}
+
+// ── Choice selection ──────────────────────────────────────────────────────────
+var _selectedTitle = null;
+
+function _selectChoice(title) {
+  if (_answered) return;
+  _selectedTitle = title;
+  document.querySelectorAll('.cq-choice').forEach(function(b) {
+    b.classList.remove('selected');
+    if (b.dataset.title === title) b.classList.add('selected');
+  });
+  // Show the numbered annotation popup on the 3D model, or plain fly if not mapped yet
+  if (_api && _titleAnnotMap[title] !== undefined) {
+    _api.gotoAnnotationByIndex(_titleAnnotMap[title]);
+  } else {
+    _flyTo(title);
+  }
+  // Read the choice title aloud if TTS is enabled
+  _ttsSpeak(title);
+  // Enable the Submit button
+  var sub = document.getElementById('cq-btn-submit');
+  if (sub) sub.disabled = false;
+}
+
+function cqSubmit() {
+  if (!_selectedTitle || _answered) return;
+  var sub = document.getElementById('cq-btn-submit');
+  if (sub) sub.disabled = true;
+  _handleAnswer(_selectedTitle);
+}
+
+// ── Quiz logic ───────────────────────────────────────────────────────────────
+function _shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+}
+
+function cqStart() {
+  document.getElementById('cq-start-screen').style.display = 'none';
+  document.getElementById('cq-quiz-screen').style.display  = 'block';
+
+  // De-dupe by title (some titles have 2 questions — keep all of them)
+  _pool = _allQuestions.slice();
+  _shuffle(_pool);
+  _score = {correct: 0, total: 0};
+  _qIdx  = 0;
+
+  // Start model load now that quiz is beginning
+  _initModel();
+
+  cqNext();
+}
+
+function cqNext() {
+  if (_pool.length === 0) { _showEnd(); return; }
+
+  var nextBtn   = document.getElementById('cq-btn-next');
+  var resultEl  = document.getElementById('cq-result');
+  var defEl     = document.getElementById('cq-definition');
+  var subBtn    = document.getElementById('cq-btn-submit');
+  var hintBtn   = document.getElementById('cq-btn-hint');
+  if (nextBtn)  nextBtn.style.display = 'none';
+  if (resultEl) resultEl.textContent  = '';
+  if (defEl)    { defEl.classList.remove('visible'); defEl.innerHTML = ''; }
+  if (subBtn)   subBtn.disabled = true;
+  if (hintBtn)  { hintBtn.classList.remove('active'); hintBtn.textContent = '💡 Hint'; }
+  _selectedTitle = null;
+
+  _currentQ = _pool.pop();
+  if (hintBtn)  hintBtn.style.display = (_currentQ && _currentQ.hint_text) ? 'inline-block' : 'none';
+  _attempts = 0;
+  _answered = false;
+  _qIdx++;
+
+  // Update scenario text
+  document.getElementById('cq-scenario').textContent = _currentQ.question;
+  // Auto-read scenario if TTS is enabled
+  if (_ttsEnabled) _ttsSpeak(_currentQ.question);
+
+  // Build distractors: other structures in same region, not same title
+  var regionPool = _allHotspots.filter(function(h) {
+    // Find other question entries with different titles
+    return _allQuestions.some(function(q) { return q.title === h.title && q.region === _region; })
+        && h.title !== _currentQ.title;
+  });
+  // Deduplicate by title
+  var seen  = {};
+  var distP = [];
+  regionPool.forEach(function(h) {
+    if (!seen[h.title]) { seen[h.title] = true; distP.push(h); }
+  });
+  _shuffle(distP);
+  var distractors = distP.slice(0, 3);
+
+  // Add correct hotspot
+  var correctHotspot = _allHotspots.find(function(h) { return h.title === _currentQ.title; })
+    || { label: _currentQ.label, title: _currentQ.title, text: '' };
+
+  _currentChoices = distractors.concat([correctHotspot]);
+  _shuffle(_currentChoices);
+
+  // Render buttons
+  var choicesDiv = document.getElementById('cq-choices');
+  choicesDiv.innerHTML = '';
+  _currentChoices.forEach(function(c, idx) {
+    var btn = document.createElement('button');
+    btn.className = 'cq-choice';
+    var _acr = _labelMap[c.title];
+    btn.textContent = c.title + (_acr ? ' (' + _acr + ')' : '');
+    btn.dataset.title = c.title;
+    btn.addEventListener('click', function() { _selectChoice(c.title); });
+    choicesDiv.appendChild(btn);
+  });
+
+  // Reset attempt dots
+  document.getElementById('cq-dot-1').classList.remove('used');
+  document.getElementById('cq-dot-2').classList.remove('used');
+
+  // Update progress
+  _updateProgress();
+
+  // Sync 3D model markers
+  _syncChoiceAnnotations();
+
+  // Fly to correct structure to hint at location
+  _flyTo(_currentQ.title);
+}
+
+function _handleAnswer(selectedTitle) {
+  if (_answered) return;
+
+  var isCorrect = (selectedTitle === _currentQ.title);
+
+  if (isCorrect) {
+    _answered = true;
+    _score.total++;
+    _score.correct++;
+    _markButton(selectedTitle, 'correct');
+    document.getElementById('cq-result').innerHTML = '<span style="color:#9dc66a;">✓ Correct!</span>';
+    _showDefinition();
+    _showNextBtn();
+  } else {
+    _attempts++;
+    _markButton(selectedTitle, 'wrong-once');
+    if (_attempts >= 2) {
+      // Reveal correct
+      _answered = true;
+      _score.total++;
+      _markButton(selectedTitle, 'wrong-final');
+      _markButton(_currentQ.title, 'correct');
+      document.getElementById('cq-result').innerHTML = '<span style="color:#e07060;">✗ Answer: <strong style="color:#c8b89a;">' + _currentQ.title + '</strong></span>';
+      _showDefinition();
+      _showNextBtn();
+      // Mark both dots used
+      document.getElementById('cq-dot-1').classList.add('used');
+      document.getElementById('cq-dot-2').classList.add('used');
+    } else {
+      // First wrong — mark one dot, let them try again
+      document.getElementById('cq-dot-1').classList.add('used');
+      document.getElementById('cq-result').innerHTML = '<span style="color:#d49a50;">⚠ Not quite — one attempt left.</span>';
+      // Remove the wrong highlight after a moment so they can try again
+      setTimeout(function() {
+        _selectedTitle = null;
+        var sub = document.getElementById('cq-btn-submit');
+        if (sub) sub.disabled = true;
+        var btns = document.querySelectorAll('.cq-choice');
+        btns.forEach(function(b) {
+          b.classList.remove('selected');
+          if (b.dataset.title === selectedTitle) {
+            b.classList.remove('wrong-once');
+            b.disabled = true;  // disable that wrong choice but keep others
+          }
+        });
+      }, 800);
+    }
+  }
+  _updateProgress();
+}
+
+function _markButton(title, cls) {
+  var btns = document.querySelectorAll('.cq-choice');
+  btns.forEach(function(b) {
+    if (b.dataset.title === title) {
+      b.classList.remove('correct', 'wrong-once', 'wrong-final');
+      if (cls) b.classList.add(cls);
+      if (_answered) b.disabled = true;
+    } else if (_answered) {
+      b.disabled = true;
+    }
+  });
+}
+
+function _showDefinition() {
+  var h   = _allHotspots.find(function(x) { return x.title === _currentQ.title; });
+  var def = (h && h.text) ? h.text : '';
+  // Fallback: check _allQuestions for a stored text field
+  if (!def) {
+    var q2 = _allQuestions.find(function(x) { return x.title === _currentQ.title; });
+    def = (q2 && q2.text) ? q2.text : '';
+  }
+  var hint = (_currentQ && _currentQ.hint_text) ? _currentQ.hint_text : '';
+  if (!def && !hint) return;
+  var el   = document.getElementById('cq-definition');
+  var html = '';
+  if (def)  html += '<strong style="color:#4ac8e8;">📍 ' + _currentQ.title + ':</strong> ' + def;
+  if (hint) {
+    if (html) html += '<hr style="border-color:#2a4a55;margin:8px 0;">';
+    html += '<div style="font-size:.82rem;color:#b0d0dc;line-height:1.5;">' + hint + '</div>';
+    if (_currentQ.hint_image) {
+      html += '<img src="' + _currentQ.hint_image + '" style="max-width:100%;border-radius:6px;margin-top:8px;display:block;">';
+    }
+  }
+  el.innerHTML = html;
+  el.classList.add('visible');
+  // Update hint button state to reflect panel is now showing full content
+  var hintBtn = document.getElementById('cq-btn-hint');
+  if (hintBtn) { hintBtn.classList.add('active'); hintBtn.textContent = '💡 Hide Hint'; }
+  _ttsSpeak(_currentQ.title + '. ' + (def || hint));
+}
+
+function cqToggleHint() {
+  var hintEl = document.getElementById('cq-definition');
+  var btn    = document.getElementById('cq-btn-hint');
+  var hint   = (_currentQ && _currentQ.hint_text) ? _currentQ.hint_text : '';
+  if (!hint) return;
+  if (hintEl.classList.contains('visible')) {
+    hintEl.classList.remove('visible');
+    btn.classList.remove('active');
+    btn.textContent = '💡 Hint';
+  } else {
+    var hintHtml = '<div style="font-size:.82rem;color:#b0d0dc;line-height:1.5;">' + hint + '</div>';
+    if (_currentQ.hint_image) {
+      hintHtml += '<img src="' + _currentQ.hint_image + '" style="max-width:100%;border-radius:6px;margin-top:8px;display:block;">';
+    }
+    hintEl.innerHTML = hintHtml;
+    hintEl.classList.add('visible');
+    btn.classList.add('active');
+    btn.textContent = '💡 Hide Hint';
+  }
+}
+
+function _showNextBtn() {
+  var btn = document.getElementById('cq-btn-next');
+  if (btn) {
+    btn.style.display = 'block';
+    btn.textContent   = _pool.length === 0 ? 'See Final Score →' : 'Next →';
+  }
+}
+
+function _updateProgress() {
+  var total    = _allQuestions.length;
+  var done     = _qIdx - (_answered ? 0 : 1);
+  var pct      = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('cq-progress-fill').style.width  = pct + '%';
+  document.getElementById('cq-progress-label').textContent = 'Question ' + _qIdx + ' of ' + total;
+  document.getElementById('cq-score-display').textContent  = 'Score: ' + _score.correct + ' / ' + _score.total;
+}
+
+function _showEnd() {
+  document.getElementById('cq-quiz-screen').style.display = 'none';
+  var endDiv  = document.getElementById('cq-end-screen');
+  endDiv.style.display = 'block';
+  var total   = _score.total;
+  var correct = _score.correct;
+  var pct     = total ? Math.round(correct / total * 100) : 0;
+  var grade   = pct >= 90 ? '🏆 Excellent!' : pct >= 70 ? '👍 Good job!' : pct >= 50 ? '📚 Keep studying!' : '💪 Keep practicing!';
+  document.getElementById('cq-end-score').textContent = correct + ' / ' + total + ' (' + pct + '%)';
+  document.getElementById('cq-end-msg').textContent   = grade;
+
+  // Clear model annotations
+  if (_api) _api.removeAllAnnotations(function() {});
+
+  // Post score to server
+  fetch('/api/clinical3d/complete/' + _region, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({score: correct, total: total})
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.star_earned) {
+      document.getElementById('cq-star-banner').style.display = 'block';
+    }
+  }).catch(function() {});
+}
+</script>
+</body>
+</html>

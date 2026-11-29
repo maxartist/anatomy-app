@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="margin-top:12px;">👤 My Progress</h1>
+
+<!-- ── Avatar + Identity card ──────────────────────────────── -->
+<div class="card" style="display:flex; align-items:center; gap:16px; padding:16px 18px;">
+  <div style="flex-shrink:0;">
+    {% if current_avatar_url %}
+    <img src="{{ current_avatar_url }}" alt="Avatar"
+         style="width:72px; height:72px; border-radius:50%; object-fit:cover;
+                border:3px solid var(--accent); display:block;">
+    {% else %}
+    <div style="width:72px; height:72px; border-radius:50%; background:var(--primary);
+                display:flex; align-items:center; justify-content:center;
+                font-size:2.2rem; border:3px solid var(--border);">
+      👤
+    </div>
+    {% endif %}
+  </div>
+  <div style="flex:1; min-width:0;">
+    <div style="font-weight:bold; font-size:1.15rem;">{{ display_name }}</div>
+    <div style="font-size:.95rem; color:var(--accent); font-weight:bold; margin-top:2px;">
+      {{ rank_icon }} {{ rank }}
+    </div>
+    {% if belt %}
+    <div style="font-size:.78rem; color:#fbbf24; font-family:Arial,sans-serif; margin-top:2px;">
+      🏆 Board-Ready Clinician achieved!
+    </div>
+    {% endif %}
+    {% if daily_streak and daily_streak > 0 %}
+    <div style="font-size:.78rem; color:var(--accent2); font-family:Arial,sans-serif; margin-top:2px;">
+      🔥 {{ daily_streak }}-day streak
+    </div>
+    {% endif %}
+  </div>
+  <!-- Change photo -->
+  <div style="flex-shrink:0; text-align:center;">
+    <form method="POST" action="{{ url_for('upload_photo') }}" enctype="multipart/form-data">
+      <label style="cursor:pointer;">
+        <span class="btn btn-primary" style="padding:6px 12px; font-size:.8rem;">📸 Photo</span>
+        <input type="file" name="photo" accept="image/*" style="display:none;" onchange="this.form.submit()">
+      </label>
+    </form>
+    {% if current_avatar_url %}
+    <form method="POST" action="{{ url_for('remove_photo') }}" style="margin-top:6px;">
+      <button type="submit" class="btn btn-danger" style="padding:4px 10px; font-size:.75rem;">🗑</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── Overall accuracy card ───────────────────────────────── -->
+{% if total_answered and total_answered > 0 %}
+<div class="card" style="padding:14px 18px; margin-bottom:10px;">
+  <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+    <div style="text-align:center; min-width:80px;">
+      <div style="font-size:1.8rem; font-weight:bold;
+           color:{% if cum_pct >= 80 %}var(--success){% elif cum_pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};">
+        {{ cum_pct }}%
+      </div>
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">Overall accuracy</div>
+    </div>
+    <div style="flex:1; min-width:120px;">
+      <div class="progress-wrap" style="height:10px; margin-bottom:6px;">
+        <div class="progress-fill" style="width:{{ cum_pct }}%; height:10px;
+             background:{% if cum_pct >= 80 %}var(--success){% elif cum_pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};"></div>
+      </div>
+      <div style="font-size:.78rem; color:var(--muted); font-family:Arial,sans-serif;">
+        {{ total_correct }} correct / {{ total_answered }} answered
+      </div>
+    </div>
+    <div style="text-align:center; min-width:70px;">
+      <div style="font-size:1.4rem; font-weight:bold; color:var(--accent);">
+        {{ chapter_badges | length }}
+      </div>
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">Chapter badges</div>
+    </div>
+    <div style="text-align:center; min-width:70px;">
+      <div style="font-size:1.4rem; font-weight:bold; color:var(--accent2);">
+        {{ body_progress.earned_count }}/{{ body_progress.total }}
+      </div>
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">Body parts</div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ── Chapter Progress grid ───────────────────────────────── -->
+<h2 style="font-size:.9rem; color:var(--muted); text-transform:uppercase;
+           letter-spacing:.06em; font-family:Arial,sans-serif; margin:14px 0 6px;">
+  Chapter Progress
+</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px; margin-bottom:14px;">
+  {% for ch in ch_progress %}
+  <a href="{{ url_for('chapter_quiz', ch_num=ch.chapter) }}" style="text-decoration:none;">
+    <div style="border-radius:8px; padding:9px 10px;
+         background:{% if ch.badge_earned %}linear-gradient(135deg,#1a2e0f,#2a4416){% elif ch.seen > 0 %}var(--card){% else %}var(--bg){% endif %};
+         border:1px solid {% if ch.badge_earned %}#4a7c2a{% elif ch.mastered > 0 %}var(--accent){% else %}var(--border){% endif %};
+         opacity:{% if ch.seen > 0 or ch.badge_earned %}1{% else %}0.55{% endif %};">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <div style="font-size:1rem;">{{ ch.emoji }}</div>
+        {% if ch.badge_earned %}
+        <div style="font-size:.65rem; background:#4a7c2a; color:#c9e6a3;
+                    border-radius:20px; padding:1px 6px; font-family:Arial,sans-serif; font-weight:bold;">★ Badge</div>
+        {% elif ch.mastered >= ch.badge_target and ch.badge_target > 0 %}
+        <div style="font-size:.6rem; color:#fbbf24; font-family:Arial,sans-serif;">Almost!</div>
+        {% else %}
+        <div style="font-size:.65rem; color:var(--muted); font-family:Arial,sans-serif;">Ch {{ ch.chapter }}</div>
+        {% endif %}
+      </div>
+      <div style="font-size:.72rem; font-weight:bold; font-family:Arial,sans-serif;
+           color:{% if ch.badge_earned %}#c9e6a3{% elif ch.seen > 0 %}var(--accent){% else %}var(--muted){% endif %};
+           line-height:1.2; margin-bottom:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+        {{ ch.part }}
+      </div>
+      <div style="font-size:.62rem; color:var(--muted); font-family:Arial,sans-serif; margin-bottom:4px;">
+        {{ ch.mastered }}/{{ ch.total }} mastered
+        {% if ch.badge_target > 0 and not ch.badge_earned %}&nbsp;·&nbsp;need {{ ch.badge_target }}{% endif %}
+      </div>
+      {% if ch.seen > 0 %}
+      <div style="height:3px; background:var(--border); border-radius:2px;">
+        <div style="height:3px; border-radius:2px; width:{{ ch.pct }}%;
+             background:{% if ch.badge_earned %}#6db56d{% elif ch.pct >= 80 %}var(--success){% elif ch.pct >= 40 %}var(--warn){% else %}#5a8a3a{% endif %};
+             transition:width .4s ease;"></div>
+      </div>
+      {% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<!-- ── Recent Sessions ─────────────────────────────────────── -->
+{% if recent_sessions %}
+<h2 style="font-size:.9rem; color:var(--muted); text-transform:uppercase;
+           letter-spacing:.06em; font-family:Arial,sans-serif; margin:14px 0 6px;">
+  Recent Quiz Sessions
+</h2>
+<div class="card" style="padding:0; overflow:hidden;">
+  {% for s in recent_sessions %}
+  <div style="display:flex; align-items:center; gap:12px; padding:10px 14px;
+       border-bottom:{% if not loop.last %}1px solid var(--border){% else %}none{% endif %};">
+    <div style="font-size:1.3rem; flex-shrink:0;">
+      {% if s.score / s.total >= 0.8 %}🟢{% elif s.score / s.total >= 0.6 %}🟡{% else %}🔴{% endif %}
+    </div>
+    <div style="flex:1; min-width:0;">
+      <div style="font-size:.85rem; font-weight:bold; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+        {{ s.label or s.set_id }}
+      </div>
+      <div style="font-size:.72rem; color:var(--muted); font-family:Arial,sans-serif;">{{ s.date }}</div>
+    </div>
+    <div style="text-align:right; flex-shrink:0;">
+      <div style="font-size:1rem; font-weight:bold;
+           color:{% if s.score / s.total >= 0.8 %}var(--success){% elif s.score / s.total >= 0.6 %}var(--warn){% else %}var(--danger){% endif %};">
+        {{ (s.score / s.total * 100) | int }}%
+      </div>
+      <div style="font-size:.7rem; color:var(--muted); font-family:Arial,sans-serif;">{{ s.score }}/{{ s.total }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align:center; color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem;">
+  No quiz sessions yet. Complete a quiz to see your history here!
+</div>
+{% endif %}
+
+<!-- ── Rank progression ─────────────────────────────────────── -->
+{% if ranks_earned and ranks_earned | length > 1 %}
+<h2 style="font-size:.9rem; color:var(--muted); text-transform:uppercase;
+           letter-spacing:.06em; font-family:Arial,sans-serif; margin:14px 0 6px;">
+  Ranks Earned
+</h2>
+<div class="card" style="padding:10px 14px;">
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    {% for r in ranks_earned %}
+    <div style="background:{% if r == rank %}var(--primary){% else %}var(--bg){% endif %};
+         border:1px solid {% if r == rank %}var(--accent){% else %}var(--border){% endif %};
+         border-radius:20px; padding:4px 12px; font-size:.8rem; font-family:Arial,sans-serif;
+         color:{% if r == rank %}var(--accent){% else %}var(--muted){% endif %}; font-weight:{% if r == rank %}bold{% else %}normal{% endif %};">
+      {{ r }}{% if r == rank %} ← current{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div style="margin-top:14px; display:flex; gap:8px;">
+  <a href="{{ url_for('home') }}" class="btn btn-dark" style="flex:1;">← Home</a>
+  <a href="{{ url_for('stats') }}" class="btn btn-primary" style="flex:1;">📊 Stats</a>
+</div>
+
+{% endblock %}

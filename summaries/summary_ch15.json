@@ -1,0 +1,168 @@
+{
+  "chapter": 15,
+  "title": "The Autonomic Nervous System",
+  "part": "Autonomic System",
+  "emoji": "🔀",
+  "badge_msg": "Autonomic NS mastered — fight, flight, or rest!",
+  "overview": "INTERACTIVE LINK Watch this video (http://openstax.org/l/emotions) to learn about physical responses to emotion. The autonomic system, which is important for regulating the homeostasis of the organ systems, is also responsible for our physiological responses to emotions such as fear.",
+  "total_questions": 20,
+  "total_topics": 4,
+  "topics": [
+    {
+      "topic": "Divisions of the Autonomic Nervous System",
+      "summary": "The cranial component of the parasympathetic system is based in particular nuclei of the brain stem. In the midbrain, the Edinger–Westphal nucleus is part of the oculomotor complex, and axons from those neurons travel with the fibers in the oculomotor nerve (cranial nerve III) that innervate the extraocular muscles. The preganglionic parasympathetic fibers within cranial nerve III terminate in the ciliary ganglion , which is located in the posterior orbit. The postganglionic parasympathetic fibers then project to the smooth muscle of the iris to control pupillary size. In the upper medulla, the salivatory nuclei contain neurons with axons that project through the facial and glossopharyngeal nerves to ganglia that control salivary glands. Tear production is influenced by parasympathetic fibers in the facial nerve, which activate a ganglion, and ultimately the lacrimal (tear) gland. Neurons in the dorsal nucleus of the vagus nerve and the nucleus ambiguus project through the vagus nerve (cranial nerve X) to the terminal ganglia of the thoracic and abdominal cavities.",
+      "key_terms": [
+        "Watch",
+        "Drugs",
+        "Affect",
+        "Autonomic",
+        "System",
+        "List"
+      ],
+      "qa": [
+        {
+          "q": "Which of these physiological changes would not be considered part of the sympathetic fight-or-flight response?",
+          "a": "increased stomach motility",
+          "topic": "Divisions of the Autonomic Nervous System"
+        },
+        {
+          "q": "Which type of fiber could be considered the longest?",
+          "a": "preganglionic parasympathetic",
+          "topic": "Divisions of the Autonomic Nervous System"
+        },
+        {
+          "q": "Which signaling molecule is most likely responsible for an increase in digestive activity?",
+          "a": "acetylcholine",
+          "topic": "Divisions of the Autonomic Nervous System"
+        },
+        {
+          "q": "Which of these cranial nerves contains preganglionic parasympathetic fibers?",
+          "a": "facial, CN VII",
+          "topic": "Divisions of the Autonomic Nervous System"
+        },
+        {
+          "q": "Which of the following is not a target of a sympathetic preganglionic fiber?",
+          "a": "intermural ganglion",
+          "topic": "Divisions of the Autonomic Nervous System"
+        }
+      ]
+    },
+    {
+      "topic": "Autonomic Reflexes and Homeostasis",
+      "summary": "The role of visceral reflexes is to maintain a balance of function in the organ systems of the body. The two divisions of the autonomic system each play a role in effecting change, usually in competing directions. The sympathetic system increases heart rate, whereas the parasympathetic system decreases heart rate. The sympathetic system dilates the pupil of the eye, whereas the parasympathetic system constricts the pupil. The competing inputs can contribute to the resting tone of the organ system. Heart rate is normally under parasympathetic tone, whereas blood pressure is normally under sympathetic tone. The heart rate is slowed by the autonomic system at rest, whereas blood vessels retain a slight constriction at rest.\n\nSignaling molecules can belong to two broad groups. Neurotransmitters are released at synapses, whereas hormones are released into the bloodstream. These are simplistic definitions, but they can help to clarify this point. Acetylcholine can be considered a neurotransmitter because it is released by axons at synapses.",
+      "key_terms": [
+        "Autonomic",
+        "Reflexes",
+        "Homeostasis",
+        "However",
+        "Control",
+        "Pupillary"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following represents a sensory input that is not part of both the somatic and autonomic systems?",
+          "a": "baroreception",
+          "topic": "Autonomic Reflexes and Homeostasis"
+        },
+        {
+          "q": "What is the term for a reflex that does not include a CNS component?",
+          "a": "short reflex",
+          "topic": "Autonomic Reflexes and Homeostasis"
+        },
+        {
+          "q": "What neurotransmitter will result in constriction of the pupil?",
+          "a": "acetylcholine",
+          "topic": "Autonomic Reflexes and Homeostasis"
+        },
+        {
+          "q": "What gland produces a secretion that causes fight-or-flight responses in effectors?",
+          "a": "adrenal medulla",
+          "topic": "Autonomic Reflexes and Homeostasis"
+        },
+        {
+          "q": "Which of the following is an incorrect pairing?",
+          "a": "acetylcholine decreases digestion",
+          "topic": "Autonomic Reflexes and Homeostasis"
+        }
+      ]
+    },
+    {
+      "topic": "Central Control",
+      "summary": "The hypothalamus then uses this visual system input to drive the pupillary reflexes. If the retina is activated by high levels of light, the hypothalamus stimulates the parasympathetic response. If the optic nerve message shows that low levels of light are falling on the retina, the hypothalamus activates the sympathetic response. Output from the hypothalamus follows two main tracts, the dorsal longitudinal fasciculus and the medial forebrain bundle ( ). Along these two tracts, the hypothalamus can influence the Edinger–Westphal nucleus of the oculomotor complex or the lateral horns of the thoracic spinal cord.\n\nThese two tracts connect the hypothalamus with the major parasympathetic nuclei in the brain stem and the preganglionic (central) neurons of the thoracolumbar spinal cord. The hypothalamus also receives input from other areas of the forebrain through the medial forebrain bundle. The olfactory cortex, the septal nuclei of the basal forebrain, and the amygdala project into the hypothalamus through the medial forebrain bundle.",
+      "key_terms": [
+        "Watch",
+        "Terms",
+        "Edinger",
+        "Westphal",
+        "Access",
+        "There"
+      ],
+      "qa": [
+        {
+          "q": "Which of these locations in the forebrain is the master control center for homeostasis through the autonomic and endocrine systems?",
+          "a": "hypothalamus",
+          "topic": "Central Control"
+        },
+        {
+          "q": "Which nerve projects to the hypothalamus to indicate the level of light stimuli in the retina?",
+          "a": "optic",
+          "topic": "Central Control"
+        },
+        {
+          "q": "What region of the limbic lobe is responsible for generating stress responses via the hypothalamus?",
+          "a": "amygdala",
+          "topic": "Central Control"
+        },
+        {
+          "q": "What is another name for the preganglionic sympathetic fibers that project to the heart?",
+          "a": "cardiac accelerator nerve",
+          "topic": "Central Control"
+        },
+        {
+          "q": "What central fiber tract connects forebrain and brain stem structures with the hypothalamus?",
+          "a": "medial forebrain bundle",
+          "topic": "Central Control"
+        }
+      ]
+    },
+    {
+      "topic": "Drugs that Affect the Autonomic System",
+      "summary": "Other drugs affect one division of the autonomic system or the other. The sympathetic system is affected by drugs that mimic the actions of adrenergic molecules (norepinephrine and epinephrine) and are called sympathomimetic drugs. Drugs such as phenylephrine bind to the adrenergic receptors and stimulate target organs just as sympathetic activity would. Other drugs are sympatholytic because they block adrenergic activity and cancel the sympathetic influence on the target organ. Drugs that act on the parasympathetic system also work by either enhancing the postganglionic signal or blocking it. A muscarinic agonist (or parasympathomimetic drug) acts just like ACh released by the parasympathetic postganglionic fiber. Anticholinergic drugs block muscarinic receptors, suppressing parasympathetic interaction with the organ.\n\nDrugs affecting parasympathetic functions can be classified into those that increase or decrease activity at postganglionic terminals. Parasympathetic postganglionic fibers release ACh, and the receptors on the targets are muscarinic receptors.",
+      "key_terms": [
+        "Phenylephrine",
+        "Clonidine",
+        "Parasympathetic",
+        "Effects",
+        "Drugs",
+        "There"
+      ],
+      "qa": [
+        {
+          "q": "A drug that affects both divisions of the autonomic system is going to bind to, or block, which type of neurotransmitter receptor?",
+          "a": "nicotinic",
+          "topic": "Drugs that Affect the Autonomic System"
+        },
+        {
+          "q": "A drug is called an agonist if it ________.",
+          "a": "acts like the endogenous neurotransmitter by binding to its receptor",
+          "topic": "Drugs that Affect the Autonomic System"
+        },
+        {
+          "q": "Which type of drug would be an antidote to atropine poisoning?",
+          "a": "muscarinic agonist",
+          "topic": "Drugs that Affect the Autonomic System"
+        },
+        {
+          "q": "Which kind of drug would have anti-anxiety effects?",
+          "a": "α-blocker",
+          "topic": "Drugs that Affect the Autonomic System"
+        },
+        {
+          "q": "Which type of drug could be used to treat asthma by opening airways wider?",
+          "a": "sympathomimetic drug",
+          "topic": "Drugs that Affect the Autonomic System"
+        }
+      ]
+    }
+  ]
+}

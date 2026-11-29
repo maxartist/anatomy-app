@@ -1,0 +1,285 @@
+[
+  {
+    "id": "ch14_q001",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Sensory Perception",
+    "question": "What type of receptor cell is responsible for transducing pain stimuli?",
+    "options": {
+      "a": "mechanoreceptor",
+      "b": "nociceptor",
+      "c": "osmoreceptor",
+      "d": "photoreceptor"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch14_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Two types of somatosensory signals that are transduced by free nerve endings are pain and temperature. These two modalities use thermoreceptors and nociceptors to transduce temperature and pain stimuli, respectively. Temperature receptors are stimulated when local temperatures differ from body temperature. Some thermoreceptors are sensitive to just cold and others to just heat. Nociception is the sensation of potentially damaging stimuli. Mechanical, chemical, or thermal stimuli beyond a set threshold will elicit painful sensations. Stressed or damaged tissues release chemicals that activate receptor proteins in the nociceptors. For example, the sensation of heat associated with spicy foods involves capsaicin , the active molecule in hot peppers. Capsaicin molecules bind to a transmembrane ion channel in nociceptors that is sensitive to temperatures above 37°C. The dynamics of capsaicin binding with this transmembrane ion channel is unusual in that the molecule remains bound for a long time."
+  },
+  {
+    "id": "ch14_q002",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Sensory Perception",
+    "question": "Which of these cranial nerves is part of the gustatory system?",
+    "options": {
+      "a": "olfactory",
+      "b": "trochlear",
+      "c": "trigeminal",
+      "d": "facial"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch14_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Once the gustatory cells are activated by the taste molecules, they release neurotransmitters onto the dendrites of sensory neurons. These neurons are part of the facial and glossopharyngeal cranial nerves, as well as a component within the vagus nerve dedicated to the gag reflex. The facial nerve connects to taste buds in the anterior two thirds of the tongue. The glossopharyngeal nerve connects to taste buds in the posterior one third of the tongue. The vagus nerve connects to taste buds in the extreme posterior of the tongue, verging on the pharynx, which are more sensitive to noxious stimuli such as bitterness."
+  },
+  {
+    "id": "ch14_q003",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Sensory Perception",
+    "question": "Which submodality of taste is sensitive to the pH of saliva?",
+    "options": {
+      "a": "umami",
+      "b": "sour",
+      "c": "bitter",
+      "d": "sweet"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch14_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Sour taste is the perception of H + concentration. Just as with sodium ions in salty flavors, these hydrogen ions enter the cell and trigger depolarization. Sour flavors are, essentially, the perception of acids in our food. Increasing hydrogen ion concentrations in the saliva (lowering saliva pH) triggers progressively stronger graded potentials in the gustatory cells. For example, orange juice—which contains citric acid—will taste sour because it has a pH value of approximately 3. Of course, it is often sweetened so that the sour taste is masked."
+  },
+  {
+    "id": "ch14_q004",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Sensory Perception",
+    "question": "Axons from which neuron in the retina make up the optic nerve?",
+    "options": {
+      "a": "amacrine cells",
+      "b": "photoreceptors",
+      "c": "bipolar cells",
+      "d": "retinal ganglion cells"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch14_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch this video to learn more about a transverse section through the brain that depicts the visual pathway from the eye to the occipital cortex. The first half of the pathway is the projection from the RGCs through the optic nerve to the lateral geniculate nucleus in the thalamus on either side. This first fiber in the pathway synapses on a thalamic cell that then projects to the visual cortex in the occipital lobe where “seeing,” or visual perception, takes place. This video gives an abbreviated overview of the visual system by concentrating on the pathway from the eyes to the occipital lobe. The video makes the statement (at 0:45) that “specialized cells in the retina called ganglion cells convert the light rays into electrical signals.” What aspect of retinal processing is simplified by that statement? Explain your answer."
+  },
+  {
+    "id": "ch14_q005",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Sensory Perception",
+    "question": "What type of receptor cell is involved in the sensations of sound and balance?",
+    "options": {
+      "a": "photoreceptor",
+      "b": "chemoreceptor",
+      "c": "mechanoreceptor",
+      "d": "nociceptor"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch14_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Along with audition, the inner ear is responsible for encoding information about equilibrium , the sense of balance. A similar mechanoreceptor—a hair cell with stereocilia—senses head position, head movement, and whether our bodies are in motion. These cells are located within the vestibule of the inner ear. Head position is sensed by the utricle and saccule , whereas head movement is sensed by the semicircular canals . The neural signals generated in the vestibular ganglion are transmitted through the vestibulocochlear nerve to the brain stem and cerebellum."
+  },
+  {
+    "id": "ch14_q006",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Central Processing",
+    "question": "Which of these sensory modalities does not pass through the ventral posterior thalamus?",
+    "options": {
+      "a": "gustatory",
+      "b": "proprioception",
+      "c": "audition",
+      "d": "nociception"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch14_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The senses are olfaction (smell), gustation (taste), somatosensation (sensations associated with the skin and body), audition (hearing), equilibrium (balance), and vision. With the exception of somatosensation, this list represents the special senses, or those systems of the body that are associated with specific organs such as the tongue or eye. Somatosensation belongs to the general senses, which are those sensory structures that are distributed throughout the body and in the walls of various organs. The special senses are all primarily part of the somatic nervous system in that they are consciously perceived through cerebral processes, though some special senses contribute to autonomic function. The general senses can be divided into somatosensation, which is commonly considered touch, but includes tactile, pressure, vibration, temperature, and pain perception. The general senses also include the visceral senses, which are separate from the somatic nervous system function in that they do not normally rise to the level of conscious perception."
+  },
+  {
+    "id": "ch14_q007",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Central Processing",
+    "question": "Which nucleus in the medulla is connected to the inferior colliculus?",
+    "options": {
+      "a": "solitary nucleus",
+      "b": "vestibular nucleus",
+      "c": "chief sensory nucleus",
+      "d": "cochlear nucleus"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch14_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch this video to learn more about how the structures of the ear convert sound waves into a neural signal by moving the “hairs,” or stereocilia, of the cochlear duct. Specific locations along the length of the duct encode specific frequencies, or pitches. The brain interprets the meaning of the sounds we hear as music, speech, noise, etc. Which ear structures are responsible for the amplification and transfer of sound from the external ear to the inner ear?"
+  },
+  {
+    "id": "ch14_q008",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Central Processing",
+    "question": "Visual stimuli in the upper-left visual field will be processed in what region of the primary visual cortex?",
+    "options": {
+      "a": "inferior right",
+      "b": "inferior left",
+      "c": "superior right",
+      "d": "superior left"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch14_q008.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch14_q009",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Central Processing",
+    "question": "Which location on the body has the largest region of somatosensory cortex representing it, according to the sensory homunculus?",
+    "options": {
+      "a": "lips",
+      "b": "thigh",
+      "c": "elbow",
+      "d": "neck"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch14_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch14_q010",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Central Processing",
+    "question": "Which of the following is a direct target of the vestibular ganglion?",
+    "options": {
+      "a": "superior colliculus",
+      "b": "cerebellum",
+      "c": "thalamus",
+      "d": "optic chiasm"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch14_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Along with audition, the inner ear is responsible for encoding information about equilibrium , the sense of balance. A similar mechanoreceptor—a hair cell with stereocilia—senses head position, head movement, and whether our bodies are in motion. These cells are located within the vestibule of the inner ear. Head position is sensed by the utricle and saccule , whereas head movement is sensed by the semicircular canals . The neural signals generated in the vestibular ganglion are transmitted through the vestibulocochlear nerve to the brain stem and cerebellum."
+  },
+  {
+    "id": "ch14_q011",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Motor Responses",
+    "question": "Which region of the frontal lobe is responsible for initiating movement by directly connecting to cranial and spinal motor neurons?",
+    "options": {
+      "a": "prefrontal cortex",
+      "b": "supplemental motor area",
+      "c": "premotor cortex",
+      "d": "primary motor cortex"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch14_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The primary motor cortex is located in the precentral gyrus of the frontal lobe. A neurosurgeon, Walter Penfield, described much of the basic understanding of the primary motor cortex by electrically stimulating the surface of the cerebrum. Penfield would probe the surface of the cortex while the patient was only under local anesthesia so that he could observe responses to the stimulation. This led to the belief that the precentral gyrus directly stimulated muscle movement. We now know that the primary motor cortex receives input from several areas that aid in planning movement, and its principal output stimulates spinal cord neurons to stimulate skeletal muscle contraction."
+  },
+  {
+    "id": "ch14_q012",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Motor Responses",
+    "question": "Which extrapyramidal tract incorporates equilibrium sensations with motor commands to aid in posture and movement?",
+    "options": {
+      "a": "tectospinal tract",
+      "b": "vestibulospinal tract",
+      "c": "reticulospinal tract",
+      "d": "corticospinal tract"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch14_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The tectospinal tract projects from the midbrain to the spinal cord and is important for postural movements that are driven by the superior colliculus. The name of the tract comes from an alternate name for the superior colliculus, which is the tectum. The reticulospinal tract connects the reticular system, a diffuse region of gray matter in the brain stem, with the spinal cord. This tract influences trunk and proximal limb muscles related to posture and locomotion. The reticulospinal tract also contributes to muscle tone and influences autonomic functions. The vestibulospinal tract connects the brain stem nuclei of the vestibular system with the spinal cord. This allows posture, movement, and balance to be modulated on the basis of equilibrium information provided by the vestibular system."
+  },
+  {
+    "id": "ch14_q013",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Motor Responses",
+    "question": "Which region of gray matter in the spinal cord contains motor neurons that innervate skeletal muscles?",
+    "options": {
+      "a": "ventral horn",
+      "b": "dorsal horn",
+      "c": "lateral horn",
+      "d": "lateral column"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch14_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The somatic nervous system provides output strictly to skeletal muscles. The lower motor neurons, which are responsible for the contraction of these muscles, are found in the ventral horn of the spinal cord. These large, multipolar neurons have a corona of dendrites surrounding the cell body and an axon that extends out of the ventral horn. This axon travels through the ventral nerve root to join the emerging spinal nerve. The axon is relatively long because it needs to reach muscles in the periphery of the body. The diameters of cell bodies may be on the order of hundreds of micrometers to support the long axon; some axons are a meter in length, such as the lumbar motor neurons that innervate muscles in the first digits of the feet."
+  },
+  {
+    "id": "ch14_q014",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Motor Responses",
+    "question": "What type of reflex can protect the foot when a painful stimulus is sensed?",
+    "options": {
+      "a": "stretch reflex",
+      "b": "gag reflex",
+      "c": "withdrawal reflex",
+      "d": "corneal reflex"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch14_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Another example of a withdrawal reflex occurs when you step on a painful stimulus, like a tack or a sharp rock. The nociceptors that are activated by the painful stimulus activate the motor neurons responsible for contraction of the tibialis anterior muscle. This causes dorsiflexion of the foot. An inhibitory interneuron, activated by a collateral branch of the nociceptor fiber, will inhibit the motor neurons of the gastrocnemius and soleus muscles to cancel plantar flexion. An important difference in this reflex is that plantar flexion is most likely in progress as the foot is pressing down onto the tack. Contraction of the tibialis anterior is not the most important aspect of the reflex, as continuation of plantar flexion will result in further damage from stepping onto the tack."
+  },
+  {
+    "id": "ch14_q015",
+    "chapter": 14,
+    "chapter_title": "The Somatic Nervous System",
+    "topic": "Motor Responses",
+    "question": "What is the name for the topographical representation of the sensory input to the somatosensory cortex?",
+    "options": {
+      "a": "homunculus",
+      "b": "homo sapiens",
+      "c": "postcentral gyrus",
+      "d": "primary cortex"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch14_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As described earlier, many of the sensory axons are positioned in the same way as their corresponding receptor cells in the body. This allows identification of the position of a stimulus on the basis of which receptor cells are sending information. The cerebral cortex also maintains this sensory topography in the particular areas of the cortex that correspond to the position of the receptor cells. The somatosensory cortex provides an example in which, in essence, the locations of the somatosensory receptors in the body are mapped onto the somatosensory cortex. This mapping is often depicted using a sensory homunculus ( )."
+  }
+]

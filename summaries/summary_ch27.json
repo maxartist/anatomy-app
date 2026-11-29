@@ -1,0 +1,124 @@
+{
+  "chapter": 27,
+  "title": "Human Development and the Continuity of Life",
+  "part": "Reproduction",
+  "emoji": "🌱",
+  "badge_msg": "Human Development mastered — the miracle of life!",
+  "overview": "uterus for the insertion of semen and from the uterus for the birth of a baby vulva external female genitalia Wolffian duct duct system present in the embryo that will eventually form the internal male reproductive structures Chapter Review . Anatomy and Physiology of the Testicular Reproductive System Gametes are the reproductive cells that combine to form offspring.",
+  "total_questions": 14,
+  "total_topics": 3,
+  "topics": [
+    {
+      "topic": "Anatomy and Physiology of the Testicular Reproductive System",
+      "summary": "The regulation of Leydig cell production of testosterone begins outside of the testes. The hypothalamus and the pituitary gland in the brain integrate external and internal signals to control testosterone synthesis and secretion. The regulation begins in the hypothalamus. Pulsatile release of a hormone called gonadotropin-releasing hormone (GnRH) from the hypothalamus stimulates the endocrine release of hormones from the pituitary gland. Binding of GnRH to its receptors on the anterior pituitary gland stimulates release of the two gonadotropins: luteinizing hormone (LH) and follicle-stimulating hormone (FSH). These two hormones are critical for reproductive function in all humans. In the testes, FSH binds predominantly to the Sertoli cells within the seminiferous tubules to promote spermatogenesis. FSH also stimulates the Sertoli cells to produce hormones called inhibins, which function to inhibit FSH release from the pituitary, thus reducing testosterone secretion.",
+      "key_terms": [
+        "Wolffian",
+        "Anatomy",
+        "Physiology",
+        "Testicular",
+        "Reproductive",
+        "System"
+      ],
+      "qa": [
+        {
+          "q": "What are male gametes called?",
+          "a": "sperm",
+          "topic": "Anatomy and Physiology of the Testicular Reproductive System"
+        },
+        {
+          "q": "Leydig cells ________.",
+          "a": "secrete testosterone",
+          "topic": "Anatomy and Physiology of the Testicular Reproductive System"
+        },
+        {
+          "q": "Which hypothalamic hormone contributes to the regulation of the male reproductive system?",
+          "a": "gonadotropin-releasing hormone",
+          "topic": "Anatomy and Physiology of the Testicular Reproductive System"
+        },
+        {
+          "q": "What is the function of the epididymis?",
+          "a": "sperm maturation and storage",
+          "topic": "Anatomy and Physiology of the Testicular Reproductive System"
+        },
+        {
+          "q": "Spermatogenesis takes place in the ________.",
+          "a": "seminiferous tubules",
+          "topic": "Anatomy and Physiology of the Testicular Reproductive System"
+        }
+      ]
+    },
+    {
+      "topic": "Anatomy and Physiology of the Ovarian Reproductive System",
+      "summary": "The ovaries produce oocytes, the female gametes, in a process called oogenesis. As with spermatogenesis, meiosis produces the haploid gamete (in this case, an ovum); however, it is completed only in an oocyte that has been penetrated by a sperm. In the ovary, an oocyte surrounded by supporting cells is called a follicle. In folliculogenesis, primordial follicles develop into primary, secondary, and tertiary follicles. Early tertiary follicles with their fluid-filled antrum will be stimulated by an increase in FSH, a gonadotropin produced by the anterior pituitary, to grow in the 28-day ovarian cycle. Supporting granulosa and theca cells in the growing follicles produce estrogens, until the level of estrogen in the bloodstream is high enough that it triggers negative feedback at the hypothalamus and pituitary. This results in a reduction of FSH and LH, and most tertiary follicles in the ovary undergo atresia (they die). One follicle, usually the one with the most FSH receptors, survives this period and is now called the dominant follicle.",
+      "key_terms": [
+        "Anatomy",
+        "Physiology",
+        "Ovarian",
+        "Reproductive",
+        "System",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "What are the female gonads called?",
+          "a": "ovaries",
+          "topic": "Anatomy and Physiology of the Ovarian Reproductive System"
+        },
+        {
+          "q": "When do the oogonia undergo mitosis?",
+          "a": "before birth",
+          "topic": "Anatomy and Physiology of the Ovarian Reproductive System"
+        },
+        {
+          "q": "From what structure does the corpus luteum originate?",
+          "a": "dominant follicle",
+          "topic": "Anatomy and Physiology of the Ovarian Reproductive System"
+        },
+        {
+          "q": "Where does fertilization of the egg by the sperm typically occur?",
+          "a": "uterine tube",
+          "topic": "Anatomy and Physiology of the Ovarian Reproductive System"
+        },
+        {
+          "q": "Why do estrogen levels fall after menopause?",
+          "a": "There are no follicles left to produce estrogen.",
+          "topic": "Anatomy and Physiology of the Ovarian Reproductive System"
+        },
+        {
+          "q": "The vulva includes the ________.",
+          "a": "mons pubis, labia majora, and Bartholin’s glands",
+          "topic": "Anatomy and Physiology of the Ovarian Reproductive System"
+        }
+      ]
+    },
+    {
+      "topic": "Development of the Male and Female Reproductive Systems",
+      "summary": "Not all tissues in the reproductive tract are bipotential. The internal reproductive structures (for example the uterus, uterine tubes, and part of the vagina in females; and the epididymis, ductus deferens, and seminal vesicles in males) form from one of two rudimentary duct systems in the embryo. For typical reproductive function in the adult, one set of these ducts must develop properly, and the other must degrade. In males, secretions from sustentacular cells trigger a degradation of the female duct, called the Müllerian duct . At the same time, testosterone secretion stimulates growth of the male tract, the Wolffian duct . Without such sustentacular cell secretion, the Müllerian duct will develop; without testosterone, the Wolffian duct will degrade. Thus, the developing offspring will be female. For more information and a figure of differentiation of the gonads, seek additional content on fetal development.\n\nThe reproductive systems of males and females begin to develop soon after conception.",
+      "key_terms": [
+        "Spermatogenesis",
+        "There",
+        "Development",
+        "Sexual",
+        "Organs",
+        "Embryo"
+      ],
+      "qa": [
+        {
+          "q": "What controls whether an embryo will develop testes or ovaries?",
+          "a": "Y chromosome",
+          "topic": "Development of the Male and Female Reproductive Systems"
+        },
+        {
+          "q": "Without SRY expression, an embryo will develop ________.",
+          "a": "female reproductive structures",
+          "topic": "Development of the Male and Female Reproductive Systems"
+        },
+        {
+          "q": "The timing of puberty can be influenced by which of the following?",
+          "a": "all of the above",
+          "topic": "Development of the Male and Female Reproductive Systems"
+        }
+      ]
+    }
+  ]
+}

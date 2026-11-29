@@ -1,0 +1,34 @@
+.git
+.gitignore
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.bak
+*.tmp
+.vscode
+
+# Build-time only scripts (not needed at runtime)
+build_*.py
+_patch_*.py
+fix_encoding.py
+setup_termux.sh
+
+# CNXML source caches — used only for generating question banks
+alg_cnxml_cache/
+
+# Tests
+tests/
+
+# Keys / secrets (never bake into image)
+keys/
+
+# Markdown docs
+*.md
+
+# Live progress data comes from the mounted volume — don't bake stale state in
+progress.json
+progress.json.bak
+

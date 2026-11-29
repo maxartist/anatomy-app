@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="margin-top:12px; margin-bottom:16px;">
+  <h1 style="margin:0;">🩺 Clinical Scenarios Quiz</h1>
+  <p style="color:var(--muted); font-size:.88rem; margin:6px 0 0; font-family:Arial,sans-serif;">
+    Read a real-world clinical case and identify the structure on the 3D anatomy model — or pick from 4 choices.
+  </p>
+</div>
+
+<!-- ── Feature 2: Spinal Root / Myotome Filter ───────────────────────────── -->
+<div style="margin-bottom:16px;">
+  <div style="font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;
+              font-family:Arial,sans-serif; margin-bottom:6px;">
+    🧠 Filter by Spinal Root (Myotome)
+  </div>
+  <div id="root-filter-row" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;">
+    <button onclick="filterByRoot(null)" id="btn-all"
+            class="root-btn root-btn-active"
+            style="padding:4px 11px; border-radius:20px; border:1px solid #3a6a4a;
+                   background:#1a3a2a; color:#7ac88a; font-size:.78rem; cursor:pointer; font-family:Arial,sans-serif;">
+      All Regions
+    </button>
+    {% for root in ["C3","C4","C5","C6","C7","C8","T1","L2","L3","L4","L5","S1","S2"] %}
+    <button onclick="filterByRoot('{{ root }}')" id="btn-{{ root }}"
+            class="root-btn"
+            style="padding:4px 10px; border-radius:20px; border:1px solid #2a4a5a;
+                   background:#0e1c24; color:#4ac8e8; font-size:.78rem; cursor:pointer; font-family:Arial,sans-serif;">
+      {{ root }}
+    </button>
+    {% endfor %}
+  </div>
+  <!-- Myotome info card (shown when a root is selected) -->
+  <div id="myotome-info" style="display:none; background:#0e1c2e; border:1px solid #1a3a55; border-radius:8px;
+                                 padding:10px 14px; font-family:Arial,sans-serif; font-size:.82rem; margin-bottom:8px;">
+    <span id="myotome-root" style="color:#4ac8e8; font-weight:bold;"></span>
+    <span id="myotome-movements" style="color:#c8b89a;"></span>
+    <div id="myotome-muscles" style="color:#7ac8b0; margin-top:3px; font-size:.78rem;"></div>
+    <div id="myotome-dermatome" style="color:#b0a888; margin-top:3px; font-size:.75rem; font-style:italic;"></div>
+  </div>
+</div>
+
+<div id="regions-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
+  {% for r in regions %}
+  <a href="{{ url_for('clinical3d_quiz', region=r.slug) }}"
+     data-region="{{ r.slug }}"
+     data-roots="{{ r.spinal_roots | join(',') }}"
+     style="text-decoration:none; color:inherit;">
+    <div style="
+         border-radius:12px;
+         border:2px solid {% if r.completed %}#4caf50{% else %}#1a3a48{% endif %};
+         background:{% if r.completed %}#111f11{% else %}#0e1c24{% endif %};
+         box-shadow:{% if r.completed %}0 0 10px rgba(76,175,80,.25){% else %}0 2px 8px rgba(0,0,0,.4){% endif %};
+         overflow:hidden;
+         transition:transform .15s, box-shadow .15s;"
+         onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 18px rgba(0,0,0,.5)';"
+         onmouseout="this.style.transform='';this.style.boxShadow='{% if r.completed %}0 0 10px rgba(76,175,80,.25){% else %}0 2px 8px rgba(0,0,0,.4){% endif %}';">
+      <div style="height:5px; background:{% if r.completed %}linear-gradient(90deg,#4caf50,#8bc34a){% else %}linear-gradient(90deg,#1a4a5a,#2a8aaa){% endif %};"></div>
+      <div style="padding:18px 20px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <span style="font-size:2rem; line-height:1;">{{ r.emoji }}</span>
+          <div>
+            <div style="font-weight:bold; font-size:.95rem;
+                        color:{% if r.completed %}#6db56d{% else %}#4ac8e8{% endif %};
+                        font-family:Arial,sans-serif; margin-top:2px;">{{ r.name }}</div>
+            {% if r.spinal_roots %}
+            <div style="font-size:.65rem; color:#4a8a9a; margin-top:2px; font-family:Arial,sans-serif;">
+              {{ r.spinal_roots | join(' · ') }}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <div style="font-size:.78rem; color:var(--muted); font-family:Arial,sans-serif; margin-bottom:12px;">
+          {{ r.count }} scenario{% if r.count != 1 %}s{% endif %} ·
+          {% if r.completed %}<span style="color:#6db56d;">⭐ Completed</span>
+          {% else %}Real-world clinical cases{% endif %}
+        </div>
+        <div style="text-align:center; padding:9px 0; border-radius:7px; font-size:.85rem;
+                    font-weight:bold; font-family:Arial,sans-serif; letter-spacing:.03em;
+                    background:{% if r.completed %}rgba(76,175,80,.12){% else %}rgba(74,200,232,.10){% endif %};
+                    color:{% if r.completed %}#6db56d{% else %}#4ac8e8{% endif %};
+                    border:1px solid {% if r.completed %}rgba(76,175,80,.3){% else %}rgba(74,200,232,.25){% endif %};">
+          {% if r.completed %}✓ Play Again →{% else %}Start Quiz →{% endif %}
+        </div>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<a href="{{ url_for('home') }}" class="btn btn-dark" style="margin-top:4px;">← Back to Home</a>
+
+<script>
+const MYOTOME = {{ myotome_map_json | safe }};
+
+function filterByRoot(root) {
+  // Update button styles
+  document.querySelectorAll('.root-btn').forEach(btn => {
+    btn.style.background = '#0e1c24';
+    btn.style.color      = '#4ac8e8';
+    btn.style.border     = '1px solid #2a4a5a';
+    btn.classList.remove('root-btn-active');
+  });
+  const activeBtn = root ? document.getElementById('btn-' + root) : document.getElementById('btn-all');
+  if (activeBtn) {
+    activeBtn.style.background = '#1a4a6a';
+    activeBtn.style.color      = '#7ae8f8';
+    activeBtn.style.border     = '1px solid #4ac8e8';
+    activeBtn.classList.add('root-btn-active');
+  }
+
+  // Filter region cards
+  const cards = document.querySelectorAll('#regions-grid a[data-region]');
+  cards.forEach(card => {
+    if (!root) {
+      card.style.display = '';
+    } else {
+      const roots = (card.dataset.roots || '').split(',');
+      card.style.display = roots.includes(root) ? '' : 'none';
+    }
+  });
+
+  // Show/hide myotome info panel
+  const infoPanel = document.getElementById('myotome-info');
+  if (root && MYOTOME[root]) {
+    const m = MYOTOME[root];
+    document.getElementById('myotome-root').textContent = root + ' — ';
+    document.getElementById('myotome-movements').textContent = m.movements;
+    document.getElementById('myotome-muscles').textContent = '💪 Key muscles: ' + m.muscles.join(', ');
+    document.getElementById('myotome-dermatome').textContent = m.dermatome ? '🗺 Dermatome: ' + m.dermatome : '';
+    infoPanel.style.display = 'block';
+  } else {
+    infoPanel.style.display = 'none';
+  }
+}
+</script>
+
+{% endblock %}

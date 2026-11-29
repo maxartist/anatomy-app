@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-hero fade-in-up">
+  <div class="page-hero-copy">
+    <h1>📖 Chapter Knowledge</h1>
+    <p>
+      {% if subject == 'algebra' %}
+      Work through OpenStax College Algebra 2e chapter by chapter with clearer progress and faster drill entry points.
+      {% else %}
+      Review OpenStax A&amp;P 2e by chapter with practice, summaries, and visual drill modes in one place.
+      {% endif %}
+    </p>
+    <div class="page-chip-row">
+      <span class="page-chip">{{ rank_icon }} {{ rank }}</span>
+      <span class="page-chip">{% if subject == 'algebra' %}9 chapters{% else %}28 chapters{% endif %}</span>
+      <span class="page-chip">{{ body_progress.pct }}% complete</span>
+    </div>
+  </div>
+</section>
+
+<!-- Body Completion Header -->
+<div class="card surface-muted fade-in-up" style="padding:16px 18px; margin-bottom:14px;
+     background:{% if subject == 'algebra' %}linear-gradient(135deg,#111827 0%,#1e2d45 100%){% else %}linear-gradient(135deg,#1e2a1a 0%,#2a3320 100%){% endif %};
+     border-color:{% if body_progress.complete %}#fbbf24{% elif subject == 'algebra' %}#3a7abf{% else %}var(--accent2){% endif %};">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <div>
+      <div style="font-weight:bold; color:{% if subject == 'algebra' %}#93c5fd{% else %}#c9e6a3{% endif %}; font-size:1rem;">
+        {% if subject == 'algebra' %}
+        📐 Algebra Chapter Progress
+        {% else %}
+        🫀 Human Body Progress
+        {% endif %}
+      </div>
+      <div style="font-size:.78rem; color:{% if subject == 'algebra' %}#60a5fa{% else %}#9dc66a{% endif %}; font-family:Arial,sans-serif; margin-top:2px;">
+        {% if subject == 'algebra' %}
+        🏅 {{ body_progress.earned_count }}/{{ body_progress.total }} chapter badges
+        {% else %}
+        🦴 {{ body_progress.earned_count }}/28 mastery
+        &nbsp;·&nbsp;
+        🧩 {{ body_progress.milestone_earned }}/{{ body_progress.milestone_total }} structures
+        {% endif %}
+        {% if subject == 'algebra' %}
+        &nbsp;·&nbsp;
+        📚 {{ body_progress.total - body_progress.earned_count }} chapters remaining
+        {% endif %}
+      </div>
+    </div>
+    {% if body_progress.complete %}
+    <div style="color:#fbbf24; font-weight:bold; font-size:1.1rem;">{% if subject == 'algebra' %}🏆 ALGEBRA COMPLETE!{% else %}🏆 HUMAN BODY COMPLETE!{% endif %}</div>
+    {% else %}
+    <div style="font-size:.8rem; color:{% if subject == 'algebra' %}#60a5fa{% else %}#9dc66a{% endif %}; font-family:Arial,sans-serif;">
+      {{ body_progress.total - body_progress.earned_count }} {% if subject == 'algebra' %}chapters{% else %}parts{% endif %} remaining
+    </div>
+    {% endif %}
+  </div>
+  <div class="progress-wrap" style="margin-top:8px; width:100%;">
+    <div class="progress-fill"
+         style="width:{{ body_progress.pct }}%;
+                background:{% if body_progress.complete %}#fbbf24{% elif subject == 'algebra' %}#3a7abf{% else %}#6b8f3e{% endif %};
+                transition:width .4s;"></div>
+  </div>
+  {% if body_progress.milestone_total %}
+  {% set ms_pct = ((body_progress.milestone_earned / body_progress.milestone_total) * 100) | int %}
+  <div class="progress-wrap" style="margin-top:4px; width:100%; height:4px; background:rgba(255,255,255,.08);">
+    <div style="height:4px; border-radius:2px; background:#3a7abf; width:{{ ms_pct }}%; transition:width .4s ease;"></div>
+  </div>
+  {% endif %}
+
+  <!-- Earned badge icons row -->
+  {% if subject != 'algebra' and body_progress.earned_count > 0 %}
+  <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:5px;">
+    {% for b in body_progress.badges %}
+    {% if b.earned %}
+    <div title="{{ b.part }}"
+         style="font-size:1.25rem; background:#1b3b1b; border:1px solid #4caf50;
+                border-radius:8px; padding:3px 7px; cursor:default;
+                box-shadow:0 0 5px rgba(109,181,109,.35);">
+      {{ b.emoji }}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+{% if not chapters %}
+<div class="card" style="text-align:center; color:var(--muted);">
+  <div style="font-size:2rem; margin-bottom:8px;">⏳</div>
+  <div style="font-family:Arial,sans-serif;">
+    Chapter question files are still being generated.<br>
+    Please wait a moment and refresh.
+  </div>
+</div>
+{% else %}
+
+<style>
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.ch-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(248,244,236,.85));
+  box-shadow: var(--shadow-sm);
+}
+.ch-header:first-child { margin-top: 0; }
+.ch-tile {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(248,244,236,.94));
+  box-shadow: var(--shadow-sm);
+}
+.ch-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.ch-tile-strip { height: 5px; flex-shrink: 0; }
+.ch-tile-body { padding: 11px 13px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.ch-tile-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-family: Arial,sans-serif; }
+.ch-tile-title { font-weight: 700; font-size: .9rem; font-family: Arial,sans-serif; line-height: 1.3; }
+.ch-tile-sub   { font-size: .74rem; color: var(--muted); font-family: Arial,sans-serif; }
+.ch-tile-footer {
+  padding: 8px 13px;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+  text-align: center;
+  font-size: .78rem;
+  font-weight: bold;
+  font-family: Arial,sans-serif;
+  letter-spacing: .02em;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .ch-grid { grid-template-columns: 1fr; }
+  .ch-header { margin-top: 14px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .ch-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .ch-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+
+<div class="ch-grid">
+{% for ch in chapters %}
+
+  <!-- ── Chapter header ─────────────────────────────── -->
+  <div class="ch-header fade-in-up">
+    <span style="font-size:1.5rem;">{{ ch.emoji }}</span>
+    <div>
+      <span style="font-size:.68rem; text-transform:uppercase; letter-spacing:.06em;
+                   color:var(--muted); font-family:Arial,sans-serif;">Chapter {{ ch.chapter }}</span>
+      <div style="font-weight:bold; font-size:.92rem; color:{% if subject=='algebra' %}#3a7abf{% else %}var(--accent){% endif %};
+                  font-family:Arial,sans-serif; margin-top:1px;">{{ ch.title }}</div>
+    </div>
+    {% if ch.badge_earned %}
+    <div style="margin-left:auto; font-size:.67rem; font-weight:bold;
+                color:{% if subject=='algebra' %}#93c5fd{% else %}#6db56d{% endif %};
+                background:{% if subject=='algebra' %}#13233d{% else %}#1b3b1b{% endif %};
+                border:1px solid {% if subject=='algebra' %}#3a7abf{% else %}#4caf50{% endif %};
+                border-radius:4px; padding:1px 7px; white-space:nowrap;">★ BADGE</div>
+    {% elif ch.trophy %}
+    <div style="margin-left:auto; font-size:.72rem; font-weight:bold; color:#fbbf24;">🏆 100%</div>
+    {% elif ch.pct > 0 %}
+    <div style="margin-left:auto; font-size:.72rem; font-weight:bold;
+                color:{% if subject=='algebra' %}#3a7abf{% else %}var(--accent2){% endif %};
+                font-family:Arial,sans-serif;">{{ ch.pct }}%</div>
+    {% endif %}
+  </div>
+
+  <!-- ── TILE 1: Study Quiz ─────────────────────────── -->
+  <a href="{{ url_for('chapter_quiz', ch_num=ch.chapter) }}"
+     onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch.chapter)|tojson }}, {{ ch.title|tojson }}, {{ ch.count|int }}, {{ ch.mastered|int }}, {{ ch.badge_target|int }}, 5);'
+     style="text-decoration:none; color:inherit;">
+  <div class="ch-tile fade-in-up"
+       style="border-color:{% if ch.badge_earned and subject=='algebra' %}#3b82f6{% elif ch.badge_earned %}#4caf50{% elif ch.pct > 0 %}var(--accent2){% else %}var(--border){% endif %};
+              box-shadow:{% if ch.badge_earned %}0 0 7px rgba(109,181,109,.25){% else %}none{% endif %};">
+    <div class="ch-tile-strip"
+         style="background:{% if ch.badge_earned and subject=='algebra' %}linear-gradient(90deg,#2563eb,#60a5fa){% elif ch.badge_earned %}linear-gradient(90deg,#4caf50,#8bc34a){% elif ch.trophy %}#fbbf24{% elif ch.pct > 0 and subject=='algebra' %}#3a7abf{% elif ch.pct > 0 %}var(--accent2){% else %}var(--border){% endif %};"></div>
+    <div class="ch-tile-body">
+      <div class="ch-tile-label">📝 Study Quiz</div>
+      <div class="ch-tile-title" style="color:{% if ch.badge_earned %}#6db56d{% elif subject=='algebra' %}#3a7abf{% else %}var(--accent){% endif %};">
+        {% if ch.badge_earned %}✓ Practice Complete{% else %}Practice Questions{% endif %}
+      </div>
+      <div class="ch-tile-sub">
+        {% if ch.count > 0 %}
+          {{ ch.mastered }} / {{ ch.count }} mastered
+          {% if not ch.badge_earned and ch.needed_for_badge > 0 %}
+          &nbsp;·&nbsp; <span style="color:{% if subject=='algebra' %}#60a5fa{% else %}var(--accent2){% endif %};">{{ ch.needed_for_badge }} more for badge</span>
+          {% elif ch.badge_earned %}
+          &nbsp;·&nbsp; <span style="color:#6db56d;">Goal reached!</span>
+          {% endif %}
+        {% else %}
+          <em>Loading…</em>
+        {% endif %}
+      </div>
+      {% if ch.count > 0 %}
+      <div style="position:relative; margin-top:4px;">
+        <div class="progress-wrap" style="width:100%; height:5px;">
+          <div class="progress-fill"
+               style="width:{{ ch.pct }}%;
+                      background:{% if ch.badge_earned and subject=='algebra' %}#3b82f6{% elif ch.badge_earned %}#6db56d{% elif ch.pct >= 80 %}#a3e635{% elif subject=='algebra' %}#3a7abf{% else %}var(--accent2){% endif %};"></div>
+        </div>
+        <div style="position:absolute; left:80%; top:0; width:1.5px; height:5px;
+                    background:rgba(255,255,255,.35);"></div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="ch-tile-footer"
+         style="{% if ch.badge_earned %}color:#6db56d; background:rgba(76,175,80,.07); font-size:.82rem;{% else %}color:{% if subject=='algebra' %}#60a5fa{% else %}var(--accent2){% endif %}; background:rgba(255,255,255,.03);{% endif %}">
+      {% if ch.badge_earned %}✓ Done — 80% mastered{% else %}Start Quiz →{% endif %}
+    </div>
+  </div>
+  </a>
+
+  <!-- ── TILE 2: Chapter Review ─────────────────────── -->
+  {% if subject != 'algebra' %}
+  <a href="{{ url_for('chapter_summary', ch_num=ch.chapter) }}" style="text-decoration:none; color:inherit;">
+  <div class="ch-tile fade-in-up" style="border-color:#3d4a2e; background:linear-gradient(180deg, rgba(29,45,20,.96), rgba(42,58,26,.94)); color:#f6f5ef;">
+    <div class="ch-tile-strip" style="background:linear-gradient(90deg,#7c9a3a,#b5c96a);"></div>
+    <div class="ch-tile-body">
+      <div class="ch-tile-label">📖 Chapter Review</div>
+      <div class="ch-tile-title" style="color:#b5c96a;">Key Concepts</div>
+      <div class="ch-tile-sub">CliffNotes · summaries · key terms for Chapter {{ ch.chapter }}</div>
+    </div>
+    <div class="ch-tile-footer" style="color:#b5c96a; background:rgba(181,201,106,.05);">
+      Open Review →
+    </div>
+  </div>
+  </a>
+  {% endif %}
+
+  <!-- ── TILE 3: Videos ─────────────────────────────── -->
+  {% if subject != 'algebra' %}
+  <a href="{{ url_for('chapter_review_videos', ch_num=ch.chapter) }}" style="text-decoration:none; color:inherit;">
+  <div class="ch-tile" style="border-color:{% if ch.video_star %}#4caf50{% else %}#1e3a5f{% endif %};
+       box-shadow:{% if ch.video_star %}0 0 7px rgba(76,175,80,.2){% else %}none{% endif %};">
+    <div class="ch-tile-strip"
+         style="background:{% if ch.video_star %}linear-gradient(90deg,#4caf50,#8bc34a){% else %}linear-gradient(90deg,#1d4ed8,#3b82f6){% endif %};"></div>
+    <div class="ch-tile-body">
+      <div class="ch-tile-label">📺 Video Lessons</div>
+      <div class="ch-tile-title" style="color:{% if ch.video_star %}#6db56d{% else %}#60a5fa{% endif %};">
+        {% if ch.video_star %}✓ All Videos Watched{% else %}Watch &amp; Learn{% endif %}
+      </div>
+      <div class="ch-tile-sub">
+        {% if ch.video_star %}
+          ⭐ {{ ch.videos_watched }} / {{ ch.videos_total }} completed
+        {% elif ch.videos_watched > 0 %}
+          {{ ch.videos_watched }} / {{ ch.videos_total }} watched &nbsp;· keep going!
+        {% else %}
+          Watch all {{ ch.videos_total }} video{% if ch.videos_total != 1 %}s{% endif %} to earn ⭐
+        {% endif %}
+      </div>
+    </div>
+    <div class="ch-tile-footer"
+         style="{% if ch.video_star %}color:#6db56d; background:rgba(76,175,80,.07); font-size:.82rem;{% else %}color:#60a5fa; background:rgba(96,165,250,.05);{% endif %}">
+      {% if ch.video_star %}✓ Done — ⭐ Star Earned{% else %}Watch Videos →{% endif %}
+    </div>
+  </div>
+  </a>
+  {% endif %}
+
+  <!-- ── TILE 4: 3D Anatomy Quiz ─────────────────────── -->
+  {% if subject != 'algebra' %}
+  {% if ch.has_3d %}
+  <a href="{{ url_for('quiz3d_select') }}" style="text-decoration:none; color:inherit;">
+  <div class="ch-tile fade-in-up"
+       style="border-color:{% if ch.quiz3d_star %}#4caf50{% else %}#1a3a48{% endif %};
+              box-shadow:{% if ch.quiz3d_star %}0 0 7px rgba(76,175,80,.2){% else %}none{% endif %};">
+    <div class="ch-tile-strip"
+         style="background:{% if ch.quiz3d_star %}linear-gradient(90deg,#4caf50,#8bc34a){% else %}linear-gradient(90deg,#1a4a5a,#2a7a9a){% endif %};"></div>
+    <div class="ch-tile-body">
+      <div class="ch-tile-label">🧠 3D Anatomy Quiz</div>
+      <div class="ch-tile-title" style="color:{% if ch.quiz3d_star %}#6db56d{% else %}#4ac8e8{% endif %};">
+        {% if ch.quiz3d_star %}✓ Quiz Complete{% else %}Interactive 3D Model{% endif %}
+      </div>
+      <div class="ch-tile-sub">
+        {% if ch.quiz3d_star %}
+          ⭐ 3D quiz completed!
+        {% else %}
+          Identify structures on the 3D body model
+        {% endif %}
+      </div>
+    </div>
+    <div class="ch-tile-footer"
+         style="{% if ch.quiz3d_star %}color:#6db56d; background:rgba(76,175,80,.07); font-size:.82rem;{% else %}color:#4ac8e8; background:rgba(74,200,232,.05);{% endif %}">
+      {% if ch.quiz3d_star %}✓ Done — ⭐ Star Earned{% else %}Open 3D Quiz →{% endif %}
+    </div>
+  </div>
+  </a>
+  {% else %}
+  {% if ch.has_2d %}
+  <a href="/quiz2d/{{ ch.chapter }}" style="text-decoration:none; color:inherit;">
+  <div class="ch-tile fade-in-up"
+       style="border-color:{% if ch.quiz2d_star %}#4caf50{% else %}#1a3040{% endif %};
+              box-shadow:{% if ch.quiz2d_star %}0 0 7px rgba(76,175,80,.2){% else %}none{% endif %};">
+    <div class="ch-tile-strip"
+         style="background:{% if ch.quiz2d_star %}linear-gradient(90deg,#4caf50,#8bc34a){% else %}linear-gradient(90deg,#1a3050,#2a50a0){% endif %};"></div>
+    <div class="ch-tile-body">
+      <div class="ch-tile-label">🖼 Diagram Quiz</div>
+      <div class="ch-tile-title" style="color:{% if ch.quiz2d_star %}#6db56d{% else %}#6aaaee{% endif %};">
+        {% if ch.quiz2d_star %}✓ Quiz Complete{% else %}Identify Structures{% endif %}
+      </div>
+      <div class="ch-tile-sub">
+        {% if ch.quiz2d_star %}
+          ⭐ Diagram quiz completed!
+        {% else %}
+          Match diagrams to anatomy structures
+        {% endif %}
+      </div>
+    </div>
+    <div class="ch-tile-footer"
+         style="{% if ch.quiz2d_star %}color:#6db56d; background:rgba(76,175,80,.07); font-size:.82rem;{% else %}color:#6aaaee; background:rgba(100,160,240,.05);{% endif %}">
+      {% if ch.quiz2d_star %}✓ Done — ⭐ Star Earned{% else %}Open Diagram Quiz →{% endif %}
+    </div>
+  </div>
+  </a>
+  {% endif %}
+  {% endif %}
+  {% endif %}
+
+{% endfor %}
+</div>
+
+{% endif %}
+
+<a href="{{ url_for('home') }}" class="btn btn-dark btn-full" style="margin-top:20px;">← Home</a>
+
+{% endblock %}

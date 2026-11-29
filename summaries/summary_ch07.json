@@ -1,0 +1,179 @@
+{
+  "chapter": 7,
+  "title": "Axial Skeleton",
+  "part": "Skull & Spine",
+  "emoji": "🦷",
+  "badge_msg": "Axial Skeleton mastered — the core of your framework!",
+  "overview": "INTRODUCTION CHAPTER Axial Skeleton CHAPTER OBJECTIVES After studying this chapter, you will be able to: • Describe the functions of the skeletal system and define its two major subdivisions • Identify the bones and bony structures of the skull, the cranial suture lines, the cranial fossae, and the openings in the skull • Discuss the vertebral column and regional variations in its bony components and curvatures • Describe the components of the thoracic cage • Discuss the embryonic development of the axial skeleton The skeletal system forms the rigid internal framework of the body. It consists of the bones, cartilages, and ligaments.",
+  "total_questions": 20,
+  "total_topics": 5,
+  "topics": [
+    {
+      "topic": "Divisions of the Skeletal System",
+      "summary": "The skeletal system includes all of the bones, cartilages, and ligaments of the body. It serves to support the body, protect the brain and other internal organs, and provides a rigid structure upon which muscles can pull to generate body movements. It also stores fat and the tissue responsible for the production of blood cells. The skeleton is subdivided into two parts. The axial skeleton forms a vertical axis that includes the head, neck, back, and chest. It has 80 bones and consists of the skull, vertebral column, and thoracic cage. The adult vertebral column consists of 24 vertebrae plus the sacrum and coccyx. The thoracic cage is formed by 12 pairs of ribs and the sternum. The appendicular skeleton consists of 126 bones in the adult and includes all of the bones of the upper and lower limbs plus the bones that anchor each limb to the axial skeleton.\n\nThe skeleton is subdivided into two major divisions—the axial and appendicular. The axial skeleton forms the vertical, central axis of the body and includes all bones of the head, neck, chest, and back ( ).",
+      "key_terms": [
+        "Axial",
+        "Skeleton",
+        "Describe",
+        "Identify",
+        "Discuss",
+        "Bones"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is part of the axial skeleton?",
+          "a": "vertebral column",
+          "topic": "Divisions of the Skeletal System"
+        },
+        {
+          "q": "Which of the following is a function of the axial skeleton?",
+          "a": "supports trunk of body",
+          "topic": "Divisions of the Skeletal System"
+        },
+        {
+          "q": "The axial skeleton ________.",
+          "a": "forms the vertical axis of the body",
+          "topic": "Divisions of the Skeletal System"
+        }
+      ]
+    },
+    {
+      "topic": "The Skull",
+      "summary": "The floor of the cranial cavity increases in depth from front to back and is divided into three cranial fossae. The anterior cranial fossa is located between the frontal bone and lesser wing of the sphenoid bone. A small area of the ethmoid bone, consisting of the crista galli and cribriform plates, is located at the midline of this fossa. The middle cranial fossa extends from the lesser wing of the sphenoid bone to the petrous ridge (petrous portion of temporal bone). The right and left sides are separated at the midline by the sella turcica, which surrounds the shallow hypophyseal fossa. Openings through the skull in the floor of the middle fossa include the optic canal and superior orbital fissure, which open into the posterior orbit, the foramen rotundum, foramen ovale, and foramen spinosum, and the exit of the carotid canal with its underlying foramen lacerum. The deep posterior cranial fossa extends from the petrous ridge to the occipital bone. Openings here include the large foramen magnum, plus the internal acoustic meatus, jugular foramina, and hypoglossal canals.",
+      "key_terms": [
+        "Axial",
+        "Appendicular",
+        "Skeleton",
+        "There",
+        "Lateral",
+        "Wall"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is a bone of the brain case?",
+          "a": "parietal bone",
+          "topic": "The Skull"
+        },
+        {
+          "q": "The lambdoid suture joins the parietal bone to the ________.",
+          "a": "occipital bone",
+          "topic": "The Skull"
+        },
+        {
+          "q": "The middle cranial fossa ________.",
+          "a": "has the foramen rotundum, foramen ovale, and foramen spinosum",
+          "topic": "The Skull"
+        },
+        {
+          "q": "The paranasal sinuses are ________.",
+          "a": "air-filled spaces found within the frontal, maxilla, sphenoid, and ethmoid bones only",
+          "topic": "The Skull"
+        },
+        {
+          "q": "Parts of the sphenoid bone include the ________.",
+          "a": "sella turcica",
+          "topic": "The Skull"
+        },
+        {
+          "q": "The bony openings of the skull include the ________.",
+          "a": "hypoglossal canal, which is located in the posterior cranial fossa",
+          "topic": "The Skull"
+        }
+      ]
+    },
+    {
+      "topic": "The Vertebral Column",
+      "summary": "A typical cervical vertebra has a small body, a bifid (Y-shaped) spinous process, and U-shaped transverse processes with a transverse foramen. In addition to these characteristics, the axis (C2 vertebra) also has the dens projecting upward from the vertebral body. The atlas (C1 vertebra) differs from the other cervical vertebrae in that it does not have a body, but instead consists of bony ring formed by the anterior and posterior arches. The atlas articulates with the dens from the axis. A typical thoracic vertebra is distinguished by its long, downward projecting spinous process. Thoracic vertebrae also have articulation facets on the body and transverse processes for attachment of the ribs. Lumbar vertebrae support the greatest amount of body weight and thus have a large, thick body. They also have a short, blunt spinous process. The sacrum is triangular in shape. The median sacral crest is formed by the fused vertebral spinous processes and the lateral sacral crest is derived from the fused transverse processes.",
+      "key_terms": [
+        "Vertebral",
+        "Column",
+        "Regions",
+        "Hyoid",
+        "Bone",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "The cervical region of the vertebral column consists of ________.",
+          "a": "seven vertebrae",
+          "topic": "The Vertebral Column"
+        },
+        {
+          "q": "The primary curvatures of the vertebral column ________.",
+          "a": "are remnants of the original fetal curvature",
+          "topic": "The Vertebral Column"
+        },
+        {
+          "q": "A typical vertebra has ________.",
+          "a": "lamina that spans between the transverse process and spinous process",
+          "topic": "The Vertebral Column"
+        },
+        {
+          "q": "A typical lumbar vertebra has ________.",
+          "a": "a short, rounded spinous process",
+          "topic": "The Vertebral Column"
+        },
+        {
+          "q": "Which is found only in the cervical region of the vertebral column?",
+          "a": "nuchal ligament",
+          "topic": "The Vertebral Column"
+        }
+      ]
+    },
+    {
+      "topic": "The Thoracic Cage",
+      "summary": "The thoracic cage protects the heart and lungs. It is composed of 12 pairs of ribs with their costal cartilages and the sternum. The ribs are anchored posteriorly to the 12 thoracic vertebrae. The sternum consists of the manubrium, body, and xiphoid process. The manubrium and body are joined at the sternal angle, which is also the site for attachment of the second ribs.\n\nRibs are flattened, curved bones and are numbered 1–12. Posteriorly, the head of the rib articulates with the costal facets located on the bodies of thoracic vertebrae and the rib tubercle articulates with the facet located on the vertebral transverse process. The angle of the ribs forms the most posterior portion of the thoracic cage. The costal groove in the inferior margin of each rib carries blood vessels and a nerve. Anteriorly, each rib ends in a costal cartilage. True ribs (1–7) attach directly to the sternum via their costal cartilage. The false ribs (8–12) either attach to the sternum indirectly or not at all. Ribs 8–10 have their costal cartilages attached to the cartilage of the next higher rib.",
+      "key_terms": [
+        "Even",
+        "Divisions",
+        "Skeletal",
+        "System",
+        "Discuss",
+        "Distinguish"
+      ],
+      "qa": [
+        {
+          "q": "The sternum ________.",
+          "a": "has the sternal angle located between the manubrium and body",
+          "topic": "The Thoracic Cage"
+        },
+        {
+          "q": "The sternal angle is the ________.",
+          "a": "junction between the manubrium and body",
+          "topic": "The Thoracic Cage"
+        },
+        {
+          "q": "The tubercle of a rib ________.",
+          "a": "is for articulation with the transverse process of a thoracic vertebra",
+          "topic": "The Thoracic Cage"
+        },
+        {
+          "q": "True ribs are ________.",
+          "a": "attached via their costal cartilage directly to the sternum",
+          "topic": "The Thoracic Cage"
+        }
+      ]
+    },
+    {
+      "topic": "Embryonic Development of the Axial Skeleton",
+      "summary": "Mesenchyme in the head region will produce the bones of the skull via two different mechanisms. The bones of the brain case arise via intramembranous ossification in which embryonic mesenchyme tissue converts directly into bone. At the time of birth, these bones are separated by fontanelles, wide areas of fibrous connective tissue. As the bones grow, the fontanelles are reduced to sutures, which allow for continued growth of the skull throughout childhood. In contrast, the cranial base and facial bones are produced by the process of endochondral ossification, in which mesenchyme tissue initially produces a hyaline cartilage model of the future bone. The cartilage model allows for growth of the bone and is gradually converted into bone over a period of many years.\n\nThe bones of the skull arise from mesenchyme during embryonic development in two different ways. The first mechanism produces the bones that form the top and sides of the brain case. This involves the local accumulation of mesenchymal cells at the site of the future bone.",
+      "key_terms": [
+        "Parts",
+        "Typical",
+        "Lateral"
+      ],
+      "qa": [
+        {
+          "q": "Embryonic development of the axial skeleton involves ________.",
+          "a": "endochondral ossification, which forms the ribs and sternum",
+          "topic": "Embryonic Development of the Axial Skeleton"
+        },
+        {
+          "q": "A fontanelle ________.",
+          "a": "is the area of fibrous connective tissue found at birth between the brain case bones",
+          "topic": "Embryonic Development of the Axial Skeleton"
+        }
+      ]
+    }
+  ]
+}

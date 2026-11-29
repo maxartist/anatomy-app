@@ -1,0 +1,623 @@
+[
+  {
+    "id": "ch09_q001",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Classification of Joints",
+    "question": "The joint between adjacent vertebrae that includes an invertebral disc is classified as which type of joint?",
+    "options": {
+      "a": "diarthrosis",
+      "b": "multiaxial",
+      "c": "amphiarthrosis",
+      "d": "synarthrosis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "An amphiarthrosis is a joint that has limited mobility. An example of this type of joint is the cartilaginous joint that unites the bodies of adjacent vertebrae. Filling the gap between the vertebrae is a thick pad of fibrocartilage called an intervertebral disc ( ). Each intervertebral disc strongly unites the vertebrae but still allows for a limited amount of movement between them. However, the small movements available between adjacent vertebrae can sum together along the length of the vertebral column to provide for large ranges of body movements."
+  },
+  {
+    "id": "ch09_q002",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Classification of Joints",
+    "question": "Which of these joints is classified as a synarthrosis?",
+    "options": {
+      "a": "the pubic symphysis",
+      "b": "the manubriosternal joint",
+      "c": "an invertebral disc",
+      "d": "the shoulder joint"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch09_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "An immobile or nearly immobile joint is called a synarthrosis . The immobile nature of these joints provide for a strong union between the articulating bones. This is important at locations where the bones provide protection for internal organs. Examples include sutures, the fibrous joints between the bones of the skull that surround and protect the brain ( ), and the manubriosternal joint, the cartilaginous joint that unites the manubrium and body of the sternum for protection of the heart."
+  },
+  {
+    "id": "ch09_q003",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Classification of Joints",
+    "question": "Which of these joints is classified as a biaxial diarthrosis?",
+    "options": {
+      "a": "the metacarpophalangeal joint",
+      "b": "the hip joint",
+      "c": "the elbow joint",
+      "d": "the pubic symphysis"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The most common type of joint is the diarthrosis, which is a freely moveable joint. All synovial joints are functionally classified as diarthroses. A uniaxial diarthrosis, such as the elbow, is a joint that only allows for movement within a single anatomical plane. Joints that allow for movements in two planes are biaxial joints, such as the metacarpophalangeal joints of the fingers. A multiaxial joint, such as the shoulder or hip joint, allows for three planes of motions."
+  },
+  {
+    "id": "ch09_q004",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Classification of Joints",
+    "question": "Synovial joints ________.",
+    "options": {
+      "a": "may be functionally classified as a synarthrosis",
+      "b": "are joints where the bones are connected to each other by hyaline cartilage",
+      "c": "may be functionally classified as an amphiarthrosis",
+      "d": "are joints where the bones articulate with each other within a fluid-filled joint cavity"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Structural classifications of the body joints are based on how the bones are held together and articulate with each other. At fibrous joints, the adjacent bones are directly united to each other by fibrous connective tissue. Similarly, at a cartilaginous joint, the adjacent bones are united by cartilage. In contrast, at a synovial joint, the articulating bone surfaces are not directly united to each other, but come together within a fluid-filled joint cavity."
+  },
+  {
+    "id": "ch09_q005",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Fibrous Joints",
+    "question": "Which type of fibrous joint connects the tibia and fibula?",
+    "options": {
+      "a": "syndesmosis",
+      "b": "symphysis",
+      "c": "suture",
+      "d": "gomphosis"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The syndesmoses found in the forearm and leg serve to unite parallel bones and prevent their separation. However, a syndesmosis does not prevent all movement between the bones, and thus this type of fibrous joint is functionally classified as an amphiarthrosis. In the leg, the syndesmosis between the tibia and fibula strongly unites the bones, allows for little movement, and firmly locks the talus bone in place between the tibia and fibula at the ankle joint. This provides strength and stability to the leg and ankle, which are important during weight bearing. In the forearm, the interosseous membrane is flexible enough to allow for rotation of the radius bone during forearm movements. Thus in contrast to the stability provided by the tibiofibular syndesmosis, the flexibility of the antebrachial interosseous membrane allows for the much greater mobility of the forearm."
+  },
+  {
+    "id": "ch09_q006",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Fibrous Joints",
+    "question": "An example of a wide fibrous joint is ________.",
+    "options": {
+      "a": "the interosseous membrane of the forearm",
+      "b": "a gomphosis",
+      "c": "a suture joint",
+      "d": "a synostosis"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In the forearm, the wide gap between the shaft portions of the radius and ulna bones are strongly united by an interosseous membrane (see b ). Similarly, in the leg, the shafts of the tibia and fibula are also united by an interosseous membrane. In addition, at the distal tibiofibular joint, the articulating surfaces of the bones lack cartilage and the narrow gap between the bones is anchored by fibrous connective tissue and ligaments on both the anterior and posterior aspects of the joint. Together, the interosseous membrane and these ligaments form the tibiofibular syndesmosis."
+  },
+  {
+    "id": "ch09_q007",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Fibrous Joints",
+    "question": "A gomphosis ________.",
+    "options": {
+      "a": "is formed by an interosseous membrane",
+      "b": "connects the tibia and fibula bones of the leg",
+      "c": "contains a joint cavity",
+      "d": "anchors a tooth to the jaw"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q007.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch09_q008",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Fibrous Joints",
+    "question": "A syndesmosis is ________.",
+    "options": {
+      "a": "a narrow fibrous joint",
+      "b": "the type of joint that unites bones of the skull",
+      "c": "a fibrous joint that unites parallel bones",
+      "d": "the type of joint that anchors the teeth in the jaws"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Supination and pronation are movements of the forearm. In the anatomical position, the upper limb is held next to the body with the palm facing forward. This is the supinated position of the forearm. In this position, the radius and ulna are parallel to each other. When the palm of the hand faces backward, the forearm is in the pronated position , and the radius and ulna form an X-shape."
+  },
+  {
+    "id": "ch09_q009",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Cartilaginous Joints",
+    "question": "A cartilaginous joint ________.",
+    "options": {
+      "a": "has a joint cavity",
+      "b": "is called a symphysis when the bones are united by fibrocartilage",
+      "c": "anchors the teeth to the jaws",
+      "d": "is formed by a wide sheet of fibrous connective tissue"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch09_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Cartilaginous joints are where the adjacent bones are joined by cartilage. At a synchondrosis, the bones are united by hyaline cartilage. The epiphyseal plate of growing long bones and the first sternocostal joint that unites the first rib to the sternum are examples of synchondroses. At a symphysis, the bones are joined by fibrocartilage, which is strong and flexible. Symphysis joints include the intervertebral symphysis between adjacent vertebrae and the pubic symphysis that joins the pubic portions of the right and left hip bones.\n\nThe intervertebral symphysis is a wide symphysis located between the bodies of adjacent vertebrae of the vertebral column. Here a thick pad of fibrocartilage called an intervertebral disc strongly unites the adjacent vertebrae by filling the gap between them. The width of the intervertebral symphysis is important because it allows for small movements between the adjacent vertebrae."
+  },
+  {
+    "id": "ch09_q010",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Cartilaginous Joints",
+    "question": "A synchondrosis is ________.",
+    "options": {
+      "a": "found at the pubic symphysis",
+      "b": "where bones are connected together with fibrocartilage",
+      "c": "a type of fibrous joint",
+      "d": "found at the first sternocostal joint of the thoracic cage"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Examples of permanent synchondroses are found in the thoracic cage. Costochondral joints, i.e., the joint between the anterior end of a rib and the costal cartilage, are synchondroses. Unlike the temporary synchondroses of the epiphyseal plate, these permanent synchondroses retain their hyaline cartilage and thus do not ossify with age. Due to the lack of movement between the bone and cartilage, both temporary and permanent synchondroses are functionally classified as a synarthrosis. Sternochondral joints are between the sternum and costal cartilage. The first sternochondral joint where the first rib is anchored to the manubrium by its costal cartilage is synchondrosis, but the remaining second through seventh sternochondral joints are synovial joints."
+  },
+  {
+    "id": "ch09_q011",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Cartilaginous Joints",
+    "question": "Which of the following are joined by a symphysis?",
+    "options": {
+      "a": "adjacent vertebrae",
+      "b": "the first rib and the sternum",
+      "c": "the end and shaft of a long bone",
+      "d": "the radius and ulna bones"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The joints of the vertebral column include the symphysis joints formed by each intervertebral disc and the plane synovial joints between the superior and inferior articular processes of adjacent vertebrae. Each of these joints provide for limited motions, but these sum together to produce flexion, extension, lateral flexion, and rotation of the neck and body. The range of motions available in each region of the vertebral column varies, with all of these motions available in the cervical region. Only rotation is allowed in the thoracic region, while the lumbar region has considerable extension, flexion, and lateral flexion, but rotation is prevented. The atlanto-occipital joint allows for flexion and extension of the head, while the atlantoaxial joint is a pivot joint that provides for rotation of the head."
+  },
+  {
+    "id": "ch09_q012",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Cartilaginous Joints",
+    "question": "The epiphyseal plate of a growing long bone in a child is classified as a ________.",
+    "options": {
+      "a": "synchondrosis",
+      "b": "synostosis",
+      "c": "symphysis",
+      "d": "syndesmosis"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Visit this website to view a radiograph (X-ray image) of a child’s hand and wrist. The growing bones of child have an epiphyseal plate that forms a synchondrosis between the shaft and end of a long bone. Being less dense than bone, the area of epiphyseal cartilage is seen on this radiograph as the dark epiphyseal gaps located near the ends of the long bones, including the radius, ulna, metacarpal, and phalanx bones. Which of the bones in this image do not show an epiphyseal plate (epiphyseal gap)?"
+  },
+  {
+    "id": "ch09_q013",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "Which type of joint provides the greatest range of motion?",
+    "options": {
+      "a": "ball-and-socket",
+      "b": "hinge",
+      "c": "condyloid",
+      "d": "plane"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The joint with the greatest range of motion is the ball-and-socket joint . At these joints, the rounded head of one bone (the ball) fits into the concave articulation (the socket) of the adjacent bone (see f ). The hip joint and the glenohumeral (shoulder) joint are the only ball-and-socket joints of the body. At the hip joint, the head of the femur articulates with the acetabulum of the hip bone, and at the shoulder joint, the head of the humerus articulates with the glenoid cavity of the scapula."
+  },
+  {
+    "id": "ch09_q014",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "Which type of joint allows for only uniaxial movement?",
+    "options": {
+      "a": "saddle joint",
+      "b": "hinge joint",
+      "c": "condyloid joint",
+      "d": "ball-and-socket joint"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch09_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In a hinge joint , the convex end of one bone articulates with the concave end of the adjoining bone (see b ). This type of joint allows only for bending and straightening motions along a single axis, and thus hinge joints are functionally classified as uniaxial joints. A good example is the elbow joint, with the articulation between the trochlea of the humerus and the trochlear notch of the ulna. Other hinge joints of the body include the knee, ankle, and interphalangeal joints between the phalanx bones of the fingers and toes."
+  },
+  {
+    "id": "ch09_q015",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "Which of the following is a type of synovial joint?",
+    "options": {
+      "a": "a synostosis",
+      "b": "a suture",
+      "c": "a plane joint",
+      "d": "a synchondrosis"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "At a plane joint (gliding joint), the articulating surfaces of the bones are flat or slightly curved and of approximately the same size, which allows the bones to slide against each other (see d ). The motion at this type of joint is usually small and tightly constrained by surrounding ligaments. Based only on their shape, plane joints can allow multiple movements, including rotation. Thus plane joints can be functionally classified as a multiaxial joint. However, not all of these movements are available to every plane joint due to limitations placed on it by ligaments or neighboring bones. Thus, depending upon the specific joint of the body, a plane joint may exhibit only a single type of movement or several movements. Plane joints are found between the carpal bones (intercarpal joints) of the wrist or tarsal bones (intertarsal joints) of the foot, between the clavicle and acromion of the scapula (acromioclavicular joint), and between the superior and inferior articular processes of adjacent vertebrae (zygapophysial joints)."
+  },
+  {
+    "id": "ch09_q016",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "A bursa ________.",
+    "options": {
+      "a": "surrounds a tendon at the point where the tendon crosses a joint",
+      "b": "secretes the lubricating fluid for a synovial joint",
+      "c": "prevents friction between skin and bone, or a muscle tendon and bone",
+      "d": "is the strong band of connective tissue that holds bones together at a synovial joint"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q016.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch09_q017",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "At synovial joints, ________.",
+    "options": {
+      "a": "the articulating ends of the bones are directly connected by fibrous connective tissue",
+      "b": "the ends of the bones are enclosed within a space called a subcutaneous bursa",
+      "c": "intrinsic ligaments are located entirely inside of the articular capsule",
+      "d": "the joint cavity is filled with a thick, lubricating fluid"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The joint with the greatest range of motion is the ball-and-socket joint . At these joints, the rounded head of one bone (the ball) fits into the concave articulation (the socket) of the adjacent bone (see f ). The hip joint and the glenohumeral (shoulder) joint are the only ball-and-socket joints of the body. At the hip joint, the head of the femur articulates with the acetabulum of the hip bone, and at the shoulder joint, the head of the humerus articulates with the glenoid cavity of the scapula.\n\nBursitis can be either acute (lasting only a few days) or chronic. It can arise from muscle overuse, trauma, excessive or prolonged pressure on the skin, rheumatoid arthritis, gout, or infection of the joint. Repeated acute episodes of bursitis can result in a chronic condition. Treatments for the disorder include antibiotics if the bursitis is caused by an infection, or anti-inflammatory agents, such as nonsteroidal anti-inflammatory drugs (NSAIDs) or corticosteroids if the bursitis is due to trauma or overuse."
+  },
+  {
+    "id": "ch09_q018",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "At a synovial joint, the synovial membrane ________.",
+    "options": {
+      "a": "forms the fibrous connective walls of the joint cavity",
+      "b": "is the layer of cartilage that covers the articulating surfaces of the bones",
+      "c": "forms the intracapsular ligaments",
+      "d": "secretes the lubricating synovial fluid"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Bursae contain a lubricating fluid that serves to reduce friction between structures. Subcutaneous bursae prevent friction between the skin and an underlying bone, submuscular bursae protect muscles from rubbing against a bone or another muscle, and a subtendinous bursa prevents friction between bone and a muscle tendon. Tendon sheaths contain a lubricating fluid and surround tendons to allow for smooth movement of the tendon as it crosses a joint.\n\nDescribe the characteristic structures found at all synovial joints."
+  },
+  {
+    "id": "ch09_q019",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "Condyloid joints ________.",
+    "options": {
+      "a": "are a type of ball-and-socket joint",
+      "b": "include the radiocarpal joint",
+      "c": "are a uniaxial diarthrosis joint",
+      "d": "are found at the proximal radioulnar joint"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch09_q019.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch09_q020",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Synovial Joints",
+    "question": "A meniscus is ________.",
+    "options": {
+      "a": "a fibrocartilage pad that provides padding between bones",
+      "b": "a fluid-filled space that prevents friction between a muscle tendon and underlying bone",
+      "c": "the articular cartilage that covers the ends of a bone at a synovial joint",
+      "d": "the lubricating fluid within a synovial joint"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Located between the articulating surfaces of the femur and tibia are two articular discs, the medial meniscus and lateral meniscus (see b ). Each is a C-shaped fibrocartilage structure that is thin along its inside margin and thick along the outer margin. They are attached to their tibial condyles, but do not attach to the femur. While both menisci are free to move during knee motions, the medial meniscus shows less movement because it is anchored at its outer margin to the articular capsule and tibial collateral ligament. The menisci provide padding between the bones and help to fill the gap between the round femoral condyles and flattened tibial condyles. Some areas of each meniscus lack an arterial blood supply and thus these areas heal poorly if damaged.\n\nThe intervertebral symphysis is a wide symphysis located between the bodies of adjacent vertebrae of the vertebral column. Here a thick pad of fibrocartilage called an intervertebral disc strongly unites the adjacent vertebrae by filling the gap between them."
+  },
+  {
+    "id": "ch09_q021",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Types of Body Movements",
+    "question": "The joints between the articular processes of adjacent vertebrae can contribute to which movement?",
+    "options": {
+      "a": "lateral flexion",
+      "b": "circumduction",
+      "c": "dorsiflexion",
+      "d": "abduction"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The joints of the vertebral column include the symphysis joints formed by each intervertebral disc and the plane synovial joints between the superior and inferior articular processes of adjacent vertebrae. Each of these joints provide for limited motions, but these sum together to produce flexion, extension, lateral flexion, and rotation of the neck and body. The range of motions available in each region of the vertebral column varies, with all of these motions available in the cervical region. Only rotation is allowed in the thoracic region, while the lumbar region has considerable extension, flexion, and lateral flexion, but rotation is prevented. The atlanto-occipital joint allows for flexion and extension of the head, while the atlantoaxial joint is a pivot joint that provides for rotation of the head."
+  },
+  {
+    "id": "ch09_q022",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Types of Body Movements",
+    "question": "Which motion moves the bottom of the foot away from the midline of the body?",
+    "options": {
+      "a": "elevation",
+      "b": "dorsiflexion",
+      "c": "eversion",
+      "d": "plantar flexion"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Inversion and eversion are complex movements that involve the multiple plane joints among the tarsal bones of the posterior foot (intertarsal joints) and thus are not motions that take place at the ankle joint. Inversion is the turning of the foot to angle the bottom of the foot toward the midline, while eversion turns the bottom of the foot away from the midline. The foot has a greater range of inversion than eversion motion. These are important motions that help to stabilize the foot when walking or running on an uneven surface and aid in the quick side-to-side changes in direction used during active sports such as basketball, racquetball, or soccer (see i )."
+  },
+  {
+    "id": "ch09_q023",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Types of Body Movements",
+    "question": "Movement of a body region in a circular movement at a condyloid joint is what type of motion?",
+    "options": {
+      "a": "rotation",
+      "b": "elevation",
+      "c": "abduction",
+      "d": "circumduction"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Circumduction is the movement of a body region in a circular manner, in which one end of the body region being moved stays relatively stationary while the other end describes a circle. It involves the sequential combination of flexion, abduction, extension, and adduction at a joint. This type of motion is found at biaxial condyloid and saddle joints, and at multiaxial ball-and-sockets joints (see e )."
+  },
+  {
+    "id": "ch09_q024",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Types of Body Movements",
+    "question": "Supination is the motion that moves the ________.",
+    "options": {
+      "a": "hand from the palm backward position to the palm forward position",
+      "b": "foot so that the bottom of the foot faces the midline of the body",
+      "c": "hand from the palm forward position to the palm backward position",
+      "d": "scapula in an upward direction"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q024.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch09_q025",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Types of Body Movements",
+    "question": "Movement at the shoulder joint that moves the upper limb laterally away from the body is called ________.",
+    "options": {
+      "a": "elevation",
+      "b": "eversion",
+      "c": "abduction",
+      "d": "lateral rotation"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Abduction and adduction motions occur within the coronal plane and involve medial-lateral motions of the limbs, fingers, toes, or thumb. Abduction moves the limb laterally away from the midline of the body, while adduction is the opposing movement that brings the limb toward the body or across the midline. For example, abduction is raising the arm at the shoulder joint, moving it laterally away from the body, while adduction brings the arm down to the side of the body. Similarly, abduction and adduction at the wrist moves the hand away from or toward the midline of the body. Spreading the fingers or toes apart is also abduction, while bringing the fingers or toes together is adduction. For the thumb, abduction is the anterior movement that brings the thumb to a 90° perpendicular position, pointing straight out from the palm. Adduction moves the thumb back to the anatomical position, next to the index finger. Abduction and adduction movements are seen at condyloid, saddle, and ball-and-socket joints (see e )."
+  },
+  {
+    "id": "ch09_q026",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Anatomy of Selected Synovial Joints",
+    "question": "The primary support for the glenohumeral joint is provided by the ________.",
+    "options": {
+      "a": "coracohumeral ligament",
+      "b": "glenoid labrum",
+      "c": "rotator cuff muscles",
+      "d": "subacromial bursa"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "However, the primary support for the shoulder joint is provided by muscles crossing the joint, particularly the four rotator cuff muscles. These muscles (supraspinatus, infraspinatus, teres minor, and subscapularis) arise from the scapula and attach to the greater or lesser tubercles of the humerus. As these muscles cross the shoulder joint, their tendons encircle the head of the humerus and become fused to the anterior, superior, and posterior walls of the articular capsule. The thickening of the capsule formed by the fusion of these four muscle tendons is called the rotator cuff . Two bursae, the subacromial bursa and the subscapular bursa , help to prevent friction between the rotator cuff muscle tendons and the scapula as these tendons cross the glenohumeral joint. In addition to their individual actions of moving the upper limb, the rotator cuff muscles also serve to hold the head of the humerus in position within the glenoid cavity."
+  },
+  {
+    "id": "ch09_q027",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Anatomy of Selected Synovial Joints",
+    "question": "The proximal radioulnar joint ________.",
+    "options": {
+      "a": "is supported by the annular ligament",
+      "b": "contains an articular disc that strongly unites the bones",
+      "c": "is supported by the ulnar collateral ligament",
+      "d": "is a hinge joint that allows for flexion/extension of the forearm"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q027.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch09_q028",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Anatomy of Selected Synovial Joints",
+    "question": "Which statement is true concerning the knee joint?",
+    "options": {
+      "a": "The lateral meniscus is an intrinsic ligament located on the lateral side of the knee joint.",
+      "b": "Hyperextension is resisted by the posterior cruciate ligament.",
+      "c": "The anterior cruciate ligament supports the knee when it is flexed and weight bearing.",
+      "d": "The medial meniscus is attached to the tibial collateral ligament."
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch09_q028.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch09_q029",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Anatomy of Selected Synovial Joints",
+    "question": "The ankle joint ________.",
+    "options": {
+      "a": "is also called the subtalar joint",
+      "b": "allows for gliding movements that produce inversion/eversion of the foot",
+      "c": "is a uniaxial hinge joint",
+      "d": "is supported by the tibial collateral ligament on the lateral side"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q029.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The elbow joint is a uniaxial hinge joint formed by the humeroulnar joint , the articulation between the trochlea of the humerus and the trochlear notch of the ulna. Also associated with the elbow are the humeroradial joint and the proximal radioulnar joint. All three of these joints are enclosed within a single articular capsule ( )."
+  },
+  {
+    "id": "ch09_q030",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Anatomy of Selected Synovial Joints",
+    "question": "Which region of the vertebral column has the greatest range of motion for axial rotation?",
+    "options": {
+      "a": "sacral",
+      "b": "cervical",
+      "c": "lumbar",
+      "d": "thoracic"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch09_q030.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Rotation can occur within the vertebral column, at a pivot joint, or at a ball-and-socket joint. Rotation of the neck or body is the twisting movement produced by the summation of the small rotational movements available between adjacent vertebrae. At a pivot joint, one bone rotates in relation to another bone. This is a uniaxial joint, and thus rotation is the only motion allowed at a pivot joint. For example, at the atlantoaxial joint, the first cervical (C1) vertebra (atlas) rotates around the dens, the upward projection from the second cervical (C2) vertebra (axis). This allows the head to rotate from side to side as when shaking the head “no.” The proximal radioulnar joint is a pivot joint formed by the head of the radius and its articulation with the ulna. This joint allows for the radius to rotate along its length during pronation and supination movements of the forearm."
+  },
+  {
+    "id": "ch09_q031",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Development of Joints",
+    "question": "Intramembranous ossification ________.",
+    "options": {
+      "a": "gives rise to the bones of the limbs",
+      "b": "produces the bones of the top and sides of the skull",
+      "c": "produces the bones of the face and base of the skull",
+      "d": "involves the conversion of a hyaline cartilage model into bone"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch09_q031.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The knee joint has multiple ligaments that provide support, particularly in the extended position (see c ). Outside of the articular capsule, located at the sides of the knee, are two extrinsic ligaments. The fibular collateral ligament (lateral collateral ligament) is on the lateral side and spans from the lateral epicondyle of the femur to the head of the fibula. The tibial collateral ligament (medial collateral ligament) of the medial knee runs from the medial epicondyle of the femur to the medial tibia. As it crosses the knee, the tibial collateral ligament is firmly attached on its deep side to the articular capsule and to the medial meniscus, an important factor when considering knee injuries. In the fully extended knee position, both collateral ligaments are taut (tight), thus serving to stabilize and support the extended knee and preventing side-to-side or rotational motions between the femur and tibia."
+  },
+  {
+    "id": "ch09_q032",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Development of Joints",
+    "question": "Synovial joints ________.",
+    "options": {
+      "a": "are derived from fontanelles",
+      "b": "are produced by intramembranous ossification",
+      "c": "develop at an interzone site",
+      "d": "are produced by endochondral ossification"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch09_q032.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Mesenchyme gives rise to cartilage models of the future limb bones. An area called the joint interzone located between adjacent cartilage models will become a synovial joint. The cells at the center of the interzone die, thus producing the joint cavity. Additional mesenchyme cells at the periphery of the interzone become the articular capsule.\n\nThe interosseous membranes of the leg and forearm also provide areas for muscle attachment. Damage to a syndesmotic joint, which usually results from a fracture of the bone with an accompanying tear of the interosseous membrane, will produce pain, loss of stability of the bones, and may damage the muscles attached to the interosseous membrane. If the fracture site is not properly immobilized with a cast or splint, contractile activity by these muscles can cause improper alignment of the broken bones during healing."
+  },
+  {
+    "id": "ch09_q033",
+    "chapter": 9,
+    "chapter_title": "Joints",
+    "topic": "Development of Joints",
+    "question": "Endochondral ossification is ________.",
+    "options": {
+      "a": "the process that replaces hyaline cartilage with bone tissue",
+      "b": "the process by which mesenchyme differentiates directly into bone tissue",
+      "c": "completed before birth",
+      "d": "the process that gives rise to the joint interzone and future joint cavity"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch09_q033.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Growing layers of cartilage also form synchondroses that join together the ilium, ischium, and pubic portions of the hip bone during childhood and adolescence. When body growth stops, the cartilage disappears and is replaced by bone, forming synostoses and fusing the bony components together into the single hip bone of the adult. Similarly, synostoses unite the sacral vertebrae that fuse together to form the adult sacrum."
+  }
+]

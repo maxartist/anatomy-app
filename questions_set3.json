@@ -1,0 +1,402 @@
+[
+  {
+    "id": "q051",
+    "topic": "Cardiovascular System",
+    "question": "Which valve prevents backflow of blood from the aorta into the left ventricle during ventricular relaxation?",
+    "options": {
+      "A": "Mitral (bicuspid) valve",
+      "B": "Tricuspid valve",
+      "C": "Pulmonary semilunar valve",
+      "D": "Aortic semilunar valve"
+    },
+    "answer": "D",
+    "explanation": "The aortic semilunar valve (aortic valve) sits at the junction of the left ventricle and the aorta. It has three cusps and opens when ventricular pressure exceeds aortic pressure during systole, then snaps shut during diastole to prevent backflow. Regurgitation (leaky valve) causes a diastolic murmur.",
+    "source_image": "qimg_q051.jpeg",
+    "definition": "Heart valves function: Mitral (bicuspid) and tricuspid valves prevent backflow from ventricles → atria. Aortic and pulmonary semilunar valves prevent backflow from arteries → ventricles during diastole.",
+    "fun_fact": "❤️ Your aortic valve opens and closes about 100,000 times per day — over 2.5 billion times in a lifetime. The valve leaflets themselves are only 1 mm thick yet withstand continuous pressure cycling. The sound of your heartbeat — 'lub-dub' — IS the sound of your valves snapping shut: lub = AV valves closing, dub = semilunar valves closing. You hear nothing when valves open."
+  },
+  {
+    "id": "q052",
+    "topic": "Cardiovascular System",
+    "question": "During the cardiac cycle, ventricular filling occurs primarily during:",
+    "options": {
+      "A": "Isovolumetric contraction",
+      "B": "Ventricular systole",
+      "C": "Isovolumetric relaxation",
+      "D": "Ventricular diastole"
+    },
+    "answer": "D",
+    "explanation": "Ventricular filling (diastolic filling) occurs when the AV valves open during diastole. ~80% of filling is passive (blood flows from atria into relaxed ventricles down a pressure gradient); the remaining ~20% is contributed by atrial contraction (the 'atrial kick'). Loss of atrial kick (e.g., atrial fibrillation) can reduce cardiac output significantly.",
+    "source_image": "qimg_q052.jpeg",
+    "definition": "Cardiac cycle: Systole = ventricular CONTRACTION + ejection. Diastole = ventricular RELAXATION + filling. AV valves open during diastole to let blood flow from atria into ventricles. Semilunar valves open during systole.",
+    "fun_fact": "💓 Atrial fibrillation (A-fib) — the most common heart arrhythmia — removes the 'atrial kick' that fills the ventricles for the last 20% of their volume. Most people barely notice losing this 20%, but in athletes and the elderly, it can dramatically reduce exercise capacity. A-fib is one reason your pulse feels 'irregularly irregular' — every beat is a different volume."
+  },
+  {
+    "id": "q053",
+    "topic": "Cardiovascular System",
+    "question": "The P wave on an ECG represents:",
+    "options": {
+      "A": "Ventricular depolarization",
+      "B": "Ventricular repolarization",
+      "C": "Atrial depolarization",
+      "D": "Bundle of His activation"
+    },
+    "answer": "C",
+    "explanation": "The P wave represents the spread of depolarization through both atria (atrial depolarization), which triggers atrial contraction. The QRS complex represents ventricular depolarization (ventricular contraction follows). The T wave is ventricular repolarization. Atrial repolarization is hidden within the QRS complex.",
+    "source_image": "qimg_q053.jpeg",
+    "definition": "ECG waves: P wave = atrial depolarization. PR interval = AV node conduction delay. QRS complex = ventricular depolarization. ST segment = ventricular plateau. T wave = ventricular repolarization. Atrial repolarization is hidden in QRS.",
+    "fun_fact": "📊 The ECG was invented in 1903 by Willem Einthoven, who won the Nobel Prize for it. He originally measured cardiac electrical signals using a 600-pound galvanometer the size of a room. The modern ECG machine weighs under 5 kg. A 12-lead ECG can reveal not just heart rate but your exact heart position, wall thickness, and even which coronary artery is blocked."
+  },
+  {
+    "id": "q054",
+    "topic": "Cardiovascular System",
+    "question": "The sinoatrial (SA) node is called the heart's pacemaker because:",
+    "options": {
+      "A": "It has the fastest intrinsic depolarization rate (~60–100 bpm)",
+      "B": "It is located at the apex of the heart",
+      "C": "It receives only sympathetic innervation",
+      "D": "It is the only site that can generate action potentials"
+    },
+    "answer": "A",
+    "explanation": "The SA node in the right atrium wall spontaneously depolarizes at ~60–100 bpm — faster than the AV node (~40–60 bpm) or the Purkinje fibers (~20–40 bpm). Because it depolarizes first, it overrides all other potential pacemakers and sets the heart rate. When the SA node fails, a lower pacemaker takes over (escape rhythm).",
+    "source_image": "qimg_q054.jpeg",
+    "definition": "Cardiac conduction pathway: SA node (initiates AP) → AV node (delays) → Bundle of His → right and left bundle branches → Purkinje fibers → ventricular muscle. The SA node is dominant because it fires FASTEST (~60–100 bpm).",
+    "fun_fact": "⏱️ Your SA node's natural rate is 100 bpm — but the vagus nerve (parasympathetic) constantly slows it down to 60–70 bpm in a resting adult. Athletes have such strong vagal tone that their resting heart rates can be 35–45 bpm — which looks like severe bradycardia on an ECG. A transplanted heart (with no vagal input) beats at its natural 100 bpm rate."
+  },
+  {
+    "id": "q055",
+    "topic": "Cardiovascular System",
+    "question": "What is the name of the pressure within the blood vessels when the heart is at rest between beats?",
+    "options": {
+      "A": "Systolic pressure",
+      "B": "Diastolic pressure",
+      "C": "Pulse pressure",
+      "D": "Mean arterial pressure"
+    },
+    "answer": "B",
+    "explanation": "Diastolic pressure is the minimum arterial pressure recorded when the heart is relaxed between beats (during ventricular diastole). Normal diastolic BP is below 80 mmHg. Systolic pressure is the peak pressure during ventricular systole. Pulse pressure = systolic − diastolic. MAP ≈ diastolic + 1/3 pulse pressure.",
+    "source_image": "qimg_q055.jpeg",
+    "definition": "Blood pressure readings: Systolic pressure = peak pressure during ventricular CONTRACTION. Diastolic pressure = minimum pressure during ventricular RELAXATION (at rest between beats). Normal <120/80 mmHg. Pulse pressure = systolic − diastolic.",
+    "fun_fact": "🩺 The 120/80 mmHg blood pressure standard was defined largely from studies on white male office workers in the 1950s–70s. We now know optimal blood pressure varies by age, sex, and background. A blood pressure of 140/90 that was 'high-normal' 20 years ago is now classified as Stage 2 hypertension. Simply walking into a doctor's office can raise your systolic by 10–20 mmHg ('white coat hypertension')."
+  },
+  {
+    "id": "q056",
+    "topic": "Cardiovascular System",
+    "question": "Which blood vessel carries oxygenated blood from the lungs back to the heart?",
+    "options": {
+      "A": "Pulmonary artery",
+      "B": "Pulmonary vein",
+      "C": "Aorta",
+      "D": "Superior vena cava"
+    },
+    "answer": "B",
+    "explanation": "The pulmonary veins (4 total — 2 from each lung) carry oxygenated blood from the lungs back to the left atrium. This is a key exception: veins normally carry deoxygenated blood. Conversely, the pulmonary artery (from right ventricle → lungs) carries deoxygenated blood — another key exception.",
+    "source_image": "qimg_q056.jpeg",
+    "definition": "Pulmonary circulation vessels: Pulmonary ARTERY = right ventricle → lungs (carries deoxygenated blood — EXCEPTION: arteries usually carry oxygenated blood). Pulmonary VEINS = lungs → left atrium (carries oxygenated blood — EXCEPTION).",
+    "fun_fact": "🫁 The pulmonary circulation handles the same cardiac output as the systemic circulation but at only 1/5 the pressure — the lungs are a very low-resistance circuit. This is why pulmonary hypertension (high pressure in the lung vessels) is so dangerous: the right ventricle, designed for low pressure, quickly fails when it has to push against elevated resistance."
+  },
+  {
+    "id": "q057",
+    "topic": "Cardiovascular System",
+    "question": "Erythropoietin (EPO), which stimulates red blood cell production, is produced primarily by:",
+    "options": {
+      "A": "Liver",
+      "B": "Bone marrow",
+      "C": "Kidneys",
+      "D": "Spleen"
+    },
+    "answer": "C",
+    "explanation": "EPO is a hormone produced mainly by interstitial fibroblasts in the kidney cortex in response to hypoxia (low O₂). It acts on the red bone marrow to stimulate erythropoiesis (RBC production). The liver produces a small amount. EPO is misused as a performance-enhancing drug (blood doping).",
+    "source_image": "qimg_q057.jpeg",
+    "definition": "Erythropoietin (EPO): A glycoprotein hormone produced mainly by the KIDNEYS (not bone marrow) in response to low oxygen; it signals the bone marrow to accelerate red blood cell production (erythropoiesis).",
+    "fun_fact": "🏔️ EPO production by the kidneys increases within hours of rising to high altitude, as lower O₂ levels trigger the hypoxia-inducible factor (HIF) pathway. Athletes 'altitude train' at 2,000–3,000 m to boost EPO and increase red blood cell production for 2–4 weeks. Injecting synthetic EPO (blood doping) carries serious risks including stroke — it makes blood so thick it can clot during sleep."
+  },
+  {
+    "id": "q058",
+    "topic": "Respiratory System",
+    "question": "Which structure is responsible for warming, humidifying, and filtering incoming air in the nasal cavity?",
+    "options": {
+      "A": "Epiglottis",
+      "B": "Nasal conchae (turbinates)",
+      "C": "Vocal cords",
+      "D": "Tracheal cartilages"
+    },
+    "answer": "B",
+    "explanation": "The nasal conchae (superior, middle, and inferior turbinates) are scroll-like bony projections covered by highly vascular mucosa. They increase the surface area of the nasal cavity, creating turbulence that allows incoming air to be warmed, humidified, and filtered by mucus before reaching the lungs.",
+    "source_image": "qimg_q058.jpeg",
+    "definition": "Nasal conchae (turbinates): Three pairs of curved bony shelves (superior, middle, inferior) projecting into the nasal cavity; covered by highly vascular, mucous membrane to warm, humidify, and filter inhaled air.",
+    "fun_fact": "👃 Your nasal conchae create turbulent airflow that ensures inhaled air contacts the warm, moist mucosa — heating cold winter air from 0°C to 37°C by the time it reaches your lungs. You alternate between nostrils roughly every 2–4 hours (nasal cycle) — one congests while the other opens. This unconscious switching is controlled by your autonomic nervous system."
+  },
+  {
+    "id": "q059",
+    "topic": "Respiratory System",
+    "question": "The primary driving force for gas exchange across the respiratory membrane is:",
+    "options": {
+      "A": "Hydrostatic pressure differences",
+      "B": "Active transport via membrane pumps",
+      "C": "Partial pressure gradients (Fick's law of diffusion)",
+      "D": "Osmotic pressure gradients"
+    },
+    "answer": "C",
+    "explanation": "O₂ and CO₂ exchange across the alveolar-capillary membrane by simple diffusion following their partial pressure gradients. In the lungs: PO₂ alveolar (~104 mmHg) > PO₂ blood (~40 mmHg), so O₂ enters blood. PCO₂ blood (~45 mmHg) > PCO₂ alveolar (~40 mmHg), so CO₂ exits into alveoli.",
+    "source_image": "qimg_q059.jpeg",
+    "definition": "Partial pressure and gas exchange: Gases move by diffusion from areas of HIGH partial pressure to LOW partial pressure. At the alveoli: PO₂ alveoli (104) > PO₂ blood (40) → O₂ moves in. PCO₂ blood (45) > PCO₂ alveoli (40) → CO₂ moves out.",
+    "fun_fact": "☁️ At the summit of Mount Everest (8,849 m), the partial pressure of oxygen is only about 43 mmHg — compared to 160 mmHg at sea level. Your arterial PO₂ at the summit is around 25–30 mmHg — barely enough to survive. Himalayan Sherpas have genetic variants that allow their cells to function at oxygen levels that would cause most people to lose consciousness."
+  },
+  {
+    "id": "q060",
+    "topic": "Respiratory System",
+    "question": "Approximately what percentage of oxygen in the blood is transported bound to hemoglobin?",
+    "options": {
+      "A": "3%",
+      "B": "35%",
+      "C": "98.5%",
+      "D": "100%"
+    },
+    "answer": "C",
+    "explanation": "~98.5% of O₂ in arterial blood is transported bound to hemoglobin (oxyhemoglobin, HbO₂) within red blood cells. The remaining ~1.5% is dissolved directly in plasma. Each hemoglobin molecule can carry 4 O₂ molecules (one per heme group). The Bohr effect describes how low pH/high PCO₂ reduces Hb's affinity for O₂.",
+    "source_image": "qimg_q060.jpeg",
+    "definition": "Oxygen transport: ~98.5% of O₂ in arterial blood is carried bound to HEMOGLOBIN (each Hb carries 4 O₂). Only ~1.5% dissolves in plasma. The oxygen-hemoglobin dissociation curve shows how Hb releases O₂ in tissues.",
+    "fun_fact": "🩸 A single red blood cell contains about 280 million hemoglobin molecules, each carrying 4 oxygen atoms — meaning one RBC can carry over 1 billion O₂ molecules. There are about 25 trillion RBCs in your blood. If you stretched all your hemoglobin molecules end-to-end, they would circle the Earth more than 100 times."
+  },
+  {
+    "id": "q061",
+    "topic": "Respiratory System",
+    "question": "Surfactant, produced by type II pneumocytes, reduces surface tension in the alveoli. What happens when surfactant is absent (e.g., in premature infants)?",
+    "options": {
+      "A": "Alveoli over-expand",
+      "B": "Alveoli collapse (atelectasis), causing respiratory distress syndrome",
+      "C": "Airway resistance increases due to bronchospasm",
+      "D": "CO₂ diffusion is impaired only"
+    },
+    "answer": "B",
+    "explanation": "Without surfactant, the high surface tension of water inside alveoli causes them to collapse during expiration — a condition called atelectasis. In premature infants, the lack of surfactant (surfactant production begins around week 24–26) causes neonatal respiratory distress syndrome (NRDS). Treatment: synthetic surfactant instilled into the airway.",
+    "source_image": "qimg_q061.jpeg",
+    "definition": "Surfactant: A phospholipid-protein mixture secreted by TYPE II alveolar cells (pneumocytes) that reduces water's surface tension inside alveoli, preventing alveolar collapse (atelectasis) especially at the end of expiration.",
+    "fun_fact": "🍼 Premature babies born before 28 weeks lack surfactant almost entirely — their alveoli collapse with every breath, requiring enormous effort just to breathe. Synthetic surfactant (given as a liquid directly into the lungs) reduced neonatal respiratory death rates by 50% after its introduction in the 1990s. Scuba divers who breathe compressed air face pressure that collapses alveoli at depth — surfactant helps them re-expand on ascent."
+  },
+  {
+    "id": "q062",
+    "topic": "Respiratory System",
+    "question": "The most important chemical stimulus driving the respiratory rate in healthy individuals is:",
+    "options": {
+      "A": "Low blood oxygen (hypoxemia)",
+      "B": "Rising blood CO₂ (hypercapnia), detected as falling pH",
+      "C": "Decreasing blood pH alone",
+      "D": "Rising body temperature"
+    },
+    "answer": "B",
+    "explanation": "Central chemoreceptors in the medulla are exquisitely sensitive to PaCO₂ (via CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻). A rise in PCO₂ lowers cerebrospinal fluid pH, directly stimulating increased ventilation. Peripheral chemoreceptors (carotid/aortic bodies) respond to low PaO₂ (<60 mmHg), but this is a weaker and secondary stimulus in healthy individuals.",
+    "source_image": "qimg_q062.jpeg",
+    "definition": "Respiratory drive: The main stimulus for breathing in healthy people is rising CO₂ → falling pH, sensed by central chemoreceptors in the medulla. Low O₂ (hypoxemia) is a backup stimulus via peripheral chemoreceptors.",
+    "fun_fact": "😮‍💨 You can voluntarily hold your breath for 2–4 minutes (world record: over 24 minutes with pure O₂ pre-breathing), but the overwhelming urge to breathe is driven by rising CO₂ — not falling O₂. Hyperventilating before diving dangerously lowers CO₂ without raising O₂, suppressing the breathing urge artificially — causing shallow-water blackout before the person even feels the urge to surface."
+  },
+  {
+    "id": "q063",
+    "topic": "Digestive System",
+    "question": "Which enzyme begins the chemical digestion of starch (polysaccharides) in the mouth?",
+    "options": {
+      "A": "Pepsin",
+      "B": "Lipase",
+      "C": "Amylase",
+      "D": "Trypsin"
+    },
+    "answer": "C",
+    "explanation": "Salivary amylase (ptyalin) from the parotid glands begins starch digestion in the mouth, hydrolyzing α-1,4 glycosidic bonds. It works briefly (until inactivated by stomach acid). Pancreatic amylase continues starch digestion in the small intestine. Pepsin digests proteins in the stomach. Lipase digests fats. Trypsin digests proteins in the small intestine.",
+    "source_image": "qimg_q063.jpeg",
+    "definition": "Digestive enzyme locations: Salivary amylase = mouth (starch digestion starts). Pepsin = stomach (protein digestion). Pancreatic enzymes (amylase, lipase, trypsin, chymotrypsin) = small intestine. Bile = small intestine (emulsifies fats).",
+    "fun_fact": "🍞 Salivary amylase begins breaking down starch in seconds — if you hold a plain cracker in your mouth long enough, it starts tasting sweet as amylase cleaves it into sugars. Humans are unique among primates in having many more copies of the AMY1 gene (amylase gene), which scientists believe evolved as starchy foods became central to the human diet."
+  },
+  {
+    "id": "q064",
+    "topic": "Digestive System",
+    "question": "The primary site of nutrient, water, and electrolyte absorption in the digestive tract is the:",
+    "options": {
+      "A": "Stomach",
+      "B": "Large intestine",
+      "C": "Small intestine",
+      "D": "Esophagus"
+    },
+    "answer": "C",
+    "explanation": "The small intestine (~6–7 m long) is the primary site of absorption. Its surface area is massively amplified by circular folds (plicae circulares), finger-like villi, and microvilli on each enterocyte (forming the 'brush border') — increasing total absorptive area to ~200–300 m². The large intestine primarily absorbs water and electrolytes and forms feces.",
+    "source_image": "qimg_q064.jpeg",
+    "definition": "GI tract absorption: Small intestine (6–7 m) is the PRIMARY absorption site; its surface area (~200–300 m²) is amplified by plicae circulares, villi, and microvilli. Large intestine mainly reabsorbs water and forms/stores feces.",
+    "fun_fact": "📏 If you spread out all the villi and microvilli of your small intestine flat, the total absorptive surface area would be roughly the size of a tennis court (~200–300 m²). Your entire intestinal lining replaces itself every 3–5 days — one of the fastest cell turnover rates in the body. This is why chemotherapy causes digestive problems: it kills rapidly dividing cells, including gut lining cells."
+  },
+  {
+    "id": "q065",
+    "topic": "Digestive System",
+    "question": "Bile is PRODUCED by which organ and STORED in which organ?",
+    "options": {
+      "A": "Produced by gallbladder; stored in liver",
+      "B": "Produced by pancreas; stored in gallbladder",
+      "C": "Produced by liver; stored in gallbladder",
+      "D": "Produced and stored in the liver"
+    },
+    "answer": "C",
+    "explanation": "Bile is produced continuously by hepatocytes in the liver and secreted into bile canaliculi → hepatic ducts → common hepatic duct. Between meals, bile is stored and concentrated in the gallbladder. When a fat-rich meal enters the duodenum, CCK causes the gallbladder to contract, releasing bile into the duodenum via the common bile duct.",
+    "source_image": "qimg_q065.jpeg",
+    "definition": "Bile pathway: Hepatocytes in LIVER produce bile → stored and concentrated in GALLBLADDER between meals → released via common bile duct into duodenum when fat arrives. Bile salts emulsify fat droplets for lipase digestion.",
+    "fun_fact": "🫒 Bile doesn't digest fat — it emulsifies it. Think of it like dish soap breaking up grease: bile salts surround fat globules and break them into tiny droplets, giving lipase enzymes a dramatically larger surface area to work on. Bile is bright yellow-green when fresh (from bilirubin, a hemoglobin breakdown product). Gallstones form when bile becomes too concentrated and cholesterol crystallizes out."
+  },
+  {
+    "id": "q066",
+    "topic": "Digestive System",
+    "question": "The wave-like muscular contractions that propel food through the digestive tract are called:",
+    "options": {
+      "A": "Segmentation",
+      "B": "Peristalsis",
+      "C": "Deglutition",
+      "D": "Defecation"
+    },
+    "answer": "B",
+    "explanation": "Peristalsis is a reflex contraction/relaxation wave of circular and longitudinal smooth muscle that propels contents along the GI tract in one direction. Segmentation is mixing contractions that occur primarily in the small intestine to mix chyme with digestive juices without much net forward movement.",
+    "source_image": "qimg_q066.jpeg",
+    "definition": "GI motility: Peristalsis = propulsive wave of circular and longitudinal muscle contractions that moves contents forward along the GI tract. Segmentation = non-propulsive churning contractions that mix chyme with digestive juices.",
+    "fun_fact": "🌊 Peristaltic waves in your esophagus are so powerful they work against gravity — you could swallow food while standing on your head. The entire journey from mouth to stomach takes only 4–8 seconds. In your colon, waves called 'mass movements' sweep 3–4 times a day (often triggered by eating — the gastrocolic reflex), which is why many people feel the urge after a meal."
+  },
+  {
+    "id": "q067",
+    "topic": "Digestive System",
+    "question": "Intrinsic factor, essential for absorption of vitamin B12, is secreted by which cells?",
+    "options": {
+      "A": "Chief cells of the stomach",
+      "B": "Parietal cells of the stomach",
+      "C": "Goblet cells of the small intestine",
+      "D": "Acinar cells of the pancreas"
+    },
+    "answer": "B",
+    "explanation": "Parietal cells (oxyntic cells) in the gastric glands of the fundus/body secrete both HCl (gastric acid) and intrinsic factor (IF). IF binds vitamin B12 in the stomach, protecting it from digestion. The IF-B12 complex is absorbed by specific receptors in the terminal ileum. Autoimmune destruction of parietal cells → pernicious anemia.",
+    "source_image": "qimg_q067.jpeg",
+    "definition": "Parietal (oxyntic) cells of stomach: Secrete TWO things: (1) HCl (hydrochloric acid) → activates pepsinogen → pepsin for protein digestion. (2) Intrinsic factor (IF) → binds vitamin B12 for absorption in the terminal ileum.",
+    "fun_fact": "🔬 Parietal cells produce HCl so concentrated (pH 0.8) that it could dissolve a razor blade in 24 hours. Your stomach lining is protected by a thick layer of mucus bicarbonate — a chemistry buffer just half a millimeter thick. H. pylori bacteria survive in the stomach by burrowing under this mucus layer, neutralizing local acid with urease enzyme — and causing 90% of stomach ulcers."
+  },
+  {
+    "id": "q068",
+    "topic": "Urinary System",
+    "question": "The functional unit of the kidney is the:",
+    "options": {
+      "A": "Nephron",
+      "B": "Glomerulus",
+      "C": "Renal lobe",
+      "D": "Collecting duct"
+    },
+    "answer": "A",
+    "explanation": "The nephron is the functional unit of the kidney. Each kidney contains ~1 million nephrons. Each nephron consists of a renal corpuscle (glomerulus + Bowman's capsule) and a renal tubule (proximal convoluted tubule, loop of Henle, distal convoluted tubule). Multiple nephrons drain into a collecting duct.",
+    "source_image": "qimg_q068.jpeg",
+    "definition": "Nephron structure: Renal corpuscle (glomerulus + Bowman's capsule) → proximal convoluted tubule (PCT) → Loop of Henle (descending and ascending limbs) → distal convoluted tubule (DCT) → collecting duct. Each kidney has ~1 million nephrons.",
+    "fun_fact": "🏭 Your kidneys filter your ENTIRE blood volume every 30 minutes — about 50 times a day. They process 180 liters of filtrate to produce just 1.5 liters of urine by reabsorbing 99% of what was filtered. A single kidney can support full renal function — which is why you can donate one and live a completely normal life. The remaining kidney enlarges (compensatory hypertrophy) to take on the extra workload."
+  },
+  {
+    "id": "q069",
+    "topic": "Urinary System",
+    "question": "Which layer of the glomerular filtration membrane is responsible for charge and size selectivity?",
+    "options": {
+      "A": "Parietal layer of Bowman's capsule",
+      "B": "Podocyte filtration slits and glomerular basement membrane (GBM)",
+      "C": "The fenestrated endothelium alone",
+      "D": "Mesangial cells"
+    },
+    "answer": "B",
+    "explanation": "The glomerular filtration membrane has three layers: fenestrated capillary endothelium (size filter), glomerular basement membrane / GBM (strong charge and size barrier — rich in negatively charged heparan sulfate), and podocyte foot processes with slit diaphragms (size selectivity). Loss of the GBM charge barrier (as in diabetes or nephrotic syndrome) leads to proteinuria.",
+    "source_image": "qimg_q069.jpeg",
+    "definition": "Glomerular filtration barrier (3 layers): Fenestrated endothelium (large pores, blocks cells) → GBM/basement membrane (negatively charged, blocks large proteins) → podocyte slit diaphragms (size selectivity). Damage → protein in urine (proteinuria).",
+    "fun_fact": "🔬 The glomerular basement membrane has a negative charge that actively repels albumin (your main blood protein) — this is why healthy urine contains almost no protein. Diabetic kidney disease first damages this charge barrier, causing albumin to leak into urine (microalbuminuria) — one of the earliest detectable signs of kidney damage, years before any loss of filtering function."
+  },
+  {
+    "id": "q070",
+    "topic": "Urinary System",
+    "question": "Aldosterone promotes Na⁺ reabsorption in the distal tubule and collecting duct. What is the consequence for K⁺?",
+    "options": {
+      "A": "K⁺ is also reabsorbed alongside Na⁺",
+      "B": "K⁺ is secreted into the tubular lumen (excreted in urine)",
+      "C": "K⁺ is retained in the blood along with Na⁺",
+      "D": "K⁺ has no effect related to aldosterone"
+    },
+    "answer": "B",
+    "explanation": "Aldosterone (from adrenal cortex) acts on principal cells of the distal nephron. It upregulates ENaC (epithelial Na⁺ channels) for Na⁺ reabsorption and simultaneously increases K⁺ secretion via ROMK channels. This is why excess aldosterone (hyperaldosteronism) or long-term corticosteroid use causes hypokalemia (low blood K⁺).",
+    "source_image": "qimg_q070.jpeg",
+    "definition": "Aldosterone: A mineralocorticoid from the adrenal cortex (zona glomerulosa) that acts on principal cells of the distal nephron to insert ENaC Na⁺ channels (reabsorbs Na⁺) and ROMK K⁺ channels (secretes K⁺ → excreted in urine).",
+    "fun_fact": "🧂 Aldosterone is why you crave salt after heavy sweating — sodium loss triggers the renin-angiotensin-aldosterone (RAAS) system, ramping up aldosterone to conserve sodium. Blood pressure medications called 'aldosterone antagonists' (spironolactone) block this effect and are some of the most effective heart failure drugs. Conn's syndrome (an aldosterone-producing adrenal tumor) causes resistant hypertension."
+  },
+  {
+    "id": "q071",
+    "topic": "Urinary System",
+    "question": "ADH (antidiuretic hormone / vasopressin) acts on which part of the nephron to increase water reabsorption?",
+    "options": {
+      "A": "Proximal convoluted tubule",
+      "B": "Thick ascending limb of the loop of Henle",
+      "C": "Collecting duct (and late distal tubule)",
+      "D": "Glomerulus"
+    },
+    "answer": "C",
+    "explanation": "ADH (released from the posterior pituitary in response to high plasma osmolarity or low blood volume) inserts aquaporin-2 (AQP2) water channels into the apical membrane of principal cells in the collecting duct. This makes the collecting duct permeable to water, allowing water to be reabsorbed into the hypertonic medullary interstitium — concentrating urine.",
+    "source_image": "qimg_q071.jpeg",
+    "definition": "ADH (vasopressin): Released from the posterior pituitary when plasma osmolarity rises (dehydration). Inserts aquaporin-2 (AQP2) water channels into the collecting duct apical membrane, allowing water reabsorption → concentrated urine.",
+    "fun_fact": "🏜️ ADH is why you can survive in the desert without urinating for 12+ hours: maximal ADH production concentrates urine to 1,200 mOsm — about 4× normal seawater concentration. Alcohol suppresses ADH, which is why drinking alcohol makes you urinate frequently and wake up dehydrated. Coffee also mildly inhibits ADH, which is why it has a mild diuretic effect."
+  },
+  {
+    "id": "q072",
+    "topic": "Urinary System",
+    "question": "The process of filtration in the kidney: roughly how much filtrate (GFR) is produced per day in a healthy adult?",
+    "options": {
+      "A": "1–2 liters",
+      "B": "7–10 liters",
+      "C": "~180 liters",
+      "D": "~500 liters"
+    },
+    "answer": "C",
+    "explanation": "The normal GFR (glomerular filtration rate) is ~125 mL/min, or about 180 liters per day — nearly 60× the total plasma volume. However, ~99% of this filtrate is reabsorbed back into the bloodstream; only 1–2 liters is excreted as urine per day. GFR is a key indicator of kidney function.",
+    "source_image": "qimg_q072.jpeg",
+    "definition": "GFR (glomerular filtration rate): Volume of filtrate produced by the kidneys per minute. Normal ~125 mL/min = ~180 L/day. ~99% is reabsorbed; only 1–2 L excreted as urine. Declining GFR indicates kidney disease (CKD stages based on GFR).",
+    "fun_fact": "💧 Your kidneys receive 20–25% of your heart's total output — despite being only 0.5% of your body weight. This extraordinary blood flow (1.2 liters/minute!) is what allows the massive filtration rate. A GFR below 15 mL/min (instead of 125) signals kidney failure — at that point, dialysis or transplant is needed to remove what your damaged kidneys can no longer filter."
+  },
+  {
+    "id": "q073",
+    "topic": "Endocrine System",
+    "question": "Insulin is secreted by which cells of the pancreatic islets (islets of Langerhans)?",
+    "options": {
+      "A": "Alpha cells",
+      "B": "Beta cells",
+      "C": "Delta cells",
+      "D": "PP cells"
+    },
+    "answer": "B",
+    "explanation": "Beta cells (β cells) in the islets of Langerhans constitute ~70% of islet cells and secrete insulin in response to elevated blood glucose. Insulin lowers blood glucose by stimulating glucose uptake into cells (via GLUT4), glycogen synthesis, and fat storage. Alpha cells secrete glucagon (opposes insulin). Delta cells secrete somatostatin.",
+    "source_image": "qimg_q073.jpeg",
+    "definition": "Islets of Langerhans: Endocrine clusters within the pancreas. Alpha cells (α) = glucagon (↑ blood glucose). Beta cells (β) = insulin (↓ blood glucose). Delta cells (δ) = somatostatin (inhibits both). PP cells = pancreatic polypeptide.",
+    "fun_fact": "🍭 Type 1 diabetes occurs when the immune system destroys beta cells — without them, insulin is zero. Before insulin was isolated in 1921 by Banting and Best, Type 1 diabetes was uniformly fatal, usually within months of diagnosis. The discovery of insulin is considered one of medicine's greatest breakthroughs. Today, insulin pumps can mimic beta cell function with near-perfect precision."
+  },
+  {
+    "id": "q074",
+    "topic": "Endocrine System",
+    "question": "The hypothalamus controls the anterior pituitary via:",
+    "options": {
+      "A": "Direct nerve connections (axons ending in the anterior pituitary)",
+      "B": "Releasing and inhibiting hormones transported via the hypothalamic-hypophyseal portal system",
+      "C": "Systemic blood hormones only",
+      "D": "Gap junctions"
+    },
+    "answer": "B",
+    "explanation": "The hypothalamus secretes releasing hormones (e.g., TRH, GnRH, CRH, GHRH) and inhibiting hormones (e.g., somatostatin, dopamine) from hypothalamic nuclei into the hypothalamic–hypophyseal portal blood, which travels directly to the anterior pituitary. This allows the hypothalamus to finely regulate anterior pituitary gland secretion. (The posterior pituitary is directly innervated by hypothalamic axons.)",
+    "source_image": "qimg_q074.jpeg",
+    "definition": "Hypothalamic-hypophyseal portal system: A special blood vessel network carrying hypothalamic releasing hormones (TRH, CRH, GnRH, GHRH) and inhibiting hormones (somatostatin, dopamine) directly to the anterior pituitary to regulate its output.",
+    "fun_fact": "🧠 The hypothalamus is the size of an almond yet controls nearly every fundamental drive: hunger, thirst, body temperature, sleep, sex drive, and the stress response. It monitors blood chemistry in real time via a 'leaky' area of the blood-brain barrier and can trigger hormonal cascades within seconds. Damage to just one hypothalamic nucleus can cause permanent obesity, insomnia, or loss of body temperature regulation."
+  },
+  {
+    "id": "q075",
+    "topic": "Endocrine System",
+    "question": "Cortisol, the primary glucocorticoid, is released from the adrenal cortex in response to ACTH. What is the principal metabolic effect of cortisol?",
+    "options": {
+      "A": "Decrease blood glucose by stimulating glycogen synthesis",
+      "B": "Raise blood glucose via gluconeogenesis, glycogenolysis, and anti-insulin effects",
+      "C": "Promote ACTH release from the pituitary",
+      "D": "Increase aldosterone secretion"
+    },
+    "answer": "B",
+    "explanation": "Cortisol (a glucocorticoid from the adrenal cortex zona fasciculata) raises blood glucose by stimulating gluconeogenesis in the liver, promoting glycogenolysis, and inhibiting peripheral glucose uptake (anti-insulin). It also has potent anti-inflammatory and immunosuppressive effects. Chronic elevation causes Cushing syndrome. Cortisol provides negative feedback on the hypothalamus and pituitary.",
+    "source_image": "qimg_q075.jpeg",
+    "definition": "Cortisol (glucocorticoid): Released from adrenal cortex in response to ACTH; RAISES blood glucose via gluconeogenesis and glycogenolysis; suppresses the immune/inflammatory response; provides negative feedback to hypothalamus and pituitary.",
+    "fun_fact": "💊 Cortisol is so powerful as an anti-inflammatory that synthetic versions (prednisone, dexamethasone) are among the most prescribed drugs in the world — used for everything from asthma to lupus to organ transplant rejection. But chronic high cortisol (Cushing's syndrome) causes weight gain, diabetes, osteoporosis, and skin thinning. Prolonged stress does the same thing biologically — giving a measurable physical toll to chronic anxiety."
+  }
+]

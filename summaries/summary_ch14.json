@@ -1,0 +1,123 @@
+{
+  "chapter": 14,
+  "title": "The Somatic Nervous System",
+  "part": "Somatic Nerves",
+  "emoji": "🖐️",
+  "badge_msg": "Somatic Nervous System mastered — conscious control!",
+  "overview": "from the -cis-retinal isomer to the all-trans-retinal isomer photon individual “packet” of light photoreceptor receptor cell specialized to respond to light stimuli premotor cortex cortical area anterior to the primary motor cortex that is responsible for planning movements primary sensory cortex region of the cerebral cortex that initially receives sensory input from an ascending pathway from the thalamus and begins the processing that will result in conscious perception of that modality proprioception sense of position and movement of the body proprioceptor receptor cell that senses changes in the position and kinesthetic aspects of the body pupil open hole at the center of the iris that light passes through into the eye pyramidal decussation location at which corticospinal tract fibers cross the midline and segregate into the anterior and lateral divisions of the pathway pyramids segment of the descending motor pathway that travels in the anterior position of the medulla receptor cell cell that transduces environmental stimuli into neural signals red nucleus midbrain nucleus that sends corrective commands to the spinal cord along the rubrospinal tract, based on disparity between an original command and the sensory feedback from movement reticulospinal tract extrapyramidal connections between the brain stem and spinal cord that modulate movement, contribute to posture, and regulate muscle tone retina nervous tissue of the eye at which phototransduction takes place retinal cofactor in an opsin molecule that undergoes a biochemical change when struck by a photon (pronounced with a stress on the last syllable) retinal ganglion cell (RGC) neuron of the retina that projects along the second cranial nerve rhodopsin photopigment molecule found in the rod photoreceptors rod photoreceptor one of the two types of retinal receptor cell that is specialized for low-light vision round window membrane that marks the end of the scala tympani rubrospinal tract descending motor control pathway, originating in the red nucleus, that mediates control of the limbs on the basis of cerebellar processing saccule structure of the inner ear responsible for transducing linear acceleration in the vertical plane scala tympani portion of the cochlea that extends from the apex to the round window scala vestibuli portion of the cochlea that extends from the oval window to the apex sclera white of the eye semicircular canals structures within the inner ear responsible for transducing rotational movement information sensory homunculus topographic representation of the body within the somatosensory cortex demonstrating the correspondence between neurons processing stimuli and sensitivity sensory modality a particular system for interpreting and perceiving environmental stimuli by the nervous system solitary nucleus medullar nucleus that receives taste information from the facial and glossopharyngeal nerves somatosensation general sense associated with modalities lumped together as touch special sense any sensory system associated with a specific organ structure, namely smell, taste, sight, hearing, and balance spinal trigeminal nucleus component of the trigeminal nuclei that is found in the medulla spinothalamic tract ascending tract of the spinal cord associated with pain and temperature sensations spiral ganglion location of neuronal cell bodies that transmit auditory information along the eighth cranial nerve stapes (also, stirrup) ossicle of the middle ear that is attached to the inner ear stereocilia array of apical membrane extensions in a hair cell that transduce movements when they are bent stretch reflex response to activation of the muscle spindle stretch receptor that causes contraction of the muscle to maintain a constant length submodality specific sense within a broader major sense such as sweet as a part of the sense of taste, or color as a part of vision superior colliculus structure in the midbrain that combines visual, auditory, and somatosensory input to coordinate spatial and topographic representations of the three sensory systems superior oblique extraocular muscle responsible for medial rotation of the eye superior rectus extraocular muscle responsible for looking up supplemental motor area cortical area anterior to the primary motor cortex that is responsible for • Key Terms Access for free at openstax.org",
+  "total_questions": 15,
+  "total_topics": 3,
+  "topics": [
+    {
+      "topic": "Sensory Perception",
+      "summary": "The cells that transduce sensory stimuli into the electrochemical signals of the nervous system are classified on the basis of structural or functional aspects of the cells. The structural classifications are either based on the anatomy of the cell that is interacting with the stimulus (free nerve endings, encapsulated endings, or specialized receptor cell), or where the cell is located relative to the stimulus (interoceptor, exteroceptor, proprioceptor). Thirdly, the functional classification is based on how the cell transduces the stimulus into a neural signal. Chemoreceptors respond to chemical stimuli and are the basis for olfaction and gustation. Related to chemoreceptors are osmoreceptors and nociceptors for fluid balance and pain reception, respectively. Mechanoreceptors respond to mechanical stimuli and are the basis for most aspects of somatosensation, as well as being the basis of audition and equilibrium in the inner ear. Thermoreceptors are sensitive to temperature changes, and photoreceptors are sensitive to light energy.",
+      "key_terms": [
+        "Terms",
+        "Access",
+        "Corti",
+        "Sensory",
+        "Perception",
+        "Somatosensation"
+      ],
+      "qa": [
+        {
+          "q": "What type of receptor cell is responsible for transducing pain stimuli?",
+          "a": "nociceptor",
+          "topic": "Sensory Perception"
+        },
+        {
+          "q": "Which of these cranial nerves is part of the gustatory system?",
+          "a": "facial",
+          "topic": "Sensory Perception"
+        },
+        {
+          "q": "Which submodality of taste is sensitive to the pH of saliva?",
+          "a": "sour",
+          "topic": "Sensory Perception"
+        },
+        {
+          "q": "Axons from which neuron in the retina make up the optic nerve?",
+          "a": "retinal ganglion cells",
+          "topic": "Sensory Perception"
+        },
+        {
+          "q": "What type of receptor cell is involved in the sensations of sound and balance?",
+          "a": "mechanoreceptor",
+          "topic": "Sensory Perception"
+        }
+      ]
+    },
+    {
+      "topic": "Central Processing",
+      "summary": "Likewise, the topographic relationship between the retina and the visual cortex is maintained throughout the visual pathway. The visual field is projected onto the two retinae, as described above, with sorting at the optic chiasm. The right peripheral visual field falls on the medial portion of the right retina and the lateral portion of the left retina. The right medial retina then projects across the midline through the optic chiasm. This results in the right visual field being processed in the left visual cortex. Likewise, the left visual field is processed in the right visual cortex (see ). Though the chiasm is helping to sort right and left visual information, superior and inferior visual information is maintained topographically in the visual pathway. Light from the superior visual field falls on the inferior retina, and light from the inferior visual field falls on the superior retina. This topography is maintained such that the superior region of the visual cortex processes the inferior visual field and vice versa.",
+      "key_terms": [
+        "Visual",
+        "Mechanoreceptors",
+        "Thermoreceptors",
+        "Spinal"
+      ],
+      "qa": [
+        {
+          "q": "Which of these sensory modalities does not pass through the ventral posterior thalamus?",
+          "a": "audition",
+          "topic": "Central Processing"
+        },
+        {
+          "q": "Which nucleus in the medulla is connected to the inferior colliculus?",
+          "a": "cochlear nucleus",
+          "topic": "Central Processing"
+        },
+        {
+          "q": "Visual stimuli in the upper-left visual field will be processed in what region of the primary visual cortex?",
+          "a": "inferior right",
+          "topic": "Central Processing"
+        },
+        {
+          "q": "Which location on the body has the largest region of somatosensory cortex representing it, according to the sensory homunculus?",
+          "a": "lips",
+          "topic": "Central Processing"
+        },
+        {
+          "q": "Which of the following is a direct target of the vestibular ganglion?",
+          "a": "cerebellum",
+          "topic": "Central Processing"
+        }
+      ]
+    },
+    {
+      "topic": "Motor Responses",
+      "summary": "The motor components of the somatic nervous system begin with the frontal lobe of the brain, where the prefrontal cortex is responsible for higher functions such as working memory. The integrative and associate functions of the prefrontal lobe feed into the secondary motor areas, which help plan movements. The premotor cortex and supplemental motor area then feed into the primary motor cortex that initiates movements. Large Betz cells project through the corticobulbar and corticospinal tracts to synapse on lower motor neurons in the brain stem and ventral horn of the spinal cord, respectively. These connections are responsible for generating movements of skeletal muscles.\n\nThese two descending pathways are responsible for the conscious or voluntary movements of skeletal muscles. Any motor command from the primary motor cortex is sent down the axons of the Betz cells to activate lower motor neurons in either the cranial motor nuclei or in the ventral horn of the spinal cord.",
+      "key_terms": [
+        "Visual",
+        "Penfield"
+      ],
+      "qa": [
+        {
+          "q": "Which region of the frontal lobe is responsible for initiating movement by directly connecting to cranial and spinal motor neurons?",
+          "a": "primary motor cortex",
+          "topic": "Motor Responses"
+        },
+        {
+          "q": "Which extrapyramidal tract incorporates equilibrium sensations with motor commands to aid in posture and movement?",
+          "a": "vestibulospinal tract",
+          "topic": "Motor Responses"
+        },
+        {
+          "q": "Which region of gray matter in the spinal cord contains motor neurons that innervate skeletal muscles?",
+          "a": "ventral horn",
+          "topic": "Motor Responses"
+        },
+        {
+          "q": "What type of reflex can protect the foot when a painful stimulus is sensed?",
+          "a": "withdrawal reflex",
+          "topic": "Motor Responses"
+        },
+        {
+          "q": "What is the name for the topographical representation of the sensory input to the somatosensory cortex?",
+          "a": "homunculus",
+          "topic": "Motor Responses"
+        }
+      ]
+    }
+  ]
+}

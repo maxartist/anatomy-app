@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="home-shell">
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <div class="eyebrow">A&amp;P Practice Hub</div>
+      <h1>Welcome back, {{ display_name }}! 👋</h1>
+      <div class="hero-subline">
+        <span class="rank-chip">{{ rank_icon }} {{ rank }}</span>
+        {% if daily_streak and daily_streak > 0 %}
+        <span class="streak-chip">🔥 {{ daily_streak }} day{% if daily_streak != 1 %}s{% endif %} streak</span>
+        {% endif %}
+        <span class="meta-chip">📚 {{ ch_preview | length }} chapter{{ '' if ch_preview|length == 1 else 's' }}</span>
+      </div>
+      <p class="hero-description">
+        Keep moving through chapter study, reinforce weaker anatomy structures, and build full-body mastery from one modern dashboard.
+      </p>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-side-top">
+        <div class="mastery-ring" style="--progress: {{ body_progress.pct }}; position:relative;">
+          <div class="mastery-ring-value">
+            <strong>{{ body_progress.pct }}%</strong>
+            <span>Mastery</span>
+          </div>
+        </div>
+        <div class="hero-side-copy">
+          <h2>Full Body Progress</h2>
+          <p>
+            {{ body_progress.earned_count }}/28 chapter mastery badges earned and
+            {{ body_progress.milestone_earned }}/{{ body_progress.milestone_total }} key structures captured.
+          </p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>{{ body_progress.earned_count }}/28</strong>
+          <span>Chapters</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ body_progress.milestone_earned }}</strong>
+          <span>Structures</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{% if body_progress.complete %}Done{% else %}Live{% endif %}</strong>
+          <span>Status</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="action-grid">
+    <a href="{{ url_for('chapters') }}" class="action-card action-card--primary">
+      <div class="action-card-top">
+        <span class="action-card-icon">📖</span>
+        <span class="action-card-arrow">→</span>
+      </div>
+      <h3>Continue Chapter Study</h3>
+      <p>Jump straight into chapter-based review and keep your mastery streak moving.</p>
+    </a>
+
+    <a href="{{ url_for('custom_quiz') }}" class="action-card action-card--secondary">
+      <div class="action-card-top">
+        <span class="action-card-icon">⚡</span>
+        <span class="action-card-arrow">→</span>
+      </div>
+      <h3>Quick 5-Question Quiz</h3>
+      <p>Fast retrieval practice when you only have a minute and want instant reps.</p>
+    </a>
+
+    <a href="{{ url_for('stats') }}" class="action-card action-card--accent">
+      <div class="action-card-top">
+        <span class="action-card-icon">📊</span>
+        <span class="action-card-arrow">→</span>
+      </div>
+      <h3>Review Performance</h3>
+      <p>See what is improving, what is lagging, and where to focus next.</p>
+    </a>
+  </section>
+
+  <section class="surface-card quote-surface" data-quote="{{ quote | e }}" data-src="{{ src | e }}">
+    <blockquote>&ldquo;{{ quote }}&rdquo;</blockquote>
+    <cite>— {{ src }}</cite>
+    <button class="share-quote-btn"
+            onclick="var q=this.closest('[data-quote]'); appShare('\u201c'+q.dataset.quote+'\u201d \u2014 '+q.dataset.src+' #AnatomyStudy');"
+            title="Share">📤</button>
+  </section>
+
+  {% if belt or new_ranks %}
+  <section class="notice-stack">
+    {% if belt %}
+    <div class="notice-card notice-card--dark">
+      <h3>🩺 Board-Ready Clinician Achieved</h3>
+      <p>You mastered all 75 A&amp;P questions. That is a serious milestone.</p>
+    </div>
+    {% endif %}
+    {% for r in new_ranks %}
+    <div class="notice-card">
+      <h3>⬆️ Rank Up</h3>
+      <p>You are now <strong>{{ r }}</strong>.</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="surface-card">
+    <div class="study-panel-header">
+      <div class="study-panel-title">
+        <div class="eyebrow">Study by Chapter</div>
+        <h2>Your Anatomy Dashboard</h2>
+        <p>Resume any chapter, scan visual progress quickly, and jump into the exact area you want to sharpen.</p>
+      </div>
+      <div class="study-chip-row">
+        <span class="meta-chip">🫀 {{ body_progress.earned_count }}/28 mastery</span>
+        <span class="meta-chip">🧩 {{ body_progress.milestone_earned }}/{{ body_progress.milestone_total }} structures</span>
+      </div>
+    </div>
+
+    <div class="chapter-overview-card">
+      <div class="chapter-overview-head">
+        <div>
+          <strong>Human Body Progress</strong>
+          <span>{{ body_progress.pct }}% overall mastery across the A&amp;P chapter path.</span>
+        </div>
+        {% if body_progress.complete %}
+        <span class="rank-chip" style="background:#f6c55d; color:#4f3411; border-color:#e8b748;">🏆 Complete Human Body</span>
+        {% endif %}
+      </div>
+      <div class="progress-wrap" style="margin-top:10px; width:100%;">
+        <div class="progress-fill"
+             style="width:{{ body_progress.pct }}%; background:{% if body_progress.complete %}#fbbf24{% else %}#6b8f3e{% endif %};"></div>
+      </div>
+      {% if body_progress.milestone_total %}
+      {% set ms_pct = ((body_progress.milestone_earned / body_progress.milestone_total) * 100) | int %}
+      <div class="progress-wrap" style="margin-top:6px; width:100%; height:5px; background:rgba(255,255,255,.10);">
+        <div style="height:5px; border-radius:999px; background:#4e87cc; width:{{ ms_pct }}%; transition:width .4s ease;"></div>
+      </div>
+      {% endif %}
+      {% if body_progress.earned_count == 0 %}
+      <div class="chapter-overview-copy" style="margin-top:10px;">
+        Start with any chapter tile below, answer a few questions, and this dashboard will begin tracking your anatomy mastery automatically.
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="chapter-grid">
+      {% for ch in ch_preview %}
+      <a href="{{ url_for('chapter_quiz', ch_num=ch.chapter) }}"
+         class="chapter-card{% if ch.badge_earned %} chapter-card--earned{% endif %}"
+         onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch.chapter)|tojson }}, {{ ch.title|tojson }}, {{ ch.count|int }}, {{ ch.mastered|int }}, {{ ch.badge_target|int }}, 5);'>
+        <div class="chapter-thumb">
+          <img src="{{ url_for('static', filename='images/ch%02d_q001.jpeg' % ch.chapter) }}"
+               alt="Ch.{{ ch.chapter }}"
+               loading="lazy">
+          <span class="chapter-badge">Ch.{{ ch.chapter }}</span>
+          {% if ch.badge_earned %}
+          <span class="chapter-percent chapter-percent--earned">★</span>
+          {% elif ch.pct > 0 %}
+          <span class="chapter-percent">{{ ch.pct }}%</span>
+          {% endif %}
+        </div>
+        <div class="chapter-card-body">
+          <span class="chapter-card-title">{{ ch.emoji }} {{ ch.part }}</span>
+          <span class="chapter-card-subtitle">{{ ch.mastered }}/{{ ch.count }} mastered</span>
+          <div class="chapter-progress-track">
+            <div class="chapter-progress-bar{% if ch.badge_earned %} chapter-progress-bar--earned{% endif %}" style="width:{{ ch.pct }}%;"></div>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <a href="{{ url_for('chapters') }}" class="chapter-footer-link">
+      View all 28 chapters &amp; full body progress →
+    </a>
+  </section>
+
+  <section class="shortcut-grid">
+    <a href="{{ url_for('custom_quiz') }}" class="shortcut-card">
+      <span class="shortcut-icon">🧪</span>
+      <span class="shortcut-body">
+        <strong>Study Sets &amp; Custom Quiz</strong>
+        <span>Pick a study set or build a custom mix from any chapters.</span>
+      </span>
+    </a>
+
+    <details class="surface-card more-practice">
+      <summary>▶ More Practice Modes</summary>
+      <div class="more-practice-body">
+        <div class="shortcut-grid">
+          <a href="{{ url_for('oian_quiz') }}" class="shortcut-card shortcut-card--muscle">
+            <span class="shortcut-icon">🧠</span>
+            <span class="shortcut-body">
+              <strong>OIAN Muscle Quiz</strong>
+              <span>Origin · Insertion · Action · Nerve across {{ total_oian_muscles }} muscles.</span>
+            </span>
+          </a>
+
+          <a href="{{ url_for('nerve_quiz_select') }}" class="shortcut-card shortcut-card--nerve">
+            <span class="shortcut-icon">⚡</span>
+            <span class="shortcut-body">
+              <strong>Nerve-Damage Scenarios</strong>
+              <span>DPT-level cases where you identify affected anatomy on the 3D model.</span>
+            </span>
+          </a>
+
+          <a href="{{ url_for('clinical3d_select') }}" class="shortcut-card shortcut-card--clinical">
+            <span class="shortcut-icon">🩺</span>
+            <span class="shortcut-body">
+              <strong>Clinical Scenarios Quiz</strong>
+              <span>Real-world clinical prompts tied back to visual anatomy recognition.</span>
+            </span>
+          </a>
+
+          {% if algebra_access %}
+          <a href="{{ url_for('switch_to_algebra') }}" class="shortcut-card shortcut-card--algebra">
+            <span class="shortcut-icon">📐</span>
+            <span class="shortcut-body">
+              <strong>Algebra App</strong>
+              <span>Switch over to algebra practice without leaving your study environment.</span>
+            </span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="footer-actions">
+    <a href="{{ url_for('mastered') }}" class="btn btn-success">⭐ Mastered</a>
+    <a href="{{ url_for('stats') }}" class="btn btn-primary">📊 Stats</a>
+    <a href="{{ url_for('diagrams') }}" class="btn btn-dark">🖼 Diagrams</a>
+  </section>
+</div>
+
+{% endblock %}

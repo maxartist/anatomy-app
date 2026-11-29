@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="margin-top:12px;">🖼 Anatomical Diagram Library</h1>
+<p style="color:var(--muted); font-size:.9rem; margin-bottom:10px; font-family:Arial,sans-serif;">
+  All {{ images|length }} diagrams from OpenStax A&amp;P 2e — click any image to enlarge.
+</p>
+
+{% if not images %}
+<div class="card" style="text-align:center; color:var(--muted);">
+  <div style="font-size:2.5rem; margin-bottom:8px;">🗂</div>
+  <div style="font-family:Arial,sans-serif;">
+    <strong>No images found yet.</strong><br><br>
+    Place anatomy diagrams in <code>static/images/</code> and reference them in a question's
+    <code>source_image</code> field.
+  </div>
+</div>
+{% else %}
+
+<!-- ── Search bar ── -->
+<div style="margin-bottom:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+  <input id="diag-search" type="search" placeholder="🔍  Search by topic, question text, or filename…"
+         oninput="filterDiagrams()"
+         style="flex:1; min-width:220px; max-width:480px; padding:9px 14px;
+                border:1px solid #ccc; border-radius:8px; font-size:.95rem;
+                font-family:Arial,sans-serif; outline:none;
+                box-shadow:0 1px 4px rgba(0,0,0,.08);">
+  <span id="diag-count" style="font-size:.85rem; color:var(--muted); font-family:Arial,sans-serif;">
+    {{ images|length }} diagrams
+  </span>
+</div>
+
+<!-- ── Grid ── -->
+<div id="diag-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:14px;">
+  {% for img in images %}
+  {% set info = diagram_map.get(img, {}) %}
+  <div class="card diag-card" style="padding:10px; text-align:center; cursor:zoom-in;"
+       data-topic="{{ info.get('topic','') | lower }}"
+       data-file="{{ img | lower }}"
+       data-src="{{ url_for('static', filename='images/' + img) }}"
+       data-label="{{ info.get('topic','') | e }}"
+       data-question="{{ info.get('question','') | lower | e }}"
+       data-fact="{{ info.get('fun_fact','') | e }}"
+       data-fact-lc="{{ info.get('fun_fact','') | lower | e }}"
+       onclick="openDiagModal(this)"
+  >
+    <img src="{{ url_for('static', filename='images/' + img) }}"
+         alt="{{ info.get('topic', img) }}"
+         style="max-width:100%; max-height:190px; object-fit:contain; border-radius:6px;
+                pointer-events:none;">
+    <div style="font-size:.83rem; font-weight:600; color:var(--accent); margin-top:8px;
+                font-family:Arial,sans-serif;">
+      {{ info.get('topic', '—') }}
+    </div>
+    <div style="font-size:.73rem; color:var(--muted); margin-top:3px; font-family:Arial,sans-serif;
+                word-break:break-all;">{{ img }}</div>
+    <div style="font-size:.68rem; color:var(--accent2); margin-top:4px;">👆 tap to enlarge</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div id="diag-empty" style="display:none; text-align:center; color:var(--muted);
+     font-family:Arial,sans-serif; padding:40px 0;">
+  No diagrams match "<span id="diag-term"></span>".
+</div>
+
+{% endif %}
+
+<a href="{{ url_for('home') }}" class="btn btn-dark btn-full" style="margin-top:20px;">← Home</a>
+
+
+<!-- ══════════════ DIAGRAM LIGHTBOX MODAL ══════════════ -->
+<div id="diag-modal" onclick="closeDiagModal(event)"
+     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.82);
+            z-index:9998; align-items:flex-start; justify-content:center;
+            padding:16px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+  <div style="background:#fffef9; border-radius:14px; max-width:720px; width:100%;
+              margin:auto; padding:0 0 20px 0; box-shadow:0 12px 50px rgba(0,0,0,.5);
+              position:relative;" onclick="event.stopPropagation()">
+    <button onclick="closeDiagModal()" aria-label="Close"
+            style="position:absolute; top:10px; right:12px; background:rgba(0,0,0,.55);
+                   border:none; color:#fff; border-radius:50%; width:34px; height:34px;
+                   font-size:1.15rem; cursor:pointer; z-index:10; line-height:1;">✕</button>
+    <div id="diag-modal-wrap" style="overflow:hidden; border-radius:14px 14px 0 0; background:#111;
+         cursor:grab; line-height:0; position:relative;">
+      <img id="diag-modal-img" src="" alt="Enlarged diagram"
+           style="width:100%; display:block; transform-origin:0 0;
+                  touch-action:none; user-select:none; pointer-events:none;">
+    </div>
+    <div style="text-align:center; padding:5px 0 2px; font-size:.7rem; color:#999;
+         font-family:Arial,sans-serif; letter-spacing:.02em;">
+      🔍 Scroll or pinch to zoom &nbsp;·&nbsp; double-tap to reset
+    </div>
+    <div id="diag-modal-topic" style="padding:10px 22px 0; font-family:Arial,sans-serif;
+         font-size:1rem; font-weight:700; color:var(--accent);"></div>
+    <div id="diag-modal-fact" style="padding:10px 22px 4px; font-family:Arial,sans-serif;
+         font-size:.93rem; line-height:1.65; color:#3b3220;"></div>
+    <div style="text-align:center; margin-top:14px;">
+      <button onclick="closeDiagModal()" class="btn btn-muted" style="font-size:.85rem;">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var DIAG_TEXT = {{ diagram_text | tojson }};
+
+(function(){
+  var _s=1,_ox=0,_oy=0;
+  function _apply(img){img.style.transform='translate('+_ox+'px,'+_oy+'px) scale('+_s+')';}
+  function _clamp(wrap,img){
+    if(_s<=1){_s=1;_ox=0;_oy=0;return;}
+    var W=wrap.clientWidth,H=img.clientHeight;
+    _ox=Math.min(0,Math.max(W*(1-_s),_ox));
+    _oy=Math.min(0,Math.max(H*(1-_s),_oy));
+  }
+  function _reset(wrap,img){_s=1;_ox=0;_oy=0;_apply(img);wrap.style.cursor='grab';}
+
+  window.openDiagModal=function(el){
+    var img=document.getElementById('diag-modal-img');
+    img.src=el.getAttribute('data-src');
+    document.getElementById('diag-modal-topic').textContent=el.getAttribute('data-label')||'';
+    var fact=el.getAttribute('data-fact')||'';
+    var fe=document.getElementById('diag-modal-fact');
+    fe.innerHTML=fact?'<strong style="color:#c97b2a;">🌍 Real-World Connection</strong><br><br>'+fact:'';
+    document.getElementById('diag-modal').style.display='flex';
+    document.body.style.overflow='hidden';
+    var wrap=document.getElementById('diag-modal-wrap');
+    _reset(wrap,img);
+    _attachZoom(wrap,img);
+  };
+  window.closeDiagModal=function(e){
+    if(e&&e.currentTarget!==e.target)return;
+    document.getElementById('diag-modal').style.display='none';
+    document.body.style.overflow='';
+  };
+
+  var _attached=false;
+  function _attachZoom(wrap,img){
+    if(_attached)return; _attached=true;
+    var pts={},pinch0=null,drag0=null,lastTap=0;
+    wrap.addEventListener('wheel',function(e){
+      e.preventDefault();
+      var r=wrap.getBoundingClientRect();
+      var cx=e.clientX-r.left,cy=e.clientY-r.top;
+      var f=e.deltaY<0?1.2:1/1.2;
+      var ns=Math.min(10,Math.max(1,_s*f));
+      _ox=cx-(cx-_ox)*(ns/_s);_oy=cy-(cy-_oy)*(ns/_s);_s=ns;
+      _clamp(wrap,img);_apply(img);
+      wrap.style.cursor=_s>1?'move':'grab';
+    },{passive:false});
+    wrap.addEventListener('dblclick',function(){_reset(wrap,img);});
+    wrap.addEventListener('touchstart',function(e){
+      Array.from(e.changedTouches).forEach(function(t){pts[t.identifier]={x:t.clientX,y:t.clientY};});
+      var ids=Object.keys(pts);
+      if(ids.length===2){
+        var a=pts[ids[0]],b=pts[ids[1]];
+        var r=wrap.getBoundingClientRect();
+        pinch0={dist:Math.hypot(b.x-a.x,b.y-a.y),
+                cx:(a.x+b.x)/2-r.left,cy:(a.y+b.y)/2-r.top,
+                s:_s,ox:_ox,oy:_oy};drag0=null;
+      } else if(ids.length===1){
+        var now=Date.now();
+        if(now-lastTap<300&&_s>1){_reset(wrap,img);lastTap=0;return;}
+        lastTap=now;
+        if(_s>1)drag0={x:pts[ids[0]].x,y:pts[ids[0]].y,ox:_ox,oy:_oy};
+      }
+      e.preventDefault();
+    },{passive:false});
+    wrap.addEventListener('touchmove',function(e){
+      e.preventDefault();
+      Array.from(e.changedTouches).forEach(function(t){pts[t.identifier]={x:t.clientX,y:t.clientY};});
+      var ids=Object.keys(pts);var r=wrap.getBoundingClientRect();
+      if(ids.length>=2&&pinch0){
+        var a=pts[ids[0]],b=pts[ids[1]];
+        var dist=Math.hypot(b.x-a.x,b.y-a.y);
+        var nx=(a.x+b.x)/2-r.left,ny=(a.y+b.y)/2-r.top;
+        var ns=Math.min(10,Math.max(1,pinch0.s*(dist/pinch0.dist)));
+        _ox=nx-(pinch0.cx-pinch0.ox)*(ns/pinch0.s);
+        _oy=ny-(pinch0.cy-pinch0.oy)*(ns/pinch0.s);
+        _s=ns;_clamp(wrap,img);_apply(img);
+      } else if(ids.length===1&&drag0){
+        _ox=drag0.ox+(pts[ids[0]].x-drag0.x);
+        _oy=drag0.oy+(pts[ids[0]].y-drag0.y);
+        _clamp(wrap,img);_apply(img);
+      }
+    },{passive:false});
+    wrap.addEventListener('touchend',function(e){
+      Array.from(e.changedTouches).forEach(function(t){delete pts[t.identifier];});
+      pinch0=null;
+      var ids=Object.keys(pts);
+      drag0=ids.length===1&&_s>1?{x:pts[ids[0]].x,y:pts[ids[0]].y,ox:_ox,oy:_oy}:null;
+    });
+  }
+})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDiagModal();});
+</script>
+
+<script>
+function filterDiagrams(){
+  var term = document.getElementById('diag-search').value.trim().toLowerCase();
+  document.getElementById('diag-term').textContent = term;
+  var cards = document.querySelectorAll('.diag-card');
+  var visible = 0;
+  cards.forEach(function(c){
+    var fname = c.getAttribute('data-file');
+    var pageText = (DIAG_TEXT[fname] || '').toLowerCase();
+    var match = !term ||
+      c.getAttribute('data-topic').includes(term) ||
+      fname.includes(term) ||
+      c.getAttribute('data-question').includes(term) ||
+      c.getAttribute('data-fact-lc').includes(term) ||
+      pageText.includes(term);
+    c.style.display = match ? '' : 'none';
+    if(match) visible++;
+  });
+  document.getElementById('diag-count').textContent = visible + ' diagram' + (visible === 1 ? '' : 's');
+  document.getElementById('diag-empty').style.display = (visible === 0 && term) ? 'block' : 'none';
+}
+</script>
+
+{% endblock %}

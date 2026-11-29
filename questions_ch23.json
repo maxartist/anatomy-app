@@ -1,0 +1,475 @@
+[
+  {
+    "id": "ch23_q001",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Overview of the Digestive System",
+    "question": "Which of these organs is not considered an accessory digestive structure?",
+    "options": {
+      "a": "mouth",
+      "b": "salivary glands",
+      "c": "pancreas",
+      "d": "liver"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch23_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The third layer of the alimentary canal is the muscularis (also called the muscularis externa). The muscularis in the small intestine is made up of a double layer of smooth muscle: an inner circular layer and an outer longitudinal layer. The contractions of these layers promote mechanical digestion, expose more of the food to digestive chemicals, and move the food along the canal. In the most proximal and distal regions of the alimentary canal, including the mouth, pharynx, anterior part of the esophagus, and external anal sphincter, the muscularis is made up of skeletal muscle, which gives you voluntary control over swallowing and defecation. The basic two-layer structure found in the small intestine is modified in the organs proximal and distal to it. The stomach is equipped for its churning function by the addition of a third layer, the oblique muscle. While the colon has two layers like the small intestine, its longitudinal layer is segregated into three narrow parallel bands, the tenia coli, which make it look like a series of pouches rather than a simple tube."
+  },
+  {
+    "id": "ch23_q002",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Overview of the Digestive System",
+    "question": "Which of the following organs is supported by a layer of adventitia rather than serosa?",
+    "options": {
+      "a": "esophagus",
+      "b": "stomach",
+      "c": "small intestine",
+      "d": "large intestine"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch23_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The serosa is the portion of the alimentary canal superficial to the muscularis. Present only in the region of the alimentary canal within the abdominal cavity, it consists of a layer of visceral peritoneum overlying a layer of loose connective tissue. Instead of serosa, the mouth, pharynx, and esophagus have a dense sheath of collagen fibers called the adventitia. These tissues serve to hold the alimentary canal in place near the ventral surface of the vertebral column."
+  },
+  {
+    "id": "ch23_q003",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Overview of the Digestive System",
+    "question": "Which of the following membranes covers the stomach?",
+    "options": {
+      "a": "falciform ligament",
+      "b": "mesocolon",
+      "c": "parietal peritoneum",
+      "d": "visceral peritoneum"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The visceral peritoneum includes multiple large folds that envelope various abdominal organs, holding them to the dorsal surface of the body wall. Within these folds are blood vessels, lymphatic vessels, and nerves that innervate the organs with which they are in contact, supplying their adjacent organs. The five major peritoneal folds are described in . Note that during fetal development, certain digestive structures, including the first portion of the small intestine (called the duodenum), the pancreas, and portions of the large intestine (the ascending and descending colon, and the rectum) remain completely or partially posterior to the peritoneum. Thus, the location of these organs is described as retroperitoneal ."
+  },
+  {
+    "id": "ch23_q004",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Digestive System Processes and Regulation",
+    "question": "Which of these processes occurs in the mouth?",
+    "options": {
+      "a": "ingestion",
+      "b": "mechanical digestion",
+      "c": "chemical digestion",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The exocrine part of the pancreas arises as little grape-like cell clusters, each called an acinus (plural = acini), located at the terminal ends of pancreatic ducts. These acinar cells secrete enzyme-rich pancreatic juice into tiny merging ducts that form two dominant ducts. The larger duct fuses with the common bile duct (carrying bile from the liver and gallbladder) just before entering the duodenum via a common opening (the hepatopancreatic ampulla). The smooth muscle sphincter of the hepatopancreatic ampulla controls the release of pancreatic juice and bile into the small intestine. The second and smaller pancreatic duct, the accessory duct (duct of Santorini), runs from the pancreas directly into the duodenum, approximately 1 inch above the hepatopancreatic ampulla. When present, it is a persistent remnant of pancreatic development."
+  },
+  {
+    "id": "ch23_q005",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Digestive System Processes and Regulation",
+    "question": "Which of these processes occurs throughout most of the alimentary canal?",
+    "options": {
+      "a": "ingestion",
+      "b": "propulsion",
+      "c": "segmentation",
+      "d": "absorption"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Food leaves the mouth when the tongue and pharyngeal muscles propel it into the esophagus. This act of swallowing, the last voluntary act until defecation, is an example of propulsion , which refers to the movement of food through the digestive tract. It includes both the voluntary process of swallowing and the involuntary process of peristalsis. Peristalsis consists of sequential, alternating waves of contraction and relaxation of alimentary wall smooth muscles, which act to propel food along ( ). These waves also play a role in mixing food with digestive juices. Peristalsis is so powerful that foods and liquids you swallow enter your stomach even if you are standing on your head."
+  },
+  {
+    "id": "ch23_q006",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Digestive System Processes and Regulation",
+    "question": "Which of the following stimuli activates sensors in the walls of digestive organs?",
+    "options": {
+      "a": "breakdown products of digestion",
+      "b": "distension",
+      "c": "pH of chyme",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The exocrine part of the pancreas arises as little grape-like cell clusters, each called an acinus (plural = acini), located at the terminal ends of pancreatic ducts. These acinar cells secrete enzyme-rich pancreatic juice into tiny merging ducts that form two dominant ducts. The larger duct fuses with the common bile duct (carrying bile from the liver and gallbladder) just before entering the duodenum via a common opening (the hepatopancreatic ampulla). The smooth muscle sphincter of the hepatopancreatic ampulla controls the release of pancreatic juice and bile into the small intestine. The second and smaller pancreatic duct, the accessory duct (duct of Santorini), runs from the pancreas directly into the duodenum, approximately 1 inch above the hepatopancreatic ampulla. When present, it is a persistent remnant of pancreatic development."
+  },
+  {
+    "id": "ch23_q007",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Digestive System Processes and Regulation",
+    "question": "Which of these statements about reflexes in the GI tract is false?",
+    "options": {
+      "a": "Short reflexes are provoked by nerves near the GI tract.",
+      "b": "Short reflexes are mediated by the enteric nervous system.",
+      "c": "Food that distends the stomach initiates long reflexes.",
+      "d": "Long reflexes can be provoked by stimuli originating outside the GI tract."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch23_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Within a few moments after food enters your stomach, mixing waves begin to occur at intervals of approximately 20 seconds. A mixing wave is a unique type of peristalsis that mixes and softens the food with gastric juices to create chyme. The initial mixing waves are relatively gentle, but these are followed by more intense waves, starting at the body of the stomach and increasing in force as they reach the pylorus. It is fair to say that long before your sushi exits through the pyloric sphincter, it bears little resemblance to the sushi you ate.\n\nSaliva is essentially (99.4 percent) water. The remaining 0.6 percent is a complex mixture of ions, glycoproteins, enzymes, growth factors, and waste products. Perhaps the most important ingredient in saliva from the perspective of digestion is the enzyme salivary amylase , which initiates the breakdown of carbohydrates. Food does not spend enough time in the mouth to allow all the carbohydrates to break down, but salivary amylase continues acting until it is inactivated by stomach acids."
+  },
+  {
+    "id": "ch23_q008",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Mouth, Pharynx, and Esophagus",
+    "question": "Which of these ingredients in saliva is responsible for activating salivary amylase?",
+    "options": {
+      "a": "mucus",
+      "b": "phosphate ions",
+      "c": "chloride ions",
+      "d": "urea"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch23_q008.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch23_q009",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Mouth, Pharynx, and Esophagus",
+    "question": "Which of these statements about the pharynx is true?",
+    "options": {
+      "a": "It extends from the nasal and oral cavities superiorly to the esophagus anteriorly.",
+      "b": "The oropharynx is continuous superiorly with the nasopharynx.",
+      "c": "The nasopharynx is involved in digestion.",
+      "d": "The laryngopharynx is composed partially of cartilage."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch23_q010",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Mouth, Pharynx, and Esophagus",
+    "question": "Which structure is located where the esophagus penetrates the diaphragm?",
+    "options": {
+      "a": "esophageal hiatus",
+      "b": "cardiac orifice",
+      "c": "upper esophageal sphincter",
+      "d": "lower esophageal sphincter"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch23_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The esophagus is a muscular tube that connects the pharynx to the stomach. It is approximately 25.4 cm (10 in) in length, located posterior to the trachea, and remains in a collapsed form when not engaged in swallowing. As you can see in , the esophagus runs a mainly straight route through the mediastinum of the thorax. To enter the abdomen, the esophagus penetrates the diaphragm through an opening called the esophageal hiatus."
+  },
+  {
+    "id": "ch23_q011",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Mouth, Pharynx, and Esophagus",
+    "question": "Which phase of deglutition involves contraction of the longitudinal muscle layer of the muscularis?",
+    "options": {
+      "a": "voluntary phase",
+      "b": "buccal phase",
+      "c": "pharyngeal phase",
+      "d": "esophageal phase"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The entry of food into the esophagus marks the beginning of the esophageal phase of deglutition and the initiation of peristalsis. As in the previous phase, the complex neuromuscular actions are controlled by the medulla oblongata. Peristalsis propels the bolus through the esophagus and toward the stomach. The circular muscle layer of the muscularis contracts, pinching the esophageal wall and forcing the bolus forward. At the same time, the longitudinal muscle layer of the muscularis also contracts, shortening this area and pushing out its walls to receive the bolus. In this way, a series of contractions keeps moving food toward the stomach. When the bolus nears the stomach, distention of the esophagus initiates a short reflex relaxation of the lower esophageal sphincter that allows the bolus to pass into the stomach. During the esophageal phase, esophageal glands secrete mucus that lubricates the bolus and minimizes friction."
+  },
+  {
+    "id": "ch23_q012",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Stomach",
+    "question": "Which of these cells secrete hormones?",
+    "options": {
+      "a": "parietal cells",
+      "b": "mucous neck cells",
+      "c": "enteroendocrine cells",
+      "d": "chief cells"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch23_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Enteroendocrine cells —Finally, enteroendocrine cells found in the gastric glands secrete various hormones into the interstitial fluid of the lamina propria. These include gastrin, which is released mainly by enteroendocrine G cells ."
+  },
+  {
+    "id": "ch23_q013",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Stomach",
+    "question": "Where does the majority of chemical digestion in the stomach occur?",
+    "options": {
+      "a": "fundus and body",
+      "b": "cardia and fundus",
+      "c": "body and pylorus",
+      "d": "body"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch23_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although the walls of the gastric pits are made up primarily of mucus cells, the gastric glands are made up of different types of cells. The glands of the cardia and pylorus are composed primarily of mucus-secreting cells. Cells that make up the pyloric antrum secrete mucus and a number of hormones, including the majority of the stimulatory hormone, gastrin . The much larger glands of the fundus and body of the stomach, the site of most chemical digestion, produce most of the gastric secretions. These glands are made up of a variety of secretory cells. These include parietal cells, chief cells, mucous neck cells, and enteroendocrine cells."
+  },
+  {
+    "id": "ch23_q014",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Stomach",
+    "question": "During gastric emptying, chyme is released into the duodenum through the ________.",
+    "options": {
+      "a": "esophageal hiatus",
+      "b": "pyloric antrum",
+      "c": "pyloric canal",
+      "d": "pyloric sphincter"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The pylorus, which holds around 30 mL (1 fluid ounce) of chyme, acts as a filter, permitting only liquids and small food particles to pass through the mostly, but not fully, closed pyloric sphincter. In a process called gastric emptying , rhythmic mixing waves force about 3 mL of chyme at a time through the pyloric sphincter and into the duodenum. Release of a greater amount of chyme at one time would overwhelm the capacity of the small intestine to handle it. The rest of the chyme is pushed back into the body of the stomach, where it continues mixing. This process is repeated when the next mixing waves force more chyme into the duodenum."
+  },
+  {
+    "id": "ch23_q015",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Stomach",
+    "question": "Parietal cells secrete ________.",
+    "options": {
+      "a": "gastrin",
+      "b": "hydrochloric acid",
+      "c": "pepsin",
+      "d": "pepsinogen"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Parietal cells —Located primarily in the middle region of the gastric glands are parietal cells , which are among the most highly differentiated of the body’s epithelial cells. These relatively large cells produce both hydrochloric acid (HCl) and intrinsic factor . HCl is responsible for the high acidity (pH 1.5 to 3.5) of the stomach contents and is needed to activate the protein-digesting enzyme, pepsin. The acidity also kills much of the bacteria you ingest with food and helps to denature proteins, making them more available for enzymatic digestion. Intrinsic factor is a glycoprotein necessary for the absorption of vitamin B 12 in the small intestine."
+  },
+  {
+    "id": "ch23_q016",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Small and Large Intestines",
+    "question": "In which part of the alimentary canal does most digestion occur?",
+    "options": {
+      "a": "stomach",
+      "b": "proximal small intestine",
+      "c": "distal small intestine",
+      "d": "ascending colon"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The wall of the small intestine is composed of the same four layers typically present in the alimentary system. However, three features of the mucosa and submucosa are unique. These features, which increase the absorptive surface area of the small intestine more than 600-fold, include circular folds, villi, and microvilli ( ). These adaptations are most abundant in the proximal two-thirds of the small intestine, where the majority of absorption occurs."
+  },
+  {
+    "id": "ch23_q017",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Small and Large Intestines",
+    "question": "Which of these is most associated with villi?",
+    "options": {
+      "a": "haustra",
+      "b": "lacteals",
+      "c": "bacterial flora",
+      "d": "intestinal glands"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Within the circular folds are small (0.5–1 mm long) hairlike vascularized projections called villi (singular = villus) that give the mucosa a furry texture. There are about 20 to 40 villi per square millimeter, increasing the surface area of the epithelium tremendously. The mucosal epithelium, primarily composed of absorptive cells, covers the villi. In addition to muscle and connective tissue to support its structure, each villus contains a capillary bed composed of one arteriole and one venule, as well as a lymphatic capillary called a lacteal . The breakdown products of carbohydrates and proteins (sugars and amino acids) can enter the bloodstream directly, but lipid breakdown products are absorbed by the lacteals and transported to the bloodstream via the lymphatic system."
+  },
+  {
+    "id": "ch23_q018",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Small and Large Intestines",
+    "question": "What is the role of the small intestine’s MALT?",
+    "options": {
+      "a": "secreting mucus",
+      "b": "buffering acidic chyme",
+      "c": "activating pepsin",
+      "d": "preventing bacteria from entering the bloodstream"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The lamina propria of the small intestine mucosa is studded with quite a bit of MALT. In addition to solitary lymphatic nodules, aggregations of intestinal MALT, which are typically referred to as Peyer’s patches, are concentrated in the distal ileum, and serve to keep bacteria from entering the bloodstream. Peyer’s patches are most prominent in young people and become less distinct as you age, which coincides with the general activity of our immune system.\n\nThe small intestine absorbs the vitamins that occur naturally in food and supplements. Fat-soluble vitamins (A, D, E, and K) are absorbed along with dietary lipids in micelles via simple diffusion. This is why you are advised to eat some fatty foods when you take fat-soluble vitamin supplements. Most water-soluble vitamins (including most B vitamins and vitamin C) also are absorbed by simple diffusion. An exception is vitamin B 12 , which is a very large molecule."
+  },
+  {
+    "id": "ch23_q019",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "The Small and Large Intestines",
+    "question": "Which part of the large intestine attaches to the appendix?",
+    "options": {
+      "a": "cecum",
+      "b": "ascending colon",
+      "c": "transverse colon",
+      "d": "descending colon"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch23_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The first part of the large intestine is the cecum , a sac-like structure that is suspended inferior to the ileocecal valve. It is about 6 cm (2.4 in) long, receives the contents of the ileum, and continues the absorption of water and salts. The appendix (or vermiform appendix) is a winding tube that attaches to the cecum. Although the 7.6-cm (3-in) long appendix contains lymphoid tissue, suggesting an immunologic function, this organ is generally considered vestigial. However, at least one recent report postulates a survival advantage conferred by the appendix: In diarrheal illness, the appendix may serve as a bacterial reservoir to repopulate the enteric bacteria for those surviving the initial phases of the illness. Moreover, its twisted anatomy provides a haven for the accumulation and multiplication of enteric bacteria. The mesoappendix , the mesentery of the appendix, tethers it to the mesentery of the ileum."
+  },
+  {
+    "id": "ch23_q020",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
+    "question": "Which of these statements about bile is true?",
+    "options": {
+      "a": "About 500 mL is secreted daily.",
+      "b": "Its main function is the denaturation of proteins.",
+      "c": "It is synthesized in the gallbladder.",
+      "d": "Bile salts are recycled."
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Bile salts act as emulsifying agents, so they are also important for the absorption of digested lipids. While most constituents of bile are eliminated in feces, bile salts are reclaimed by the enterohepatic circulation . Once bile salts reach the ileum, they are absorbed and returned to the liver in the hepatic portal blood. The hepatocytes then excrete the bile salts into newly formed bile. Thus, this precious resource is recycled."
+  },
+  {
+    "id": "ch23_q021",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
+    "question": "Pancreatic juice ________.",
+    "options": {
+      "a": "deactivates bile.",
+      "b": "is secreted by pancreatic islet cells.",
+      "c": "buffers chyme.",
+      "d": "is released into the cystic duct."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch23_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The submucosa of the duodenum is the only site of the complex mucus-secreting duodenal glands (Brunner’s glands), which produce a bicarbonate-rich alkaline mucus that buffers the acidic chyme as it enters from the stomach."
+  },
+  {
+    "id": "ch23_q022",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Chemical Digestion and Absorption: A Closer Look",
+    "question": "Where does the chemical digestion of starch begin?",
+    "options": {
+      "a": "mouth",
+      "b": "esophagus",
+      "c": "stomach",
+      "d": "small intestine"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch23_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "When you are chewing, you do not find it difficult to breathe simultaneously. The next time you have food in your mouth, notice how the arched shape of the roof of your mouth allows you to handle both digestion and respiration at the same time. This arch is called the palate. The anterior region of the palate serves as a wall (or septum) between the oral and nasal cavities as well as a rigid shelf against which the tongue can push food. It is created by the maxillary and palatine bones of the skull and, given its bony structure, is known as the hard palate. If you run your tongue along the roof of your mouth, you’ll notice that the hard palate ends in the posterior oral cavity, and the tissue becomes fleshier. This part of the palate, known as the soft palate , is composed mainly of skeletal muscle. You can therefore manipulate, subconsciously, the soft palate—for instance, to yawn, swallow, or sing (see )."
+  },
+  {
+    "id": "ch23_q023",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Chemical Digestion and Absorption: A Closer Look",
+    "question": "Which of these is involved in the chemical digestion of protein?",
+    "options": {
+      "a": "pancreatic amylase",
+      "b": "trypsin",
+      "c": "sucrase",
+      "d": "pancreatic nuclease"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The digestion of protein starts in the stomach, where HCl and pepsin break proteins into smaller polypeptides, which then travel to the small intestine ( ). Chemical digestion in the small intestine is continued by pancreatic enzymes, including chymotrypsin and trypsin, each of which act on specific bonds in amino acid sequences. At the same time, the cells of the brush border secrete enzymes such as aminopeptidase and dipeptidase , which further break down peptide chains. This results in molecules small enough to enter the bloodstream ( )."
+  },
+  {
+    "id": "ch23_q024",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Chemical Digestion and Absorption: A Closer Look",
+    "question": "Where are most fat-digesting enzymes produced?",
+    "options": {
+      "a": "small intestine",
+      "b": "gallbladder",
+      "c": "liver",
+      "d": "pancreas"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch23_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The pancreas produces protein-digesting enzymes in their inactive forms. These enzymes are activated in the duodenum. If produced in an active form, they would digest the pancreas (which is exactly what occurs in the disease, pancreatitis). The intestinal brush border enzyme enteropeptidase stimulates the activation of trypsin from trypsinogen of the pancreas, which in turn changes the pancreatic enzymes procarboxypeptidase and chymotrypsinogen into their active forms, carboxypeptidase and chymotrypsin."
+  },
+  {
+    "id": "ch23_q025",
+    "chapter": 23,
+    "chapter_title": "The Digestive System",
+    "topic": "Chemical Digestion and Absorption: A Closer Look",
+    "question": "Which of these nutrients is absorbed mainly in the duodenum?",
+    "options": {
+      "a": "glucose",
+      "b": "iron",
+      "c": "sodium",
+      "d": "water"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch23_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In general, all minerals that enter the intestine are absorbed, whether you need them or not. Iron and calcium are exceptions; they are absorbed in the duodenum in amounts that meet the body’s current requirements, as follows:"
+  }
+]

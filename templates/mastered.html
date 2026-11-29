@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="margin-top:12px;">⭐ Mastered Questions</h1>
+{% if set_label %}
+<div style="color:var(--muted); font-size:.9rem; margin-bottom:12px; font-family:Arial,sans-serif;">{{ set_label }}</div>
+{% endif %}
+
+<div class="stat-row">
+  <div class="stat-box">
+    <div class="val">{{ count }}</div>
+    <div class="lbl">Mastered</div>
+  </div>
+  <div class="stat-box">
+    <div class="val">{{ total }}</div>
+    <div class="lbl">Total Questions</div>
+  </div>
+  <div class="stat-box">
+    <div class="val">{{ ((count / total * 100) | int) if total else 0 }}%</div>
+    <div class="lbl">Progress</div>
+  </div>
+</div>
+
+{% if count == 0 %}
+<div class="card" style="text-align:center; color:var(--muted); font-family:Arial,sans-serif;">
+  No questions mastered yet. Answer questions correctly 3 times to master them!
+</div>
+{% else %}
+{% for topic, qs in by_topic.items() %}
+<div class="card">
+  <h2 style="margin-bottom:10px; color:var(--accent2);">{{ topic }} ({{ qs|length }})</h2>
+  {% for q in qs %}
+  <div style="border-left:3px solid var(--success); padding:6px 10px; margin-bottom:8px; font-family:Arial,sans-serif;">
+    <div style="font-size:.9rem; line-height:1.5;">{{ q.question[:120] }}{% if q.question|length > 120 %}…{% endif %}</div>
+    <div style="font-size:.8rem; color:var(--muted); margin-top:2px;">
+      ✓ {{ q.options[q.answer] }}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endif %}
+
+<a href="{{ url_for('home') }}" class="btn btn-dark btn-full" style="margin-top:8px;">← Home</a>
+
+{% endblock %}

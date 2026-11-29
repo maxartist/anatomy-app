@@ -1,0 +1,212 @@
+{
+  "chapter": 4,
+  "title": "The Tissue Level of Organization",
+  "part": "Tissue",
+  "emoji": "🧫",
+  "badge_msg": "Tissue Level mastered — four tissue types, one body!",
+  "overview": "INTRODUCTION CHAPTER The Tissue Level of Organization CHAPTER OBJECTIVES After studying this chapter, you will be able to: • Identify the main tissue types and discuss their roles in the human body • Identify the four types of tissue membranes and the characteristics of each that make them functional • Explain the functions of various epithelial tissues and how their forms enable their functions • Explain the functions of various connective tissues and how their forms enable their functions • Describe the characteristics of muscle tissue and how these enable function • Discuss the characteristics of nervous tissue and how these enable information processing and control of muscular and glandular activities The body contains at least distinct cell types. These cells contain essentially the same internal structures yet they vary enormously in shape and function.",
+  "total_questions": 24,
+  "total_topics": 6,
+  "topics": [
+    {
+      "topic": "Types of Tissues",
+      "summary": "The zygote, or fertilized egg, is a single cell formed by the fusion of an egg and sperm. After fertilization the zygote gives rise to rapid mitotic cycles, generating many cells to form the embryo. The first embryonic cells generated have the ability to differentiate into any type of cell in the body and, as such, are called totipotent , meaning each has the capacity to divide, differentiate, and develop into a new organism. As cell proliferation progresses, three major cell lineages are established within the embryo. As explained in a later chapter, each of these lineages of embryonic cells forms the distinct germ layers from which all the tissues and organs of the human body eventually form. Each germ layer is identified by its relative position: ectoderm (ecto- = “outer”), mesoderm (meso- = “middle”), and endoderm (endo- = “inner”). shows the types of tissues and organs associated with each of the three germ layers. Note that epithelial tissue originates in all three layers, whereas nervous tissue derives primarily from the ectoderm and muscle tissue from mesoderm.",
+      "key_terms": [
+        "Tissue",
+        "Level",
+        "Organization",
+        "Identify",
+        "Explain",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is not a type of tissue?",
+          "a": "embryonic",
+          "topic": "Types of Tissues"
+        },
+        {
+          "q": "The process by which a less specialized cell matures into a more specialized cell is called ________.",
+          "a": "differentiation",
+          "topic": "Types of Tissues"
+        },
+        {
+          "q": "Differentiated cells in a developing embryo derive from ________.",
+          "a": "ectoderm, mesoderm, and endoderm",
+          "topic": "Types of Tissues"
+        },
+        {
+          "q": "Which of the following lines the body cavities exposed to the external environment?",
+          "a": "mucosa",
+          "topic": "Types of Tissues"
+        }
+      ]
+    },
+    {
+      "topic": "Epithelial Tissue",
+      "summary": "Epithelial tissues are classified according to the shape of the cells and number of the cell layers formed ( ). Cell shapes can be squamous (flattened and thin), cuboidal (boxy, as wide as it is tall), or columnar (rectangular, taller than it is wide). Similarly, the number of cell layers in the tissue can be one—where every cell rests on the basal lamina—which is a simple epithelium, or more than one, which is a stratified epithelium and only the basal layer of cells rests on the basal lamina. Pseudostratified (pseudo- = “false”) describes tissue with a single layer of irregularly shaped cells that give the appearance of more than one layer. Transitional describes a form of specialized stratified epithelium in which the shape of the cells can vary.\n\nIn epithelial tissue, cells are closely packed with little or no extracellular matrix except for the basal lamina that separates the epithelium from underlying tissue. The main functions of epithelia are protection from the environment, coverage, secretion and excretion, absorption, and filtration.",
+      "key_terms": [
+        "View",
+        "Watch"
+      ],
+      "qa": [
+        {
+          "q": "In observing epithelial cells under a microscope, the cells are arranged in a single layer and look tall and narrow, and the nucleus is located close to the basal side of the cell. The specimen is what type of epithelial tissue?",
+          "a": "columnar",
+          "topic": "Epithelial Tissue"
+        },
+        {
+          "q": "Which of the following is the epithelial tissue that lines the interior of blood vessels?",
+          "a": "simple squamous",
+          "topic": "Epithelial Tissue"
+        },
+        {
+          "q": "Which type of epithelial tissue specializes in moving particles across its surface?",
+          "a": "pseudostratified ciliated columnar",
+          "topic": "Epithelial Tissue"
+        },
+        {
+          "q": "The ________ exocrine gland stores its secretion until the glandular cell ruptures, whereas the ________ gland releases its apical region and reforms.",
+          "a": "holocrine; apocrine",
+          "topic": "Epithelial Tissue"
+        }
+      ]
+    },
+    {
+      "topic": "Connective Tissue Supports and Protects",
+      "summary": "The three broad categories of connective tissue are classified according to the characteristics of their ground substance and the types of fibers found within the matrix ( ). Connective tissue proper includes loose connective tissue and dense connective tissue . Both tissues have a variety of cell types and protein fibers suspended in a viscous ground substance. Dense connective tissue is reinforced by bundles of fibers that provide tensile strength, elasticity, and protection. In loose connective tissue, the fibers are loosely organized, leaving large spaces in between. Supportive connective tissue —bone and cartilage—provide structure and strength to the body and protect soft tissues. A few distinct cell types and densely packed fibers in a matrix characterize these tissues. In bone, the matrix is rigid and described as calcified because of the deposited calcium salts. In fluid connective tissue , in other words, lymph and blood, various specialized cells circulate in a watery fluid containing salts, nutrients, and dissolved proteins.",
+      "key_terms": [
+        "Sebaceous",
+        "Glands",
+        "Micrograph",
+        "Regents",
+        "University",
+        "Michigan"
+      ],
+      "qa": [
+        {
+          "q": "Connective tissue is made of which three essential components?",
+          "a": "cells, ground substance, and protein fibers",
+          "topic": "Connective Tissue Supports and Protects"
+        },
+        {
+          "q": "Under the microscope, a tissue specimen shows cells located in spaces scattered in a transparent background. This is probably ________.",
+          "a": "hyaline cartilage",
+          "topic": "Connective Tissue Supports and Protects"
+        },
+        {
+          "q": "Which connective tissue specializes in storage of fat?",
+          "a": "adipose tissue",
+          "topic": "Connective Tissue Supports and Protects"
+        },
+        {
+          "q": "Ligaments connect bones together and withstand a lot of stress. What type of connective tissue should you expect ligaments to contain?",
+          "a": "dense regular connective tissue",
+          "topic": "Connective Tissue Supports and Protects"
+        },
+        {
+          "q": "In adults, new connective tissue cells originate from the ________.",
+          "a": "mesenchyme",
+          "topic": "Connective Tissue Supports and Protects"
+        },
+        {
+          "q": "In bone, the main cells are ________.",
+          "a": "osteocytes",
+          "topic": "Connective Tissue Supports and Protects"
+        }
+      ]
+    },
+    {
+      "topic": "Muscle Tissue and Motion",
+      "summary": "Skeletal muscle is attached to bones and its contraction makes possible locomotion, facial expressions, posture, and other voluntary movements of the body. Forty percent of your body mass is made up of skeletal muscle. Skeletal muscles generate heat as a byproduct of their contraction and thus participate in thermal homeostasis. Shivering is an involuntary contraction of skeletal muscles in response to perceived lower than normal body temperature. The muscle cell, or myocyte , develops from myoblasts derived from the mesoderm. Myocytes and their numbers remain relatively constant throughout life. Skeletal muscle tissue is arranged in bundles surrounded by connective tissue. Under the light microscope, muscle cells appear striated with many nuclei squeezed along the membranes. The striation is due to the regular alternation of the contractile proteins actin and myosin, along with the structural proteins that couple the contractile proteins to connective tissues. The cells are multinucleated as a result of the fusion of the many myoblasts that fuse to form each long muscle fiber.",
+      "key_terms": [
+        "Ligaments",
+        "Striations",
+        "Comparison",
+        "Structure",
+        "Properties",
+        "Muscle"
+      ],
+      "qa": [
+        {
+          "q": "Striations, cylindrical cells, and multiple nuclei are observed in ________.",
+          "a": "skeletal muscle only",
+          "topic": "Muscle Tissue and Motion"
+        },
+        {
+          "q": "The cells of muscles, myocytes, develop from ________.",
+          "a": "myoblasts",
+          "topic": "Muscle Tissue and Motion"
+        },
+        {
+          "q": "Skeletal muscle is composed of very hard working cells. Which organelles do you expect to find in abundance in skeletal muscle cell?",
+          "a": "mitochondria",
+          "topic": "Muscle Tissue and Motion"
+        }
+      ]
+    },
+    {
+      "topic": "Nervous Tissue Mediates Perception and Response",
+      "summary": "The most prominent cell of the nervous tissue, the neuron, is characterized mainly by its ability to receive stimuli and respond by generating an electrical signal, known as an action potential, which can travel rapidly over great distances in the body. A typical neuron displays a distinctive morphology: a large cell body branches out into short extensions called dendrites, which receive chemical signals from other neurons, and a long tail called an axon, which relays signals away from the cell to other neurons, muscles, or glands. Many axons are wrapped by a myelin sheath, a lipid derivative that acts as an insulator and speeds up the transmission of the action potential. Other cells in the nervous tissue, the neuroglia, include the astrocytes, microglia, oligodendrocytes, and Schwann cells.\n\nThe second class of neural cells comprises the neuroglia or glial cells, which have been characterized as having a simple support role. The word “glia” comes from the Greek word for glue.",
+      "key_terms": [
+        "Muscle",
+        "Tissue",
+        "Skeletal",
+        "Smooth",
+        "Cardiac",
+        "Micrographs"
+      ],
+      "qa": [
+        {
+          "q": "The cells responsible for the transmission of the nerve impulse are ________.",
+          "a": "neurons",
+          "topic": "Nervous Tissue Mediates Perception and Response"
+        },
+        {
+          "q": "The nerve impulse travels down a(n) ________, away from the cell body.",
+          "a": "axon",
+          "topic": "Nervous Tissue Mediates Perception and Response"
+        },
+        {
+          "q": "Which of the following central nervous system cells regulate ions, regulate the uptake and/or breakdown of some neurotransmitters, and contribute to the formation of the blood-brain barrier?",
+          "a": "astrocytes",
+          "topic": "Nervous Tissue Mediates Perception and Response"
+        }
+      ]
+    },
+    {
+      "topic": "Tissue Injury and Aging",
+      "summary": "According to poet Ralph Waldo Emerson, “The surest poison is time.” In fact, biology confirms that many functions of the body decline with age. All the cells, tissues, and organs are affected by senescence, with noticeable variability between individuals owing to different genetic makeup and lifestyles. The outward signs of aging are easily recognizable. The skin and other tissues become thinner and drier, reducing their elasticity, contributing to wrinkles and high blood pressure. Hair turns gray because follicles produce less melanin, the brown pigment of hair and the iris of the eye. The face looks flabby because elastic and collagen fibers decrease in connective tissue and muscle tone is lost. Glasses and hearing aids may become parts of life as the senses slowly deteriorate, all due to reduced elasticity. Overall height decreases as the bones lose calcium and other minerals. With age, fluid decreases in the fibrous cartilage disks intercalated between the vertebrae in the spine. Joints lose cartilage and stiffen.",
+      "key_terms": [
+        "Nervous",
+        "Tissue",
+        "Micrograph",
+        "Regents",
+        "University",
+        "Michigan"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following processes is not a cardinal sign of inflammation?",
+          "a": "fever",
+          "topic": "Tissue Injury and Aging"
+        },
+        {
+          "q": "When a mast cell reacts to an irritation, which of the following chemicals does it release?",
+          "a": "histamine",
+          "topic": "Tissue Injury and Aging"
+        },
+        {
+          "q": "Atrophy refers to ________.",
+          "a": "loss of mass",
+          "topic": "Tissue Injury and Aging"
+        },
+        {
+          "q": "Individuals can slow the rate of aging by modifying all of these lifestyle aspects except for ________.",
+          "a": "genetic factors",
+          "topic": "Tissue Injury and Aging"
+        }
+      ]
+    }
+  ]
+}

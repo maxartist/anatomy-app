@@ -1,0 +1,141 @@
+{
+  "chapter": 4,
+  "title": "Chapter 4",
+  "part": "Chapter 4",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 4 to earn the chapter badge.",
+  "overview": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line",
+  "total_questions": 12,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line",
+      "key_terms": [
+        "Linear",
+        "Specific",
+        "Model",
+        "Real-World",
+        "Applications",
+        "Growth"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Linear functions are a specific type of function that can be used to model many real-world applications, such as the growth of a plant, earned salary, the distance a train travels over time, or the costs to start a new business. In this section, we will explore linear functions, their graphs, and how to find them using data points. A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line",
+      "key_terms": [
+        "Linear",
+        "Specific",
+        "Model",
+        "Real-World",
+        "Applications",
+        "Growth"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A linear function is a function whose graph is a line. Linear functions can be written in the slope-intercept form of a line where b is the initial or starting value of the function (when input, x = 0 ), and m is the constant rate of change, or slope of the function. The y -intercept is at ( 0 , b ).",
+      "key_terms": [
+        "Linear",
+        "Whose",
+        "Graph",
+        "Written",
+        "Slope-Intercept",
+        "Initial"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Use the slope formula to find the slope of the line between the following pair of points. ( -2 , 4 ) , ( 3 , -1 ) Use the slope formula to find the slope of the linear function satisfying the condition below. f ( -2 ) = -1 , f ( 6 ) = 5",
+      "key_terms": [
+        "Slope",
+        "Formula",
+        "Between",
+        "Following",
+        "Points",
+        "Linear"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "When data is collected, a linear model can be created from two data points. In the next example we’ll see how to find an equation of a line when two points are given by following the steps below. Find the equation of a line containing the points (−4, −3) and (1, −5)",
+      "key_terms": [
+        "Collected",
+        "Linear",
+        "Model",
+        "Created",
+        "Points",
+        "Example"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "When data is collected, a linear model can be created from two data points. In the next example we’ll see how to find an equation of a line when two points are given by following the steps below.",
+      "key_terms": [
+        "Collected",
+        "Linear",
+        "Model",
+        "Created",
+        "Points",
+        "Example"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Find the equation of a line containing the given points. Write the equation in slope-intercept form. ( 4 , 3 ) and ( 8 , 1 ) Find the equation of a line containing the given points. Write the equation in slope-intercept form. ( -5 , -3 ) and ( 4 , -6 )",
+      "key_terms": [
+        "Containing",
+        "Given",
+        "Points",
+        "Write",
+        "Slope-Intercept"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "The function describing the train’s motion is a linear function , which is defined as a function with a constant rate of change. This is a polynomial of degree 1. There are several ways to represent a linear function, including word form, function notation, tabular form, and graphical form. We will describe the train’s motion as a function using each method. Let’s begin by describing the linear function in words. For the train problem we just considered, the following word sentence may be used to describe the function relationship.",
+      "key_terms": [
+        "Describing",
+        "Train",
+        "Motion",
+        "Linear",
+        "Defined",
+        "Constant"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Let’s begin by describing the linear function in words. For the train problem we just considered, the following word sentence may be used to describe the function relationship. The speed is the rate of change. Recall that a rate of change is a measure of how quickly the dependent variable changes with respect to the independent variable. The rate of change for this example is constant, which means that it is the same for each input value. As the time (input) increases by 1 second, the corresponding distance (output) increases by 83 meters. The train began moving at this constant speed at a distance of 250 meters from the station.",
+      "key_terms": [
+        "Begin",
+        "Describing",
+        "Linear",
+        "Words",
+        "Train",
+        "Problem"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Another approach to representing linear functions is by using function notation. One example of function notation is an equation written in the slope-intercept form of a line, where x is the input value, m is the rate of change, and b is the initial value of the dependent variable. In the example of the train, we might use the notation D ( t ) where the total distance D is a function of the time t . The rate, m , is 83 meters per second. The initial value of the dependent variable b is the original distance from the station, 250 meters. We can write a generalized equation to represent the motion of the train.",
+      "key_terms": [
+        "Another",
+        "Approach",
+        "Representing",
+        "Linear",
+        "Notation",
+        "Example"
+      ],
+      "qa": []
+    }
+  ]
+}

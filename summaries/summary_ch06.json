@@ -1,0 +1,304 @@
+{
+  "chapter": 6,
+  "title": "Bone Tissue and the Skeletal System",
+  "part": "Bone Tissue",
+  "emoji": "💀",
+  "badge_msg": "Skeletal System mastered — 206 bones and counting!",
+  "overview": "from sheets of mesenchymal connective tissue. In endochondral ossification, bone develops by replacing hyaline cartilage.",
+  "total_questions": 39,
+  "total_topics": 7,
+  "topics": [
+    {
+      "topic": "The Functions of the Skeletal System",
+      "summary": "Bone , or osseous tissue , is a hard, dense connective tissue that forms most of the adult skeleton, the support structure of the body. In the areas of the skeleton where bones move (for example, the ribcage and joints), cartilage , a semi-rigid form of connective tissue, provides flexibility and smooth surfaces for movement. The skeletal system is the body system composed of bones and cartilage and performs the following critical functions for the human body:\n\nThe major functions of the bones are body support, facilitation of movement, protection of internal organs, storage of minerals and fat, and hematopoiesis. Together, the muscular system and skeletal system are known as the musculoskeletal system.\n\nBone also serves as a site for fat storage and blood cell production. The softer connective tissue that fills the interior of most bone is referred to as bone marrow ( ). There are two types of bone marrow: yellow marrow and red marrow. Yellow marrow contains adipose tissue; the triglycerides stored in the adipocytes of the tissue can serve as a source of energy.",
+      "key_terms": [
+        "Activity",
+        "Modeling",
+        "Remodeling",
+        "Osteogenesis",
+        "Terms",
+        "Haversian"
+      ],
+      "qa": [
+        {
+          "q": "Which function of the skeletal system would be especially important if you were in a car accident?",
+          "a": "protection of internal organs",
+          "topic": "The Functions of the Skeletal System"
+        },
+        {
+          "q": "Bone tissue can be described as ________.",
+          "a": "dense, hard connective tissue",
+          "topic": "The Functions of the Skeletal System"
+        },
+        {
+          "q": "Without red marrow, bones would not be able to ________.",
+          "a": "make blood cells",
+          "topic": "The Functions of the Skeletal System"
+        },
+        {
+          "q": "Yellow marrow has been identified as ________.",
+          "a": "an area of fat storage",
+          "topic": "The Functions of the Skeletal System"
+        },
+        {
+          "q": "Which of the following can be found in areas of movement?",
+          "a": "cartilage",
+          "topic": "The Functions of the Skeletal System"
+        },
+        {
+          "q": "The skeletal system is made of ________.",
+          "a": "bones and cartilage",
+          "topic": "The Functions of the Skeletal System"
+        }
+      ]
+    },
+    {
+      "topic": "Bone Classification",
+      "summary": "Bones can be classified according to their shapes. Long bones, such as the femur, are longer than they are wide. Short bones, such as the carpals, are approximately equal in length, width, and thickness. Flat bones are thin, but are often curved, such as the ribs. Irregular bones such as those of the face have no characteristic shape. Sesamoid bones, such as the patellae, are small and round, and are located in tendons.\n\nThe genetic mutation that causes OI affects the body’s production of collagen, one of the critical components of bone matrix. The severity of the disease can range from mild to severe. Those with the most severe forms of the disease sustain many more fractures than those with a mild form. Frequent and multiple fractures typically lead to bone deformities and short stature. Bowing of the long bones and curvature of the spine are also common in people afflicted with OI. Curvature of the spine makes breathing difficult because the lungs are compressed.",
+      "key_terms": [
+        "Flat",
+        "Bones",
+        "Examples",
+        "Irregular",
+        "Many"
+      ],
+      "qa": [
+        {
+          "q": "Most of the bones of the arms and hands are long bones; however, the bones in the wrist are categorized as ________.",
+          "a": "short bones",
+          "topic": "Bone Classification"
+        },
+        {
+          "q": "Sesamoid bones are found embedded in ________.",
+          "a": "tendons",
+          "topic": "Bone Classification"
+        },
+        {
+          "q": "Bones that surround the spinal cord are classified as ________ bones.",
+          "a": "irregular",
+          "topic": "Bone Classification"
+        },
+        {
+          "q": "Which category of bone is among the most numerous in the skeleton?",
+          "a": "long bone",
+          "topic": "Bone Classification"
+        },
+        {
+          "q": "Long bones enable body movement by acting as a ________.",
+          "a": "lever",
+          "topic": "Bone Classification"
+        }
+      ]
+    },
+    {
+      "topic": "Bone Structure",
+      "summary": "Bone matrix consists of collagen fibers and organic ground substance, primarily hydroxyapatite formed from calcium salts. Osteogenic cells develop into osteoblasts. Osteoblasts are cells that make new bone. They become osteocytes, the cells of mature bone, when they get trapped in the matrix. Osteoclasts engage in bone resorption. Compact bone is dense and composed of osteons, while spongy bone is less dense and made up of trabeculae. Blood vessels and nerves enter the bone through the nutrient foramina to nourish and innervate bones.\n\nLike compact bone, spongy bone , also known as cancellous bone, contains osteocytes housed in lacunae, but they are not arranged in concentric circles. Instead, the lacunae and osteocytes are found in a lattice-like network of matrix spikes called trabeculae (singular = trabecula) ( ). The trabeculae may appear to be a random network, but each trabecula forms along lines of stress to provide strength to the bone.",
+      "key_terms": [
+        "Bone",
+        "Later",
+        "Gross",
+        "Anatomy",
+        "Cells",
+        "Osteogenic"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following occurs in the spongy bone of the epiphysis?",
+          "a": "hematopoiesis",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "The diaphysis contains ________.",
+          "a": "fat stores",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "The fibrous membrane covering the outer surface of the bone is the ________.",
+          "a": "periosteum",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "Which of the following cells are capable of undergoing mitosis?",
+          "a": "osteocytes",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "Which cells do not originate from osteogenic cells?",
+          "a": "osteoprogenitor cells",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "Which of the following are found in compact bone and cancellous bone?",
+          "a": "lacunae",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "Which of the following are only found in cancellous bone?",
+          "a": "trabeculae",
+          "topic": "Bone Structure"
+        },
+        {
+          "q": "The area of a bone where the nutrient foramen passes forms what kind of bone marking?",
+          "a": "a hole",
+          "topic": "Bone Structure"
+        }
+      ]
+    },
+    {
+      "topic": "Bone Formation and Development",
+      "summary": "While these deep changes are occurring, chondrocytes and cartilage continue to grow at the ends of the bone (the future epiphyses), which increases the bone’s length at the same time bone is replacing cartilage in the diaphyses. By the time the fetal skeleton is fully formed, cartilage only remains at the joint surface as articular cartilage and between the diaphysis and epiphysis as the epiphyseal plate, the latter of which is responsible for the longitudinal growth of bones. After birth, this same sequence of events (matrix mineralization, death of chondrocytes, invasion of blood vessels from the periosteum, and seeding with osteogenic cells that become osteoblasts) occurs in the epiphyseal regions, and each of these centers of activity is referred to as a secondary ossification center ( e ).\n\nAll bone formation is a replacement process. Embryos develop a cartilaginous skeleton and various membranes. During development, these are replaced by bone during the ossification process. In intramembranous ossification, bone develops directly from sheets of mesenchymal connective tissue.",
+      "key_terms": [
+        "Bone",
+        "Tissue",
+        "Skeletal",
+        "System",
+        "List",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "Why is cartilage slow to heal?",
+          "a": "because it does not have a blood supply",
+          "topic": "Bone Formation and Development"
+        },
+        {
+          "q": "Why are osteocytes spread out in bone tissue?",
+          "a": "Formation of osteoid spreads out the osteoblasts that formed the ossification centers.",
+          "topic": "Bone Formation and Development"
+        },
+        {
+          "q": "In endochondral ossification, what happens to the chondrocytes?",
+          "a": "They die in the calcified matrix that surrounds them and form the medullary cavity.",
+          "topic": "Bone Formation and Development"
+        },
+        {
+          "q": "Which of the following bones is (are) formed by intramembranous ossification?",
+          "a": "the flat bones of the cranium",
+          "topic": "Bone Formation and Development"
+        },
+        {
+          "q": "Bones grow in length due to activity in the ________.",
+          "a": "epiphyseal plate",
+          "topic": "Bone Formation and Development"
+        },
+        {
+          "q": "Bones grow in diameter due to bone formation ________.",
+          "a": "beneath the periosteum",
+          "topic": "Bone Formation and Development"
+        },
+        {
+          "q": "Which of the following represents the correct sequence of zones in the epiphyseal plate?",
+          "a": "calcification, maturation, proliferation, reserved",
+          "topic": "Bone Formation and Development"
+        }
+      ]
+    },
+    {
+      "topic": "Fractures: Bone Repair",
+      "summary": "Fractured bones may be repaired by closed reduction or open reduction. Fractures are classified by their complexity, location, and other features. Common types of fractures are transverse, oblique, spiral, comminuted, impacted, greenstick, open (or compound), and closed (or simple). Healing of fractures begins with the formation of a hematoma, followed by internal and external calli. Osteoclasts resorb dead bone, while osteoblasts create new bone that replaces the cartilage in the calli. The calli eventually unite, remodeling occurs, and healing is complete.\n\nWhen a broken bone is manipulated and set into its natural position without surgery, the procedure is called a closed reduction . Open reduction requires surgery to expose the fracture and reset the bone. While some fractures can be minor, others are quite severe and result in grave complications. For example, a fractured diaphysis of the femur has the potential to release fat globules into the bloodstream.",
+      "key_terms": [
+        "Blood",
+        "Nerve",
+        "Supply",
+        "Watch",
+        "Fractures",
+        "Bone"
+      ],
+      "qa": [
+        {
+          "q": "A fracture can be both ________.",
+          "a": "open and transverse",
+          "topic": "Fractures: Bone Repair"
+        },
+        {
+          "q": "How can a fractured diaphysis release fat globules into the bloodstream?",
+          "a": "The yellow marrow in the diaphysis is exposed and damaged.",
+          "topic": "Fractures: Bone Repair"
+        },
+        {
+          "q": "In a compound fracture, ________.",
+          "a": "broken bone pierces the skin",
+          "topic": "Fractures: Bone Repair"
+        },
+        {
+          "q": "The internal and external calli are replaced by ________.",
+          "a": "trabecular bone",
+          "topic": "Fractures: Bone Repair"
+        },
+        {
+          "q": "The first type of bone to form during fracture repair is ________ bone.",
+          "a": "spongy",
+          "topic": "Fractures: Bone Repair"
+        }
+      ]
+    },
+    {
+      "topic": "Exercise, Nutrition, Hormones, and Bone Tissue",
+      "summary": "Mechanical stress stimulates the deposition of mineral salts and collagen fibers within bones. Calcium, the predominant mineral in bone, cannot be absorbed from the small intestine if vitamin D is lacking. Vitamin K supports bone mineralization and may have a synergistic role with vitamin D. Magnesium and fluoride, as structural elements, play a supporting role in bone health. Omega-3 fatty acids reduce inflammation and may promote production of new osseous tissue. Growth hormone increases the length of long bones, enhances mineralization, and improves bone density. Thyroxine stimulates bone growth and promotes the synthesis of bone matrix. The sex hormones (estrogen and testosterone) promote osteoblastic activity and the production of bone matrix, are responsible for the adolescent growth spurt, and promote closure of the epiphyseal plates. Osteoporosis is a disease characterized by decreased bone mass that is common in aging adults. Calcitriol stimulates the digestive tract to absorb calcium and phosphate.",
+      "key_terms": [
+        "Visit",
+        "Exercise",
+        "Nutrition",
+        "Hormones",
+        "Bone",
+        "Tissue"
+      ],
+      "qa": [
+        {
+          "q": "Wolff’s law, which describes the effect of mechanical forces in bone modeling/remodeling, would predict that ________",
+          "a": "a right-handed pitcher will have thicker bones in his right arm compared to his left.",
+          "topic": "Exercise, Nutrition, Hormones, and Bone Tissue"
+        },
+        {
+          "q": "Calcium cannot be absorbed from the small intestine if ________ is lacking.",
+          "a": "vitamin D",
+          "topic": "Exercise, Nutrition, Hormones, and Bone Tissue"
+        },
+        {
+          "q": "Which one of the following foods is best for bone health?",
+          "a": "leafy green vegetables",
+          "topic": "Exercise, Nutrition, Hormones, and Bone Tissue"
+        },
+        {
+          "q": "Which of the following hormones are responsible for the adolescent growth spurt?",
+          "a": "estrogen and testosterone",
+          "topic": "Exercise, Nutrition, Hormones, and Bone Tissue"
+        },
+        {
+          "q": "With respect to their direct effects on osseous tissue, which pair of hormones has actions that oppose each other?",
+          "a": "calcitonin and parathyroid hormone",
+          "topic": "Exercise, Nutrition, Hormones, and Bone Tissue"
+        }
+      ]
+    },
+    {
+      "topic": "Calcium Homeostasis: Interactions of the Skeletal System and Other Organ Systems",
+      "summary": "The small intestine is also affected by PTH, albeit indirectly. Because another function of PTH is to stimulate the synthesis of vitamin D, and because vitamin D promotes intestinal absorption of calcium, PTH indirectly increases calcium uptake by the small intestine. Calcitonin, a hormone secreted by the thyroid gland, has some effects that counteract those of PTH. Calcitonin inhibits osteoclast activity and stimulates calcium uptake by the bones, thus reducing the concentration of calcium ions in the blood. As evidenced by their opposing functions in maintaining calcium homeostasis, PTH and calcitonin are generally not secreted at the same time. summarizes the hormones that influence the skeletal system.\n\nCalcium homeostasis, i.e., maintaining a blood calcium level of about 10 mg/dL, is critical for normal body functions. Hypocalcemia can result in problems with blood coagulation, muscle contraction, nerve functioning, and bone strength. Hypercalcemia can result in lethargy, sluggish reflexes, constipation and loss of appetite, confusion, and coma.",
+      "key_terms": [
+        "Calcitonin",
+        "Hormones",
+        "Affect",
+        "Skeletal",
+        "System",
+        "Hormone"
+      ],
+      "qa": [
+        {
+          "q": "When calcium levels are too high or too low, which body system is primarily affected?",
+          "a": "nervous system",
+          "topic": "Calcium Homeostasis: Interactions of the Skeletal System and Other Organ Systems"
+        },
+        {
+          "q": "All of the following play a role in calcium homeostasis except",
+          "a": "thyroxine",
+          "topic": "Calcium Homeostasis: Interactions of the Skeletal System and Other Organ Systems"
+        },
+        {
+          "q": "Which of the following is most likely to be released when blood calcium levels are elevated?",
+          "a": "calcitonin",
+          "topic": "Calcium Homeostasis: Interactions of the Skeletal System and Other Organ Systems"
+        }
+      ]
+    }
+  ]
+}

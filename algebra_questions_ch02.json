@@ -1,0 +1,94 @@
+[
+  {
+    "question": "Name the quadrant in which the following points would be located. If the point is on an axis, name the axis.",
+    "options": {
+      "a": "ⓐ ( −3,−4 )",
+      "b": "ⓑ ( −5,0 )",
+      "c": "ⓒ ( 1,−4 )",
+      "d": "ⓓ ( −2,7 )"
+    },
+    "answer": "a",
+    "passage": "We now want to include fractions and decimals on the number line. In this example we will locate and plot the following points: 15,−45,3,74,−92,−5 and 83 We’ll start with the whole numbers 3 and −5 because they are the easiest to plot. Use zero as your starting point, move to the right for positive numbers and to the left for negative numbers. The proper fractions listed are 15 and −45. We know the proper fraction 15 has value less than one and so would be located between 0 and 1. The denominator is 5, so imagine dividing the unit from 0 to 1 into 5 equal parts. Similarly, −45 is between 0 and −1. After dividing the unit into 5 equal parts we plot −45. Finally, look at the improper fractions 74,-92, and 83. Locating these points may be easier if you change each of them to a mixed number or",
+    "id": "alg_ch02_q001"
+  },
+  {
+    "question": "When x=3 ,",
+    "options": {
+      "a": "ⓐ x5",
+      "b": "ⓑ 5x",
+      "c": "ⓒ 3x2-4x-8"
+    },
+    "answer": "a",
+    "passage": "Evaluate the following expressions being sure to follow the order of operations: Simplify by combining like terms: Solve linear equations using a general strategy. Solve each linear equation using the general strategy. Caroline is a full-time college student planning a spring break vacation. To earn enough money for the trip, she has taken a part-time job at the local bank that pays $15.00/hr, and she opened a savings account with an initial deposit of $400 on January 15. She arranged for direct deposit of her payroll checks. If spring break begins March 20 and the trip will cost approximately $2,500, how many hours will she have to work to earn enough to pay for her vacation? If she can only work 4 hours per day, how many days per week will she have to work? How many weeks will it take? I",
+    "id": "alg_ch02_q002"
+  },
+  {
+    "question": "Solving Rational Equations with a Binomial in the Denominator Solve the following rational equations and state the excluded values:",
+    "options": {
+      "a": "ⓐ 3 x−6 = 5 x",
+      "b": "ⓑ x x−3 = 5 x−3 − 1 2",
+      "c": "ⓒ x x−2 = 5 x−2 − 1 2"
+    },
+    "answer": "a",
+    "passage": "Evaluate the following expressions being sure to follow the order of operations: Simplify by combining like terms: Solve linear equations using a general strategy. Solve each linear equation using the general strategy. Caroline is a full-time college student planning a spring break vacation. To earn enough money for the trip, she has taken a part-time job at the local bank that pays $15.00/hr, and she opened a savings account with an initial deposit of $400 on January 15. She arranged for direct deposit of her payroll checks. If spring break begins March 20 and the trip will cost approximately $2,500, how many hours will she have to work to earn enough to pay for her vacation? If she can only work 4 hours per day, how many days per week will she have to work? How many weeks will it take? I",
+    "id": "alg_ch02_q003"
+  },
+  {
+    "question": "Setting Up a Linear Equation to Solve a Real-World Application There are two cell phone companies that offer different packages. Company A charges a monthly service fee of $34 plus $.05/min talk-time. Company B charges a monthly service fee of $40 plus $.04/min talk-time.",
+    "options": {
+      "a": "ⓐ Write a linear equation that models the packages offered by both companies.",
+      "b": "ⓑ If the average number of minutes used each month is 1,160, which company offers the better plan?",
+      "c": "ⓒ If the average number of minutes used each month is 420, which company offers the better plan?",
+      "d": "ⓓ How many minutes of talk-time would yield equal monthly statements from both companies?"
+    },
+    "answer": "a",
+    "passage": "Solve each formula for the specific variable. Use a Problem-Solving Strategy for word problems. Neka is hoping to get an A in his college algebra class. He has scores of 75, 82, 95, 91, and 94 on his first five tests. Only the final exam remains, and the maximum number of points that can be earned is 100. Is it possible for Neka to end the course with an A? A simple linear equation will give Neka his answer. Many real-world applications can be modeled by linear equations. For example, a cell phone package may include a monthly service fee plus a charge per minute of talk-time; it costs a widget manufacturer a certain amount to produce x widgets per month plus monthly operating charges; a car rental company charges a daily fee plus an amount per mile driven. These are examples of applicatio",
+    "id": "alg_ch02_q004"
+  },
+  {
+    "question": "Using the Discriminant to Find the Nature of the Solutions to a Quadratic Equation Use the discriminant to find the nature of the solutions to the following quadratic equations:",
+    "options": {
+      "a": "ⓐ x 2 +4x+4=0",
+      "b": "ⓑ 8 x 2 +14x+3=0",
+      "c": "ⓒ 3 x 2 −5x−2=0",
+      "d": "ⓓ 3 x 2 −10x+15=0"
+    },
+    "answer": "b",
+    "passage": "The following chart summarizes the factoring methods and outlines a strategy you should use when factoring polynomials. Recognize and use the appropriate method to factor a polynomial completely. Recognize and use the appropriate method to factor a polynomial completely. Factor each of the following polynomials completely, if a polynomial does not factor label it as prime. The computer monitor on the left in is a 23.6-inch model and the one on the right is a 27-inch model. Proportionally, the monitors appear very similar. If there is a limited amount of space and we desire the largest monitor possible, how do we decide which one to choose? In this section, we will learn how to solve problems such as this using four different methods. An equation containing a second-degree polynomial is cal",
+    "id": "alg_ch02_q005"
+  },
+  {
+    "question": "Solving Absolute Value Equations Solve the following absolute value equations:",
+    "options": {
+      "a": "ⓐ | 6x+4 |=8",
+      "b": "ⓑ | 3x+4 |=−9",
+      "c": "ⓒ | 3x−5 |−4=6",
+      "d": "ⓓ | −5x+10 |=0"
+    },
+    "answer": "d",
+    "passage": "We have solved linear equations, rational equations, and quadratic equations using several methods. However, there are many other types of equations, and we will investigate a few more types in this section. We will look at equations involving rational exponents, polynomial equations, radical equations, absolute value equations, equations in quadratic form, and some rational equations that can be transformed into quadratics. Solving any equation, however, employs the same basic algebraic rules. We will learn some new techniques as they apply to certain equations, but the algebra never changes. Rational exponents are exponents that are fractions, where the numerator is a power and the denominator is a root. For example, 16 1 2 is another way of writing 16 ; 8 1 3 is another way of writing ​",
+    "id": "alg_ch02_q006"
+  },
+  {
+    "question": "Demonstrating the Addition Property Illustrate the addition property for inequalities by solving each of the following:",
+    "options": {
+      "a": "ⓐ x−15<4",
+      "b": "ⓑ 6≥x−1",
+      "c": "ⓒ x+7>9"
+    },
+    "answer": "a",
+    "passage": "It is not easy to make the honor roll at most top universities. Suppose students were required to carry a course load of at least 12 credit hours and maintain a grade point average of 3.5 or above. How could these honor roll requirements be expressed mathematically? In this section, we will explore various ways to express different sets of numbers, inequalities, and absolute value inequalities. Indicating the solution to an inequality such as x≥4 can be achieved in several ways. We can use a number line as shown in . The blue ray begins at x=4 and, as indicated by the arrowhead, continues to infinity, which illustrates that the solution set includes all real numbers greater than or equal to 4. We can use set-builder notation : { x|x≥4 }, which translates to “all real numbers x such that x ",
+    "id": "alg_ch02_q007"
+  },
+  {
+    "question": "Demonstrating the Multiplication Property Illustrate the multiplication property for inequalities by solving each of the following:",
+    "options": {
+      "a": "ⓐ 3x<6",
+      "b": "ⓑ −2x−1≥5",
+      "c": "ⓒ 5−x>10"
+    },
+    "answer": "a",
+    "passage": "It is not easy to make the honor roll at most top universities. Suppose students were required to carry a course load of at least 12 credit hours and maintain a grade point average of 3.5 or above. How could these honor roll requirements be expressed mathematically? In this section, we will explore various ways to express different sets of numbers, inequalities, and absolute value inequalities. Indicating the solution to an inequality such as x≥4 can be achieved in several ways. We can use a number line as shown in . The blue ray begins at x=4 and, as indicated by the arrowhead, continues to infinity, which illustrates that the solution set includes all real numbers greater than or equal to 4. We can use set-builder notation : { x|x≥4 }, which translates to “all real numbers x such that x ",
+    "id": "alg_ch02_q008"
+  }
+]

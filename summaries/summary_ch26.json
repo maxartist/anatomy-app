@@ -1,0 +1,211 @@
+{
+  "chapter": 26,
+  "title": "Fluid, Electrolyte, and Acid-Base Balance",
+  "part": "Fluid Balance",
+  "emoji": "💧",
+  "badge_msg": "Fluid & Acid-Base mastered — chemistry in check!",
+  "overview": "that controls the movement of water between cells and their environment. Imbalances of these ions can result in various problems in the body, and their concentrations are tightly regulated.",
+  "total_questions": 26,
+  "total_topics": 5,
+  "topics": [
+    {
+      "topic": "Body Fluids and Fluid Compartments",
+      "summary": "Your body is mostly water. Body fluids are aqueous solutions with differing concentrations of materials, called solutes. An appropriate balance of water and solute concentrations must be maintained to ensure cellular functions. If the cytosol becomes too concentrated due to water loss, cell functions deteriorate. If the cytosol becomes too dilute due to water intake by cells, cell membranes can be damaged, and the cell can burst. Hydrostatic pressure is the force exerted by a fluid against a wall and causes movement of fluid between compartments. Fluid can also move between compartments along an osmotic gradient. Active transport processes require ATP to move some solutes against their concentration gradients between compartments. Passive transport of a molecule or ion depends on its ability to pass easily through the membrane, as well as the existence of a high to low concentration gradient.\n\nHydrostatic pressure , the force exerted by a fluid against a wall, causes movement of fluid between compartments.",
+      "key_terms": [
+        "Imbalances",
+        "Aldosterone",
+        "Calcium",
+        "Acid",
+        "Base",
+        "Balance"
+      ],
+      "qa": [
+        {
+          "q": "Solute contributes to the movement of water between cells and the surrounding medium by ________.",
+          "a": "osmotic pressure",
+          "topic": "Body Fluids and Fluid Compartments"
+        },
+        {
+          "q": "A cation has a(n) ________ charge.",
+          "a": "positive",
+          "topic": "Body Fluids and Fluid Compartments"
+        },
+        {
+          "q": "Interstitial fluid (IF) is ________.",
+          "a": "the fluid that bathes all of the body’s cells except for blood cells",
+          "topic": "Body Fluids and Fluid Compartments"
+        }
+      ]
+    },
+    {
+      "topic": "Water Balance",
+      "summary": "On a typical day, the average adult will take in about 2500 mL (almost 3 quarts) of aqueous fluids. Although most of the intake comes through the digestive tract, about 230 mL (8 ounces) per day is generated metabolically, in the last steps of aerobic respiration. Additionally, each day about the same volume (2500 mL) of water leaves the body by different routes; most of this lost water is removed as urine. The kidneys also can adjust blood volume though mechanisms that draw water out of the filtrate and urine. The kidneys can regulate water levels in the body; they conserve water if you are dehydrated, and they can make urine more dilute to expel excess water if necessary. Water is lost through the skin through evaporation from the skin surface without overt sweating and from air expelled from the lungs. This type of water loss is called insensible water loss because a person is usually unaware of it.\n\nHomeostasis requires that water intake and output be balanced. Most water intake comes through the digestive tract via liquids and food, but roughly 10 percent of water available to th",
+      "key_terms": [
+        "Fluid",
+        "Compartments",
+        "Human",
+        "Body",
+        "Blood",
+        "Materials"
+      ],
+      "qa": [
+        {
+          "q": "The largest amount of water comes into the body via ________.",
+          "a": "liquids",
+          "topic": "Water Balance"
+        },
+        {
+          "q": "The largest amount of water leaves the body via ________.",
+          "a": "urine",
+          "topic": "Water Balance"
+        },
+        {
+          "q": "Insensible water loss is water lost via ________.",
+          "a": "skin evaporation and in air from the lungs",
+          "topic": "Water Balance"
+        },
+        {
+          "q": "How soon after drinking a large glass of water will a person start increasing their urine output?",
+          "a": "30 minutes",
+          "topic": "Water Balance"
+        }
+      ]
+    },
+    {
+      "topic": "Electrolyte Balance",
+      "summary": "lists the reference values for blood plasma, cerebrospinal fluid (CSF), and urine for the six ions addressed in this section. In a clinical setting, sodium, potassium, and chloride are typically analyzed in a routine urine sample. In contrast, calcium and phosphate analysis requires a collection of urine across a 24-hour period, because the output of these ions can vary considerably over the course of a day. Urine values reflect the rates of excretion of these ions. Bicarbonate is the one ion that is not normally excreted in urine; instead, it is conserved by the kidneys for use in the body’s buffering systems.\n\nElectrolytes in living systems include sodium, potassium, chloride, bicarbonate, calcium, phosphate, magnesium, copper, zinc, iron, manganese, molybdenum, copper, and chromium. In terms of body functioning, six electrolytes are most important: sodium, potassium, chloride, bicarbonate, calcium, and phosphate.\n\nMost body fluids are neutral in charge. Thus, cations, or positively charged ions, and anions, or negatively charged ions, are balanced in fluids.",
+      "key_terms": [
+        "Carbon",
+        "Bicarbonate",
+        "Once",
+        "Calcium",
+        "Bone",
+        "Electrolytes"
+      ],
+      "qa": [
+        {
+          "q": "Bone serves as a mineral reserve for which two ions?",
+          "a": "calcium and phosphate",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "Electrolytes are lost mostly through ________.",
+          "a": "renal function",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "The major cation in extracellular fluid is ________.",
+          "a": "sodium",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "The major cation in intracellular fluid is ________.",
+          "a": "potassium",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "The major anion in extracellular fluid is ________.",
+          "a": "chloride",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "Most of the body’s calcium is found in ________.",
+          "a": "bone",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "Abnormally increased blood levels of sodium are termed ________.",
+          "a": "hypernatremia",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "The ion with the lowest blood level is ________.",
+          "a": "potassium",
+          "topic": "Electrolyte Balance"
+        },
+        {
+          "q": "Which two ions are most affected by aldosterone?",
+          "a": "sodium and potassium",
+          "topic": "Electrolyte Balance"
+        }
+      ]
+    },
+    {
+      "topic": "Acid-Base Balance",
+      "summary": "A variety of buffering systems exist in the body that helps maintain the pH of the blood and other fluids within a narrow range—between pH 7.35 and 7.45. A buffer is a substance that prevents a radical change in fluid pH by absorbing excess hydrogen or hydroxyl ions. Most commonly, the substance that absorbs the ion is either a weak acid, which takes up a hydroxyl ion (OH - ), or a weak base, which takes up a hydrogen ion (H + ). Several substances serve as buffers in the body, including cell and plasma proteins, hemoglobin, phosphates, bicarbonate ions, and carbonic acid. The bicarbonate buffer is the primary buffering system of the IF surrounding the cells in tissues throughout the body. The respiratory and renal systems also play major roles in acid-base homeostasis by removing CO 2 and hydrogen ions, respectively, from the body.\n\nThe buffer systems functioning in blood plasma include plasma proteins, phosphate, and bicarbonate and carbonic acid buffers.",
+      "key_terms": [
+        "Bone",
+        "Electrolytes",
+        "Phosphate",
+        "Buffer",
+        "Phosphates"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is the most important buffer inside red blood cells?",
+          "a": "hemoglobin",
+          "topic": "Acid-Base Balance"
+        },
+        {
+          "q": "Which explanation best describes why plasma proteins can function as buffers?",
+          "a": "Proteins have both positive and negative charges on their surface.",
+          "topic": "Acid-Base Balance"
+        },
+        {
+          "q": "The buffer that is adjusted to control acid-base balance is ________.",
+          "a": "bicarbonate: carbonic acid buffer",
+          "topic": "Acid-Base Balance"
+        },
+        {
+          "q": "Carbonic acid levels are controlled through the ________.",
+          "a": "respiratory system",
+          "topic": "Acid-Base Balance"
+        },
+        {
+          "q": "Bicarbonate ion concentrations in the blood are controlled through the ________.",
+          "a": "renal system",
+          "topic": "Acid-Base Balance"
+        },
+        {
+          "q": "Which reaction is catalyzed by carbonic anhydrase?",
+          "a": "CO 2 + H 2 O ↔ H 2 CO 3",
+          "topic": "Acid-Base Balance"
+        }
+      ]
+    },
+    {
+      "topic": "Disorders of Acid-Base Balance",
+      "summary": "A transient excess of bicarbonate in the blood can follow ingestion of excessive amounts of bicarbonate, citrate, or antacids for conditions such as stomach acid reflux—known as heartburn. Cushing’s disease, which is the chronic hypersecretion of adrenocorticotropic hormone (ACTH) by the anterior pituitary gland, can cause chronic metabolic alkalosis. The oversecretion of ACTH results in elevated aldosterone levels and an increased loss of potassium by urinary excretion. Other causes of metabolic alkalosis include the loss of hydrochloric acid from the stomach through vomiting, potassium depletion due to the use of diuretics for hypertension, and the excessive use of laxatives.\n\nRespiratory acidosis is present as evidenced by the decreased pH and increased pCO 2 , with some compensation as shown by the increased total HCO 3 – . His asthma has compromised his respiratory functions, and excess CO 2 is being retained in his blood.\n\nThe chemical reactions that regulate the levels of CO 2 and carbonic acid occur in the lungs when blood travels through the lung’s pulmonary capillaries.",
+      "key_terms": [
+        "Disorders",
+        "Acid",
+        "Base",
+        "Balance",
+        "Identify",
+        "Normal"
+      ],
+      "qa": [
+        {
+          "q": "Which of the following is a cause of metabolic acidosis?",
+          "a": "diarrhea",
+          "topic": "Disorders of Acid-Base Balance"
+        },
+        {
+          "q": "Which of the following is a cause of respiratory acidosis?",
+          "a": "emphysema",
+          "topic": "Disorders of Acid-Base Balance"
+        },
+        {
+          "q": "At a pH of 7.40, the carbonic acid ratio is ________.",
+          "a": "20:1",
+          "topic": "Disorders of Acid-Base Balance"
+        },
+        {
+          "q": "Which of the following is characterized as metabolic alkalosis?",
+          "a": "increased pH, increased pCO 2 , increased HCO 3 –",
+          "topic": "Disorders of Acid-Base Balance"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "chapter": 25,
+  "title": "The Urinary System",
+  "part": "Kidneys",
+  "emoji": "🫘",
+  "badge_msg": "Urinary System mastered — filters and balance!",
+  "overview": "Characteristic Normal values Osmolarity – mOsmol/kg Urobilinogen . mg/ mL White blood cells – HPF (per high-power field of microscope) Leukocyte esterase None Protein None or trace Bilirubin < .",
+  "total_questions": 24,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Physical Characteristics of Urine",
+      "summary": "Urine volume varies considerably. The normal range is one to two liters per day ( ). The kidneys must produce a minimum urine volume of about 500 mL/day to rid the body of wastes. Output below this level may be caused by severe dehydration or renal disease and is termed oliguria . The virtual absence of urine production is termed anuria . Excessive urine production is polyuria , which may be due to diabetes mellitus or diabetes insipidus. In diabetes mellitus, blood glucose levels exceed the number of available sodium-glucose transporters in the kidney, and glucose appears in the urine. The osmotic nature of glucose attracts water, leading to its loss in the urine. In the case of diabetes insipidus, insufficient pituitary antidiuretic hormone (ADH) release or insufficient numbers of ADH receptors in the collecting ducts means that too few water channels are inserted into the cell membranes that line the collecting ducts of the kidney. Insufficient numbers of water channels (aquaporins) reduce water absorption, resulting in high volumes of very dilute urine.",
+      "key_terms": [
+        "Characteristic",
+        "Normal",
+        "Osmolarity",
+        "Urobilinogen",
+        "White",
+        "Leukocyte"
+      ],
+      "qa": [
+        {
+          "q": "Diabetes insipidus or diabetes mellitus would most likely be indicated by ________.",
+          "a": "polyuria",
+          "topic": "Physical Characteristics of Urine"
+        },
+        {
+          "q": "The color of urine is determined mainly by ________.",
+          "a": "byproducts of red blood cell breakdown",
+          "topic": "Physical Characteristics of Urine"
+        },
+        {
+          "q": "Production of less than 50 mL/day of urine is called ________.",
+          "a": "anuria",
+          "topic": "Physical Characteristics of Urine"
+        }
+      ]
+    },
+    {
+      "topic": "Gross Anatomy of Urine Transport",
+      "summary": "The urethra is the only urinary structure that differs significantly between males and females. This is due to the dual role of the male urethra in transporting both urine and semen. The urethra arises from the trigone area at the base of the bladder. Urination is controlled by an involuntary internal sphincter of smooth muscle and a voluntary external sphincter of skeletal muscle. The shorter female urethra contributes to the higher incidence of bladder infections in females. The male urethra receives secretions from the prostate gland, Cowper’s gland, and seminal vesicles as well as sperm. The bladder is largely retroperitoneal and can hold up to 500–600 mL urine. Micturition is the process of voiding the urine and involves both involuntary and voluntary actions. Voluntary control of micturition requires a mature and intact sacral micturition center. It also requires an intact spinal cord. Loss of control of micturition is called incontinence and results in voiding when the bladder contains about 250 mL urine.",
+      "key_terms": [
+        "Bladder",
+        "Anterior",
+        "Henle",
+        "Physical",
+        "Characteristics",
+        "Urine"
+      ],
+      "qa": [
+        {
+          "q": "Peristaltic contractions occur in the ________.",
+          "a": "ureters",
+          "topic": "Gross Anatomy of Urine Transport"
+        },
+        {
+          "q": "Which part of the urinary system is not completely retroperitoneal?",
+          "a": "bladder",
+          "topic": "Gross Anatomy of Urine Transport"
+        }
+      ]
+    },
+    {
+      "topic": "Gross Anatomy of the Kidney",
+      "summary": "As noted previously, the structure of the kidney is divided into two principle regions—the peripheral rim of cortex and the central medulla. The two kidneys receive about 25 percent of cardiac output. They are protected in the retroperitoneal space by the renal fat pad and overlying ribs and muscle. Ureters, blood vessels, lymph vessels, and nerves enter and leave at the renal hilum. The renal arteries arise directly from the aorta, and the renal veins drain directly into the inferior vena cava. Kidney function is derived from the actions of about 1.3 million nephrons per kidney; these are the “functional units.” A capillary bed, the glomerulus, filters blood and the filtrate is captured by Bowman’s capsule. A portal system is formed when the blood flows through a second capillary bed surrounding the proximal and distal convoluted tubules and the loop of Henle. Most water and solutes are recovered by this second capillary bed.",
+      "key_terms": [
+        "Blood",
+        "Ureter",
+        "Peristaltic",
+        "Micrograph",
+        "Regents",
+        "University"
+      ],
+      "qa": [
+        {
+          "q": "The renal pyramids are separated from each other by extensions of the renal cortex called ________.",
+          "a": "renal columns",
+          "topic": "Gross Anatomy of the Kidney"
+        },
+        {
+          "q": "The primary structure found within the medulla is the ________.",
+          "a": "loop of Henle",
+          "topic": "Gross Anatomy of the Kidney"
+        },
+        {
+          "q": "The right kidney is slightly lower because ________.",
+          "a": "it is displaced by the liver",
+          "topic": "Gross Anatomy of the Kidney"
+        }
+      ]
+    },
+    {
+      "topic": "Microscopic Anatomy of the Kidney",
+      "summary": "Nephrons are the “functional units” of the kidney; they cleanse the blood and balance the constituents of the circulation. The afferent arterioles form a tuft of high-pressure capillaries about 200 µm in diameter, the glomerulus . The rest of the nephron consists of a continuous sophisticated tubule whose proximal end surrounds the glomerulus in an intimate embrace—this is Bowman’s capsule . The glomerulus and Bowman’s capsule together form the renal corpuscle . As mentioned earlier, these glomerular capillaries filter the blood based on particle size. After passing through the renal corpuscle, the capillaries form a second arteriole, the efferent arteriole ( ). These will next form a capillary network around the more distal portions of the nephron tubule, the peritubular capillaries and vasa recta , before returning to the venous system. As the glomerular filtrate progresses through the nephron, these capillary networks recover most of the solutes and water, and return them to the circulation.",
+      "key_terms": [
+        "Microscopic",
+        "Anatomy",
+        "Kidney",
+        "Distinguish",
+        "Describe",
+        "Identify"
+      ],
+      "qa": [
+        {
+          "q": "Blood filtrate is captured in the lumen of the ________.",
+          "a": "Bowman’s capsule",
+          "topic": "Microscopic Anatomy of the Kidney"
+        },
+        {
+          "q": "What are the names of the capillaries following the efferent arteriole?",
+          "a": "peritubular and vasa recta",
+          "topic": "Microscopic Anatomy of the Kidney"
+        },
+        {
+          "q": "The functional unit of the kidney is called ________.",
+          "a": "the nephron",
+          "topic": "Microscopic Anatomy of the Kidney"
+        }
+      ]
+    },
+    {
+      "topic": "Physiology of Urine Formation",
+      "summary": "The renal corpuscle filters the blood to create a filtrate that differs from blood mainly in the absence of cells and large proteins. From this point to the ends of the collecting ducts, the filtrate or forming urine is undergoing modification through secretion and reabsorption before true urine is produced. The first point at which the forming urine is modified is in the PCT. Here, some substances are reabsorbed, whereas others are secreted. Note the use of the term “reabsorbed.” All of these substances were “absorbed” in the digestive tract—99 percent of the water and most of the solutes filtered by the nephron must be reabsorbed. Water and substances that are reabsorbed are returned to the circulation by the peritubular and vasa recta capillaries. It is important to understand the difference between the glomerulus and the peritubular and vasa recta capillaries. The glomerulus has a relatively high pressure inside its capillaries and can sustain this by dilating the afferent arteriole while constricting the efferent arteriole.",
+      "key_terms": [
+        "Aquaporin",
+        "Water",
+        "Channel",
+        "Positive",
+        "Physiology",
+        "Urine"
+      ],
+      "qa": [
+        {
+          "q": "Production of urine to modify plasma makeup is the result of ________.",
+          "a": "filtration, absorption, and secretion",
+          "topic": "Physiology of Urine Formation"
+        }
+      ]
+    },
+    {
+      "topic": "Tubular Reabsorption",
+      "summary": "As noted previously, the structure of the kidney is divided into two principle regions—the peripheral rim of cortex and the central medulla. The two kidneys receive about 25 percent of cardiac output. They are protected in the retroperitoneal space by the renal fat pad and overlying ribs and muscle. Ureters, blood vessels, lymph vessels, and nerves enter and leave at the renal hilum. The renal arteries arise directly from the aorta, and the renal veins drain directly into the inferior vena cava. Kidney function is derived from the actions of about 1.3 million nephrons per kidney; these are the “functional units.” A capillary bed, the glomerulus, filters blood and the filtrate is captured by Bowman’s capsule. A portal system is formed when the blood flows through a second capillary bed surrounding the proximal and distal convoluted tubules and the loop of Henle. Most water and solutes are recovered by this second capillary bed.",
+      "key_terms": [
+        "Intuitively",
+        "Thus",
+        "Blood"
+      ],
+      "qa": [
+        {
+          "q": "Most absorption and secretion occurs in this part of the nephron.",
+          "a": "proximal convoluted tubule",
+          "topic": "Tubular Reabsorption"
+        },
+        {
+          "q": "The fine tuning of water recovery or disposal occurs in ________.",
+          "a": "the collecting ducts",
+          "topic": "Tubular Reabsorption"
+        }
+      ]
+    },
+    {
+      "topic": "Regulation of Renal Blood Flow",
+      "summary": "The tubuloglomerular feedback mechanism involves the JGA and a paracrine signaling mechanism utilizing ATP, adenosine, and nitric oxide (NO). This mechanism stimulates either contraction or relaxation of afferent arteriolar smooth muscle cells ( ). Recall that the DCT is in intimate contact with the afferent and efferent arterioles of the glomerulus. Specialized macula densa cells in this segment of the tubule respond to changes in the fluid flow rate and Na + concentration. As GFR increases, there is less time for NaCl to be reabsorbed in the PCT, resulting in higher osmolarity in the filtrate. The increased fluid movement more strongly deflects single nonmotile cilia on macula densa cells. This increased osmolarity of the forming urine, and the greater flow rate within the DCT, activates macula densa cells to respond by releasing ATP and adenosine (a metabolite of ATP). ATP and adenosine act locally as paracrine factors to stimulate the myogenic juxtaglomerular cells of the afferent arteriole to constrict, slowing blood flow and reducing GFR.",
+      "key_terms": [
+        "Contractile",
+        "Specialized",
+        "Henle"
+      ],
+      "qa": [
+        {
+          "q": "Which of these three paracrine chemicals cause vasodilation?",
+          "a": "nitric oxide",
+          "topic": "Regulation of Renal Blood Flow"
+        }
+      ]
+    },
+    {
+      "topic": "Endocrine Regulation of Kidney Function",
+      "summary": "Endocrine hormones act from a distance and paracrine hormones act locally. The renal enzyme renin converts angiotensinogen into angiotensin I. The lung enzyme, ACE, converts angiotensin I into active angiotensin II. Angiotensin II is an active vasoconstrictor that increases blood pressure. Angiotensin II also stimulates aldosterone release from the adrenal cortex, causing the collecting duct to retain Na + , which promotes water retention and a longer-term rise in blood pressure. ADH promotes water recovery by the collecting ducts by stimulating the insertion of aquaporin water channels into cell membranes. Endothelins are elevated in cases of diabetic kidney disease, increasing Na + retention and decreasing GFR. Natriuretic hormones, released primarily from the atria of the heart in response to stretching of the atrial walls, stimulate Na + excretion and thereby decrease blood pressure. PTH stimulates the final step in the formation of active vitamin D3 and reduces phosphate reabsorption, resulting in higher circulating Ca ++ levels.",
+      "key_terms": [
+        "Endocrine",
+        "Regulation",
+        "Kidney",
+        "Function",
+        "Describe",
+        "Name"
+      ],
+      "qa": [
+        {
+          "q": "What hormone directly opposes the actions of natriuretic hormones?",
+          "a": "aldosterone",
+          "topic": "Endocrine Regulation of Kidney Function"
+        },
+        {
+          "q": "Which of these is a vasoconstrictor?",
+          "a": "angiotensin II",
+          "topic": "Endocrine Regulation of Kidney Function"
+        },
+        {
+          "q": "What signal causes the heart to secrete atrial natriuretic hormone?",
+          "a": "increased blood pressure",
+          "topic": "Endocrine Regulation of Kidney Function"
+        }
+      ]
+    },
+    {
+      "topic": "Regulation of Fluid Volume and Composition",
+      "summary": "Decreased blood pressure is also sensed by the granular cells in the afferent arteriole of the JGA. In response, the enzyme renin is released. You saw earlier in the chapter that renin activity leads to an almost immediate rise in blood pressure as activated angiotensin II produces vasoconstriction. The rise in pressure is sustained by the aldosterone effects initiated by angiotensin II; this includes an increase in Na + retention and water volume. As an aside, late in the menstrual cycle, progesterone has a modest influence on water retention. Due to its structural similarity to aldosterone, progesterone binds to the aldosterone receptor in the collecting duct of the kidney, causing the same, albeit weaker, effect on Na + and water retention.\n\nAldosterone, often called the “salt-retaining hormone,” is released from the adrenal cortex in response to angiotensin II or directly in response to increased plasma K + . It promotes Na + reabsorption by the nephron, promoting the retention of water. It is also important in regulating K + , promoting its excretion.",
+      "key_terms": [
+        "Endocrine",
+        "Regulation",
+        "Kidney",
+        "Function",
+        "Describe",
+        "Name"
+      ],
+      "qa": [
+        {
+          "q": "Which of these beverages does not have a diuretic effect?",
+          "a": "milk",
+          "topic": "Regulation of Fluid Volume and Composition"
+        },
+        {
+          "q": "Progesterone can bind to receptors for which hormone that, when released, activates water retention?",
+          "a": "aldosterone",
+          "topic": "Regulation of Fluid Volume and Composition"
+        },
+        {
+          "q": "Renin is released in response to ________.",
+          "a": "decreased blood pressure",
+          "topic": "Regulation of Fluid Volume and Composition"
+        }
+      ]
+    },
+    {
+      "topic": "The Urinary System and Homeostasis",
+      "summary": "Parathyroid hormone (PTH) is an 84-amino acid peptide produced by the parathyroid glands in response to decreased circulating Ca ++ levels. Among its targets is the PCT, where it stimulates the hydroxylation of calcidiol to calcitriol (1,25-hydroxycholecalciferol, the active form of vitamin D). It also blocks reabsorption of phosphate (PO 3 – ), causing its loss in the urine. The retention of phosphate would result in the formation of calcium phosphate in the plasma, reducing circulating Ca ++ levels. By ridding the blood of phosphate, higher circulating Ca ++ levels are permitted.\n\nEndocrine hormones act from a distance and paracrine hormones act locally. The renal enzyme renin converts angiotensinogen into angiotensin I. The lung enzyme, ACE, converts angiotensin I into active angiotensin II. Angiotensin II is an active vasoconstrictor that increases blood pressure. Angiotensin II also stimulates aldosterone release from the adrenal cortex, causing the collecting duct to retain Na + , which promotes water retention and a longer-term rise in blood pressure.",
+      "key_terms": [
+        "Urinary",
+        "System",
+        "Describe",
+        "Label",
+        "Characterize",
+        "Illustrate"
+      ],
+      "qa": [
+        {
+          "q": "Which step in vitamin D production does the kidney perform?",
+          "a": "converts calcidiol into calcitriol",
+          "topic": "The Urinary System and Homeostasis"
+        },
+        {
+          "q": "Which hormone does the kidney produce that stimulates red blood cell production?",
+          "a": "EPO",
+          "topic": "The Urinary System and Homeostasis"
+        },
+        {
+          "q": "If there were no aquaporin channels in the collecting duct, ________.",
+          "a": "you would suffer severe dehydration",
+          "topic": "The Urinary System and Homeostasis"
+        }
+      ]
+    }
+  ]
+}

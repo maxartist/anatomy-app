@@ -1,0 +1,254 @@
+{
+  "chapter": 24,
+  "title": "Metabolism and Nutrition",
+  "part": "Metabolism",
+  "emoji": "🔋",
+  "badge_msg": "Metabolism mastered — the fuel of life!",
+  "overview": "The glucose is released into the bloodstream to serve as a fuel source for cells throughout the body. If glycogen stores are depleted during fasting, alternative sources, including fatty acids and proteins, can be metabolized and used as fuel.",
+  "total_questions": 29,
+  "total_topics": 7,
+  "topics": [
+    {
+      "topic": "Overview of Metabolic Reactions",
+      "summary": "The chemical reactions underlying metabolism involve the transfer of electrons from one compound to another by processes catalyzed by enzymes. The electrons in these reactions commonly come from hydrogen atoms, which consist of an electron and a proton. A molecule gives up a hydrogen atom, in the form of a hydrogen ion (H + ) and an electron, breaking the molecule into smaller parts. The loss of an electron, or oxidation , releases a small amount of energy; both the electron and the energy are then passed to another molecule in the process of reduction , or the gaining of an electron. These two reactions always happen together in an oxidation-reduction reaction (also called a redox reaction)—when an electron is passed between molecules, the donor is oxidized and the recipient is reduced. Oxidation-reduction reactions often happen in a series, so that a molecule that is reduced is subsequently oxidized, passing on not only the electron it just received but also the energy it received.",
+      "key_terms": [
+        "Once",
+        "Krebs",
+        "Overview",
+        "Metabolic",
+        "Reactions",
+        "Metabolism"
+      ],
+      "qa": [
+        {
+          "q": "A monosaccharide is formed from a polysaccharide in what kind of reaction?",
+          "a": "catabolic reaction",
+          "topic": "Overview of Metabolic Reactions"
+        },
+        {
+          "q": "If anabolic reactions exceed catabolic reactions, the result will be ________.",
+          "a": "weight gain",
+          "topic": "Overview of Metabolic Reactions"
+        },
+        {
+          "q": "When NAD becomes NADH, the coenzyme has been ________.",
+          "a": "reduced",
+          "topic": "Overview of Metabolic Reactions"
+        },
+        {
+          "q": "Anabolic reactions use energy by ________.",
+          "a": "removing a phosphate group from ATP",
+          "topic": "Overview of Metabolic Reactions"
+        }
+      ]
+    },
+    {
+      "topic": "Carbohydrate Metabolism",
+      "summary": "Metabolic enzymes catalyze catabolic reactions that break down carbohydrates contained in food. The energy released is used to power the cells and systems that make up your body. Excess or unutilized energy is stored as fat or glycogen for later use. Carbohydrate metabolism begins in the mouth, where the enzyme salivary amylase begins to break down complex sugars into monosaccharides. These can then be transported across the intestinal membrane into the bloodstream and then to body tissues. In the cells, glucose, a six-carbon sugar, is processed through a sequence of reactions into smaller sugars, and the energy stored inside the molecule is released. The first step of carbohydrate catabolism is glycolysis, which produces pyruvate, NADH, and ATP. Under anaerobic conditions, the pyruvate can be converted into lactate to keep glycolysis working. Under aerobic conditions, pyruvate enters the Krebs cycle, also called the citric acid cycle or tricarboxylic acid cycle.",
+      "key_terms": [
+        "Once",
+        "Therefore",
+        "Krebs",
+        "Anaerobic",
+        "Respiration",
+        "Cycle"
+      ],
+      "qa": [
+        {
+          "q": "Glycolysis results in the production of two ________ molecules from a single molecule of glucose. In the absence of ________, the end product of glycolysis is ________.",
+          "a": "pyruvate, oxygen, lactate",
+          "topic": "Carbohydrate Metabolism"
+        },
+        {
+          "q": "The Krebs cycle converts ________ through a cycle of reactions. In the process, ATP, ________, and ________ are produced.",
+          "a": "acetyl CoA; FADH 2 ; NADH",
+          "topic": "Carbohydrate Metabolism"
+        },
+        {
+          "q": "Which pathway produces the most ATP molecules?",
+          "a": "the electron transport chain",
+          "topic": "Carbohydrate Metabolism"
+        },
+        {
+          "q": "Aerobic cellular respiration results in the production of these two products.",
+          "a": "ATP and H 2 O",
+          "topic": "Carbohydrate Metabolism"
+        },
+        {
+          "q": "When NAD + becomes NADH, the coenzyme has been ________.",
+          "a": "reduced",
+          "topic": "Carbohydrate Metabolism"
+        }
+      ]
+    },
+    {
+      "topic": "Lipid Metabolism",
+      "summary": "Lipids are available to the body from three sources. They can be ingested in the diet, stored in the adipose tissue of the body, or synthesized in the liver. Fats ingested in the diet are digested in the small intestine. The triglycerides are broken down into monoglycerides and free fatty acids, then imported across the intestinal mucosa. Once across, the triglycerides are resynthesized and transported to the liver or adipose tissue. Fatty acids are oxidized through fatty acid or β-oxidation into two-carbon acetyl CoA molecules, which can then enter the Krebs cycle to generate ATP. If excess acetyl CoA is created and overloads the capacity of the Krebs cycle, the acetyl CoA can be used to synthesize ketone bodies. When glucose is limited, ketone bodies can be oxidized and used for fuel. Excess acetyl CoA generated from excess glucose or carbohydrate ingestion can be used for fatty acid synthesis or lipogenesis. Acetyl CoA is used to create lipids, triglycerides, steroid hormones, cholesterol, and bile salts.",
+      "key_terms": [
+        "Mechanisms",
+        "Heat",
+        "Exchange",
+        "Conduction",
+        "Alternatively",
+        "Krebs"
+      ],
+      "qa": [
+        {
+          "q": "Lipids in the diet can be ________.",
+          "a": "all of the above",
+          "topic": "Lipid Metabolism"
+        },
+        {
+          "q": "The gallbladder provides ________ that aid(s) in transport of lipids across the intestinal membrane.",
+          "a": "bile salts",
+          "topic": "Lipid Metabolism"
+        },
+        {
+          "q": "Triglycerides are transported by chylomicrons because ________.",
+          "a": "they cannot move easily in the blood stream because they are fat based, while the blood is water based",
+          "topic": "Lipid Metabolism"
+        },
+        {
+          "q": "Which molecule produces the most ATP?",
+          "a": "triglycerides",
+          "topic": "Lipid Metabolism"
+        },
+        {
+          "q": "Which molecules can enter the Krebs cycle?",
+          "a": "acetyl CoA",
+          "topic": "Lipid Metabolism"
+        },
+        {
+          "q": "Acetyl CoA can be converted to all of the following except ________.",
+          "a": "polysaccharides",
+          "topic": "Lipid Metabolism"
+        }
+      ]
+    },
+    {
+      "topic": "Protein Metabolism",
+      "summary": "Digestion of proteins begins in the stomach, where HCl and pepsin begin the process of breaking down proteins into their constituent amino acids. As the chyme enters the small intestine, it mixes with bicarbonate and digestive enzymes. The bicarbonate neutralizes the acidic HCl, and the digestive enzymes break down the proteins into smaller peptides and amino acids. Digestive hormones secretin and CCK are released from the small intestine to aid in digestive processes, and digestive proenzymes are released from the pancreas (trypsinogen and chymotrypsinogen). Enterokinase, an enzyme located in the wall of the small intestine, activates trypsin, which in turn activates chymotrypsin. These enzymes liberate the individual amino acids that are then transported via sodium-amino acid transporters across the intestinal wall into the cell. The amino acids are then transported into the bloodstream for dispersal to the liver and cells throughout the body to be used to create new proteins. When in excess, the amino acids are processed and stored as glucose or ketones.",
+      "key_terms": [
+        "Pepsin",
+        "Metabolic",
+        "States",
+        "Body",
+        "Describe",
+        "Explain"
+      ],
+      "qa": [
+        {
+          "q": "Digestion of proteins begins in the ________ where ________ and ________ mix with food to break down protein into ________.",
+          "a": "stomach; pepsin; HCl; amino acids",
+          "topic": "Protein Metabolism"
+        },
+        {
+          "q": "Amino acids are needed to ________.",
+          "a": "build new proteins",
+          "topic": "Protein Metabolism"
+        },
+        {
+          "q": "If an amino acid is not used to create new proteins, it can be ________.",
+          "a": "converted to glucose or ketones",
+          "topic": "Protein Metabolism"
+        }
+      ]
+    },
+    {
+      "topic": "Metabolic States of the Body",
+      "summary": "There are three main metabolic states of the body: absorptive (fed), postabsorptive (fasting), and starvation. During any given day, your metabolism switches between absorptive and postabsorptive states. Starvation states happen very rarely in generally well-nourished individuals. When the body is fed, glucose, fats, and proteins are absorbed across the intestinal membrane and enter the bloodstream and lymphatic system to be used immediately for fuel. Any excess is stored for later fasting stages. As blood glucose levels rise, the pancreas releases insulin to stimulate the uptake of glucose by hepatocytes in the liver, muscle cells/fibers, and adipocytes (fat cells), and to promote its conversion to glycogen. As the postabsorptive state begins, glucose levels drop, and there is a corresponding drop in insulin levels. Falling glucose levels trigger the pancreas to release glucagon to turn off glycogen synthesis in the liver and stimulate its breakdown into glucose. The glucose is released into the bloodstream to serve as a fuel source for cells throughout the body.",
+      "key_terms": [
+        "Carbohydrate",
+        "Under",
+        "Krebs",
+        "Aerobic",
+        "Gluconeogenesis"
+      ],
+      "qa": [
+        {
+          "q": "During the absorptive state, glucose levels are ________, insulin levels are ________, and glucagon levels ________.",
+          "a": "high; high; are low",
+          "topic": "Metabolic States of the Body"
+        },
+        {
+          "q": "Starvation sets in after 3 to 4 days without food. Which hormones change in response to low glucose levels?",
+          "a": "glucagon and insulin",
+          "topic": "Metabolic States of the Body"
+        },
+        {
+          "q": "The postabsorptive state relies on stores of ________ in the ________.",
+          "a": "glycogen; liver",
+          "topic": "Metabolic States of the Body"
+        }
+      ]
+    },
+    {
+      "topic": "Energy and Heat Balance",
+      "summary": "Some of the energy from the food that is ingested is used to maintain the core temperature of the body. Most of the energy derived from the food is released as heat. The core temperature is kept around 36.5–37.5 °C (97.7–99.5 °F). This is tightly regulated by the hypothalamus in the brain, which senses changes in the core temperature and operates like a thermostat to increase sweating or shivering, or inducing other mechanisms to return the temperature to its normal range. The body can also gain or lose heat through mechanisms of heat exchange. Conduction transfers heat from one object to another through physical contact. Convection transfers heat to air or water. Radiation transfers heat via infrared radiation. Evaporation transfers heat as water changes state from a liquid to a gas.\n\nThe hypothalamus in the brain is the master switch that works as a thermostat to regulate the body’s core temperature ( ). If the temperature is too high, the hypothalamus can initiate several processes to lower it.",
+      "key_terms": [
+        "Once",
+        "Fever",
+        "Mechanisms",
+        "Heat",
+        "Exchange",
+        "Conduction"
+      ],
+      "qa": [
+        {
+          "q": "The body’s temperature is controlled by the ________. This temperature is always kept between ________.",
+          "a": "hypothalamus; 97.7–99.5 °F",
+          "topic": "Energy and Heat Balance"
+        },
+        {
+          "q": "Fever increases the body temperature and can induce chills to help cool the temperature back down. What other mechanisms are in place to regulate the body temperature?",
+          "a": "all of the above",
+          "topic": "Energy and Heat Balance"
+        },
+        {
+          "q": "The heat you feel on your chair when you stand up was transferred from your skin via ________.",
+          "a": "conduction",
+          "topic": "Energy and Heat Balance"
+        },
+        {
+          "q": "A crowded room warms up through the mechanism of ________.",
+          "a": "radiation",
+          "topic": "Energy and Heat Balance"
+        }
+      ]
+    },
+    {
+      "topic": "Nutrition and Diet",
+      "summary": "Rickets results in improper bone development in children that arises from the malabsorption of calcium and a deficiency in ________.\n\nPyruvate dehydrogenase complex deficiency (PDCD) and phenylketonuria (PKU) are genetic disorders. Pyruvate dehydrogenase is the enzyme that converts pyruvate into acetyl CoA, the molecule necessary to begin the Krebs cycle to produce ATP. With low levels of the pyruvate dehydrogenase complex (PDC), the rate of cycling through the Krebs cycle is dramatically reduced. This results in a decrease in the total amount of energy that is produced by the cells of the body. PDC deficiency results in a neurodegenerative disease that ranges in severity, depending on the levels of the PDC enzyme. It may cause developmental defects, muscle spasms, and death. Treatments can include diet modification, vitamin supplementation, and gene therapy; however, damage to the central nervous system usually cannot be reversed.\n\nYou get most of your vitamins through your diet, although some can be formed from the precursors absorbed during digestion.",
+      "key_terms": [
+        "Mechanisms",
+        "Heat",
+        "Exchange",
+        "Conduction",
+        "Alternatively",
+        "Fever"
+      ],
+      "qa": [
+        {
+          "q": "A deficiency in vitamin A can result in ________.",
+          "a": "improper eye development or sight",
+          "topic": "Nutrition and Diet"
+        },
+        {
+          "q": "Rickets results in improper bone development in children that arises from the malabsorption of calcium and a deficiency in ________.",
+          "a": "vitamin D",
+          "topic": "Nutrition and Diet"
+        },
+        {
+          "q": "Consuming which type of food will help the most with weight loss?",
+          "a": "lean meats",
+          "topic": "Nutrition and Diet"
+        },
+        {
+          "q": "Which of the following is stored in the body?",
+          "a": "phosphorous",
+          "topic": "Nutrition and Diet"
+        }
+      ]
+    }
+  ]
+}

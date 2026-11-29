@@ -1,0 +1,549 @@
+[
+  {
+    "id": "ch02_q001",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Elements and Atoms: The Building Blocks of Matter",
+    "question": "Together, just four elements make up more than 95 percent of the body’s mass. These include ________.",
+    "options": {
+      "a": "calcium, magnesium, iron, and carbon",
+      "b": "oxygen, calcium, iron, and nitrogen",
+      "c": "sodium, chlorine, carbon, and hydrogen",
+      "d": "oxygen, carbon, hydrogen, and nitrogen"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch02_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "These four elements—oxygen, carbon, hydrogen, and nitrogen—together make up more than 95 percent of the mass of the human body, and the body cannot make elements, so it is helpful to have them in consumables."
+  },
+  {
+    "id": "ch02_q002",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Elements and Atoms: The Building Blocks of Matter",
+    "question": "The smallest unit of an element that still retains the distinctive behavior of that element is an ________.",
+    "options": {
+      "a": "electron",
+      "b": "atom",
+      "c": "elemental particle",
+      "d": "isotope"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The human body is composed of elements, the most abundant of which are oxygen (O), carbon (C), hydrogen (H) and nitrogen (N). You obtain these elements from the foods you eat and the air you breathe. The smallest unit of an element that retains all of the properties of that element is an atom. But, atoms themselves contain many subatomic particles, the three most important of which are protons, neutrons, and electrons. These particles do not vary in quality from one element to another; rather, what gives an element its distinctive identification is the quantity of its protons, called its atomic number. Protons and neutrons contribute nearly all of an atom’s mass; the number of protons and neutrons is an element’s mass number. Heavier and lighter versions of the same element can occur in nature because these versions have different numbers of neutrons. Different versions of an element are called isotopes."
+  },
+  {
+    "id": "ch02_q003",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Elements and Atoms: The Building Blocks of Matter",
+    "question": "The characteristic that gives an element its distinctive properties is its number of ________.",
+    "options": {
+      "a": "protons",
+      "b": "neutrons",
+      "c": "electrons",
+      "d": "atoms"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Potassium (K), for instance, is an important element in all body cells. Its atomic number is 19. It has just one electron in its valence shell. This characteristic makes potassium highly likely to participate in chemical reactions in which it donates one electron. (It is easier for potassium to donate one electron than to gain seven electrons.) The loss will cause the positive charge of potassium’s protons to be more influential than the negative charge of potassium’s electrons. In other words, the resulting potassium ion will be slightly positive. A potassium ion is written K + , indicating that it has lost a single electron. A positively charged ion is known as a cation ."
+  },
+  {
+    "id": "ch02_q004",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Elements and Atoms: The Building Blocks of Matter",
+    "question": "On the periodic table of the elements, mercury (Hg) has an atomic number of 80 and a mass number of 200.59. It has seven stable isotopes. The most abundant of these probably have ________.",
+    "options": {
+      "a": "about 80 neutrons each",
+      "b": "fewer than 80 neutrons each",
+      "c": "more than 80 neutrons each",
+      "d": "more electrons than neutrons"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q004.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch02_q005",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Elements and Atoms: The Building Blocks of Matter",
+    "question": "Nitrogen has an atomic number of seven. How many electron shells does it likely have?",
+    "options": {
+      "a": "one",
+      "b": "two",
+      "c": "three",
+      "d": "four"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Atoms, except hydrogen and helium, which have single electron shells, are most stable when their valence shell—capable of holding eight electrons—contains exactly eight electrons. This principle is referred to as the octet rule, and it states that an atom will give up, gain, or share electrons with another atom so that it ends up with eight electrons in its own valence shell. For example, oxygen, with six electrons in its valence shell, is likely to react with other atoms in a way that results in the addition of two electrons to oxygen’s valence shell, bringing the number to eight. When two hydrogen atoms each share their single electron with oxygen, covalent bonds are formed, resulting in a molecule of water, H 2 O. However, there are exceptions to the octet rule: molecules with an odd number of valence electrons, those with fewer than eight valence electrons, and those with more than eight electrons."
+  },
+  {
+    "id": "ch02_q006",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Bonds",
+    "question": "Which of the following is a molecule, but not a compound?",
+    "options": {
+      "a": "H 2 O",
+      "b": "2 H",
+      "c": "H 2",
+      "d": "H +"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Instead, atoms link by forming a chemical bond. A bond is a weak or strong electrical attraction that holds atoms in the same vicinity. The new grouping is typically more stable—less likely to react again—than its component atoms were when they were separate. A more or less stable grouping of two or more atoms held together by chemical bonds is called a molecule . The bonded atoms may be of the same element, as in the case of H 2 , which is called molecular hydrogen or hydrogen gas. When a molecule is made up of two or more atoms of different elements, it is called a chemical compound . Thus, a unit of water, or H 2 O, is a compound, as is a single molecule of the gas methane, or CH 4 ."
+  },
+  {
+    "id": "ch02_q007",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Bonds",
+    "question": "A molecule of ammonia contains one atom of nitrogen and three atoms of hydrogen. These are linked with ________.",
+    "options": {
+      "a": "ionic bonds",
+      "b": "nonpolar covalent bonds",
+      "c": "polar covalent bonds",
+      "d": "hydrogen bonds"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Groups of legislators with completely opposite views on a particular issue are often described as “polarized” by news writers. In chemistry, a polar molecule is a molecule that contains regions that have opposite electrical charges. Polar molecules occur when atoms share electrons unequally, in polar covalent bonds."
+  },
+  {
+    "id": "ch02_q008",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Bonds",
+    "question": "When an atom donates an electron to another atom, it becomes",
+    "options": {
+      "a": "an ion",
+      "b": "an anion",
+      "c": "nonpolar",
+      "d": "all of the above"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Recall that an atom typically has the same number of positively charged protons and negatively charged electrons. As long as this situation remains, the atom is electrically neutral. But when an atom participates in a chemical reaction that results in the donation or acceptance of one or more electrons, the atom will then become positively or negatively charged. This happens frequently for most atoms in order to have a full valence shell, as described previously. This can happen either by gaining electrons to fill a shell that is more than half-full, or by giving away electrons to empty a shell that is less than half-full, thereby leaving the next smaller electron shell as the new, full, valence shell. An atom that has an electrical charge—whether positive or negative—is an ion ."
+  },
+  {
+    "id": "ch02_q009",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Bonds",
+    "question": "A substance formed of crystals of equal numbers of cations and anions held together by ionic bonds is called a(n) ________.",
+    "options": {
+      "a": "noble gas",
+      "b": "salt",
+      "c": "electrolyte",
+      "d": "dipole"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Recall that salts are formed when ions form ionic bonds. In these reactions, one atom gives up one or more electrons, and thus becomes positively charged, whereas the other accepts one or more electrons and becomes negatively charged. You can now define a salt as a substance that, when dissolved in water, dissociates into ions other than H + or OH – . This fact is important in distinguishing salts from acids and bases, discussed next."
+  },
+  {
+    "id": "ch02_q010",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Bonds",
+    "question": "Which of the following statements about chemical bonds is true?",
+    "options": {
+      "a": "Covalent bonds are stronger than ionic bonds in biological systems.",
+      "b": "Hydrogen bonds occur between two atoms of hydrogen.",
+      "c": "Bonding readily occurs between nonpolar and polar molecules.",
+      "d": "A molecule of water is unlikely to bond with an ion."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Water is an essential component of life because it is able to break the ionic bonds in salts to free the ions. In fact, in biological fluids, most individual atoms exist as ions. These dissolved ions produce electrical charges within the body. The behavior of these ions produces the tracings of heart and brain function observed as waves on an electrocardiogram (EKG or ECG) or an electroencephalogram (EEG). The electrical activity that derives from the interactions of the charged ions is why they are also called electrolytes.\n\nThree types of chemical bonds are important in human physiology, because they hold together substances that are used by the body for critical aspects of homeostasis, signaling, and energy production, to name just a few important processes. These are ionic bonds, covalent bonds, and hydrogen bonds.\n\nAtoms that have more than one electron to donate or accept will end up with stronger positive or negative charges. A cation that has donated two electrons has a net charge of +2. Using magnesium (Mg) as an example, this can be written Mg ++ or Mg 2+ ."
+  },
+  {
+    "id": "ch02_q011",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Reactions",
+    "question": "The energy stored in a foot of snow on a steep roof is ________.",
+    "options": {
+      "a": "potential energy",
+      "b": "kinetic energy",
+      "c": "radiant energy",
+      "d": "activation energy"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In the second example, ammonia is catabolized into its smaller components, and the potential energy that had been stored in its bonds is released. Such reactions are referred to as decomposition reactions. A decomposition reaction is a chemical reaction that breaks down or “de-composes” something larger into its constituent parts (see b ). The general equation for a decomposition reaction is: AB → A + B ."
+  },
+  {
+    "id": "ch02_q012",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Reactions",
+    "question": "The bonding of calcium, phosphorus, and other elements produces mineral crystals that are found in bone. This is an example of a(n) ________ reaction.",
+    "options": {
+      "a": "catabolic",
+      "b": "synthesis",
+      "c": "decomposition",
+      "d": "exchange"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Notice that, in the first example, a nitrogen (N) atom and three hydrogen (H) atoms bond to form a compound. This anabolic reaction requires energy, which is then stored within the compound’s bonds. Such reactions are referred to as synthesis reactions. A synthesis reaction is a chemical reaction that results in the synthesis (joining) of components that were formerly separate ( a ). Again, nitrogen and hydrogen are reactants in a synthesis reaction that yields ammonia as the product. The general equation for a synthesis reaction is A + B → AB."
+  },
+  {
+    "id": "ch02_q013",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Reactions",
+    "question": "AB → A + B is a general notation for a(n) ________ reaction.",
+    "options": {
+      "a": "anabolic",
+      "b": "endergonic",
+      "c": "decomposition",
+      "d": "exchange"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In the second example, ammonia is catabolized into its smaller components, and the potential energy that had been stored in its bonds is released. Such reactions are referred to as decomposition reactions. A decomposition reaction is a chemical reaction that breaks down or “de-composes” something larger into its constituent parts (see b ). The general equation for a decomposition reaction is: AB → A + B ."
+  },
+  {
+    "id": "ch02_q014",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Reactions",
+    "question": "________ reactions release energy.",
+    "options": {
+      "a": "Catabolic",
+      "b": "Exergonic",
+      "c": "Decomposition",
+      "d": "Catabolic, exergonic, and decomposition"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch02_q014.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch02_q015",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Reactions",
+    "question": "Which of the following combinations of atoms is most likely to result in a chemical reaction?",
+    "options": {
+      "a": "hydrogen and hydrogen",
+      "b": "hydrogen and helium",
+      "c": "helium and helium",
+      "d": "neon and helium"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The most common example of hydrogen bonding in the natural world occurs between molecules of water. It happens before your eyes whenever two raindrops merge into a larger bead, or a creek spills into a river. Hydrogen bonding occurs because the weakly negative oxygen atom in one water molecule is attracted to the weakly positive hydrogen atoms of two other water molecules ( )."
+  },
+  {
+    "id": "ch02_q016",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Chemical Reactions",
+    "question": "Chewing a bite of bread mixes it with saliva and facilitates its chemical breakdown. This is most likely due to the fact that ________.",
+    "options": {
+      "a": "the inside of the mouth maintains a very high temperature",
+      "b": "chewing stores potential energy",
+      "c": "chewing facilitates synthesis reactions",
+      "d": "saliva contains enzymes"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch02_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Due to this jigsaw puzzle-like match between an enzyme and its substrates, enzymes are known for their specificity. In fact, as an enzyme binds to its substrate(s), the enzyme structure changes slightly to find the best fit between the transition state (a structural intermediate between the substrate and product) and the active site, just as a rubber glove molds to a hand inserted into it. This active-site modification in the presence of substrate, along with the simultaneous formation of the transition state, is called induced fit. Overall, there is a specifically matched enzyme for each substrate and, thus, for each chemical reaction; however, there is some flexibility as well. Some enzymes have the ability to act on several different structurally related substrates.\n\nAtoms, except hydrogen and helium, which have single electron shells, are most stable when their valence shell—capable of holding eight electrons—contains exactly eight electrons."
+  },
+  {
+    "id": "ch02_q017",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Inorganic Compounds Essential to Human Functioning",
+    "question": "CH 4 is methane. This compound is ________.",
+    "options": {
+      "a": "inorganic",
+      "b": "organic",
+      "c": "reactive",
+      "d": "a crystal"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Organic compounds typically consist of groups of carbon atoms covalently bonded to hydrogen, usually oxygen, and often other elements as well. They are found throughout the world, in soils and seas, commercial products, and every cell of the human body. The four types most important to human structure and function are carbohydrates, lipids, proteins, and nucleic acids. Before exploring these compounds, you need to first understand the chemistry of carbon."
+  },
+  {
+    "id": "ch02_q018",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Inorganic Compounds Essential to Human Functioning",
+    "question": "Which of the following is most likely to be found evenly distributed in water in a homogeneous solution?",
+    "options": {
+      "a": "sodium ions and chloride ions",
+      "b": "NaCl molecules",
+      "c": "salt crystals",
+      "d": "red blood cells"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The opposite charges of cations and anions exert a moderately strong mutual attraction that keeps the atoms in close proximity forming an ionic bond. An ionic bond is an ongoing, close association between ions of opposite charge. The table salt you sprinkle on your food owes its existence to ionic bonding. As shown in , sodium commonly donates an electron to chlorine, becoming the cation Na + . When chlorine accepts the electron, it becomes the chloride anion, Cl – . With their opposing charges, these two ions strongly attract each other."
+  },
+  {
+    "id": "ch02_q019",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Inorganic Compounds Essential to Human Functioning",
+    "question": "Jenny mixes up a batch of pancake batter, then stirs in some chocolate chips. As she is waiting for the first few pancakes to cook, she notices the chocolate chips sinking to the bottom of the clear glass mixing bowl. The chocolate-chip batter is an example of a ________.",
+    "options": {
+      "a": "solvent",
+      "b": "solute",
+      "c": "solution",
+      "d": "suspension"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch02_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A suspension is a liquid mixture in which a heavier substance is suspended temporarily in a liquid, but over time, settles out. This separation of particles from a suspension is called sedimentation. An example of sedimentation occurs in the blood test that establishes sedimentation rate, or sed rate. The test measures how quickly red blood cells in a test tube settle out of the watery portion of blood (known as plasma) over a set period of time. Rapid sedimentation of blood cells does not normally happen in the healthy body, but aspects of certain diseases can cause blood cells to clump together, and these heavy clumps of blood cells settle to the bottom of the test tube more quickly than do normal blood cells."
+  },
+  {
+    "id": "ch02_q020",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Inorganic Compounds Essential to Human Functioning",
+    "question": "A substance dissociates into K + and Cl – in solution. The substance is a(n) ________.",
+    "options": {
+      "a": "acid",
+      "b": "base",
+      "c": "salt",
+      "d": "buffer"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Recall that salts are formed when ions form ionic bonds. In these reactions, one atom gives up one or more electrons, and thus becomes positively charged, whereas the other accepts one or more electrons and becomes negatively charged. You can now define a salt as a substance that, when dissolved in water, dissociates into ions other than H + or OH – . This fact is important in distinguishing salts from acids and bases, discussed next."
+  },
+  {
+    "id": "ch02_q021",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Inorganic Compounds Essential to Human Functioning",
+    "question": "Ty is three years old and as a result of a “stomach bug” has been vomiting for about 24 hours. His blood pH is 7.48. What does this mean?",
+    "options": {
+      "a": "Ty’s blood is slightly acidic.",
+      "b": "Ty’s blood is slightly alkaline.",
+      "c": "Ty’s blood is highly acidic.",
+      "d": "Ty’s blood is within the normal range"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch02_q022",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "C 6 H 12 O 6 is the chemical formula for a ________.",
+    "options": {
+      "a": "polymer of carbohydrate",
+      "b": "pentose monosaccharide",
+      "c": "hexose monosaccharide",
+      "d": "all of the above"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q022.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch02_q023",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "What organic compound do brain cells primarily rely on for fuel?",
+    "options": {
+      "a": "glucose",
+      "b": "glycogen",
+      "c": "galactose",
+      "d": "glycerol"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although most body cells can break down other organic compounds for fuel, all body cells can use glucose. Moreover, nerve cells (neurons) in the brain, spinal cord, and through the peripheral nervous system, as well as red blood cells, can use only glucose for fuel. In the breakdown of glucose for energy, molecules of adenosine triphosphate, better known as ATP, are produced. Adenosine triphosphate (ATP) is composed of a ribose sugar, an adenine base, and three phosphate groups. ATP releases free energy when its phosphate bonds are broken, and thus supplies ready energy to the cell. More ATP is produced in the presence of oxygen (O 2 ) than in pathways that do not use oxygen. The overall reaction for the conversion of the energy in glucose to energy stored in ATP can be written:"
+  },
+  {
+    "id": "ch02_q024",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "Which of the following is a functional group that is part of a building block of proteins?",
+    "options": {
+      "a": "phosphate",
+      "b": "adenine",
+      "c": "amino",
+      "d": "ribose"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch02_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Proteins are polymers made up of nitrogen-containing monomers called amino acids. An amino acid is a molecule composed of an amino group and a carboxyl group, together with a variable side chain. Just 20 different amino acids contribute to nearly all of the thousands of different proteins important in human structure and function. Body proteins contain a unique combination of a few dozen to a few hundred of these 20 amino acid monomers. All 20 of these amino acids share a similar structure ( ). All consist of a central carbon atom to which the following are bonded:"
+  },
+  {
+    "id": "ch02_q025",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "A pentose sugar is a part of the monomer used to build which type of macromolecule?",
+    "options": {
+      "a": "polysaccharides",
+      "b": "nucleic acids",
+      "c": "phosphorylated glucose",
+      "d": "glycogen"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The nucleic acids differ in their type of pentose sugar. Deoxyribonucleic acid (DNA) is nucleotide that stores genetic information. DNA contains deoxyribose (so-called because it has one less atom of oxygen than ribose) plus one phosphate group and one nitrogen-containing base. The “choices” of base for DNA are adenine, cytosine, guanine, and thymine. Ribonucleic acid (RNA) is a ribose-containing nucleotide that helps manifest the genetic code as protein. RNA contains ribose, one phosphate group, and one nitrogen-containing base, but the “choices” of base for RNA are adenine, cytosine, guanine, and uracil."
+  },
+  {
+    "id": "ch02_q026",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "A phospholipid ________.",
+    "options": {
+      "a": "has both polar and nonpolar regions",
+      "b": "is made up of a triglyceride bonded to a phosphate group",
+      "c": "is a building block of ATP",
+      "d": "can donate both cations and anions in solution"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch02_q026.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Water is a polar molecule. It has a region of weakly positive charge and a region of weakly negative charge. These regions are attracted to ions as well as to other polar molecules. Oils are nonpolar, and are repelled by water.\n\nNotice that all amino acids contain both an acid (the carboxyl group) and a base (the amino group) (amine = “nitrogen-containing”). For this reason, they make excellent buffers, helping the body regulate acid–base balance. What distinguishes the 20 amino acids from one another is their variable group, which is referred to as a side chain or an R-group. This group can vary in size and can be polar or nonpolar, giving each amino acid its unique characteristics. For example, the side chains of two amino acids—cysteine and methionine—contain sulfur. Sulfur does not readily participate in hydrogen bonds, whereas all other amino acids do. This variation influences the way that proteins containing cysteine and methionine are assembled."
+  },
+  {
+    "id": "ch02_q027",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "In DNA, nucleotide bonding forms a compound with a characteristic shape known as a(n) ________.",
+    "options": {
+      "a": "beta chain",
+      "b": "pleated sheet",
+      "c": "alpha helix",
+      "d": "double helix"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch02_q027.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Bonds formed by dehydration synthesis between the pentose sugar of one nucleic acid monomer and the phosphate group of another form a “backbone,” from which the components’ nitrogen-containing bases protrude. In DNA, two such backbones attach at their protruding bases via hydrogen bonds. These twist to form a shape known as a double helix ( ). The sequence of nitrogen-containing bases within a strand of DNA form the genes that act as a molecular code instructing cells in the assembly of amino acids into proteins. Humans have almost 22,000 genes in their DNA, locked up in the 46 chromosomes inside the nucleus of each cell (except red blood cells which lose their nuclei during development). These genes carry the genetic code to build one’s body, and are unique for each individual except identical twins."
+  },
+  {
+    "id": "ch02_q028",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "Uracil ________.",
+    "options": {
+      "a": "contains nitrogen",
+      "b": "is a pyrimidine",
+      "c": "is found in RNA",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch02_q028.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "In nature, atoms of one element tend to join with atoms of other elements in characteristic ways. For example, carbon commonly fills its valence shell by linking up with four atoms of hydrogen. In so doing, the two elements form the simplest of organic molecules, methane, which also is one of the most abundant and stable carbon-containing compounds on Earth. As stated above, another example is water; oxygen needs two electrons to fill its valence shell. It commonly interacts with two atoms of hydrogen, forming H 2 O. Incidentally, the name “hydrogen” reflects its contribution to water (hydro- = “water”; -gen = “maker”). Thus, hydrogen is the “water maker.”"
+  },
+  {
+    "id": "ch02_q029",
+    "chapter": 2,
+    "chapter_title": "The Chemical Level of Organization",
+    "topic": "Organic Compounds Essential to Human Functioning",
+    "question": "The ability of an enzyme’s active sites to bind only substrates of compatible shape and charge is known as ________.",
+    "options": {
+      "a": "selectivity",
+      "b": "specificity",
+      "c": "subjectivity",
+      "d": "specialty"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch02_q029.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Enzymatic reactions—chemical reactions catalyzed by enzymes—begin when substrates bind to the enzyme. A substrate is a reactant in an enzymatic reaction. This occurs on regions of the enzyme known as active sites ( ). Any given enzyme catalyzes just one type of chemical reaction. This characteristic, called specificity, is due to the fact that a substrate with a particular shape and electrical charge can bind only to an active site corresponding to that substrate."
+  }
+]

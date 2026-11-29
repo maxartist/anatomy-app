@@ -1,0 +1,476 @@
+[
+  {
+    "id": "ch16_q001",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "Overview of the Neurological Exam",
+    "question": "Which major section of the neurological exam is most likely to reveal damage to the cerebellum?",
+    "options": {
+      "a": "cranial nerve exam",
+      "b": "mental status exam",
+      "c": "sensory exam",
+      "d": "coordination exam"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The neurological exam has been described as a clinical tool throughout this chapter. It is also useful in other ways. A variation of the coordination exam is the Field Sobriety Test (FST) used to assess whether drivers are under the influence of alcohol. The cerebellum is crucial for coordinated movements such as keeping balance while walking, or moving appendicular musculature on the basis of proprioceptive feedback. The cerebellum is also very sensitive to ethanol, the particular type of alcohol found in beer, wine, and liquor."
+  },
+  {
+    "id": "ch16_q002",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "Overview of the Neurological Exam",
+    "question": "What function would most likely be affected by a restriction of a blood vessel in the cerebral cortex?",
+    "options": {
+      "a": "language",
+      "b": "gait",
+      "c": "facial expressions",
+      "d": "knee-jerk reflex"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Localization of function is the concept that circumscribed locations are responsible for specific functions. The neurological exam highlights this relationship. For example, the cognitive functions that are assessed in the mental status exam are based on functions in the cerebrum, mostly in the cerebral cortex. Several of the subtests examine language function. Deficits in neurological function uncovered by these examinations usually point to damage to the left cerebral cortex. In the majority of individuals, language function is localized to the left hemisphere between the superior temporal lobe and the posterior frontal lobe, including the intervening connections through the inferior parietal lobe."
+  },
+  {
+    "id": "ch16_q003",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "Overview of the Neurological Exam",
+    "question": "Which major section of the neurological exam includes subtests that are sometimes considered a separate set of tests concerned with walking?",
+    "options": {
+      "a": "mental status exam",
+      "b": "cranial nerve exam",
+      "c": "coordination exam",
+      "d": "sensory exam"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Gait can either be considered a separate part of the neurological exam or a subtest of the coordination exam that addresses walking and balance. Testing posture and gait addresses functions of the spinocerebellum and the vestibulocerebellum because both are part of these activities. A subtest called station begins with the patient standing in a normal position to check for the placement of the feet and balance. The patient is asked to hop on one foot to assess the ability to maintain balance and posture during movement. Though the station subtest appears to be similar to the Romberg test, the difference is that the patient’s eyes are open during station. The Romberg test has the patient stand still with the eyes closed. Any changes in posture would be the result of proprioceptive deficits, and the patient is able to recover when they open their eyes."
+  },
+  {
+    "id": "ch16_q004",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "Overview of the Neurological Exam",
+    "question": "Memory, emotional, language, and sensorimotor deficits together are most likely the result of what kind of damage?",
+    "options": {
+      "a": "stroke",
+      "b": "developmental disorder",
+      "c": "whiplash",
+      "d": "gunshot wound"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch16_q004.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Finally, a common cause of neurological changes is observed in developmental disorders. Whether the result of genetic factors or the environment during development, there are certain situations that result in neurological functions being different from the expected norms. Developmental disorders are difficult to define because they are caused by defects that existed in the past and disrupted the normal development of the CNS. These defects probably involve multiple environmental and genetic factors—most of the time, we don’t know what the cause is other than that it is more complex than just one factor. Furthermore, each defect on its own may not be a problem, but when several are added together, they can disrupt growth processes that are not well understand in the first place. For instance, it is possible for a stroke to damage a specific region of the brain and lead to the loss of the ability to recognize faces (prosopagnosia). The link between cell death in the fusiform gyrus and the symptom is relatively easy to understand."
+  },
+  {
+    "id": "ch16_q005",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "Overview of the Neurological Exam",
+    "question": "Where is language function localized in the majority of people?",
+    "options": {
+      "a": "cerebellum",
+      "b": "right cerebral hemisphere",
+      "c": "hippocampus",
+      "d": "left cerebral hemisphere"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch the video titled “The Man With Two Brains” to see the neuroscientist Michael Gazzaniga introduce a patient he has worked with for years who has had his corpus callosum cut, separating his two cerebral hemispheres. A few tests are run to demonstrate how this manifests in tests of cerebral function. Unlike normal people, this patient can perform two independent tasks at the same time because the lines of communication between the right and left sides of his brain have been removed. Whereas a person with an intact corpus callosum cannot overcome the dominance of one hemisphere over the other, this patient can. If the left cerebral hemisphere is dominant in the majority of people, why would right-handedness be most common?"
+  },
+  {
+    "id": "ch16_q006",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Mental Status Exam",
+    "question": "Which of the following could be elements of cytoarchitecture, as related to Brodmann’s microscopic studies of the cerebral cortex?",
+    "options": {
+      "a": "connections to the cerebellum",
+      "b": "activation by visual stimuli",
+      "c": "number of neurons per square millimeter",
+      "d": "number of gyri or sulci"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The basis for parceling out areas of the cortex and attributing them to various functions has its root in pure anatomical underpinnings. The German neurologist and histologist Korbinian Brodmann, who made a careful study of the cytoarchitecture of the cerebrum around the turn of the nineteenth century, described approximately 50 regions of the cortex that differed enough from each other to be considered separate areas ( ). Brodmann made preparations of many different regions of the cerebral cortex to view with a microscope. He compared the size, shape, and number of neurons to find anatomical differences in the various parts of the cerebral cortex. Continued investigation into these anatomical areas over the subsequent 100 or more years has demonstrated a strong correlation between the structures and the functions attributed to those structures. For example, the first three areas in Brodmann’s list—which are in the postcentral gyrus—compose the primary somatosensory cortex."
+  },
+  {
+    "id": "ch16_q007",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Mental Status Exam",
+    "question": "Which of the following could be a multimodal integrative area?",
+    "options": {
+      "a": "primary visual cortex",
+      "b": "premotor cortex",
+      "c": "hippocampus",
+      "d": "Wernicke’s area"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q007.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Wernicke’s area is associated with the comprehension of language, so the person probably doesn’t understand the question being asked and cannot respond meaningfully. This is called a receptive aphasia."
+  },
+  {
+    "id": "ch16_q008",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Mental Status Exam",
+    "question": "Which is an example of episodic memory?",
+    "options": {
+      "a": "how to bake a cake",
+      "b": "your last birthday party",
+      "c": "how old you are",
+      "d": "needing to wear an oven mitt to take a cake out of the oven"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch16_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A related type of CVA is known as a transient ischemic attack (TIA) , which is similar to a stroke although it does not last as long. The diagnostic definition of a stroke includes effects that last at least 24 hours. Any stroke symptoms that are resolved within a 24-hour period because of restoration of adequate blood flow are classified as a TIA."
+  },
+  {
+    "id": "ch16_q009",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Mental Status Exam",
+    "question": "Which type of aphasia is more like hearing a foreign language spoken?",
+    "options": {
+      "a": "receptive aphasia",
+      "b": "expressive aphasia",
+      "c": "conductive aphasia",
+      "d": "Broca’s aphasia"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q009.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Wernicke’s area is associated with the comprehension of language, so the person probably doesn’t understand the question being asked and cannot respond meaningfully. This is called a receptive aphasia."
+  },
+  {
+    "id": "ch16_q010",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Mental Status Exam",
+    "question": "What region of the cerebral cortex is associated with understanding language, both from another person and the language a person generates himself or herself?",
+    "options": {
+      "a": "medial temporal lobe",
+      "b": "ventromedial prefrontal cortex",
+      "c": "superior temporal gyrus",
+      "d": "postcentral gyrus"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q010.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The vestibulocochlear nerve (CN VIII) carries both equilibrium and auditory sensations from the inner ear to the medulla. Though the two senses are not directly related, anatomy is mirrored in the two systems. Problems with balance, such as vertigo, and deficits in hearing may both point to problems with the inner ear. Within the petrous region of the temporal bone is the bony labyrinth of the inner ear. The vestibule is the portion for equilibrium, composed of the utricle, saccule, and the three semicircular canals. The cochlea is responsible for transducing sound waves into a neural signal. The sensory nerves from these two structures travel side-by-side as the vestibulocochlear nerve, though they are really separate divisions. They both emerge from the inner ear, pass through the internal auditory meatus, and synapse in nuclei of the superior medulla. Though they are part of distinct sensory systems, the vestibular nuclei and the cochlear nuclei are close neighbors with adjacent inputs."
+  },
+  {
+    "id": "ch16_q011",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Cranial Nerve Exam",
+    "question": "Without olfactory sensation to complement gustatory stimuli, food will taste bland unless it is seasoned with which substance?",
+    "options": {
+      "a": "salt",
+      "b": "thyme",
+      "c": "garlic",
+      "d": "olive oil"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Olfaction is not the pre-eminent sense, but its loss can be quite detrimental. The enjoyment of food is largely based on our sense of smell. Anosmia means that food will not seem to have the same taste, though the gustatory sense is intact, and food will often be described as being bland. However, the taste of food can be improved by adding ingredients (e.g., salt) that stimulate the gustatory sense."
+  },
+  {
+    "id": "ch16_q012",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Cranial Nerve Exam",
+    "question": "Which of the following cranial nerves is not part of the VOR?",
+    "options": {
+      "a": "optic",
+      "b": "oculomotor",
+      "c": "abducens",
+      "d": "vestibulocochlear"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q012.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The optic nerves from both sides enter the cranium through the respective optic canals and meet at the optic chiasm at which fibers sort such that the two halves of the visual field are processed by the opposite sides of the brain. Deficits in visual field perception often suggest damage along the length of the optic pathway between the orbit and the diencephalon. For example, loss of peripheral vision may be the result of a pituitary tumor pressing on the optic chiasm ( ). The pituitary, seated in the sella turcica of the sphenoid bone, is directly inferior to the optic chiasm. The axons that decussate in the chiasm are from the medial retinae of either eye, and therefore carry information from the peripheral visual field."
+  },
+  {
+    "id": "ch16_q013",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Cranial Nerve Exam",
+    "question": "Which nerve is responsible for controlling the muscles that result in the gag reflex?",
+    "options": {
+      "a": "trigeminal",
+      "b": "facial",
+      "c": "glossopharyngeal",
+      "d": "vagus"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The hypoglossal nerve is the motor nerve that controls the muscles of the tongue, except for the palatoglossus muscle, which is controlled by the vagus nerve. There are two sets of muscles of the tongue. The extrinsic muscles of the tongue are connected to other structures, whereas the intrinsic muscles of the tongue are completely contained within the lingual tissues. While examining the oral cavity, movement of the tongue will indicate whether hypoglossal function is impaired. The test for hypoglossal function is the “stick out your tongue” part of the exam. The genioglossus muscle is responsible for protrusion of the tongue. If the hypoglossal nerves on both sides are working properly, then the tongue will stick straight out. If the nerve on one side has a deficit, the tongue will stick out to that side—pointing to the side with damage. Loss of function of the tongue can interfere with speech and swallowing."
+  },
+  {
+    "id": "ch16_q014",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Cranial Nerve Exam",
+    "question": "Which nerve is responsible for taste, as well as salivation, in the anterior oral cavity?",
+    "options": {
+      "a": "facial",
+      "b": "glossopharyngeal",
+      "c": "vagus",
+      "d": "hypoglossal"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Three of the nerves are strictly responsible for special senses whereas four others contain fibers for special and general senses. Three nerves are connected to the extraocular muscles resulting in the control of gaze. Four nerves connect to muscles of the face, oral cavity, and pharynx, controlling facial expressions, mastication, swallowing, and speech. Four nerves make up the cranial component of the parasympathetic nervous system responsible for pupillary constriction, salivation, and the regulation of the organs of the thoracic and upper abdominal cavities. Finally, one nerve controls the muscles of the neck, assisting with spinal control of the movement of the head and neck."
+  },
+  {
+    "id": "ch16_q015",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Cranial Nerve Exam",
+    "question": "Which of the following nerves controls movements of the neck?",
+    "options": {
+      "a": "oculomotor",
+      "b": "vestibulocochlear",
+      "c": "spinal accessory",
+      "d": "hypoglossal"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q015.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The accessory nerve, also referred to as the spinal accessory nerve, innervates the sternocleidomastoid and trapezius muscles ( ). When both the sternocleidomastoids contract, the head flexes forward; individually, they cause rotation to the opposite side. The trapezius can act as an antagonist, causing extension and hyperextension of the neck. These two superficial muscles are important for changing the position of the head. Both muscles also receive input from cervical spinal nerves. Along with the spinal accessory nerve, these nerves contribute to elevating the scapula and clavicle through the trapezius, which is tested by asking the patient to shrug both shoulders, and watching for asymmetry. For the sternocleidomastoid, those spinal nerves are primarily sensory projections, whereas the trapezius also has lateral insertions to the clavicle and scapula, and receives motor input from the spinal cord. Calling the nerve the spinal accessory nerve suggests that it is aiding the spinal nerves."
+  },
+  {
+    "id": "ch16_q016",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Sensory and Motor Exams",
+    "question": "Which of the following is not part of the corticospinal pathway?",
+    "options": {
+      "a": "cerebellar deep white matter",
+      "b": "midbrain",
+      "c": "medulla",
+      "d": "lateral column"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Whereas hemorrhagic stroke may involve bleeding into a large region of the CNS, such as into the deep white matter of a cerebral hemisphere, other events can cause widespread damage and loss of neurological functions. Infectious diseases can lead to loss of function throughout the CNS as components of nervous tissue, specifically astrocytes and microglia, react to the disease. Blunt force trauma, such as from a motor vehicle accident, can physically damage the CNS.\n\nThe motor commands from the cerebral hemispheres travel along the corticospinal pathway, which passes through the pons. Collateral branches of these fibers synapse on neurons in the pons, which then project into the cerebellar cortex through the middle cerebellar peduncles. Ascending sensory feedback, entering through the inferior cerebellar peduncles, provides information about motor performance. The cerebellar cortex compares the command to the actual performance and can adjust the descending input to compensate for any mismatch."
+  },
+  {
+    "id": "ch16_q017",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Sensory and Motor Exams",
+    "question": "Which subtest is directed at proprioceptive sensation?",
+    "options": {
+      "a": "two-point discrimination",
+      "b": "tactile movement",
+      "c": "vibration",
+      "d": "Romberg test"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A final subtest of sensory perception that concentrates on the sense of proprioception is known as the Romberg test . The patient is asked to stand straight with feet together. Once the patient has achieved their balance in that position, they are asked to close their eyes. Without visual feedback that the body is in a vertical orientation relative to the surrounding environment, the patient must rely on the proprioceptive stimuli of joint and muscle position, as well as information from the inner ear, to maintain balance. This test can indicate deficits in dorsal column pathway proprioception, as well as problems with proprioceptive projections to the cerebellum through the spinocerebellar tract ."
+  },
+  {
+    "id": "ch16_q018",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Sensory and Motor Exams",
+    "question": "What term describes the inability to lift the arm above the level of the shoulder?",
+    "options": {
+      "a": "paralysis",
+      "b": "paresis",
+      "c": "fasciculation",
+      "d": "fibrillation"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch16_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A lesion on the LMN would result in paralysis, or at least partial loss of voluntary muscle control, which is known as paresis . The paralysis observed in LMN diseases is referred to as flaccid paralysis , referring to a complete or partial loss of muscle tone, in contrast to the loss of control in UMN lesions in which tone is retained and spasticity is exhibited. Other signs of an LMN lesion are fibrillation , fasciculation , and compromised or lost reflexes resulting from the denervation of the muscle fibers."
+  },
+  {
+    "id": "ch16_q019",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Sensory and Motor Exams",
+    "question": "Which type of reflex is the jaw-jerk reflex that is part of the cranial nerve exam for the vestibulocochlear nerve?",
+    "options": {
+      "a": "visceral reflex",
+      "b": "withdrawal reflex",
+      "c": "stretch reflex",
+      "d": "superficial reflex"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The trigeminal system of the head and neck is the equivalent of the ascending spinal cord systems of the dorsal column and the spinothalamic pathways. Somatosensation of the face is conveyed along the nerve to enter the brain stem at the level of the pons. Synapses of those axons, however, are distributed across nuclei found throughout the brain stem. The mesencephalic nucleus processes proprioceptive information of the face, which is the movement and position of facial muscles. It is the sensory component of the jaw-jerk reflex , a stretch reflex of the masseter muscle. The chief nucleus, located in the pons, receives information about light touch as well as proprioceptive information about the mandible, which are both relayed to the thalamus and, ultimately, to the postcentral gyrus of the parietal lobe. The spinal trigeminal nucleus, located in the medulla, receives information about crude touch, pain, and temperature to be relayed to the thalamus and cortex."
+  },
+  {
+    "id": "ch16_q020",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Sensory and Motor Exams",
+    "question": "Which of the following is a feature of both somatic and visceral senses?",
+    "options": {
+      "a": "requires cerebral input",
+      "b": "causes skeletal muscle contraction",
+      "c": "projects to a ganglion near the target effector",
+      "d": "involves an axon in the ventral nerve root"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hearing is tested by using a tuning fork in a couple of different ways. The Rinne test involves using a tuning fork to distinguish between conductive hearing and sensorineural hearing . Conductive hearing relies on vibrations being conducted through the ossicles of the middle ear. Sensorineural hearing is the transmission of sound stimuli through the neural components of the inner ear and cranial nerve. A vibrating tuning fork is placed on the mastoid process and the patient indicates when the sound produced from this is no longer present. Then the fork is immediately moved to just next to the ear canal so the sound travels through the air. If the sound is not heard through the ear, meaning the sound is conducted better through the temporal bone than through the ossicles, a conductive hearing deficit is present. The Weber test also uses a tuning fork to differentiate between conductive versus sensorineural hearing loss. In this test, the tuning fork is placed at the top of the skull, and the sound of the tuning fork reaches both inner ears by travelling through bone."
+  },
+  {
+    "id": "ch16_q021",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Coordination and Gait Exams",
+    "question": "Which white matter structure carries information from the cerebral cortex to the cerebellum?",
+    "options": {
+      "a": "cerebral peduncle",
+      "b": "superior cerebellar peduncle",
+      "c": "middle cerebellar peduncle",
+      "d": "inferior cerebellar peduncle"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q021.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The cerebellum is located in apposition to the dorsal surface of the brain stem, centered on the pons. The name of the pons is derived from its connection to the cerebellum. The word means “bridge” and refers to the thick bundle of myelinated axons that form a bulge on its ventral surface. Those fibers are axons that project from the gray matter of the pons into the contralateral cerebellar cortex. These fibers make up the middle cerebellar peduncle (MCP) and are the major physical connection of the cerebellum to the brain stem ( ). Two other white matter bundles connect the cerebellum to the other regions of the brain stem. The superior cerebellar peduncle (SCP) is the connection of the cerebellum to the midbrain and forebrain. The inferior cerebellar peduncle (ICP) is the connection to the medulla."
+  },
+  {
+    "id": "ch16_q022",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Coordination and Gait Exams",
+    "question": "Which region of the cerebellum receives proprioceptive input from the spinal cord?",
+    "options": {
+      "a": "vermis",
+      "b": "left hemisphere",
+      "c": "flocculonodular lobe",
+      "d": "right hemisphere"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch16_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The cerebellum is divided into regions that are based on the particular functions and connections involved. The midline regions of the cerebellum, the vermis and flocculonodular lobe , are involved in comparing visual information, equilibrium, and proprioceptive feedback to maintain balance and coordinate movements such as walking, or gait , through the descending output of the red nucleus ( ). The lateral hemispheres are primarily concerned with planning motor functions through frontal lobe inputs that are returned through the thalamic projections back to the premotor and motor cortices. Processing in the midline regions targets movements of the axial musculature, whereas the lateral regions target movements of the appendicular musculature. The vermis is referred to as the spinocerebellum because it primarily receives input from the dorsal columns and spinocerebellar pathways. The flocculonodular lobe is referred to as the vestibulocerebellum because of the vestibular projection into that region."
+  },
+  {
+    "id": "ch16_q023",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Coordination and Gait Exams",
+    "question": "Which of the following tests cerebellar function related to gait?",
+    "options": {
+      "a": "toe-to-finger",
+      "b": "station",
+      "c": "lah-kah-pah",
+      "d": "finger-to-nose"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch16_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch this short video to see a test for station. Station refers to the position a person adopts when they are standing still. The examiner would look for issues with balance, which coordinates proprioceptive, vestibular, and visual information in the cerebellum. To test the ability of a subject to maintain balance, asking them to stand or hop on one foot can be more demanding. The examiner may also push the subject to see if they can maintain balance. An abnormal finding in the test of station is if the feet are placed far apart. Why would a wide stance suggest problems with cerebellar function?"
+  },
+  {
+    "id": "ch16_q024",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Coordination and Gait Exams",
+    "question": "Which of the following is not a cause of cerebellar ataxia?",
+    "options": {
+      "a": "mercury from fish",
+      "b": "drinking alcohol",
+      "c": "antibiotics",
+      "d": "hereditary degeneration of the cerebellum"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch16_q024.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch16_q025",
+    "chapter": 16,
+    "chapter_title": "The Neurological Exam",
+    "topic": "The Coordination and Gait Exams",
+    "question": "Which of the following functions cannot be attributed to the cerebellum?",
+    "options": {
+      "a": "comparing motor commands and sensory feedback",
+      "b": "associating sensory stimuli with learned behavior",
+      "c": "coordinating complex movements",
+      "d": "processing visual information"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch16_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Watch this short video to see a test for station. Station refers to the position a person adopts when they are standing still. The examiner would look for issues with balance, which coordinates proprioceptive, vestibular, and visual information in the cerebellum. To test the ability of a subject to maintain balance, asking them to stand or hop on one foot can be more demanding. The examiner may also push the subject to see if they can maintain balance. An abnormal finding in the test of station is if the feet are placed far apart. Why would a wide stance suggest problems with cerebellar function?\n\nLosses of language and speech functions, known as aphasias, are associated with damage to the important integration areas in the left hemisphere known as Broca’s or Wernicke’s areas, as well as the connections in the white matter between them. Different types of aphasia are named for the particular structures that are damaged. Assessment of the functions of the sensorium includes praxis and gnosis."
+  }
+]

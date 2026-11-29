@@ -1,0 +1,142 @@
+{
+  "chapter": 8,
+  "title": "Chapter 8",
+  "part": "Chapter 8",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 8 to earn the chapter badge.",
+  "overview": "We say that x 2 + 4 x + 4 is a ________ square trinomial because x 2 + 4 x + 4 = ( + ) 2 . The square root property states that ( x + 2 ) 2 = 9 means that ( x + 2 ) = ________ and ( x + 2 ) = – ________.",
+  "total_questions": 4,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "We say that x 2 + 4 x + 4 is a ________ square trinomial because x 2 + 4 x + 4 = ( + ) 2 . The square root property states that ( x + 2 ) 2 = 9 means that ( x + 2 ) = ________ and ( x + 2 ) = – ________.",
+      "key_terms": [
+        "Square",
+        "Trinomial",
+        "Because",
+        "Property",
+        "States",
+        "Means"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "We say that x 2 + 4 x + 4 is a ________ square trinomial because x 2 + 4 x + 4 = ( + ) 2 . The square root property states that ( x + 2 ) 2 = 9 means that ( x + 2 ) = ________ and ( x + 2 ) = – ________.",
+      "key_terms": [
+        "Square",
+        "Trinomial",
+        "Because",
+        "Property",
+        "States",
+        "Means"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Determine what number would have to be added to the given terms to create a perfect square trinomial. Then rewrite as a binomial squared.",
+      "key_terms": [
+        "Determine",
+        "Number",
+        "Would",
+        "Added",
+        "Given",
+        "Terms"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A circle is all points in a plane that are a fixed distance from a given point in the plane. The given point is called the center , ( h , k ) and the fixed distance is called the radius , r , of the circle. The standard or graphing form of the equation of a circle with center, ( h , k ) and radius, r , is ( x - h ) 2 + ( y - k ) 2 = r 2 .",
+      "key_terms": [
+        "Circle",
+        "Points",
+        "Plane",
+        "Fixed",
+        "Distance",
+        "Given"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Write the standard (graphing) form of the equation of the circle with radius 4 and center (2,–5). Find the center and radius, then graph the circle: ( x - 3 ) 2 + ( y + 1 ) 2 = 4",
+      "key_terms": [
+        "Write",
+        "Standard",
+        "Graphing",
+        "Circle",
+        "Radius",
+        "Center"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A conic section, or conic , is a shape resulting from intersecting a right circular cone with a plane. The angle at which the plane intersects the cone determines the shape, as shown in . Conic sections can also be described by a set of points in the coordinate plane. Later in this chapter, we will see that the graph of any quadratic equation in two variables is a conic section. The signs of the equations and the coefficients of the variable terms determine the shape. This section focuses on the four variations of the standard form of the equation for the ellipse. An ellipse is the set of all points ( x , y ) in a plane such that the sum of their distances from two fixed points is a constant. Each fixed point is called a focus (plural: foci ).",
+      "key_terms": [
+        "Conic",
+        "Shape",
+        "Resulting",
+        "Intersecting",
+        "Right",
+        "Circular"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "To derive the equation of an ellipse centered at the origin, we begin with the foci ( − c , 0 ) and ( c , 0 ) . The ellipse is the set of all points ( x , y ) such that the sum of the distances from ( x , y ) to the foci is constant, as shown in . If ( a , 0 ) is a vertex of the ellipse, the distance from ( − c , 0 ) to ( a , 0 ) is a − ( − c ) = a + c . The distance from ( c , 0 ) to ( a , 0 ) is a − c . The sum of the distances from the foci to the vertex is",
+      "key_terms": [
+        "Derive",
+        "Ellipse",
+        "Centered",
+        "Origin",
+        "Begin",
+        "Points"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Standard forms of equations tell us about key features of graphs. Take a moment to recall some of the standard forms of equations we’ve worked with in the past: linear, quadratic, cubic, exponential, logarithmic, and so on. By learning to interpret standard forms of equations, we are bridging the relationship between algebraic and geometric representations of mathematical phenomena. The key features of the ellipse are its center, vertices , co-vertices , foci , and lengths and positions of the major and minor axes . Just as with other equations, we can identify all of these features just by looking at the standard form of the equation. There are four variations of the standard form of the ellipse. These variations are categorized first by the location of the center (the origin or not the origin), and then by the position (horizontal or vertical). Each is presented along with a description of how the parts of the equation relate to the graph. Interpreting these parts allows us to form a mental picture of the ellipse.",
+      "key_terms": [
+        "Standard",
+        "Forms",
+        "About",
+        "Features",
+        "Graphs",
+        "Moment"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Like the graphs of other equations, the graph of an ellipse can be translated. If an ellipse is translated h units horizontally and k units vertically, the center of the ellipse will be ( h , k ) . This translation results in the standard form of the equation we saw previously, with x replaced by ( x − h ) and y replaced by ( y − k ) . The standard form of the equation of an ellipse with center ( h , k ) and major axis parallel to the x -axis is",
+      "key_terms": [
+        "Graphs",
+        "Other",
+        "Graph",
+        "Ellipse",
+        "Translated",
+        "Units"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Just as we can write the equation for an ellipse given its graph, we can graph an ellipse given its equation. To graph ellipses centered at the origin, we use the standard form x 2 a 2 + y 2 b 2 = 1 , a > b for horizontal ellipses and x 2 b 2 + y 2 a 2 = 1 , a > b for vertical ellipses. Given the standard form of an equation for an ellipse centered at ( 0 , 0 ) , sketch the graph.",
+      "key_terms": [
+        "Write",
+        "Ellipse",
+        "Given",
+        "Graph",
+        "Ellipses",
+        "Centered"
+      ],
+      "qa": []
+    }
+  ]
+}

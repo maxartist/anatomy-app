@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:860px; margin:26px auto;">
+  <div class="card">
+    <h1 style="margin-bottom:6px;">Admin Passage Overrides</h1>
+    <p style="color:var(--muted); font-family:Arial,sans-serif; margin-bottom:10px; line-height:1.5;">
+      Paste passage updates in either JSON object form or block form using question ids followed by a colon.
+      These overrides are stored separately from the generated question banks and survive redeploys.
+    </p>
+    <p style="font-size:.88rem; color:var(--muted); font-family:Arial,sans-serif; margin-bottom:16px;">
+      Current override count: <strong>{{ override_count }}</strong>
+    </p>
+
+    {% if status %}
+    <div style="background:{% if status_kind == 'error' %}#fdf0ef{% else %}#edf7f0{% endif %}; border:1px solid {% if status_kind == 'error' %}var(--danger){% else %}var(--success){% endif %}; border-radius:8px; padding:10px 14px; margin-bottom:14px; color:{% if status_kind == 'error' %}var(--danger){% else %}var(--success){% endif %}; font-size:.92rem; font-family:Arial,sans-serif;">
+      {{ status }}
+    </div>
+    {% endif %}
+
+    {% if applied_updates %}
+    <div class="card" style="background:#f8fbf2; border-color:#cfe0b0; margin-bottom:14px;">
+      <h2 style="margin-bottom:8px;">Applied Updates</h2>
+      <p style="font-family:Arial,sans-serif; line-height:1.6;">{{ applied_updates|join(', ') }}</p>
+    </div>
+    {% endif %}
+
+    {% if parse_errors %}
+    <div class="card" style="background:#fff7ed; border-color:#f0c58a; margin-bottom:14px;">
+      <h2 style="margin-bottom:8px;">Parse Errors</h2>
+      <ul style="padding-left:18px; font-family:Arial,sans-serif; line-height:1.6;">
+        {% for err in parse_errors %}
+        <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      <label for="updates">Passage Updates</label>
+      <textarea id="updates" name="updates" rows="18"
+                style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; font-size:.95rem; font-family:Consolas, monospace; background:#fffef9; margin-bottom:12px;">{{ raw_input }}</textarea>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-dark">Apply Overrides</button>
+      </div>
+    </form>
+
+    <div class="card" style="background:#f7f4ec; margin-top:16px;">
+      <h2 style="margin-bottom:8px;">Accepted Formats</h2>
+      <pre style="white-space:pre-wrap; font-family:Consolas, monospace; font-size:.88rem; line-height:1.5;">ch01_q002:
+Textbook-based passage here.
+
+ch01_q016:
+Another passage here.
+
+or
+
+{
+  "ch01_q002": "Textbook-based passage here.",
+  "ch01_q016": "Another passage here."
+}</pre>
+    </div>
+  </div>
+</div>
+{% endblock %}

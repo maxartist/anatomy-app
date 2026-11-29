@@ -1,0 +1,126 @@
+[
+  {
+    "question": "Evaluate the function f(x)=(32)x for the given values.",
+    "options": {
+      "a": "ⓐ f(2)",
+      "b": "ⓑ f(-2)",
+      "c": "ⓒ f(a)"
+    },
+    "answer": "a",
+    "passage": "For the function y=f(x) , ________ is the independent variable as it can be any value in the domain and ________ is the dependent variable as its value depends on ________ . Many natural events and real-life applications can be modeled using exponential functions. For example, the growth of populations, the spread of viruses, radioactive decay and compounding interest all follow exponential patterns. Examples: f(x)=5x,f(x)=(13)x,f(x)=2.13x Notice that in the exponential function, the variable is the exponent. In our functions so far, the variables were the base. Evaluating a function is the process of finding the value of f(x) for a given value of x. Evaluate the function f(x)=3x for the given values Find the value of an exponential function. The number e , e ≈ 2.718281827 , is like the nu",
+    "id": "alg_ch06_q001"
+  },
+  {
+    "question": "Identifying Exponential Functions Which of the following equations are not exponential functions?",
+    "options": {
+      "a": "f(x)= 4 3( x−2 )",
+      "b": "g(x)= x 3",
+      "c": "h(x)= ( 1 3 ) x",
+      "d": "j(x)= ( −2 ) x"
+    },
+    "answer": "a",
+    "passage": "For the function y=f(x) , ________ is the independent variable as it can be any value in the domain and ________ is the dependent variable as its value depends on ________ . Many natural events and real-life applications can be modeled using exponential functions. For example, the growth of populations, the spread of viruses, radioactive decay and compounding interest all follow exponential patterns. Examples: f(x)=5x,f(x)=(13)x,f(x)=2.13x Notice that in the exponential function, the variable is the exponent. In our functions so far, the variables were the base. Evaluating a function is the process of finding the value of f(x) for a given value of x. Evaluate the function f(x)=3x for the given values Find the value of an exponential function. The number e , e ≈ 2.718281827 , is like the nu",
+    "id": "alg_ch06_q002"
+  },
+  {
+    "question": "Which of the following equations represent exponential functions?",
+    "options": {
+      "a": "f(x)=2 x 2 −3x+1",
+      "b": "g(x)= 0.875 x",
+      "c": "h(x)=1.75x+2",
+      "d": "j(x)= 1095.6 −2x"
+    },
+    "answer": "b",
+    "passage": "For the function y=f(x) , ________ is the independent variable as it can be any value in the domain and ________ is the dependent variable as its value depends on ________ . Many natural events and real-life applications can be modeled using exponential functions. For example, the growth of populations, the spread of viruses, radioactive decay and compounding interest all follow exponential patterns. Examples: f(x)=5x,f(x)=(13)x,f(x)=2.13x Notice that in the exponential function, the variable is the exponent. In our functions so far, the variables were the base. Evaluating a function is the process of finding the value of f(x) for a given value of x. Evaluate the function f(x)=3x for the given values Find the value of an exponential function. The number e , e ≈ 2.718281827 , is like the nu",
+    "id": "alg_ch06_q003"
+  },
+  {
+    "question": "Convert to logarithmic form.",
+    "options": {
+      "a": "ⓐ 8=2x",
+      "b": "ⓑ 10-2=0.01",
+      "c": "ⓒ ex=40"
+    },
+    "answer": "a",
+    "passage": "Since the equations y=logax and x=ay are equivalent, we can go back and forth between them. This will often be the method to solve some exponential and logarithmic equations. To help with converting back and forth, let’s take a close look at the equations. Notice the positions of the exponent and base. If we remember the logarithm is the exponent, it makes the conversion easier. You may want to repeat, “base to the exponent gives us the number.” Convert between exponential and logarithmic form. Convert between exponential and logarithmic form. Remember these logarithmic notations to help complete the following: Common Logarithm logx=logx10 Natural Logarithm lnx=logxe We can solve and evaluate logarithmic equations by using the technique of converting the equation to its equivalent exponent",
+    "id": "alg_ch06_q004"
+  },
+  {
+    "question": "Convert to exponential form.",
+    "options": {
+      "a": "ⓐ log813=4",
+      "b": "ⓑ ln 1=0",
+      "c": "ⓒ log10000=4"
+    },
+    "answer": "a",
+    "passage": "Since the equations y=logax and x=ay are equivalent, we can go back and forth between them. This will often be the method to solve some exponential and logarithmic equations. To help with converting back and forth, let’s take a close look at the equations. Notice the positions of the exponent and base. If we remember the logarithm is the exponent, it makes the conversion easier. You may want to repeat, “base to the exponent gives us the number.” Convert between exponential and logarithmic form. Convert between exponential and logarithmic form. Remember these logarithmic notations to help complete the following: Common Logarithm logx=logx10 Natural Logarithm lnx=logxe We can solve and evaluate logarithmic equations by using the technique of converting the equation to its equivalent exponent",
+    "id": "alg_ch06_q005"
+  },
+  {
+    "question": "Evaluate logarithmic functions. Find the value of x .",
+    "options": {
+      "a": "ⓐ log25x=2",
+      "b": "ⓑ logx4=2",
+      "c": "ⓒ logx13=2"
+    },
+    "answer": "a",
+    "passage": "Since the equations y=logax and x=ay are equivalent, we can go back and forth between them. This will often be the method to solve some exponential and logarithmic equations. To help with converting back and forth, let’s take a close look at the equations. Notice the positions of the exponent and base. If we remember the logarithm is the exponent, it makes the conversion easier. You may want to repeat, “base to the exponent gives us the number.” Convert between exponential and logarithmic form. Convert between exponential and logarithmic form. Remember these logarithmic notations to help complete the following: Common Logarithm logx=logx10 Natural Logarithm lnx=logxe We can solve and evaluate logarithmic equations by using the technique of converting the equation to its equivalent exponent",
+    "id": "alg_ch06_q006"
+  },
+  {
+    "question": "Converting from Exponential Form to Logarithmic Form Write the following exponential equations in logarithmic form.",
+    "options": {
+      "a": "2 3 =8",
+      "b": "5 2 =25",
+      "c": "10 −4 = 1 10,000"
+    },
+    "answer": "b",
+    "passage": "Since the equations y=logax and x=ay are equivalent, we can go back and forth between them. This will often be the method to solve some exponential and logarithmic equations. To help with converting back and forth, let’s take a close look at the equations. Notice the positions of the exponent and base. If we remember the logarithm is the exponent, it makes the conversion easier. You may want to repeat, “base to the exponent gives us the number.” Convert between exponential and logarithmic form. Convert between exponential and logarithmic form. Remember these logarithmic notations to help complete the following: Common Logarithm logx=logx10 Natural Logarithm lnx=logxe We can solve and evaluate logarithmic equations by using the technique of converting the equation to its equivalent exponent",
+    "id": "alg_ch06_q007"
+  },
+  {
+    "question": "Write the following exponential equations in logarithmic form.",
+    "options": {
+      "a": "ⓐ 3 2 =9",
+      "b": "ⓑ 5 3 =125",
+      "c": "ⓒ 2 −1 = 1 2"
+    },
+    "answer": "a",
+    "passage": "Since the equations y=logax and x=ay are equivalent, we can go back and forth between them. This will often be the method to solve some exponential and logarithmic equations. To help with converting back and forth, let’s take a close look at the equations. Notice the positions of the exponent and base. If we remember the logarithm is the exponent, it makes the conversion easier. You may want to repeat, “base to the exponent gives us the number.” Convert between exponential and logarithmic form. Convert between exponential and logarithmic form. Remember these logarithmic notations to help complete the following: Common Logarithm logx=logx10 Natural Logarithm lnx=logxe We can solve and evaluate logarithmic equations by using the technique of converting the equation to its equivalent exponent",
+    "id": "alg_ch06_q008"
+  },
+  {
+    "question": "A doctor injects a patient with 13 milligrams of radioactive dye that decays exponentially. After 12 minutes, there are 4.75 milligrams of dye remaining in the patient’s system. Which is an appropriate model for this situation?",
+    "options": {
+      "a": "ⓐ f( t )=13 ( 0.0805 ) t",
+      "b": "ⓑ f( t )=13 e 0.9195t",
+      "c": "ⓒ f(t)=13 e (−0.0839t)",
+      "d": "ⓓ f( t )= 4.75 1+13 e −0.83925t"
+    },
+    "answer": "c",
+    "passage": "Exponential functions model many situations. If you have a savings account, you have experienced the use of an exponential function. There are two formulas that are used to determine the balance in the account when interest is earned. If a principal, P , is invested at an interest rate, r , for t years, the new balance, A , will depend on how often the interest is compounded. For a principal, P , invested at an interest rate, r , for t years, the new balance, A , is: Other topics that are modeled by exponential functions involve growth and decay. Both also use the formula A=Pert we used for the growth of money. For growth and decay, generally we use A0, as the original amount instead of calling it P, the principal. We see that exponential growth has a positive rate of growth and exponentia",
+    "id": "alg_ch06_q009"
+  },
+  {
+    "question": "Using Logistic Regression to Fit a Model to Data Mobile telephone service has increased rapidly in America since the mid 1990s. Today, almost all residents have cellular service. shows the percentage of Americans with cellular service between the years 1995 and 2012 Source: The World Bank, 2013 . Year Americans with Cellular Service (%) Year Americans with Cellular Service (%) 1995 12.69 2004 62.852 1996 16.35 2005 68.63 1997 20.29 2006 76.64 1998 25.08 2007 82.47 1999 30.81 2008 85.68 2000 38.75 2009 89.14 2001 45.00 2010 91.86 2002 49.16 2011 95.28 2003 55.15 2012 98.17",
+    "options": {
+      "a": "ⓐ Let x represent time in years starting with x=0 for the year 1995. Let y represent the corresponding percentage of residents with cellular service. Use logistic regression to fit a model to these data.",
+      "b": "ⓑ Use the model to calculate the percentage of Americans with cell service in the year 2013. Round to the nearest tenth of a percent.",
+      "c": "ⓒ Discuss the value returned for the upper limit, c. What does this tell you about the model? What would the limiting value be if the model were exact?"
+    },
+    "answer": "a",
+    "passage": "Draw and interpret scatter diagrams (linear, exponential, logarithmic). Fill in the blanks and match the description with the graphs a, b, or c A ________ function has equation fx=mx+b and has a basic shape ________. A ________ function has equation fx=ax, a>0, a≠1 and has a basic shape ________. A ________ function has equation fx=logax, a>0, x>0 and has a basic shape ________. A Scatter Plot is a graph of plotted points that may show a relationship between the variables in a set of data. Draw and interpret scatter diagrams (linear, exponential, logarithmic). Draw and interpret scatter diagrams ( linear, exponential, logarithmic). We can find a linear function that fits the data in the previous problem by “eyeballing” a line that seems to fit. But while estimating a line works relatively ",
+    "id": "alg_ch06_q010"
+  },
+  {
+    "question": "shows the population, in thousands, of harbor seals in the Wadden Sea over the years 1997 to 2012. Year Seal Population (Thousands) Year Seal Population (Thousands) 1997 3.493 2005 19.590 1998 5.282 2006 21.955 1999 6.357 2007 22.862 2000 9.201 2008 23.869 2001 11.224 2009 24.243 2002 12.964 2010 24.344 2003 16.226 2011 24.919 2004 18.137 2012 25.108",
+    "options": {
+      "a": "ⓐ Let x represent time in years starting with x=0 for the year 1997. Let y represent the number of seals in thousands. Use logistic regression to fit a model to these data.",
+      "b": "ⓑ Use the model to predict the seal population for the year 2020.",
+      "c": "ⓒ To the nearest whole number, what is the limiting value of this model?"
+    },
+    "answer": "a",
+    "passage": "Draw and interpret scatter diagrams (linear, exponential, logarithmic). Fill in the blanks and match the description with the graphs a, b, or c A ________ function has equation fx=mx+b and has a basic shape ________. A ________ function has equation fx=ax, a>0, a≠1 and has a basic shape ________. A ________ function has equation fx=logax, a>0, x>0 and has a basic shape ________. A Scatter Plot is a graph of plotted points that may show a relationship between the variables in a set of data. Draw and interpret scatter diagrams (linear, exponential, logarithmic). Draw and interpret scatter diagrams ( linear, exponential, logarithmic). We can find a linear function that fits the data in the previous problem by “eyeballing” a line that seems to fit. But while estimating a line works relatively ",
+    "id": "alg_ch06_q011"
+  }
+]

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Header -->
+<div style="margin-top:12px; margin-bottom:4px;">
+  <h1 style="margin:0;">Welcome back, {{ display_name }}! 👋</h1>
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
+    <div style="font-size:1.1rem; color:#5b9bd5; font-weight:bold;">
+      {{ rank_icon }} {{ rank }}
+    </div>
+    {% if daily_streak and daily_streak > 0 %}
+    <div style="display:inline-flex; align-items:center; gap:4px;
+                background:{% if daily_streak >= 7 %}linear-gradient(135deg,#1e3a5f,#2563a8){% else %}#1a1e2e{% endif %};
+                border:1px solid {% if daily_streak >= 7 %}#60a5fa{% else %}#3a7abf{% endif %};
+                border-radius:20px; padding:3px 10px; font-size:.85rem; font-weight:bold;">
+      🔥 {{ daily_streak }}&nbsp;day{% if daily_streak != 1 %}s{% endif %} streak
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Quote -->
+<div class="quote-box" style="margin-top:10px; margin-bottom:4px; position:relative;"
+     data-quote="{{ quote | e }}" data-src="{{ src | e }}">
+  &ldquo;{{ quote }}&rdquo;<br>
+  <strong style="color:#5b9bd5;">— {{ src }}</strong>
+  <button onclick="var q=this.closest('[data-quote]'); appShare('\u201c'+q.dataset.quote+'\u201d \u2014 '+q.dataset.src+' #AlgebraStudy');"
+          style="position:absolute; top:8px; right:8px; background:transparent; border:none;
+                 cursor:pointer; font-size:1.1rem; opacity:.7; padding:2px 5px;" title="Share">📤</button>
+</div>
+
+<!-- Belt earned -->
+{% if belt %}
+<div class="card" style="background:linear-gradient(135deg,#1e3a5f,#2563a8); color:white; text-align:center; border:none;">
+  <div style="font-size:2.5rem;">🎓</div>
+  <div style="font-size:1.3rem; font-weight:bold;">CALCULUS-READY SCHOLAR ACHIEVED!</div>
+  <div>You mastered all 9 College Algebra chapters. Outstanding work!</div>
+</div>
+{% endif %}
+
+<!-- Rank-up notification -->
+{% if new_ranks %}
+{% for r in new_ranks %}
+<div class="card" style="background:#1a2540; border-color:#3a7abf; text-align:center;">
+  <div style="font-size:1.5rem; color:#e2e8f0;">⬆️ RANK UP!</div>
+  <strong style="color:#60a5fa; font-size:1.1rem;">You are now: {{ r }}</strong>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- ── STUDY BY CHAPTER ─────────────────────────────────────── -->
+<h2 style="margin-top:16px; margin-bottom:6px; font-size:.95rem; color:var(--muted);
+           text-transform:uppercase; letter-spacing:.06em; font-family:Arial,sans-serif;">
+  Study by Chapter
+</h2>
+
+<!-- Algebra Progress Bar -->
+<div class="card" style="padding:12px 16px; margin-bottom:10px;
+     background:linear-gradient(135deg,#111827 0%,#1e2d45 100%);
+     border-color:{% if body_progress.complete %}#fbbf24{% else %}#3a7abf{% endif %};">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+    <div>
+      <span style="font-weight:bold; color:#93c5fd; font-size:.95rem;">📐 Algebra Progress</span>
+      <div style="font-size:.78rem; color:#60a5fa; font-family:Arial,sans-serif; margin-top:2px;">
+        🏅 {{ body_progress.earned_count }}/9 chapter badges
+        &nbsp;·&nbsp;
+        🧩 {{ body_progress.milestone_earned }}/{{ body_progress.milestone_total }} milestones
+      </div>
+    </div>
+    {% if body_progress.complete %}
+    <span style="color:#fbbf24; font-weight:bold; font-size:.9rem;">🏆 ALL CHAPTERS COMPLETE!</span>
+    {% endif %}
+  </div>
+  <div class="progress-wrap" style="margin-top:8px; width:100%;">
+    <div class="progress-fill"
+         style="width:{{ body_progress.pct }}%;
+                background:{% if body_progress.complete %}#fbbf24{% else %}#3a7abf{% endif %};"></div>
+  </div>
+  {% if body_progress.milestone_total %}
+  {% set ms_pct = ((body_progress.milestone_earned / body_progress.milestone_total) * 100) | int %}
+  <div class="progress-wrap" style="margin-top:4px; width:100%; height:4px; background:rgba(255,255,255,.08);">
+    <div style="height:4px; border-radius:2px; background:#6366f1; width:{{ ms_pct }}%; transition:width .4s ease;"></div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Chapter Grid — 3 columns for 9 algebra chapters -->
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:6px;">
+  {% for ch in ch_preview %}
+  <a href="{{ url_for('chapter_quiz', ch_num=ch.chapter) }}"
+     onclick='return openChapterQuizModal(event, {{ url_for("chapter_quiz", ch_num=ch.chapter)|tojson }}, {{ ch.title|tojson }}, {{ ch.count|int }}, {{ ch.mastered|int }}, {{ ch.badge_target|int }}, 5);'
+     style="text-decoration:none;">
+    <div style="
+         border-radius:10px;
+         overflow:hidden;
+         border:2px solid {% if ch.badge_earned %}#3b82f6{% elif ch.pct >= 50 %}#2563a8{% else %}var(--border){% endif %};
+         background:#0f172a;
+         cursor:pointer;
+         box-shadow:{% if ch.badge_earned %}0 0 8px rgba(59,130,246,.4){% else %}0 2px 5px rgba(0,0,0,.4){% endif %};">
+      <!-- Chapter header -->
+      <div style="width:100%; padding:10px 8px 6px;
+                  background:linear-gradient(135deg,#1e3a5f 0%,#1a2744 100%);
+                  position:relative; min-height:54px; display:flex; align-items:center; justify-content:center;">
+        <div style="font-size:2rem; line-height:1; text-align:center;">{{ ch.emoji }}</div>
+        <div style="position:absolute; top:4px; left:6px;
+                    background:rgba(0,0,0,.75); color:#93c5fd;
+                    font-size:.52rem; font-weight:bold; font-family:Arial,sans-serif;
+                    padding:1px 5px; border-radius:20px; line-height:1.5;">
+          Ch.{{ ch.chapter }}
+        </div>
+        {% if ch.badge_earned %}
+        <div style="position:absolute; top:4px; right:6px;
+                    background:#ca8a04; color:#fff;
+                    font-size:.5rem; font-weight:bold; font-family:Arial,sans-serif;
+                    padding:1px 5px; border-radius:20px; line-height:1.5;">★</div>
+        {% elif ch.pct > 0 %}
+        <div style="position:absolute; top:4px; right:6px;
+                    background:rgba(0,0,0,.7); color:#60a5fa;
+                    font-size:.5rem; font-family:Arial,sans-serif;
+                    padding:1px 5px; border-radius:20px; line-height:1.5;">{{ ch.pct }}%</div>
+        {% endif %}
+      </div>
+      <!-- Label -->
+      <div style="padding:5px 6px 6px;">
+        <div style="font-size:.62rem; font-weight:bold; font-family:Arial,sans-serif;
+                    color:{% if ch.badge_earned %}#93c5fd{% else %}#60a5fa{% endif %};
+                    line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          {{ ch.part }}
+        </div>
+        {% if ch.pct > 0 %}
+        <div style="height:2px; background:#1e2a40; border-radius:2px; margin-top:3px;">
+          <div style="height:2px; border-radius:2px; width:{{ ch.pct }}%;
+               background:{% if ch.badge_earned %}#3b82f6{% elif ch.pct == 100 %}#fbbf24{% else %}#2563a8{% endif %};"></div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<a href="{{ url_for('chapters') }}" style="text-decoration:none; display:block; margin-bottom:14px;">
+  <div style="text-align:center; font-size:.83rem; color:#60a5fa;
+              font-family:Arial,sans-serif; padding:5px 0;">
+    📖 View all 9 chapters &amp; full progress →
+  </div>
+</a>
+
+<!-- Quick links -->
+<div style="display:flex; gap:8px; margin-top:4px; flex-wrap:wrap;">
+  <a href="{{ url_for('algebra_evaluation') }}"
+     style="flex:1; min-width:110px; display:block; text-align:center; padding:10px 8px;
+            background:#14253a; border:1px solid #5b9bd5; border-radius:8px;
+            color:#b7d7ff; font-weight:bold; text-decoration:none; font-size:.9rem;">🧭 Evaluation</a>
+  <a href="{{ url_for('stats') }}"
+     style="flex:1; min-width:110px; display:block; text-align:center; padding:10px 8px;
+            background:#1e3a5f; border:1px solid #3a7abf; border-radius:8px;
+            color:#93c5fd; font-weight:bold; text-decoration:none; font-size:.9rem;">📊 Stats</a>
+  <a href="{{ url_for('chapters') }}"
+     style="flex:1; min-width:110px; display:block; text-align:center; padding:10px 8px;
+            background:#1a2744; border:1px solid #3a7abf; border-radius:8px;
+            color:#93c5fd; font-weight:bold; text-decoration:none; font-size:.9rem;">📚 Chapters</a>
+</div>
+
+<div style="margin-top:10px; font-size:.78rem; color:var(--muted); font-family:Arial,sans-serif; text-align:center;">
+  Evaluation uses one short representative question from each algebra chapter to flag weak areas fast.
+</div>
+
+{% endblock %}

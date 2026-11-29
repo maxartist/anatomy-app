@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .adm-section { background:#fff; border:1px solid #ddd; border-radius:10px; padding:16px 18px; margin-bottom:18px; }
+  .adm-section h2 { margin:0 0 12px; font-size:1.05rem; color:#2a3a1a; border-bottom:1px solid #eee; padding-bottom:8px; }
+  .adm-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+  .adm-table th { background:#f5f2eb; text-align:left; padding:7px 10px; border-bottom:2px solid #ddd; font-family:Arial,sans-serif; }
+  .adm-table td { padding:7px 10px; border-bottom:1px solid #eee; vertical-align:middle; font-family:Arial,sans-serif; }
+  .a-badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:.8rem; font-weight:bold; }
+  .a-green  { background:#e8f5e9; color:#2e7d32; }
+  .a-gold   { background:#fff8e1; color:#f57f17; }
+  .a-blue   { background:#e3f2fd; color:#1565c0; }
+  .a-red    { background:#fce4ec; color:#b71c1c; }
+  .a-muted  { background:#f5f5f5; color:#888; }
+  .action-btn { padding:5px 12px; border:none; border-radius:6px; cursor:pointer;
+                font-size:.82rem; font-family:Arial,sans-serif; font-weight:bold; }
+  .btn-block-u { background:#fff3e0; color:#e65100; }
+  .btn-unblock { background:#e8f5e9; color:#2e7d32; }
+  .btn-term    { background:#fce4ec; color:#b71c1c; }
+  .star-bar span { cursor:default; font-size:1rem; }
+  #adm-toast { position:fixed; bottom:22px; right:22px; background:#333; color:#fff;
+               padding:12px 20px; border-radius:10px; font-size:.9rem; z-index:9999;
+               display:none; font-family:Arial,sans-serif; }
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5);
+                   z-index:1000; align-items:center; justify-content:center; padding:16px; }
+  .modal-overlay.show { display:flex; }
+  .modal-card { background:#fff; border-radius:14px; padding:24px; max-width:480px; width:100%;
+                box-shadow:0 12px 40px rgba(0,0,0,.3); }
+  .modal-card h3 { margin:0 0 14px; }
+</style>
+
+<!-- Back link -->
+<div style="margin:8px 0 14px;">
+  <a href="{{ url_for('admin_panel') }}" style="font-size:.88rem; color:#1565c0; font-family:Arial,sans-serif;">
+    ← Back to Admin Panel
+  </a>
+</div>
+
+<!-- ── PROFILE HEADER ────────────────────────────────────── -->
+<div class="adm-section">
+  <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+    <div style="font-size:2.8rem;">👤</div>
+    <div style="flex:1;">
+      <h1 style="margin:0 0 4px; font-size:1.4rem;">{{ summary.display_name }}</h1>
+      <div style="font-size:.85rem; color:#555; font-family:Arial,sans-serif;">
+        Key: <code>{{ key }}</code>
+        &nbsp;·&nbsp; Email: <span id="lbl-email">{{ summary.email or '—' }}</span>
+        &nbsp;·&nbsp; Last session: {{ summary.last_session or 'never' }}
+        &nbsp;·&nbsp; Rank: {{ summary.rank or '—' }}
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="action-btn a-blue" onclick="openEmail()">✉ Email</button>
+      {% if summary.blocked %}
+      <button class="action-btn btn-unblock" onclick="doAction('unblock')">Unblock</button>
+      {% else %}
+      <button class="action-btn btn-block-u" onclick="doAction('block')">Block</button>
+      {% endif %}
+      <button class="action-btn btn-term" onclick="doTerminate()">Delete Account</button>
+    </div>
+  </div>
+
+  <!-- quick stats -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-top:14px;">
+    <div style="background:#f5f2eb; border-radius:8px; padding:10px; text-align:center;">
+      <div style="font-size:1.5rem; font-weight:bold; color:#3a7a2f;">{{ summary.mastered }}</div>
+      <div style="font-size:.74rem; color:#666; font-family:Arial,sans-serif;">Q Mastered</div>
+    </div>
+    <div style="background:#f5f2eb; border-radius:8px; padding:10px; text-align:center;">
+      <div style="font-size:1.5rem; font-weight:bold; color:#f57f17;">{{ summary.chapter_badges }}</div>
+      <div style="font-size:.74rem; color:#666; font-family:Arial,sans-serif;">Ch Badges</div>
+    </div>
+    <div style="background:#f5f2eb; border-radius:8px; padding:10px; text-align:center;">
+      <div style="font-size:1.5rem; font-weight:bold; color:#6a1b9a;">{{ summary.quiz3d_stars }}</div>
+      <div style="font-size:.74rem; color:#666; font-family:Arial,sans-serif;">3D Stars</div>
+    </div>
+    <div style="background:#f5f2eb; border-radius:8px; padding:10px; text-align:center;">
+      <div style="font-size:1.5rem; font-weight:bold; color:#1565c0;">{{ summary.quiz2d_stars }}</div>
+      <div style="font-size:.74rem; color:#666; font-family:Arial,sans-serif;">2D Stars</div>
+    </div>
+    {% if summary.blocked %}
+    <div style="background:#fce4ec; border-radius:8px; padding:10px; text-align:center;">
+      <div style="font-size:1.2rem; font-weight:bold; color:#b71c1c;">🚫 Blocked</div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── ALGEBRA ACCESS ───────────────────────────────────────── -->
+<div class="adm-section">
+  <h2>📐 Algebra Access</h2>
+  <p style="font-size:.85rem; color:#555; font-family:Arial,sans-serif; margin:0 0 10px;">
+    {% if summary.algebra_access %}
+      <span style="color:#5a3a8a; font-weight:bold;">✓ Granted</span> — this student can access the Algebra App.
+    {% else %}
+      <span style="color:#888;">Not granted</span> — student cannot see the Algebra tile.
+    {% endif %}
+  </p>
+  {% if summary.algebra_access %}
+  <button class="action-btn a-red" onclick="toggleAlgebra('revoke_algebra')">Revoke Algebra Access</button>
+  {% else %}
+  <button class="action-btn a-blue" onclick="toggleAlgebra('grant_algebra')">Grant Algebra Access</button>
+  {% endif %}
+</div>
+
+<!-- ── PCEP ACCESS ────────────────────────────────────────────── -->
+<div class="adm-section">
+  <h2>🐍 PCEP Python Access</h2>
+  <p style="font-size:.85rem; color:#555; font-family:Arial,sans-serif; margin:0 0 10px;">
+    {% if summary.pcep_access %}
+      <span style="color:#3a7a3a; font-weight:bold;">✓ Granted</span> — this student can access the PCEP Python Practice app.
+    {% else %}
+      <span style="color:#888;">Not granted</span> — student cannot see the PCEP tile.
+    {% endif %}
+  </p>
+  {% if summary.pcep_access %}
+  <button class="action-btn a-red" onclick="togglePcep('revoke_pcep')">Revoke PCEP Access</button>
+  {% else %}
+  <button class="action-btn a-blue" onclick="togglePcep('grant_pcep')">Grant PCEP Access</button>
+  {% endif %}
+</div>
+
+<!-- ── SET EMAIL ──────────────────────────────────────────── -->
+<div class="adm-section">
+  <h2>✏ Set Email Address</h2>
+  <div style="display:flex; gap:8px; max-width:480px;">
+    <input type="email" id="new-email" value="{{ summary.email or '' }}" placeholder="student@example.com"
+           style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px; font-family:Arial,sans-serif;">
+    <button class="action-btn a-blue" style="padding:8px 16px;" onclick="setEmail()">Save</button>
+  </div>
+</div>
+
+<!-- ── ASSIGNMENTS ────────────────────────────────────────── -->
+<div class="adm-section">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+    <h2 style="margin:0; border:none; padding:0;">📋 Assignments</h2>
+    <button class="action-btn a-blue" style="padding:7px 14px;" onclick="openAssign()">+ New Assignment</button>
+  </div>
+  {% if summary.assignments %}
+  <table class="adm-table">
+    <thead><tr><th>ID</th><th>Chapters</th><th>Due</th><th>Note</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for a in summary.assignments %}
+    <tr>
+      <td style="font-size:.75rem; color:#aaa;" title="{{ a.id }}">{{ a.id[:12] }}…</td>
+      <td>
+        {% for c in a.chapters %}
+        <span class="a-badge a-blue" style="margin:1px;">Ch{{ c }}</span>
+        {% endfor %}
+      </td>
+      <td style="font-size:.82rem;">{{ a.due or '—' }}</td>
+      <td style="font-size:.82rem; color:#555;">{{ a.note or '—' }}</td>
+      <td>
+        {% if a.get('completed') %}
+          <span class="a-badge a-green">✓ Done</span>
+        {% else %}
+          <span class="a-badge a-gold">Pending</span>
+        {% endif %}
+      </td>
+      <td>
+        <button class="action-btn a-red" onclick="dismissAssign('{{ a.id }}')">Remove</button>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#aaa; font-size:.88rem; font-family:Arial,sans-serif;">No active assignments.</p>
+  {% endif %}
+</div>
+
+<!-- ── CHAPTER MASTERY TABLE ─────────────────────────────── -->
+<div class="adm-section">
+  <h2>📚 Chapter Progress</h2>
+  <div style="overflow-x:auto;">
+  <table class="adm-table">
+    <thead>
+      <tr>
+        <th>Ch</th><th>Title</th><th>Mastered</th><th>Badge</th><th>3D ★</th><th>2D ★</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for ch in ch_detail %}
+    <tr {% if ch.badge %}style="background:#fffde7;"{% endif %}>
+      <td style="font-weight:bold;">{{ ch.num }}</td>
+      <td>{{ ch.title }}</td>
+      <td>
+        {% if ch.total > 0 %}
+          <span class="a-badge {% if ch.mastered == ch.total %}a-green{% elif ch.mastered > 0 %}a-gold{% else %}a-muted{% endif %}">
+            {{ ch.mastered }}/{{ ch.total }}
+          </span>
+        {% else %}
+          <span class="a-badge a-muted">—</span>
+        {% endif %}
+      </td>
+      <td>{% if ch.badge %}🏅{% else %}—{% endif %}</td>
+      <td>{% if ch.quiz3d %}⭐{% else %}—{% endif %}</td>
+      <td>{% if ch.quiz2d %}⭐{% else %}—{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ── 3-D REGION STARS ───────────────────────────────────── -->
+{% if region_stars %}
+<div class="adm-section">
+  <h2>🦴 3D Quiz — Region Stars</h2>
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    {% for rs in region_stars %}
+    <span class="a-badge a-gold">⭐ {{ rs }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ── SESSION HISTORY ────────────────────────────────────── -->
+{% if sessions %}
+<div class="adm-section">
+  <h2>🕘 Recent Sessions (last {{ sessions|length }})</h2>
+  <table class="adm-table">
+    <thead><tr><th>Time</th><th>Chapter</th><th>Result</th><th>Mode</th></tr></thead>
+    <tbody>
+    {% for s in sessions %}
+    <tr>
+      <td style="font-size:.8rem; color:#777;">{{ s.get('ts','—') }}</td>
+      <td>{% if s.get('chapter') %}Ch{{ s.chapter }}{% else %}—{% endif %}</td>
+      <td>
+        {% if s.get('correct') is not none and s.get('total') %}
+          <span class="a-badge {% if s.correct == s.total %}a-green{% else %}a-gold{% endif %}">
+            {{ s.correct }}/{{ s.total }}
+          </span>
+        {% else %}—{% endif %}
+      </td>
+      <td style="font-size:.8rem;">{{ s.get('mode','—') }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<!-- ── ASSIGN MODAL ───────────────────────────────────────── -->
+<div id="assign-modal" class="modal-overlay" onclick="if(event.target===this)closeAssign()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3>📋 New Assignment for {{ summary.display_name }}</h3>
+    <label style="font-family:Arial,sans-serif; font-size:.88rem; display:block; margin-bottom:4px;">Chapters</label>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; max-height:180px; overflow-y:auto; padding:4px;">
+      {% for ch in chapters %}
+      <label style="display:flex; align-items:center; gap:5px; background:#f5f2eb; border:1px solid #ddd;
+                    border-radius:6px; padding:5px 10px; cursor:pointer; font-size:.82rem; font-family:Arial,sans-serif;">
+        <input type="checkbox" class="assign-ch" value="{{ ch.num }}">
+        Ch{{ ch.num }}: {{ ch.title|truncate(28,true,'…') }}
+      </label>
+      {% endfor %}
+    </div>
+    <label style="font-family:Arial,sans-serif; font-size:.88rem; display:block;">Due date</label>
+    <input type="date" id="assign-due" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px;">
+    <label style="font-family:Arial,sans-serif; font-size:.88rem; display:block;">Note</label>
+    <input type="text" id="assign-note" placeholder="Optional note to student" maxlength="200">
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="submitAssign()">✅ Assign</button>
+      <button class="btn btn-dark"    style="flex:1;" onclick="closeAssign()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── EMAIL MODAL ────────────────────────────────────────── -->
+<div id="email-modal" class="modal-overlay" onclick="if(event.target===this)closeEmail()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3>✉ Email {{ summary.display_name }}</h3>
+    <label style="font-family:Arial,sans-serif; font-size:.88rem; display:block;">To</label>
+    <input type="email" id="em-to" value="{{ summary.email or '' }}" placeholder="Email address"
+           style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px;">
+    <label style="font-family:Arial,sans-serif; font-size:.88rem; display:block;">Subject</label>
+    <input type="text" id="em-subj" placeholder="A&P reminder"
+           style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px;">
+    <label style="font-family:Arial,sans-serif; font-size:.88rem; display:block;">Message</label>
+    <textarea id="em-body" rows="4" placeholder="Hi {{ summary.display_name }}…"
+              style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;
+                     font-family:Arial,sans-serif; resize:vertical;"></textarea>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="submitEmail()">Send</button>
+      <button class="btn btn-dark"    style="flex:1;" onclick="closeEmail()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="adm-toast"></div>
+
+<script>
+var USER_KEY = {{ key | tojson }};
+
+function showToast(msg, ok) {
+  var t = document.getElementById('adm-toast');
+  t.textContent = (ok ? '✅ ' : '❌ ') + msg;
+  t.style.background = ok ? '#2e7d32' : '#b71c1c';
+  t.style.display = 'block';
+  setTimeout(function() { t.style.display = 'none'; }, 3500);
+}
+
+function doAction(action) {
+  var confirmMsgs = { block:'Block this user?', unblock:'Unblock this user?', terminate:'Permanently DELETE this account?' };
+  if (!confirm(confirmMsgs[action] || action + '?')) return;
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ action:action, user_key:USER_KEY })
+  }).then(function(r){return r.json();}).then(function(d){
+    showToast(d.msg || d.error, d.ok);
+    if (d.ok) setTimeout(function(){ location.href='/admin/panel'; }, 1400);
+  });
+}
+
+function doTerminate() { doAction('terminate'); }
+
+function toggleAlgebra(action) {
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ action:action, user_key:USER_KEY })
+  }).then(function(r){return r.json();}).then(function(d){
+    showToast(d.msg || d.error, d.ok);
+    if (d.ok) setTimeout(function(){ location.reload(); }, 1000);
+  });
+}
+
+function togglePcep(action) {
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ action:action, user_key:USER_KEY })
+  }).then(function(r){return r.json();}).then(function(d){
+    showToast(d.msg || d.error, d.ok);
+    if (d.ok) setTimeout(function(){ location.reload(); }, 1000);
+  });
+}
+
+function setEmail() {
+  var e = document.getElementById('new-email').value.trim();
+  if (!e) return;
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ action:'set_email', user_key:USER_KEY, email:e })
+  }).then(function(r){return r.json();}).then(function(d){
+    showToast(d.msg || d.error, d.ok);
+    if (d.ok) document.getElementById('lbl-email').textContent = e;
+  });
+}
+
+function openAssign() { document.getElementById('assign-modal').classList.add('show'); }
+function closeAssign() { document.getElementById('assign-modal').classList.remove('show'); }
+
+function submitAssign() {
+  var chapters = Array.from(document.querySelectorAll('.assign-ch:checked')).map(function(cb){ return parseInt(cb.value); });
+  if (!chapters.length) { alert('Select at least one chapter.'); return; }
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      action:'assign', user_key:USER_KEY,
+      chapters:chapters,
+      due:document.getElementById('assign-due').value,
+      note:document.getElementById('assign-note').value
+    })
+  }).then(function(r){return r.json();}).then(function(d){
+    closeAssign();
+    showToast(d.msg || d.error, d.ok);
+    if (d.ok) setTimeout(function(){ location.reload(); }, 1400);
+  });
+}
+
+function dismissAssign(aid) {
+  if (!confirm('Remove this assignment?')) return;
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ action:'dismiss_assignment', user_key:USER_KEY, assignment_id:aid })
+  }).then(function(r){return r.json();}).then(function(d){
+    showToast(d.msg || d.error, d.ok);
+    if (d.ok) setTimeout(function(){ location.reload(); }, 1400);
+  });
+}
+
+function openEmail()  { document.getElementById('email-modal').classList.add('show'); }
+function closeEmail() { document.getElementById('email-modal').classList.remove('show'); }
+
+function submitEmail() {
+  var to   = document.getElementById('em-to').value.trim();
+  var subj = document.getElementById('em-subj').value.trim();
+  var body = document.getElementById('em-body').value.trim();
+  if (!to || !subj || !body) { alert('Please fill all fields.'); return; }
+  fetch('/admin/action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ action:'send_email', user_key:USER_KEY, to:to, subject:subj, body:body })
+  }).then(function(r){return r.json();}).then(function(d){
+    closeEmail();
+    showToast(d.msg || d.error, d.ok);
+  });
+}
+</script>
+{% endblock %}

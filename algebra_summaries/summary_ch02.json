@@ -1,0 +1,135 @@
+{
+  "chapter": 2,
+  "title": "Chapter 2",
+  "part": "Chapter 2",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 2 to earn the chapter badge.",
+  "overview": "We now want to include fractions and decimals on the number line. In this example we will locate and plot the following points: 1 5 , − 4 5 , 3 , 7 4 , − 9 2 , −5 and 8 3",
+  "total_questions": 8,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "We now want to include fractions and decimals on the number line. In this example we will locate and plot the following points: 1 5 , − 4 5 , 3 , 7 4 , − 9 2 , −5 and 8 3",
+      "key_terms": [
+        "Include",
+        "Fractions",
+        "Decimals",
+        "Number",
+        "Example",
+        "Locate"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "We now want to include fractions and decimals on the number line. In this example we will locate and plot the following points: 1 5 , − 4 5 , 3 , 7 4 , − 9 2 , −5 and 8 3",
+      "key_terms": [
+        "Include",
+        "Fractions",
+        "Decimals",
+        "Number",
+        "Example",
+        "Locate"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Plot each point in the rectangular coordinate system and identify the quadrant in which the point is located: ⓐ ( −5 , 4 ) ⓑ ( −3 , −4 ) ⓒ ( 2 , −3 ) ⓓ ( 0 , −1 ) ⓔ ( 3 , 5 2 ) .",
+      "key_terms": [
+        "Point",
+        "Rectangular",
+        "Coordinate",
+        "System",
+        "Identify",
+        "Quadrant"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "ⓐ ( −4 , 2 ) ⓑ ( −1 , −2 ) ⓒ ( 3 , −5 ) ⓓ ( −3 , 0 ) ⓔ ( 5 3 , 2 ) ⓐ ( −2 , −3 ) ⓑ ( 3 , −3 ) ⓒ ( −4 , 1 ) ⓓ ( 4 , −1 ) ⓔ ( 3 2 , 1 )",
+      "key_terms": [],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "An old story describes how seventeenth-century philosopher/mathematician René Descartes, while sick in bed, invented the system that has become the foundation of algebra. According to the story, Descartes was staring at a fly crawling on the ceiling when he realized that he could describe the fly’s location in relation to the perpendicular lines formed by the adjacent walls of his room. He viewed the perpendicular lines as horizontal and vertical axes. Further, by dividing each axis into equal unit lengths, Descartes saw that it was possible to locate any object in a two-dimensional plane using just two numbers—the displacement from the horizontal axis and the displacement from the vertical axis. While there is evidence that ideas similar to Descartes’ grid system existed centuries earlier, it was Descartes who introduced the components that comprise the Cartesian coordinate system , a grid system having perpendicular axes. Descartes named the horizontal axis the x- axis and the vertical axis the y- axis .",
+      "key_terms": [
+        "Story",
+        "Describes",
+        "Seventeenth-Century",
+        "Philosopher",
+        "Mathematician",
+        "Descartes"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "We can plot a set of points to represent an equation. When such an equation contains both an x variable and a y variable, it is called an equation in two variables . Its graph is called a graph in two variables . Any graph on a two-dimensional plane is a graph in two variables. Suppose we want to graph the equation y = 2 x − 1. We can begin by substituting a value for x into the equation and determining the resulting value of y . Each pair of x - and y -values is an ordered pair that can be plotted. lists values of x from –3 to 3 and the resulting values for y .",
+      "key_terms": [
+        "Points",
+        "Represent",
+        "Contains",
+        "Variable",
+        "Called",
+        "Variables"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Most graphing calculators require similar techniques to graph an equation. The equations sometimes have to be manipulated so they are written in the style y = _____ . The TI-84 Plus, and many other calculator makes and models, have a mode function, which allows the window (the screen for viewing the graph) to be altered so the pertinent parts of a graph can be seen. For example, the equation y = 2 x − 20 has been entered in the TI-84 Plus shown in a. In b, the resulting graph is shown. Notice that we cannot see on the screen where the graph crosses the axes. The standard window screen on the TI-84 Plus shows −10 ≤ x ≤ 10 , and −10 ≤ y ≤ 10. See c .",
+      "key_terms": [
+        "Graphing",
+        "Calculators",
+        "Require",
+        "Similar",
+        "Techniques",
+        "Graph"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Finding",
+      "summary": "The intercepts of a graph are points at which the graph crosses the axes. The x- intercept is the point at which the graph crosses the x- axis. At this point, the y- coordinate is zero. The y- intercept is the point at which the graph crosses the y- axis. At this point, the x- coordinate is zero. To determine the x- intercept, we set y equal to zero and solve for x . Similarly, to determine the y- intercept, we set x equal to zero and solve for y . For example, lets find the intercepts of the equation y = 3 x − 1.",
+      "key_terms": [
+        "Intercepts",
+        "Graph",
+        "Points",
+        "Crosses",
+        "Intercept",
+        "Point"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Derived from the Pythagorean Theorem , the distance formula is used to find the distance between two points in the plane. The Pythagorean Theorem, a 2 + b 2 = c 2 , is based on a right triangle where a and b are the lengths of the legs adjacent to the right angle, and c is the length of the hypotenuse. See . The relationship of sides | x 2 − x 1 | and | y 2 − y 1 | to side d is the same as that of sides a and b to side c. We use the absolute value symbol to indicate that the length is a positive number because the absolute value of any number is positive. (For example, | −3 | = 3. ) The symbols | x 2 − x 1 | and | y 2 − y 1 | indicate that the lengths of the sides of the triangle are positive. To find the length c , take the square root of both sides of the Pythagorean Theorem.",
+      "key_terms": [
+        "Derived",
+        "Pythagorean",
+        "Theorem",
+        "Distance",
+        "Formula",
+        "Between"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "When the endpoints of a line segment are known, we can find the point midway between them. This point is known as the midpoint and the formula is known as the midpoint formula . Given the endpoints of a line segment, ( x 1 , y 1 ) and ( x 2 , y 2 ) , the midpoint formula states how to find the coordinates of the midpoint M . A graphical view of a midpoint is shown in . Notice that the line segments on either side of the midpoint are congruent.",
+      "key_terms": [
+        "Endpoints",
+        "Segment",
+        "Known",
+        "Point",
+        "Midway",
+        "Between"
+      ],
+      "qa": []
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "chapter": 28,
+  "title": "Development and Inheritance",
+  "part": "New Life",
+  "emoji": "👶",
+  "badge_msg": "Development & Inheritance mastered — your legacy!",
+  "overview": "suckling triggers oxytocin release, which stimulates myoepithelial cells to squeeze milk from alveoli. Breast milk then drains toward the nipple pores to be consumed by the infant.",
+  "total_questions": 28,
+  "total_topics": 7,
+  "topics": [
+    {
+      "topic": "Fertilization",
+      "summary": "How do sperm penetrate the corona radiata? Some sperm undergo a spontaneous acrosomal reaction, which is an acrosomal reaction not triggered by contact with the zona pellucida. The digestive enzymes released by this reaction digest the extracellular matrix of the corona radiata. As you can see, the first sperm to reach the oocyte is never the one to fertilize it. Rather, hundreds of sperm cells must undergo the acrosomal reaction, each helping to degrade the corona radiata and zona pellucida until a path is created to allow one sperm to contact and fuse with the plasma membrane of the oocyte. If you consider the loss of millions of sperm between entry into the vagina and degradation of the zona pellucida, you can understand why a low sperm count can cause male infertility.\n\nAs it is swept along the distal uterine tube, the oocyte encounters the surviving capacitated sperm, which stream toward it in response to chemical attractants released by the cells of the corona radiata. To reach the oocyte itself, the sperm must penetrate the two protective layers.",
+      "key_terms": [
+        "Breast",
+        "Colostrum",
+        "Mature",
+        "Foremilk",
+        "Transit",
+        "Sperm"
+      ],
+      "qa": [
+        {
+          "q": "Sperm and ova are similar in terms of ________.",
+          "a": "chromosome number",
+          "topic": "Fertilization"
+        },
+        {
+          "q": "Although the male ejaculate contains hundreds of millions of sperm, ________.",
+          "a": "most do not reach the oocyte",
+          "topic": "Fertilization"
+        },
+        {
+          "q": "As sperm first reach the oocyte, they will contact the ________.",
+          "a": "corona radiata",
+          "topic": "Fertilization"
+        },
+        {
+          "q": "Fusion of pronuclei occurs during ________.",
+          "a": "fertilization",
+          "topic": "Fertilization"
+        },
+        {
+          "q": "Sperm must first complete ________ to enable the fertilization of an oocyte.",
+          "a": "capacitation",
+          "topic": "Fertilization"
+        }
+      ]
+    },
+    {
+      "topic": "Embryonic Development",
+      "summary": "As the zygote travels toward the uterus, it undergoes numerous cleavages in which the number of cells doubles (blastomeres). Upon reaching the uterus, the conceptus has become a tightly packed sphere of cells called the morula, which then forms into a blastocyst consisting of an inner cell mass within a fluid-filled cavity surrounded by trophoblasts. The blastocyst implants in the uterine wall, the trophoblasts fuse to form a syncytiotrophoblast, and the conceptus is enveloped by the endometrium. Four embryonic membranes form to support the growing embryo: the amnion, the yolk sac, the allantois, and the chorion. The chorionic villi of the chorion extend into the endometrium to form the fetal portion of the placenta. The placenta supplies the growing embryo with oxygen and nutrients; it also removes carbon dioxide and other metabolic wastes.\n\nWhen implantation succeeds and the blastocyst adheres to the endometrium, the superficial cells of the trophoblast fuse with each other, forming the syncytiotrophoblast , a multinucleated body that digests endometrial cells to firmly secure the b",
+      "key_terms": [
+        "Sperm",
+        "Cleavage",
+        "Embryonic",
+        "Development",
+        "Distinguish",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "Cleavage produces daughter cells called ________.",
+          "a": "blastomeres",
+          "topic": "Embryonic Development"
+        },
+        {
+          "q": "The conceptus, upon reaching the uterus, first ________.",
+          "a": "divides",
+          "topic": "Embryonic Development"
+        },
+        {
+          "q": "The inner cell mass of the blastocyst is destined to become the ________.",
+          "a": "embryo",
+          "topic": "Embryonic Development"
+        },
+        {
+          "q": "Which primary germ layer gave rise to the cells that eventually became the central nervous system?",
+          "a": "ectoderm",
+          "topic": "Embryonic Development"
+        },
+        {
+          "q": "What would happen if the trophoblast did not secrete hCG upon implantation of the blastocyst?",
+          "a": "Menses would flush the blastocyst out of the uterus.",
+          "topic": "Embryonic Development"
+        },
+        {
+          "q": "During what process does the amnion envelop the embryo?",
+          "a": "embryonic folding",
+          "topic": "Embryonic Development"
+        },
+        {
+          "q": "The placenta is formed from ________.",
+          "a": "the mother’s endometrium and the embryo’s chorionic membrane",
+          "topic": "Embryonic Development"
+        }
+      ]
+    },
+    {
+      "topic": "Fetal Development",
+      "summary": "During weeks 9–12 of fetal development, the brain continues to expand, the body elongates, and ossification continues. Fetal movements are frequent during this period, but are jerky and not well-controlled. The bone marrow begins to take over the process of erythrocyte production—a task that the liver performed during the embryonic period. The liver now secretes bile. The fetus circulates amniotic fluid by swallowing it and producing urine. The eyes are well-developed by this stage, but the eyelids are fused shut. The fingers and toes begin to develop nails. By the end of week 12, the fetus measures approximately 9 cm (3.5 in) from crown to rump.\n\nDevelopmental weeks 21–30 are characterized by rapid weight gain, which is important for maintaining a stable body temperature after birth. The bone marrow completely takes over erythrocyte synthesis, and the axons of the spinal cord begin to be myelinated, or coated in the electrically insulating glial cell sheaths that are necessary for efficient nervous system functioning. (The process of myelination is not completed until adolescence.",
+      "key_terms": [
+        "Sperm",
+        "Cleavage",
+        "Embryonic",
+        "Development",
+        "Distinguish",
+        "Describe"
+      ],
+      "qa": [
+        {
+          "q": "The foramen ovale causes the fetal circulatory system to bypass the ________.",
+          "a": "lungs",
+          "topic": "Fetal Development"
+        },
+        {
+          "q": "What happens to the urine excreted by the fetus when the kidneys begin to function?",
+          "a": "It adds to the amniotic fluid.",
+          "topic": "Fetal Development"
+        },
+        {
+          "q": "During weeks 9–12 of fetal development, ________.",
+          "a": "bone marrow begins to assume erythrocyte production",
+          "topic": "Fetal Development"
+        }
+      ]
+    },
+    {
+      "topic": "Changes During Pregnancy, Labor, and Birth",
+      "summary": "Nausea and vomiting, sometimes triggered by an increased sensitivity to odors, are common during the first few weeks to months of pregnancy. This phenomenon is often referred to as “morning sickness,” although the nausea may persist all day. The source of pregnancy nausea is thought to be the increased circulation of pregnancy-related hormones, specifically circulating estrogen, progesterone, and hCG. Decreased intestinal peristalsis may also contribute to nausea. By about week 12 of pregnancy, nausea typically subsides.\n\nHormones (especially estrogens, progesterone, and hCG) secreted by the corpus luteum and later by the placenta are responsible for most of the changes experienced during pregnancy. Estrogen maintains the pregnancy, promotes fetal viability, and stimulates tissue growth in the mother and developing fetus. Progesterone prevents new ovarian follicles from developing and suppresses uterine contractility.\n\nThe expulsion stage begins when the fetal head enters the birth canal and ends with birth of the newborn.",
+      "key_terms": [
+        "Embryonic",
+        "Development",
+        "Thyrotropin",
+        "Prolactin",
+        "Sperm",
+        "Cleavage"
+      ],
+      "qa": [
+        {
+          "q": "Progesterone secreted by the placenta suppresses ________ to prevent maturation of ovarian follicles.",
+          "a": "FSH and LH",
+          "topic": "Changes During Pregnancy, Labor, and Birth"
+        },
+        {
+          "q": "Which of the following is a possible culprit of “morning sickness”?",
+          "a": "decreased intestinal peristalsis",
+          "topic": "Changes During Pregnancy, Labor, and Birth"
+        },
+        {
+          "q": "How does the decrease in progesterone at the last weeks of pregnancy help to bring on labor?",
+          "a": "decreasing the inhibition of uterine contractility",
+          "topic": "Changes During Pregnancy, Labor, and Birth"
+        },
+        {
+          "q": "Which of these fetal presentations is the easiest for vaginal birth?",
+          "a": "vertex occiput anterior",
+          "topic": "Changes During Pregnancy, Labor, and Birth"
+        }
+      ]
+    },
+    {
+      "topic": "Adjustments of the Infant at Birth and Postnatal Stages",
+      "summary": "Although the fetus “practices” breathing by inhaling amniotic fluid in utero, there is no air in the uterus and thus no true opportunity to breathe. (There is also no need to breathe because the placenta supplies the fetus with all the oxygenated blood it needs.) During gestation, the partially collapsed lungs are filled with amniotic fluid and exhibit very little metabolic activity. Several factors stimulate newborns to take their first breath at birth. First, labor contractions temporarily constrict umbilical blood vessels, reducing oxygenated blood flow to the fetus and elevating carbon dioxide levels in the blood. High carbon dioxide levels cause acidosis and stimulate the respiratory center in the brain, triggering the newborn to take a breath.\n\nAlthough the fetal liver is semifunctional, the fetal lungs are nonfunctional. The fetal circulation therefore bypasses the lungs by shifting some of the blood through the foramen ovale , a shunt that directly connects the right and left atria and avoids the pulmonary trunk altogether.",
+      "key_terms": [
+        "Neonatal",
+        "Circulatory",
+        "System",
+        "Inflation",
+        "Adjustments",
+        "Infant"
+      ],
+      "qa": [
+        {
+          "q": "Which of these shunts exists between the right and left atria?",
+          "a": "foramen ovale",
+          "topic": "Adjustments of the Infant at Birth and Postnatal Stages"
+        },
+        {
+          "q": "Why is brown fat important?",
+          "a": "It can be broken down to generate heat for thermoregulation.",
+          "topic": "Adjustments of the Infant at Birth and Postnatal Stages"
+        },
+        {
+          "q": "Constriction of umbilical blood vessels during vaginal birth ________.",
+          "a": "elevates carbon dioxide levels in the blood",
+          "topic": "Adjustments of the Infant at Birth and Postnatal Stages"
+        }
+      ]
+    },
+    {
+      "topic": "Lactation",
+      "summary": "The lactating mother supplies all the hydration and nutrients that a growing infant needs for the first 4–6 months of life. During pregnancy, the body prepares for lactation by stimulating the growth and development of branching lactiferous ducts and alveoli lined with milk-secreting lactocytes, and by creating colostrum. These functions are attributable to the actions of several hormones, including prolactin. Following childbirth, suckling triggers oxytocin release, which stimulates myoepithelial cells to squeeze milk from alveoli. Breast milk then drains toward the nipple pores to be consumed by the infant. Colostrum, the milk produced in the first postpartum days, provides immunoglobulins that increase the newborn’s immune defenses. Colostrum, transitional milk, and mature breast milk are ideally suited to each stage of the newborn’s development, and breastfeeding helps the newborn’s digestive system expel meconium and clear bilirubin. Mature milk changes from the beginning to the end of a feeding.",
+      "key_terms": [
+        "Structure",
+        "Lactating",
+        "Breast",
+        "Mammary",
+        "Moreover",
+        "Milk"
+      ],
+      "qa": [
+        {
+          "q": "Alveoli are connected to the lactiferous sinuses by ________.",
+          "a": "lactiferous ducts",
+          "topic": "Lactation"
+        },
+        {
+          "q": "How is colostrum most important to a newborn?",
+          "a": "It helps boost the newborn’s immune system.",
+          "topic": "Lactation"
+        },
+        {
+          "q": "Mature breast milk ________.",
+          "a": "has more fat than cow’s milk",
+          "topic": "Lactation"
+        }
+      ]
+    },
+    {
+      "topic": "Patterns of Inheritance",
+      "summary": "Certain combinations of alleles can be lethal, meaning they prevent the individual from developing in utero, or cause a shortened life span. In recessive lethal inheritance patterns, a child who is born to two heterozygous (carrier) parents and who inherited the faulty allele from both would not survive. An example of this is Tay–Sachs, a fatal disorder of the nervous system. In this disorder, parents with one copy of the allele for the disorder are carriers. If they both transmit their abnormal allele, their offspring will develop the disease and will die in childhood, usually before age 5.\n\nSecondly, Mendel performed his studies using thousands of pea plants. He was able to identify a 3:1 phenotypic ratio in second-generation offspring because his large sample size overcame the influence of variability resulting from chance. In contrast, no human couple has ever had thousands of children. If we know that parents are both heterozygous for a recessive genetic disorder, we would predict that one in every four of their children would be affected by the disease.",
+      "key_terms": [
+        "Constriction",
+        "Random",
+        "Segregation",
+        "Mendel",
+        "Applied"
+      ],
+      "qa": [
+        {
+          "q": "Marfan syndrome is inherited in an autosomal dominant pattern. Which of the following is true?",
+          "a": "Male and female offspring have the same likelihood of inheriting the disease.",
+          "topic": "Patterns of Inheritance"
+        },
+        {
+          "q": "In addition to codominance, the ABO blood group antigens are also an example of ________.",
+          "a": "multiple alleles",
+          "topic": "Patterns of Inheritance"
+        },
+        {
+          "q": "Zoe has cystic fibrosis. Which of the following is the most likely explanation?",
+          "a": "Zoe must have inherited faulty alleles from both parents, both of whom are carriers.",
+          "topic": "Patterns of Inheritance"
+        }
+      ]
+    }
+  ]
+}

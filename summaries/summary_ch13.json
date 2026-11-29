@@ -1,0 +1,168 @@
+{
+  "chapter": 13,
+  "title": "Anatomy of the Nervous System",
+  "part": "Brain",
+  "emoji": "🧠",
+  "badge_msg": "Nervous System anatomy mastered — map of the mind!",
+  "overview": "The Embryologic Perspective LEARNING OBJECTIVES By the end of this section, you will be able to: • Describe the growth and differentiation of the neural tube • Relate the different stages of development to the adult structures of the central nervous system • Explain the expansion of the ventricular system of the adult brain from the central canal of the neural tube • Describe the connections of the diencephalon and cerebellum on the basis of patterns of embryonic development The brain is a complex organ composed of gray parts and white matter, which can be hard to distinguish. Starting from an embryologic perspective allows you to understand more easily how the parts relate to each other.",
+  "total_questions": 20,
+  "total_topics": 4,
+  "topics": [
+    {
+      "topic": "The Embryologic Perspective",
+      "summary": "The brain continues to develop, and the vesicles differentiate further (see b ). The three primary vesicles become five secondary vesicles . The prosencephalon enlarges into two new vesicles called the telencephalon and the diencephalon . The telecephalon will become the cerebrum. The diencephalon gives rise to several adult structures; two that will be important are the thalamus and the hypothalamus. In the embryonic diencephalon, a structure known as the eye cup develops, which will eventually become the retina, the nervous tissue of the eye called the retina. This is a rare example of nervous tissue developing as part of the CNS structures in the embryo, but becoming a peripheral structure in the fully formed nervous system.\n\nAs the embryo develops, a portion of the ectoderm differentiates into a specialized region of neuroectoderm, which is the precursor for the tissue of the nervous system. Molecular signals induce cells in this region to differentiate into the neuroepithelium, forming a neural plate .",
+      "key_terms": [
+        "Embryologic",
+        "Perspective",
+        "Describe",
+        "Relate",
+        "Explain",
+        "Starting"
+      ],
+      "qa": [
+        {
+          "q": "Aside from the nervous system, which other organ system develops out of the ectoderm?",
+          "a": "integumentary",
+          "topic": "The Embryologic Perspective"
+        },
+        {
+          "q": "Which primary vesicle of the embryonic nervous system does not differentiate into more vesicles at the secondary stage?",
+          "a": "mesencephalon",
+          "topic": "The Embryologic Perspective"
+        },
+        {
+          "q": "Which adult structure(s) arises from the diencephalon?",
+          "a": "thalamus, hypothalamus, retina",
+          "topic": "The Embryologic Perspective"
+        },
+        {
+          "q": "Which non-nervous tissue develops from the neuroectoderm?",
+          "a": "craniofacial bone",
+          "topic": "The Embryologic Perspective"
+        },
+        {
+          "q": "Which structure is associated with the embryologic development of the peripheral nervous system?",
+          "a": "neural crest",
+          "topic": "The Embryologic Perspective"
+        }
+      ]
+    },
+    {
+      "topic": "The Central Nervous System",
+      "summary": "Anterior to the central sulcus is the frontal lobe, which is primarily associated with motor functions. The precentral gyrus is the primary motor cortex. Cells from this region of the cerebral cortex are the upper motor neurons that instruct cells in the spinal cord to move skeletal muscles. Anterior to this region are a few areas that are associated with planned movements. The premotor area is responsible for thinking of a movement to be made. The frontal eye fields are important in eliciting eye movements and in attending to visual stimuli. Broca’s area is responsible for the production of language, or controlling movements responsible for speech; in the vast majority of people, it is located only on the left side. Anterior to these regions is the prefrontal lobe , which serves cognitive functions that can be the basis of personality, short-term memory, and consciousness. The prefrontal lobotomy is an outdated mode of treatment for personality disorders (psychiatric conditions) that profoundly affected the personality of the patient.",
+      "key_terms": [
+        "Terms",
+        "Alzheimer",
+        "Parkinson",
+        "Huntington",
+        "Broca",
+        "Brodmann"
+      ],
+      "qa": [
+        {
+          "q": "Which lobe of the cerebral cortex is responsible for generating motor commands?",
+          "a": "frontal",
+          "topic": "The Central Nervous System"
+        },
+        {
+          "q": "What region of the diencephalon coordinates homeostasis?",
+          "a": "hypothalamus",
+          "topic": "The Central Nervous System"
+        },
+        {
+          "q": "What level of the brain stem is the major input to the cerebellum?",
+          "a": "pons",
+          "topic": "The Central Nervous System"
+        },
+        {
+          "q": "What region of the spinal cord contains motor neurons that direct the movement of skeletal muscles?",
+          "a": "anterior horn",
+          "topic": "The Central Nervous System"
+        },
+        {
+          "q": "Brodmann’s areas map different regions of the ________ to particular functions.",
+          "a": "cerebral cortex",
+          "topic": "The Central Nervous System"
+        }
+      ]
+    },
+    {
+      "topic": "Circulation and the Central Nervous System",
+      "summary": "The blood that nourishes the brain and spinal cord is behind the glial-cell–enforced blood-brain barrier, which limits the exchange of material from blood vessels with the interstitial fluid of the nervous tissue. Thus, metabolic wastes are collected in cerebrospinal fluid that circulates through the CNS. This fluid is produced by filtering blood at the choroid plexuses in the four ventricles of the brain. It then circulates through the ventricles and into the subarachnoid space, between the pia mater and the arachnoid mater. From the arachnoid granulations, CSF is reabsorbed into the blood, removing the waste from the privileged central nervous tissue.\n\nThe ventricular system opens up to the subarachnoid space from the fourth ventricle. The single median aperture and the pair of lateral apertures connect to the subarachnoid space so that CSF can flow through the ventricles and around the outside of the CNS. Cerebrospinal fluid is produced within the ventricles by a type of specialized membrane called a choroid plexus .",
+      "key_terms": [
+        "Central",
+        "Nervous",
+        "System",
+        "Brodmann",
+        "Visit",
+        "Parkinson"
+      ],
+      "qa": [
+        {
+          "q": "What blood vessel enters the cranium to supply the brain with fresh, oxygenated blood?",
+          "a": "internal carotid artery",
+          "topic": "Circulation and the Central Nervous System"
+        },
+        {
+          "q": "Which layer of the meninges surrounds and supports the sinuses that form the route through which blood drains from the CNS?",
+          "a": "dura mater",
+          "topic": "Circulation and the Central Nervous System"
+        },
+        {
+          "q": "What type of glial cell is responsible for filtering blood to produce CSF at the choroid plexus?",
+          "a": "ependymal cell",
+          "topic": "Circulation and the Central Nervous System"
+        },
+        {
+          "q": "Which portion of the ventricular system is found within the diencephalon?",
+          "a": "third ventricle",
+          "topic": "Circulation and the Central Nervous System"
+        },
+        {
+          "q": "What condition causes a stroke?",
+          "a": "disruption of blood to the brain",
+          "topic": "Circulation and the Central Nervous System"
+        }
+      ]
+    },
+    {
+      "topic": "The Peripheral Nervous System",
+      "summary": "A ganglion is a group of neuron cell bodies in the periphery. Ganglia can be categorized, for the most part, as either sensory ganglia or autonomic ganglia, referring to their primary functions. The most common type of sensory ganglion is a dorsal (posterior) root ganglion . These ganglia are the cell bodies of neurons with axons that are sensory endings in the periphery, such as in the skin, and that extend into the CNS through the dorsal nerve root. The ganglion is an enlargement of the nerve root. Under microscopic inspection, it can be seen to include the cell bodies of the neurons, as well as bundles of fibers that are the posterior nerve root ( ). The cells of the dorsal root ganglion are unipolar cells, classifying them by shape. Also, the small round nuclei of satellite cells can be seen surrounding—as if they were orbiting—the neuron cell bodies.\n\nAnother type of sensory ganglion is a cranial nerve ganglion . This is analogous to the dorsal root ganglion, except that it is associated with a cranial nerve instead of a spinal nerve .",
+      "key_terms": [
+        "Brodmann",
+        "Willis",
+        "Terms",
+        "Ganglia",
+        "Sensory",
+        "Autonomic"
+      ],
+      "qa": [
+        {
+          "q": "What type of ganglion contains neurons that control homeostatic mechanisms of the body?",
+          "a": "autonomic ganglion",
+          "topic": "The Peripheral Nervous System"
+        },
+        {
+          "q": "Which ganglion is responsible for cutaneous sensations of the face?",
+          "a": "trigeminal ganglion",
+          "topic": "The Peripheral Nervous System"
+        },
+        {
+          "q": "What is the name for a bundle of axons within a nerve?",
+          "a": "fascicle",
+          "topic": "The Peripheral Nervous System"
+        },
+        {
+          "q": "Which cranial nerve does not control functions in the head and neck?",
+          "a": "vagus",
+          "topic": "The Peripheral Nervous System"
+        },
+        {
+          "q": "Which of these structures is not under direct control of the peripheral nervous system?",
+          "a": "gastric plexus",
+          "topic": "The Peripheral Nervous System"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+[
+  {
+    "question": "For the function f(x)=3x2-2x+1 find",
+    "options": {
+      "a": "ⓐ f(3)",
+      "b": "ⓑ f(-2)",
+      "c": "ⓒ f(t)",
+      "d": "ⓓ The value(s) of x that make f(x)=1 ."
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q001"
+  },
+  {
+    "question": "For the function g(x)=-4+3x+19 , find the following. Make sure to give exact values.",
+    "options": {
+      "a": "ⓐ g(-5)",
+      "b": "ⓑ g(2)",
+      "c": "ⓒ g(0)",
+      "d": "ⓓ The value(s) of x that make g(x)=0 ."
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q002"
+  },
+  {
+    "question": "Use the mapping y=G(x) to find the following:",
+    "options": {
+      "a": "ⓐ G(0)=",
+      "b": "ⓑ G(9)=",
+      "c": "ⓒ If G(x)=9 , then x= ________",
+      "d": "ⓓ Is G(x) a function? Explain why or why not."
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q003"
+  },
+  {
+    "question": "Use the mapping y=F(x) to find the following:",
+    "options": {
+      "a": "ⓐ F(-1)=",
+      "b": "ⓑ F(4)=",
+      "c": "ⓒ F(2)=",
+      "d": "ⓓ If F(x)=9 , then x= ________"
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q004"
+  },
+  {
+    "question": "If h(x)=5x-7 Find:",
+    "options": {
+      "a": "ⓐ h(-3)=",
+      "b": "ⓑ h(0)=",
+      "c": "ⓒ h(w+4)=",
+      "d": "ⓓ h(x)=23 , then x= ________"
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q005"
+  },
+  {
+    "question": "g(t)=2|t-5|+4 Find:",
+    "options": {
+      "a": "ⓐ g(-3)=",
+      "b": "ⓑ g(0)=",
+      "c": "ⓒ g(5)=",
+      "d": "ⓓ g(w)="
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q006"
+  },
+  {
+    "question": "Evaluating Functions at Specific Values Evaluate f( x )= x 2 +3x−4 at:",
+    "options": {
+      "a": "ⓐ 2",
+      "b": "ⓑ a",
+      "c": "ⓒ a+h",
+      "d": "ⓓ Now evaluate f( a+h )−f( a ) h"
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q007"
+  },
+  {
+    "question": "Consider the relationship 3r+2t=18.",
+    "options": {
+      "a": "ⓐ Write the relationship as a function r=f(t).",
+      "b": "ⓑ Evaluate f(−3).",
+      "c": "ⓒ Solve f(t)=2."
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, (x,y). The collection of x-values in the ordered pairs together make up the domain . The collection of y-values in the ordered pairs together make up the range . A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x-value is matched with only one y-value. We read f(x) as f of x or the value of f at x . There are many ways to represent functions including: A jetliner changes altitude as its distance from the starting point of a flight increases. The weight of a growing child increases with time. In each case, one quantity depends on another. There is a relationship between t",
+    "id": "alg_ch03_q008"
+  },
+  {
+    "question": "Given , specify the graphed set in",
+    "options": {
+      "a": "ⓐ words",
+      "b": "ⓑ set-builder notation",
+      "c": "ⓒ interval notation"
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, ( x , y ). A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. When studying functions, it’s important to be able to identify potential input values, called the domain , and potential output values, called the range . A graph of a function can always help in identifying domain and range. When graphing basic functions, we can scan the x -axis just as we read in English from left to right to help determine the domain. We will scan the y -axis from bottom to top to help determine the range. So, in finding both domain and range, we sc",
+    "id": "alg_ch03_q009"
+  },
+  {
+    "question": "The cost in dollars of making x items is given by the function C(x)=10x+500.",
+    "options": {
+      "a": "ⓐ The fixed cost is determined when zero items are produced. Find the fixed cost for this item.",
+      "b": "ⓑ What is the cost of making 25 items?",
+      "c": "ⓒ Suppose the maximum cost allowed is $1500. What are the domain and range of the cost function, C(x)?"
+    },
+    "answer": "a",
+    "passage": "A relation is any set of ordered pairs, ( x , y ). A special type of relation, called a function, is studied extensively in mathematics. A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. When studying functions, it’s important to be able to identify potential input values, called the domain , and potential output values, called the range . A graph of a function can always help in identifying domain and range. When graphing basic functions, we can scan the x -axis just as we read in English from left to right to help determine the domain. We will scan the y -axis from bottom to top to help determine the range. So, in finding both domain and range, we sc",
+    "id": "alg_ch03_q010"
+  },
+  {
+    "question": "The graph of the function f is shown in . Based on the calculator screen shot, the point (1.333,5.185) is which of the following?",
+    "options": {
+      "a": "ⓐ a relative (local) maximum of the function",
+      "b": "ⓑ the vertex of the function",
+      "c": "ⓒ the absolute maximum of the function",
+      "d": "ⓓ a zero of the function"
+    },
+    "answer": "a",
+    "passage": "In our work with functions we will make observations about when the function increases or decreases and how quickly this change takes place. The average rate of change is a measure of change of a function and tells us how an output quantity, or y value, changes relative to an input quantity, or x value. Finding the average rate of change between two points is equivalent to finding the slope of the line segment connecting these two data points. average rate of change=change in outputchange in input=ΔyΔx=y2-y1x2-x1=f(x2)-f(x1)x2-x1=riserun When interpreting an average rate of change it will be important to consider the units of measurement. Make sure to always attach these units to both the numerator and denominator when they are provided to you. ⓐ Which pair of lines appear parallel? ______",
+    "id": "alg_ch03_q011"
+  },
+  {
+    "question": "For the function f(x)=2x2+3x+1 , find",
+    "options": {
+      "a": "ⓐ f(3)",
+      "b": "ⓑ f(–2)",
+      "c": "ⓒ f(t)",
+      "d": "ⓓ The value(s) of x that make f(x)=1"
+    },
+    "answer": "a",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q012"
+  },
+  {
+    "question": "For the following exercise, find the indicated function given f(x)=2 x 2 +1 and g(x)=3x−5.",
+    "options": {
+      "a": "ⓐ f(g(2))",
+      "b": "ⓑ f(g(x))",
+      "c": "ⓒ g(f(x))",
+      "d": "ⓓ ( g∘g )( x )"
+    },
+    "answer": "a",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q013"
+  },
+  {
+    "question": "Given f(x)= 1 x and g(x)=x−3, find the following:",
+    "options": {
+      "a": "ⓐ (f∘g)(x)",
+      "b": "ⓑ the domain of (f∘g)(x) in interval notation",
+      "c": "ⓒ (g∘f)(x)",
+      "d": "ⓓ the domain of (g∘f)(x)"
+    },
+    "answer": "a",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q014"
+  },
+  {
+    "question": "Given functions p(x)= 1 x and m(x)= x 2 −4, state the domain of each of the following functions using interval notation:",
+    "options": {
+      "a": "ⓐ p(x) m(x)",
+      "b": "ⓑ p(m(x))",
+      "c": "ⓒ m(p(x))"
+    },
+    "answer": "a",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q015"
+  },
+  {
+    "question": "Given functions q(x)= 1 x and h(x)= x 2 −9, state the domain of each of the following functions using interval notation.",
+    "options": {
+      "a": "ⓐ q(x) h(x)",
+      "b": "ⓑ q( h(x) )",
+      "c": "ⓒ h( q(x) )"
+    },
+    "answer": "a",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q016"
+  },
+  {
+    "question": "The function D(p) gives the number of items that will be demanded when the price is p. The production cost C(x) is the cost of producing x items. To determine the cost of production when the price is $6, you would do which of the following?",
+    "options": {
+      "a": "ⓐ Evaluate D( C(6) ).",
+      "b": "ⓑ Evaluate C( D(6) ).",
+      "c": "ⓒ Solve D( C(x) )=6.",
+      "d": "ⓓ Solve C( D(p) )=6."
+    },
+    "answer": "a",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q017"
+  },
+  {
+    "question": "The function A(d) gives the pain level on a scale of 0 to 10 experienced by a patient with d milligrams of a pain-reducing drug in her system. The milligrams of the drug in the patient’s system after t minutes is modeled by m(t). Which of the following would you do in order to determine when the patient will be at a pain level of 4?",
+    "options": {
+      "a": "ⓐ Evaluate A( m(4) ).",
+      "b": "ⓑ Evaluate m( A(4) ).",
+      "c": "ⓒ Solve A( m(t) )=4.",
+      "d": "ⓓ Solve m( A(d) )=4."
+    },
+    "answer": "c",
+    "passage": "A function is a relation that assigns to each element in its domain exactly one element in the range. For each ordered pair in the relation, each x -value is matched with only one y -value. The notation y=f(x) defines a function named f . This is read as “ y is a function of x .” The letter x represents the input value, or independent variable. The letter y, or f(x) , represents the output value, or dependent variable. f is the name of the function. x is the input value, the collection of possible input values make up the domain. f(x) is the output value, the collection of possible output values make up the range. We read f ( x ) as f of x or the value of f at x . A composite function is a two-step function and can have numerical or variable inputs. (f∘g)(x)=f(g(x)) is read as “ f of g of ",
+    "id": "alg_ch03_q018"
+  },
+  {
+    "question": "For functions fx=2x-7 , gx=x+72 , find:",
+    "options": {
+      "a": "ⓐ g5",
+      "b": "ⓑ fg5",
+      "c": "ⓒ fgx"
+    },
+    "answer": "a",
+    "passage": "A composite function is a two-step function and can have numerical or variable inputs. fogx=fgx is read as “f of g of x”. To evaluate a composite function, we always start by evaluating the inner function and then evaluate the outer function in terms of the inner function. Find and evaluate composite functions. For each of the following function pairs find: In creating a process called a function, f(x), it is often useful to undo this process, or create an inverse to the function, f -1 (x). When finding the inverse, we restrict our work to one-to-one functions, this means that the inverse we find should also be one-to-one. Remember that the horizontal line test is a great way to check to see if a graph represents a one-to-one function. For any one-to-one function f(x), the inverse is a fun",
+    "id": "alg_ch03_q019"
+  }
+]

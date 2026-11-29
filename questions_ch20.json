@@ -1,0 +1,470 @@
+[
+  {
+    "id": "ch20_q001",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Structure and Function of Blood Vessels",
+    "question": "The endothelium is found in the ________.",
+    "options": {
+      "a": "tunica intima",
+      "b": "tunica media",
+      "c": "tunica externa",
+      "d": "lumen"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch20_q001.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Next to the endothelium is the basement membrane, or basal lamina, that effectively binds the endothelium to the connective tissue. The basement membrane provides strength while maintaining flexibility, and it is permeable, allowing materials to pass through it. The thin outer layer of the tunica intima contains a small amount of areolar connective tissue that consists primarily of elastic fibers to provide the vessel with additional flexibility; it also contains some collagenous fibers to provide additional strength."
+  },
+  {
+    "id": "ch20_q002",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Structure and Function of Blood Vessels",
+    "question": "Nervi vasorum control ________.",
+    "options": {
+      "a": "vasoconstriction",
+      "b": "vasodilation",
+      "c": "capillary permeability",
+      "d": "both vasoconstriction and vasodilation"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q002.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The tunica media is the substantial middle layer of the vessel wall (see ). It is generally the thickest layer in arteries, and it is much thicker in arteries than it is in veins. The tunica media consists of layers of smooth muscle supported by connective tissue that is primarily made up of elastic fibers, most of which are arranged in circular sheets. Toward the outer portion of the tunic, there are also layers of longitudinal muscle. Contraction and relaxation of the circular muscles decrease and increase the diameter of the vessel lumen, respectively. Specifically in arteries, vasoconstriction decreases blood flow as the smooth muscle in the walls of the tunica media contracts, making the lumen narrower and increasing blood pressure. Similarly, vasodilation increases blood flow as the smooth muscle relaxes, allowing the lumen to widen and blood pressure to drop. Both vasoconstriction and vasodilation are regulated in part by small vascular nerves, known as nervi vasorum , or “nerves of the vessel,” that run within the walls of blood vessels."
+  },
+  {
+    "id": "ch20_q003",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Structure and Function of Blood Vessels",
+    "question": "Closer to the heart, arteries would be expected to have a higher percentage of ________.",
+    "options": {
+      "a": "endothelium",
+      "b": "smooth muscle fibers",
+      "c": "elastic fibers",
+      "d": "collagenous fibers"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q003.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "An artery is a blood vessel that conducts blood away from the heart. All arteries have relatively thick walls that can withstand the high pressure of blood ejected from the heart. However, those close to the heart have the thickest walls, containing a high percentage of elastic fibers in all three of their tunics. This type of artery is known as an elastic artery ( ). Vessels larger than 10 mm in diameter are typically elastic. Their abundant elastic fibers allow them to expand, as blood pumped from the ventricles passes through them, and then to recoil after the surge has passed. If artery walls were rigid and unable to expand and recoil, their resistance to blood flow would greatly increase and blood pressure would rise to even higher levels, which would in turn require the heart to pump harder to increase the volume of blood expelled by each pump (the stroke volume) and maintain adequate pressure and flow. Artery walls would have to become even thicker in response to this increased pressure."
+  },
+  {
+    "id": "ch20_q004",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Structure and Function of Blood Vessels",
+    "question": "Which of the following best describes veins?",
+    "options": {
+      "a": "thick walled, small lumens, low pressure, lack valves",
+      "b": "thin walled, large lumens, low pressure, have valves",
+      "c": "thin walled, small lumens, high pressure, have valves",
+      "d": "thick walled, large lumens, high pressure, lack valves"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch20_q004.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q005",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Structure and Function of Blood Vessels",
+    "question": "An especially leaky type of capillary found in the liver and certain other tissues is called a ________.",
+    "options": {
+      "a": "capillary bed",
+      "b": "fenestrated capillary",
+      "c": "sinusoid capillary",
+      "d": "metarteriole"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q005.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "A sinusoid capillary (or sinusoid) is the least common type of capillary. Sinusoid capillaries are flattened, and they have extensive intercellular gaps and incomplete basement membranes, in addition to intercellular clefts and fenestrations. This gives them an appearance not unlike Swiss cheese. These very large openings allow for the passage of the largest molecules, including plasma proteins and even cells. Blood flow through sinusoids is very slow, allowing more time for exchange of gases, nutrients, and wastes. Sinusoids are found in the liver and spleen, bone marrow, lymph nodes (where they carry lymph, not blood), and many endocrine glands including the pituitary and adrenal glands. Without these specialized capillaries, these organs would not be able to provide their myriad of functions. For example, when bone marrow forms new blood cells, the cells must enter the blood supply and can only do so through the large openings of a sinusoid capillary; they cannot pass through the small openings of continuous or fenestrated capillaries."
+  },
+  {
+    "id": "ch20_q006",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Blood Flow, Blood Pressure, and Resistance",
+    "question": "In a blood pressure measurement of 110/70, the number 70 is the ________.",
+    "options": {
+      "a": "systolic pressure",
+      "b": "diastolic pressure",
+      "c": "pulse pressure",
+      "d": "mean arterial pressure"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch20_q006.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Although there are five recognized Korotkoff sounds, only two are normally recorded. Initially, no sounds are heard since there is no blood flow through the vessels, but as air pressure drops, the cuff relaxes, and blood flow returns to the arm. As shown in , the first sound heard through the stethoscope—the first Korotkoff sound—indicates systolic pressure. As more air is released from the cuff, blood is able to flow freely through the brachial artery and all sounds disappear. The point at which the last sound is heard is recorded as the patient’s diastolic pressure."
+  },
+  {
+    "id": "ch20_q007",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Blood Flow, Blood Pressure, and Resistance",
+    "question": "A healthy elastic artery ________.",
+    "options": {
+      "a": "is compliant",
+      "b": "reduces blood flow",
+      "c": "is a resistance artery",
+      "d": "has a thin wall and irregular lumen"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch20_q007.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q008",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Blood Flow, Blood Pressure, and Resistance",
+    "question": "Which of the following statements is true ?",
+    "options": {
+      "a": "The longer the vessel, the lower the resistance and the greater the flow.",
+      "b": "As blood volume decreases, blood pressure and blood flow also decrease.",
+      "c": "Increased viscosity increases blood flow.",
+      "d": "All of the above are true."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch20_q008.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Cardiac output is the measurement of blood flow from the heart through the ventricles, and is usually measured in liters per minute. Any factor that causes cardiac output to increase, by elevating heart rate or stroke volume or both, will elevate blood pressure and promote blood flow. These factors include sympathetic stimulation, the catecholamines epinephrine and norepinephrine, thyroid hormones, and increased calcium ion levels. Conversely, any factor that decreases cardiac output, by decreasing heart rate or stroke volume or both, will decrease arterial pressure and blood flow. These factors include parasympathetic stimulation, elevated or decreased potassium ion levels, decreased calcium levels, anoxia, and acidosis."
+  },
+  {
+    "id": "ch20_q009",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Blood Flow, Blood Pressure, and Resistance",
+    "question": "Slight vasodilation in an arteriole prompts a ________.",
+    "options": {
+      "a": "slight increase in resistance",
+      "b": "huge increase in resistance",
+      "c": "slight decrease in resistance",
+      "d": "huge decrease in resistance"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q009.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q010",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Blood Flow, Blood Pressure, and Resistance",
+    "question": "Venoconstriction increases which of the following?",
+    "options": {
+      "a": "blood pressure within the vein",
+      "b": "blood flow within the vein",
+      "c": "return of blood to the heart",
+      "d": "all of the above"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q010.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q011",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Capillary Exchange",
+    "question": "Hydrostatic pressure is ________.",
+    "options": {
+      "a": "greater than colloid osmotic pressure at the venous end of the capillary bed",
+      "b": "the pressure exerted by fluid in an enclosed space",
+      "c": "about zero at the midpoint of a capillary bed",
+      "d": "all of the above"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch20_q011.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Under normal circumstances, blood volume varies little. Low blood volume, called hypovolemia , may be caused by bleeding, dehydration, vomiting, severe burns, or some medications used to treat hypertension. It is important to recognize that other regulatory mechanisms in the body are so effective at maintaining blood pressure that an individual may be asymptomatic until 10–20 percent of the blood volume has been lost. Treatment typically includes intravenous fluid replacement.\n\nMost of the veins on the superior surface of the cerebrum flow into the largest of the sinuses, the superior sagittal sinus . It is located midsagittally between the meningeal and periosteal layers of the dura mater within the falx cerebri and, at first glance in images or models, can be mistaken for the subarachnoid space. Most reabsorption of cerebrospinal fluid occurs via the chorionic villi (arachnoid granulations) into the superior sagittal sinus. Blood from most of the smaller vessels originating from the inferior cerebral veins flows into the great cerebral vein and into the straight sinus ."
+  },
+  {
+    "id": "ch20_q012",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Capillary Exchange",
+    "question": "Net filtration pressure is calculated by ________.",
+    "options": {
+      "a": "adding the capillary hydrostatic pressure to the interstitial fluid hydrostatic pressure",
+      "b": "subtracting the fluid drained by the lymphatic vessels from the total fluid in the interstitial fluid",
+      "c": "adding the blood colloid osmotic pressure to the capillary hydrostatic pressure",
+      "d": "subtracting the blood colloid osmotic pressure from the capillary hydrostatic pressure"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q012.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q013",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Capillary Exchange",
+    "question": "Which of the following statements is true?",
+    "options": {
+      "a": "In one day, more fluid exits the capillary through filtration than enters through reabsorption.",
+      "b": "In one day, approximately 35 mm of blood are filtered and 7 mm are reabsorbed.",
+      "c": "In one day, the capillaries of the lymphatic system absorb about 20.4 liters of fluid.",
+      "d": "None of the above are true."
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch20_q013.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The net filtration pressure (NFP) represents the interaction of the hydrostatic and osmotic pressures, driving fluid out of the capillary. It is equal to the difference between the CHP and the BCOP. Since filtration is, by definition, the movement of fluid out of the capillary, when reabsorption is occurring, the NFP is a negative number.\n\nAs fluid exits a capillary and moves into tissues, the hydrostatic pressure in the interstitial fluid correspondingly rises. This opposing hydrostatic pressure is called the interstitial fluid hydrostatic pressure (IFHP) . Generally, the CHP originating from the arterial pathways is considerably higher than the IFHP, because lymphatic vessels are continually absorbing excess fluid from the tissues. Thus, fluid generally moves out of the capillary and into the interstitial fluid. This process is called filtration.\n\nThe external iliac artery exits the body cavity and enters the femoral region of the lower leg ( ). As it passes through the body wall, it is renamed the femoral artery ."
+  },
+  {
+    "id": "ch20_q014",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Homeostatic Regulation of the Vascular System",
+    "question": "Clusters of neurons in the medulla oblongata that regulate blood pressure are known collectively as ________.",
+    "options": {
+      "a": "baroreceptors",
+      "b": "angioreceptors",
+      "c": "the cardiomotor mechanism",
+      "d": "the cardiovascular center"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q014.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Neurological regulation of blood pressure and flow depends on the cardiovascular centers located in the medulla oblongata. This cluster of neurons responds to changes in blood pressure as well as blood concentrations of oxygen, carbon dioxide, and hydrogen ions. The cardiovascular center contains three distinct paired components:"
+  },
+  {
+    "id": "ch20_q015",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Homeostatic Regulation of the Vascular System",
+    "question": "In the renin-angiotensin-aldosterone mechanism, ________.",
+    "options": {
+      "a": "decreased blood pressure prompts the release of renin from the liver",
+      "b": "aldosterone prompts increased urine output",
+      "c": "aldosterone prompts the kidneys to reabsorb sodium",
+      "d": "all of the above"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q015.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q016",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Homeostatic Regulation of the Vascular System",
+    "question": "In the myogenic response, ________.",
+    "options": {
+      "a": "muscle contraction promotes venous return to the heart",
+      "b": "ventricular contraction strength is decreased",
+      "c": "vascular smooth muscle responds to stretch",
+      "d": "endothelins dilate muscular arteries"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q016.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "When blood flow is low, the vessel’s smooth muscle will be only minimally stretched. In response, it relaxes, allowing the vessel to dilate and thereby increase the movement of blood into the tissue. When blood flow is too high, the smooth muscle will contract in response to the increased stretch, prompting vasoconstriction that reduces blood flow.\n\nIn contrast to length, the diameter of blood vessels changes throughout the body, according to the type of vessel, as we discussed earlier. The diameter of any given vessel may also change frequently throughout the day in response to neural and chemical signals that trigger vasodilation and vasoconstriction. The vascular tone of the vessel is the contractile state of the smooth muscle and the primary determinant of diameter, and thus of resistance and flow. The effect of vessel diameter on resistance is inverse: Given the same volume of blood, an increased diameter means there is less blood contacting the vessel wall, thus lower friction and lower resistance, subsequently increasing flow."
+  },
+  {
+    "id": "ch20_q017",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Homeostatic Regulation of the Vascular System",
+    "question": "A form of circulatory shock common in young children with severe diarrhea or vomiting is ________.",
+    "options": {
+      "a": "hypovolemic shock",
+      "b": "anaphylactic shock",
+      "c": "obstructive shock",
+      "d": "hemorrhagic shock"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch20_q017.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Neural, endocrine, and autoregulatory mechanisms affect blood flow, blood pressure, and eventually perfusion of blood to body tissues. Neural mechanisms include the cardiovascular centers in the medulla oblongata, baroreceptors in the aorta and carotid arteries and right atrium, and associated chemoreceptors that monitor blood levels of oxygen, carbon dioxide, and hydrogen ions. Endocrine controls include epinephrine and norepinephrine, as well as ADH, the renin-angiotensin-aldosterone mechanism, ANH, and EPO. Autoregulation is the local control of vasodilation and constriction by chemical signals and the myogenic response. Exercise greatly improves cardiovascular function and reduces the risk of cardiovascular diseases, including hypertension, a leading cause of heart attacks and strokes. Significant hemorrhage can lead to a form of circulatory shock known as hypovolemic shock. Sepsis, obstruction, and widespread inflammation can also cause circulatory shock."
+  },
+  {
+    "id": "ch20_q018",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Circulatory Pathways",
+    "question": "The coronary arteries branch off of the ________.",
+    "options": {
+      "a": "aortic valve",
+      "b": "ascending aorta",
+      "c": "aortic arch",
+      "d": "thoracic aorta"
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch20_q018.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The first vessels that branch from the ascending aorta are the paired coronary arteries (see ), which arise from two of the three sinuses in the ascending aorta just superior to the aortic semilunar valve. These sinuses contain the aortic baroreceptors and chemoreceptors critical to maintain cardiac function. The left coronary artery arises from the left posterior aortic sinus. The right coronary artery arises from the anterior aortic sinus. Normally, the right posterior aortic sinus does not give rise to a vessel."
+  },
+  {
+    "id": "ch20_q019",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Circulatory Pathways",
+    "question": "Which of the following statements is true?",
+    "options": {
+      "a": "The left and right common carotid arteries both branch off of the brachiocephalic trunk.",
+      "b": "The brachial artery is the distal branch of the axillary artery.",
+      "c": "The radial and ulnar arteries join to form the palmar arch.",
+      "d": "All of the above are true."
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q019.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The digital veins in the fingers come together in the hand to form the palmar venous arches ( ). From here, the veins come together to form the radial vein, the ulnar vein, and the median antebrachial vein. The radial vein and the ulnar vein parallel the bones of the forearm and join together at the antebrachium to form the brachial vein , a deep vein that flows into the axillary vein in the brachium.\n\nThe superior surface of the foot drains into the digital veins, and the inferior surface drains into the plantar veins , which flow into a complex series of anastomoses in the feet and ankles, including the dorsal venous arch and the plantar venous arch ( ). From the dorsal venous arch, blood supply drains into the anterior and posterior tibial veins. The anterior tibial vein drains the area near the tibialis anterior muscle and combines with the posterior tibial vein and the fibular vein to form the popliteal vein. The posterior tibial vein drains the posterior surface of the tibia and joins the popliteal vein."
+  },
+  {
+    "id": "ch20_q020",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Circulatory Pathways",
+    "question": "Arteries serving the stomach, pancreas, and liver all branch from the ________.",
+    "options": {
+      "a": "superior mesenteric artery",
+      "b": "inferior mesenteric artery",
+      "c": "celiac trunk",
+      "d": "splenic artery"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q020.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "As you read about circular pathways, notice that there is an occasional, very large artery referred to as a trunk , a term indicating that the vessel gives rise to several smaller arteries. For example, the celiac trunk gives rise to the left gastric, common hepatic, and splenic arteries."
+  },
+  {
+    "id": "ch20_q021",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Circulatory Pathways",
+    "question": "The right and left brachiocephalic veins ________.",
+    "options": {
+      "a": "drain blood from the right and left internal jugular veins",
+      "b": "drain blood from the right and left subclavian veins",
+      "c": "drain into the superior vena cava",
+      "d": "all of the above are true"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q021.jpeg",
+    "definition": "",
+    "fun_fact": ""
+  },
+  {
+    "id": "ch20_q022",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Circulatory Pathways",
+    "question": "The hepatic portal system delivers blood from the digestive organs to the ________.",
+    "options": {
+      "a": "liver",
+      "b": "hypothalamus",
+      "c": "spleen",
+      "d": "left atrium"
+    },
+    "answer": "a",
+    "explanation": "",
+    "source_image": "ch20_q022.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "The hepatic portal system consists of the hepatic portal vein and the veins that drain into it. The hepatic portal vein itself is relatively short, beginning at the level of L2 with the confluence of the superior mesenteric and splenic veins. It also receives branches from the inferior mesenteric vein, plus the splenic veins and all their tributaries. The superior mesenteric vein receives blood from the small intestine, two-thirds of the large intestine, and the stomach. The inferior mesenteric vein drains the distal third of the large intestine, including the descending colon, the sigmoid colon, and the rectum. The splenic vein is formed from branches from the spleen, pancreas, and portions of the stomach, and the inferior mesenteric vein. After its formation, the hepatic portal vein also receives branches from the gastric veins of the stomach and cystic veins from the gall bladder. The hepatic portal vein delivers materials from these digestive and circulatory organs directly to the liver for processing."
+  },
+  {
+    "id": "ch20_q023",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Development of Blood Vessels and Fetal Circulation",
+    "question": "Blood islands are ________.",
+    "options": {
+      "a": "clusters of blood-filtering cells in the placenta",
+      "b": "masses of pluripotent stem cells scattered throughout the fetal bone marrow",
+      "c": "vascular tubes that give rise to the embryonic tubular heart",
+      "d": "masses of developing blood vessels and formed elements scattered throughout the embryonic disc"
+    },
+    "answer": "d",
+    "explanation": "",
+    "source_image": "ch20_q023.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Normally the viscosity of blood does not change over short periods of time. The two primary determinants of blood viscosity are the formed elements and plasma proteins. Since the vast majority of formed elements are erythrocytes, any condition affecting erythropoiesis, such as polycythemia or anemia, can alter viscosity. Since most plasma proteins are produced by the liver, any condition affecting liver function can also change the viscosity slightly and therefore alter blood flow. Liver abnormalities such as hepatitis, cirrhosis, alcohol damage, and drug toxicities result in decreased levels of plasma proteins, which decrease blood viscosity. While leukocytes and platelets are normally a small component of the formed elements, there are some rare conditions in which severe overproduction can impact viscosity as well.\n\nBlood vessel development often follows the same pattern as nerve development and travels to the same target tissues and organs. This occurs because the many factors directing growth of nerves also stimulate blood vessels to follow a similar pattern."
+  },
+  {
+    "id": "ch20_q024",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Development of Blood Vessels and Fetal Circulation",
+    "question": "Which of the following statements is true?",
+    "options": {
+      "a": "Two umbilical veins carry oxygen-depleted blood from the fetal circulation to the placenta.",
+      "b": "One umbilical vein carries oxygen-rich blood from the placenta to the fetal heart.",
+      "c": "Two umbilical arteries carry oxygen-depleted blood to the fetal lungs.",
+      "d": "None of the above are true."
+    },
+    "answer": "b",
+    "explanation": "",
+    "source_image": "ch20_q024.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hypervolemia , excessive fluid volume, may be caused by retention of water and sodium, as seen in patients with heart failure, liver cirrhosis, some forms of kidney disease, hyperaldosteronism, and some glucocorticoid steroid treatments. Restoring homeostasis in these patients depends upon reversing the condition that triggered the hypervolemia."
+  },
+  {
+    "id": "ch20_q025",
+    "chapter": 20,
+    "chapter_title": "The Cardiovascular System: Blood Vessels and Circulation",
+    "topic": "Development of Blood Vessels and Fetal Circulation",
+    "question": "The ductus venosus is a shunt that allows ________.",
+    "options": {
+      "a": "fetal blood to flow from the right atrium to the left atrium",
+      "b": "fetal blood to flow from the right ventricle to the left ventricle",
+      "c": "most freshly oxygenated blood to flow into the fetal heart",
+      "d": "most oxygen-depleted fetal blood to flow directly into the fetal pulmonary trunk"
+    },
+    "answer": "c",
+    "explanation": "",
+    "source_image": "ch20_q025.jpeg",
+    "definition": "",
+    "fun_fact": "",
+    "passage": "Hypervolemia , excessive fluid volume, may be caused by retention of water and sodium, as seen in patients with heart failure, liver cirrhosis, some forms of kidney disease, hyperaldosteronism, and some glucocorticoid steroid treatments. Restoring homeostasis in these patients depends upon reversing the condition that triggered the hypervolemia."
+  }
+]

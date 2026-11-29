@@ -1,0 +1,139 @@
+[
+  {
+    "question": "Writing an Explicit Formula for the n th Term of a Sequence Write an explicit formula for the nth term of each sequence.",
+    "options": {
+      "a": "ⓐ { − 2 11 , 3 13 ,− 4 15 , 5 17 ,− 6 19 ,… }",
+      "b": "ⓑ {− 2 25 ,− 2 125 ,− 2 625 ,− 2 3,125 ,− 2 15,625 ,…}",
+      "c": "ⓒ { e 4 , e 5 , e 6 , e 7 , e 8 ,…}"
+    },
+    "answer": "a",
+    "passage": "A patient takes a 30 mg antibiotic capsule. At the end of that hour, the amount of antibiotic remaining in her body is only 90% of the amount in the beginning of that hour. The 30mg dose is taken at time t = 1 hour. How much of this dose remains at the end of 1 hour? 2hours? 3 hours? 4 hours? This ordered list of numbers 27, 24.3, 21.87, 19.68, … is a sequence . Each number in the list is a term . A sequence is a function whose domain is the counting numbers. A sequence may have an infinite number of terms or a finite number of terms. Our sequence has three dots (ellipsis) at the end which indicates the list never ends. If the domain is the set of all counting numbers, then the sequence is an infinite sequence . Often when working with sequences we do not want to write out all the terms. W",
+    "id": "alg_ch09_q001"
+  },
+  {
+    "question": "Finding the First n Terms of an Arithmetic Series Find the sum of each arithmetic series.",
+    "options": {
+      "a": "ⓐ 5 + 8 + 11 + 14 + 17 + 20 + 23 + 26 + 29 + 32",
+      "b": "ⓑ 20 + 15 + 10 +…+ −50",
+      "c": "ⓒ ∑ k=1 12 3k−8"
+    },
+    "answer": "a",
+    "passage": "A series is the sum of the terms of a sequence. For example, 1 + 6 + 11+ 16 + 21 + 26 + 31 is the sum of the first seven terms arithmetic sequence with general term, an=5n-4. We write a series by using the summation notation . In order to write that summation, we will need to find the general term of our sequence and the summation will look like: For the series, 1 + 6 + 11 + 16 + 21 + 26 + 31 + .... the summation notation is ∑n=175n-4 Use summation notation to write the sum. Use summation notation to write the sum. The sum, Sn, of the first n terms of an arithmetic sequence is where a1 is the first term and an is the n th term. Find the sum of the first n terms of an arithmetic sequence. A parent decides to start a college fund for their daughter. They plan to invest $50 in the fund each m",
+    "id": "alg_ch09_q002"
+  },
+  {
+    "question": "Determining Whether the Sum of an Infinite Series is Defined Determine whether the sum of each infinite series is defined.",
+    "options": {
+      "a": "ⓐ 12 + 8 + 4 + …",
+      "b": "ⓑ 3 4 + 1 2 + 1 3 +...",
+      "c": "ⓒ ∑ k=1 ∞ 27⋅ ( 1 3 ) k",
+      "d": "ⓓ ∑ k=1 ∞ 5k"
+    },
+    "answer": "a",
+    "passage": "A series is the sum of the terms of a sequence. For example, 1 + 6 + 11+ 16 + 21 + 26 + 31 is the sum of the first seven terms arithmetic sequence with general term, an=5n-4. We write a series by using the summation notation . In order to write that summation, we will need to find the general term of our sequence and the summation will look like: For the series, 1 + 6 + 11 + 16 + 21 + 26 + 31 + .... the summation notation is ∑n=175n-4 Use summation notation to write the sum. Use summation notation to write the sum. The sum, Sn, of the first n terms of an arithmetic sequence is where a1 is the first term and an is the n th term. Find the sum of the first n terms of an arithmetic sequence. A parent decides to start a college fund for their daughter. They plan to invest $50 in the fund each m",
+    "id": "alg_ch09_q003"
+  },
+  {
+    "question": "Finding the Sum of an Infinite Geometric Series Find the sum, if it exists, for the following:",
+    "options": {
+      "a": "ⓐ 10+9+8+7+…",
+      "b": "ⓑ 248.6+99.44+39.776+…",
+      "c": "ⓒ ∑ k=1 ∞ 4,374⋅ (– 1 3 ) k–1",
+      "d": "ⓓ ∑ k=1 ∞ 1 9 ⋅ ( 4 3 ) k"
+    },
+    "answer": "a",
+    "passage": "A series is the sum of the terms of a sequence. For example, 1 + 6 + 11+ 16 + 21 + 26 + 31 is the sum of the first seven terms arithmetic sequence with general term, an=5n-4. We write a series by using the summation notation . In order to write that summation, we will need to find the general term of our sequence and the summation will look like: For the series, 1 + 6 + 11 + 16 + 21 + 26 + 31 + .... the summation notation is ∑n=175n-4 Use summation notation to write the sum. Use summation notation to write the sum. The sum, Sn, of the first n terms of an arithmetic sequence is where a1 is the first term and an is the n th term. Find the sum of the first n terms of an arithmetic sequence. A parent decides to start a college fund for their daughter. They plan to invest $50 in the fund each m",
+    "id": "alg_ch09_q004"
+  },
+  {
+    "question": "Solve counting problems using the multiplication principle.",
+    "options": {
+      "a": "ⓐ Diane packed 2 skirts, 3 blouses, and 2 sweaters for her business trip. She will need to choose a skirt and a blouse for each outfit and decide whether to wear the sweater. Use the Multiplication Principle to find the total number of possible outfits.",
+      "b": "ⓑ A restaurant offers a lunch special that includes an entree, a main dish, and a beverage. There are 3 types of entrees, 4 main dish options, and 5 beverage choices. Find the total number of possible lunch specials.",
+      "c": "ⓒ Next semester you are going to take one science class, one math class, one history class and one english class. According to the schedule you have 4 different science classes, 3 different math classes, 2 different history classes, and 3 different English classes to choose from. Assuming no scheduling conflicts, how many different four-course selections can you make?",
+      "d": "ⓓ How many license plates consisting of 2 letters followed by 4 digits are possible?"
+    },
+    "answer": "a",
+    "passage": "In probability theory, an outcome is a possible result of an experiment or trial. In probability theory, an event is a set of outcomes of an experiment. Disjoint events cannot happen at the same time. In other words, they are mutually exclusive . The addition principle applies when we are making only one selection . Solve counting problems using the addition principle. The Multiplication Principle applies when we are making more than one selection . Solve counting problems using the multiplication principle. A new company sells customizable cases for tablets and smartphones. Each case comes in a variety of colors and can be personalized for an additional fee with images or a monogram. A customer can choose not to personalize or could choose to have one, two, or three images or a monogram. ",
+    "id": "alg_ch09_q005"
+  },
+  {
+    "question": "Finding the Number of Permutations Using the Multiplication Principle At a swimming competition, nine swimmers compete in a race.",
+    "options": {
+      "a": "ⓐ How many ways can they place first, second, and third?",
+      "b": "ⓑ How many ways can they place first, second, and third if a swimmer named Ariel wins first place? (Assume there is only one contestant named Ariel.)",
+      "c": "ⓒ How many ways can all nine swimmers line up for a photo?"
+    },
+    "answer": "a",
+    "passage": "In probability theory, an outcome is a possible result of an experiment or trial. In probability theory, an event is a set of outcomes of an experiment. Disjoint events cannot happen at the same time. In other words, they are mutually exclusive . The addition principle applies when we are making only one selection . Solve counting problems using the addition principle. The Multiplication Principle applies when we are making more than one selection . Solve counting problems using the multiplication principle. A new company sells customizable cases for tablets and smartphones. Each case comes in a variety of colors and can be personalized for an additional fee with images or a monogram. A customer can choose not to personalize or could choose to have one, two, or three images or a monogram. ",
+    "id": "alg_ch09_q006"
+  },
+  {
+    "question": "A family consisting of 2 parents and 3 children is to pose for a picture with 2 family members in the front and 3 in the back.",
+    "options": {
+      "a": "ⓐ How many arrangements are possible with no restrictions?",
+      "b": "ⓑ How many arrangements are possible if the parents must sit in the front?",
+      "c": "ⓒ How many arrangements are possible if the parents must be next to each other?"
+    },
+    "answer": "a",
+    "passage": "In probability theory, an outcome is a possible result of an experiment or trial. In probability theory, an event is a set of outcomes of an experiment. Disjoint events cannot happen at the same time. In other words, they are mutually exclusive . The addition principle applies when we are making only one selection . Solve counting problems using the addition principle. The Multiplication Principle applies when we are making more than one selection . Solve counting problems using the multiplication principle. A new company sells customizable cases for tablets and smartphones. Each case comes in a variety of colors and can be personalized for an additional fee with images or a monogram. A customer can choose not to personalize or could choose to have one, two, or three images or a monogram. ",
+    "id": "alg_ch09_q007"
+  },
+  {
+    "question": "Finding Binomial Coefficients Find each binomial coefficient.",
+    "options": {
+      "a": "ⓐ ( 5 3 )",
+      "b": "ⓑ ( 9 2 )",
+      "c": "ⓒ ( 9 7 )"
+    },
+    "answer": "c",
+    "passage": "Pascal’s triangle helps us find the coefficients of the terms in the expansion of a binomial. To find the coefficients of the terms, we write our expansion again focusing on the coefficients. We rewrite the coefficients to the right forming an array of coefficients. The array to the right is called Pascal’s Triangle . Notice that in each expansion the powers of a in each term decrease from n to 0, and the powers of b increase from 0 to n . Notice each number in the array is the sum of the two closest numbers in the row above. We can find the next row by starting and ending with one and then adding two adjacent numbers. To find the coefficients of the expansion of the binomial (a+b)n , go to the row that has the value n as a second entry. Use Pascal’s Triangle to expand a binomial. A polyno",
+    "id": "alg_ch09_q008"
+  },
+  {
+    "question": "Which expression cannot be expanded using the Binomial Theorem? Explain.",
+    "options": {
+      "a": "( x 2 −2x+1)",
+      "b": "( a +4 a −5) 8",
+      "c": "( x 3 +2 y 2 −z) 5",
+      "d": "(3 x 2 − 2 y 3 ) 12"
+    },
+    "answer": "a",
+    "passage": "Pascal’s triangle helps us find the coefficients of the terms in the expansion of a binomial. To find the coefficients of the terms, we write our expansion again focusing on the coefficients. We rewrite the coefficients to the right forming an array of coefficients. The array to the right is called Pascal’s Triangle . Notice that in each expansion the powers of a in each term decrease from n to 0, and the powers of b increase from 0 to n . Notice each number in the array is the sum of the two closest numbers in the row above. We can find the next row by starting and ending with one and then adding two adjacent numbers. To find the coefficients of the expansion of the binomial (a+b)n , go to the row that has the value n as a second entry. Use Pascal’s Triangle to expand a binomial. A polyno",
+    "id": "alg_ch09_q009"
+  },
+  {
+    "question": "Spinning a dial:",
+    "options": {
+      "a": "ⓐ Describe the sample space in set notation.",
+      "b": "ⓑ Find the probability of “Dial stops on a yellow slice.”",
+      "c": "ⓒ Find the probability of “Dial stops on a red slice.”",
+      "d": "ⓓ Find the probability of “Dial stops on a blue slice.”"
+    },
+    "answer": "a",
+    "passage": "Many events in life are inherently uncertain: will it snow tomorrow? Am I going to get an ‘A’ in this course? None of these questions can be answered with certainty, however, we might say that some are unlikely, and others are more likely. The probability of an event is a description of how likely it is that an event will happen. A probability is a number between 0 and 1 (that is, between 0% and 100%), where probabilities closer to 100% are very likely to occur, and probabilities closer to 0% are very unlikely to occur. A probability of 0% means the event is impossible, and a probability of 100% means the event will certainly occur. A probability model is a mathematical description of an experiment listing all possible outcomes and their associated probabilities. It is defined by its sampl",
+    "id": "alg_ch09_q010"
+  },
+  {
+    "question": "Computing Probability Using Counting Theory A child randomly selects 5 toys from a bin containing 3 bunnies, 5 dogs, and 6 bears.",
+    "options": {
+      "a": "ⓐ Find the probability that only bears are chosen.",
+      "b": "ⓑ Find the probability that 2 bears and 3 dogs are chosen.",
+      "c": "ⓒ Find the probability that at least 2 dogs are chosen."
+    },
+    "answer": "c",
+    "passage": "Many events in life are inherently uncertain: will it snow tomorrow? Am I going to get an ‘A’ in this course? None of these questions can be answered with certainty, however, we might say that some are unlikely, and others are more likely. The probability of an event is a description of how likely it is that an event will happen. A probability is a number between 0 and 1 (that is, between 0% and 100%), where probabilities closer to 100% are very likely to occur, and probabilities closer to 0% are very unlikely to occur. A probability of 0% means the event is impossible, and a probability of 100% means the event will certainly occur. A probability model is a mathematical description of an experiment listing all possible outcomes and their associated probabilities. It is defined by its sampl",
+    "id": "alg_ch09_q011"
+  },
+  {
+    "question": "A child randomly selects 3 gumballs from a container holding 4 purple gumballs, 8 yellow gumballs, and 2 green gumballs.",
+    "options": {
+      "a": "ⓐ Find the probability that all 3 gumballs selected are purple.",
+      "b": "ⓑ Find the probability that no yellow gumballs are selected.",
+      "c": "ⓒ Find the probability that at least 1 yellow gumball is selected."
+    },
+    "answer": "a",
+    "passage": "Many events in life are inherently uncertain: will it snow tomorrow? Am I going to get an ‘A’ in this course? None of these questions can be answered with certainty, however, we might say that some are unlikely, and others are more likely. The probability of an event is a description of how likely it is that an event will happen. A probability is a number between 0 and 1 (that is, between 0% and 100%), where probabilities closer to 100% are very likely to occur, and probabilities closer to 0% are very unlikely to occur. A probability of 0% means the event is impossible, and a probability of 100% means the event will certainly occur. A probability model is a mathematical description of an experiment listing all possible outcomes and their associated probabilities. It is defined by its sampl",
+    "id": "alg_ch09_q012"
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "chapter": 6,
+  "title": "Chapter 6",
+  "part": "Chapter 6",
+  "emoji": "📐",
+  "badge_msg": "Master Chapter 6 to earn the chapter badge.",
+  "overview": "For the function y = f ( x ) , ________ is the independent variable as it can be any value in the domain and ________ is the dependent variable as its value depends on ________ . Many natural events and real-life applications can be modeled using exponential functions. For example, the growth of populations, the spread of viruses, radioactive decay and compounding interest all follow exponential patterns.",
+  "total_questions": 11,
+  "total_topics": 10,
+  "topics": [
+    {
+      "topic": "Concept Review",
+      "summary": "For the function y = f ( x ) , ________ is the independent variable as it can be any value in the domain and ________ is the dependent variable as its value depends on ________ . Many natural events and real-life applications can be modeled using exponential functions. For example, the growth of populations, the spread of viruses, radioactive decay and compounding interest all follow exponential patterns.",
+      "key_terms": [
+        "Independent",
+        "Variable",
+        "Value",
+        "Domain",
+        "Dependent",
+        "Depends"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "For the function y = f ( x ) , ________ is the independent variable as it can be any value in the domain and ________ is the dependent variable as its value depends on ________ . Many natural events and real-life applications can be modeled using exponential functions. For example, the growth of populations, the spread of viruses, radioactive decay and compounding interest all follow exponential patterns.",
+      "key_terms": [
+        "Independent",
+        "Variable",
+        "Value",
+        "Domain",
+        "Dependent",
+        "Depends"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Evaluate the function f ( x ) = ( 3 2 ) x for the given values. ⓐ f ( 2 ) ⓑ f ( -2 ) ⓒ f ( a ) We also find the value of the function when we solve application problems involving exponential functions. Medicare Premiums. The monthly Medicare Part B health-care premium for most beneficiaries ages 65 and older has increased significantly since 1975. The monthly premium has increased from about $7 in 1975 to $110.50 in 2011 (Source: Centers for Medicare and Medicaid Services). The following exponential function models the premium increases: M ( x ) = 7 ( 1 . 080 ) x where x is the number of years since 1975. Estimate the monthly Medicare Part B premium in 1985, in 1992, and in 2002. (Note that x is the number of years since 1975, so for 1985, x=10.) Round to the nearest dollar.",
+      "key_terms": [
+        "Evaluate",
+        "Given",
+        "Values",
+        "Value",
+        "Solve",
+        "Application"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Graph the exponential function f ( x ) = 2 x by making a table. x y = f ( x ) Graph the exponential function f ( x ) = ( 1 2 ) x by making a table. x y = f ( x ) How does it compare with the graph of f ( x ) = 2 x ?",
+      "key_terms": [
+        "Graph",
+        "Exponential",
+        "Making",
+        "Table",
+        "Compare"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Graph the exponential function f ( x ) = 2 x by making a table. x y = f ( x ) Graph the exponential function f ( x ) = ( 1 2 ) x by making a table. x y = f ( x ) How does it compare with the graph of f ( x ) = 2 x ?",
+      "key_terms": [
+        "Graph",
+        "Exponential",
+        "Making",
+        "Table",
+        "Compare"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Graph the exponential function f ( x ) = e x by making a table. x y = f ( x ) What is the domain of f ( x ) ? What is the range of f ( x ) ?",
+      "key_terms": [
+        "Graph",
+        "Exponential",
+        "Making",
+        "Table",
+        "Domain",
+        "Range"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "When exploring linear growth, we observed a constant rate of change—a constant number by which the output increased for each unit increase in input. For example, in the equation f ( x ) = 3 x + 4 , the slope tells us the output increases by 3 each time the input increases by 1. The scenario in the India population example is different because we have a percent change per unit time (rather than a constant change) in the number of people. A study found that the percent of the population who are vegans in the United States doubled from 2009 to 2011. In 2011, 2.5% of the population was vegan, adhering to a diet that does not include any animal products—no meat, poultry, fish, dairy, or eggs. If this rate continues, vegans will make up 10% of the U.S. population in 2015, 40% in 2019, and 80% in 2021.",
+      "key_terms": [
+        "Exploring",
+        "Linear",
+        "Growth",
+        "Observed",
+        "Constant",
+        "Change"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "A study found that the percent of the population who are vegans in the United States doubled from 2009 to 2011. In 2011, 2.5% of the population was vegan, adhering to a diet that does not include any animal products—no meat, poultry, fish, dairy, or eggs. If this rate continues, vegans will make up 10% of the U.S. population in 2015, 40% in 2019, and 80% in 2021. What exactly does it mean to grow exponentially ? What does the word double have in common with percent increase ? People toss these words around errantly. Are these words used correctly? The words certainly appear frequently in the media. Percent change refers to a change based on a percent of the original amount. Exponential growth refers to an increase based on a constant multiplicative rate of change over equal increments of time, that is, a percent increase of the original amount over time. Exponential decay refers to a decrease based on a constant multiplicative rate of change over equal increments of time, that is, a percent decrease of the original amount over time.",
+      "key_terms": [
+        "Study",
+        "Found",
+        "Percent",
+        "Population",
+        "Vegans",
+        "United"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Recall that the base of an exponential function must be a positive real number other than 1. Why do we limit the base b to positive values? To ensure that the outputs will be real numbers. Observe what happens if the base is not positive: Why do we limit the base to positive values other than 1 ? Because base 1 results in the constant function. Observe what happens if the base is 1 :",
+      "key_terms": [
+        "Recall",
+        "Exponential",
+        "Positive",
+        "Number",
+        "Other",
+        "Limit"
+      ],
+      "qa": []
+    },
+    {
+      "topic": "Concept Review",
+      "summary": "Because the output of exponential functions increases very rapidly, the term “exponential growth” is often used in everyday language to describe anything that grows or increases rapidly. However, exponential growth can be defined more precisely in a mathematical sense. If the growth rate is proportional to the amount present, the function models exponential growth. A function that models exponential growth grows by a rate proportional to the amount present. For any real number x and any positive real numbers a and b such that b ≠ 1 , an exponential growth function has the form",
+      "key_terms": [
+        "Because",
+        "Output",
+        "Exponential",
+        "Increases",
+        "Rapidly",
+        "Growth"
+      ],
+      "qa": []
+    }
+  ]
+}

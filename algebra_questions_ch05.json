@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Applying the Vertex and x -Intercepts of a Parabola A ball is thrown upward from the top of a 40 foot high building at a speed of 80 feet per second. The ball’s height above ground can be modeled by the equation H(t)=−16 t 2 +80t+40.",
+    "options": {
+      "a": "ⓐ When does the ball reach the maximum height?",
+      "b": "ⓑ What is the maximum height of the ball?",
+      "c": "ⓒ When does the ball hit the ground?"
+    },
+    "answer": "a",
+    "passage": "A quadratic function is a function that can be written in the general form f(x)=ax2+bx+c, where a, b , and c are real numbers and a≠0. The graph of quadratic function is called a parabola . Parabolas are symmetric around a line (also called an axis) and have the highest (maximum) or the lowest (minimum) point that is called a vertex . We can graph quadratic function f(x)=x2 by making a table and plotting points. Graph quadratic function by making a table and plotting points. Graphing of quadratic functions is much easier when we know the vertex and the axis of symmetry. The vertex of the graph of the quadratic function in the form f(x)=ax2+bx+c is (-b2a, f(-b2a)) . The line or axis of symmetry of the parabola is the vertical line x=-b2a . Using a vertex to graph a quadratic function in the",
+    "id": "alg_ch05_q001"
+  },
+  {
+    "question": "A rock is thrown upward from the top of a 112-foot high cliff overlooking the ocean at a speed of 96 feet per second. The rock’s height above ocean can be modeled by the equation H(t)=−16 t 2 +96t+112.",
+    "options": {
+      "a": "ⓐ When does the rock reach the maximum height?",
+      "b": "ⓑ What is the maximum height of the rock?",
+      "c": "ⓒ When does the rock hit the ocean?"
+    },
+    "answer": "a",
+    "passage": "A quadratic function is a function that can be written in the general form f(x)=ax2+bx+c, where a, b , and c are real numbers and a≠0. The graph of quadratic function is called a parabola . Parabolas are symmetric around a line (also called an axis) and have the highest (maximum) or the lowest (minimum) point that is called a vertex . We can graph quadratic function f(x)=x2 by making a table and plotting points. Graph quadratic function by making a table and plotting points. Graphing of quadratic functions is much easier when we know the vertex and the axis of symmetry. The vertex of the graph of the quadratic function in the form f(x)=ax2+bx+c is (-b2a, f(-b2a)) . The line or axis of symmetry of the parabola is the vertical line x=-b2a . Using a vertex to graph a quadratic function in the",
+    "id": "alg_ch05_q002"
+  },
+  {
+    "question": "f(x)=3x3+9x2-12x",
+    "options": {
+      "a": "ⓐ Use factoring to find the zeros of the function. These are the x-intercepts of f(x). Plot these points by hand on the graph below.",
+      "b": "ⓑ What is the end behavior of this polynomial function?",
+      "c": "ⓒ Using the x-intercepts and the end behavior, sketch the graph of this function."
+    },
+    "answer": "a",
+    "passage": "In Section 5.3 we have reviewed how to solve quadratic equations by factoring. Now we will discuss how to use factoring to solve polynomial equations . A polynomial equation is an equation that contains a polynomial expression. The degree of the polynomial equation is the highest power on any one term of the polynomial. Fill in the blanks for the polynomial: x3-x2-4x+4 The leading coefficient is ________ and the degree of this polynomial is _________. Solve quadratic and higher order equations by factoring. Solve quadratic and higher order equations by factoring. Check the work in the above example using a graph. Solve quadratic and higher order equations by factoring. A new bakery offers decorated, multi-tiered cakes for display and cutting at Quinceañera and wedding celebrations, as well",
+    "id": "alg_ch05_q003"
+  },
+  {
+    "question": "Find the zeros of the function algebraically. Check by graphing a function on a graphing calculator.",
+    "options": {
+      "a": "ⓐ f(x)=2x3-x2+8x-4",
+      "b": "ⓑ f(x)=3x3-12x",
+      "c": "ⓒ f(x)=3x3+5x2-2x"
+    },
+    "answer": "a",
+    "passage": "In Section 5.3 we have reviewed how to solve quadratic equations by factoring. Now we will discuss how to use factoring to solve polynomial equations . A polynomial equation is an equation that contains a polynomial expression. The degree of the polynomial equation is the highest power on any one term of the polynomial. Fill in the blanks for the polynomial: x3-x2-4x+4 The leading coefficient is ________ and the degree of this polynomial is _________. Solve quadratic and higher order equations by factoring. Solve quadratic and higher order equations by factoring. Check the work in the above example using a graph. Solve quadratic and higher order equations by factoring. A new bakery offers decorated, multi-tiered cakes for display and cutting at Quinceañera and wedding celebrations, as well",
+    "id": "alg_ch05_q004"
+  },
+  {
+    "question": "Identifying Horizontal and Slant Asymptotes For the functions listed, identify the horizontal or slant asymptote.",
+    "options": {
+      "a": "ⓐ g(x)= 6 x 3 −10x 2 x 3 +5 x 2",
+      "b": "ⓑ h(x)= x 2 −4x+1 x+2",
+      "c": "ⓒ k(x)= x 2 +4x x 3 −8"
+    },
+    "answer": "a",
+    "passage": "A rational expression is an expression of the form pq, where p and q are polynomials and q≠0. Here are some examples of rational expressions: Evaluate the following expression for the given values 5x-10x+3 We say that this rational expression is undefined because its denominator equals 0. Determine the values for which a rational expression is undefined. Determine the value for which each rational expression is undefined. The x-intercept is a point where the graph intersects the ________ axis. The y-coordinate at this point is always ________. The y-intercept is a point where the graph intersects the ________ axis. The x-coordinate at this point is always ________. Find the x-intercept and y-intercept of a line. Find the x -intercept and y -intercept of a line. Find x - and y -intercept of",
+    "id": "alg_ch05_q005"
+  }
+]
