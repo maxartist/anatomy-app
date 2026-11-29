@@ -1,0 +1,8 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+CRON_TZ=UTC
+
+# Weekly image/builder cleanup. Uses docker-safe-prune.sh so rollback and live
+# images are never deleted. Sunday 04:00 UTC = Saturday 11:00 PM America/New_York.
+0 4 * * 0 ubuntu /usr/local/bin/docker-safe-prune.sh --until 168h >> /opt/ynp-runtime/maintenance.log 2>&1
+15 4 * * 0 ubuntu /usr/bin/docker builder prune -af --filter "until=168h" >> /opt/ynp-runtime/maintenance.log 2>&1

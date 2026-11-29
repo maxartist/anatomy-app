@@ -1,0 +1,16 @@
+# Images that docker-safe-prune.sh must never delete, even if no container
+# currently references them. One repo:tag per line. Lines starting with # and
+# blanks are ignored. repo:* keeps every tag of that repo.
+# Rollback tags matching *:rollback-* are always kept, even if not listed here.
+
+# Live A&P app
+anatomy-app:env-20261128
+anatomy-app:latest
+
+# Live College Connect app
+ynp-assistant:pr1-49102cf
+ynp-assistant:latest
+ynp-assistant:image-9725f786
+
+# Live PCEP app
+pcep-app:latest

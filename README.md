@@ -19,7 +19,7 @@ docker run -d --name anatomy-app --restart unless-stopped -p 5003:5001 \
   -v /opt/anatomy-app-data:/data --memory 419430400 --memory-swap 629145600 \
   --env-file /opt/anatomy-runtime/.env <image>
 ```
-`ops/anatomy-watchdog.sh` is the cron watchdog (installed at `/opt/anatomy-watchdog.sh`).
+`ops/anatomy-watchdog.sh` is the health watchdog, run every 5 minutes by the systemd timer in `ops/anatomy-watchdog.timer` (installed at `/opt/anatomy-watchdog.sh`). Disk/image cleanup is handled separately by `ops/docker-safe-prune.sh`, which never deletes rollback or live image tags.
 
 ## Not in git
 - `static/images/` (~215 MB of diagram images, unchanged since the image was built).
