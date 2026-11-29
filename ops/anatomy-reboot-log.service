@@ -1,0 +1,13 @@
+[Unit]
+Description=Record host reboot time in the A&P data directory
+After=local-fs.target
+DefaultDependencies=yes
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/bin/anatomy-reboot-log.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
