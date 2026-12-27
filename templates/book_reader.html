@@ -102,7 +102,7 @@
     position: absolute; top: 10px; right: 14px;
     background: rgba(40,30,20,.85); border: 1px solid #6a5a3a;
     color: #f4f1eb; border-radius: 6px; padding: 5px 12px;
-    font-size: .9rem; cursor: pointer; z-index: 1;
+    font-size: .9rem; cursor: pointer; z-index: 3;
   }
   .model3d-close:hover { background: #3a3020; }
   .model3d-caption {
@@ -233,6 +233,14 @@
     transform: translate(-50%,-50%);
   }
   .m3d-quiz-spotlight.active { display: block; }
+  .model3d-fallback {
+    display: none; position: absolute; inset: 0; z-index: 2;
+    align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+    background: #111; color: #e0d4be;
+    font-family: Arial, sans-serif; font-size: .92rem; line-height: 1.5;
+  }
+  .model3d-fallback.visible { display: flex; }
   .m3d-btn-action {
     padding: 8px 10px; border-radius: 6px; font-size: .8rem;
     font-family: Arial,sans-serif; cursor: pointer;
@@ -532,6 +540,37 @@
     .book-toc.mobile-open { width: 260px; position: absolute; z-index: 500; height: 100%; }
     .notes-panel.open { width: 240px; }
   }
+  @media (max-width: 700px) {
+    .model3d-overlay.open {
+      align-items: stretch;
+      justify-content: flex-start;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .model3d-box {
+      flex-direction: column;
+      width: 100vw;
+      height: auto;
+      min-height: 100%;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .model3d-viewer {
+      flex: none;
+      width: 100%;
+      min-height: 260px;
+      height: 46vh;
+    }
+    .model3d-panel {
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
+      border-left: none;
+      border-top: 1px solid #3a3020;
+      overflow: visible;
+    }
+    .m3d-tab-body.active { overflow-y: visible; }
+  }
 </style>
 
 <div class="book-shell">
@@ -608,7 +647,7 @@
              oninput="searchBook(this.value)" onkeydown="searchKeyNav(event)">
       <span id="search-count" style="font-size:.78rem;color:#9dc66a;font-family:Arial,sans-serif;"></span>
 
-      {% if ch_num in [1, 2, 7, 8, 11] %}
+      {% if has_3d %}
       <!-- 3D Model viewer -->
       <span class="tb-sep">|</span>
       <button class="tb-btn" onclick="open3DModel()" title="View interactive 3D anatomy model">🧬 3D View</button>
@@ -716,7 +755,7 @@
   </aside>
 </div>
 
-{% if ch_num in [1, 2, 7, 8, 11] %}
+{% if has_3d %}
 <!-- ══ 3D Model Modal ══ -->
 <div class="model3d-overlay" id="model3d-overlay" onclick="closeOnOverlayClick(event)">
   <div class="model3d-box" id="model3d-box">
@@ -725,8 +764,10 @@
     <div class="model3d-viewer">
       <button class="model3d-close" onclick="close3DModel()" title="Close">✕ Close</button>
       <div class="m3d-quiz-spotlight" id="m3d-quiz-spotlight"></div>
-      <iframe id="model3d-frame" src="" allow="autoplay; fullscreen; xr-spatial-tracking"
+      <iframe id="model3d-frame" src="" title="Interactive 3D anatomy model"
+              allow="autoplay; fullscreen; xr-spatial-tracking"
               allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+      <div class="model3d-fallback" id="model3d-fallback" role="status"></div>
       <div class="model3d-caption">
         Écorché Anatomy · <a href="https://sketchfab.com/3d-models/ecorche-male-musclenames-anatomy-33162ec759e04d2985dbbdf4ec908d66"
            target="_blank" rel="noopener" style="color:#9a8a70;">Sketchfab</a> · chrisfischerart · custom lesson hotspots
@@ -1201,8 +1242,8 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-// ═══════════════ 3D MODEL VIEWER ═══════════
-{% if ch_num in [1, 2, 7, 8, 11] %}
+// ═══════════════ TTS + 3D MODEL VIEWER ═══════════
+{% if has_3d or ch_num == 2 %}
 
 // ── TTS (OpenAI, server-cached) ──────────────────────────────────────────────
 var _ttsAudio        = null;
@@ -1346,7 +1387,32 @@ function _ttsSpeedStep(dir) {
 function _ttsSetStyle(val) {
   _ttsStyle = val;
 }
+{% endif %}
 
+{% if has_3d %}
+var MODEL3D_FALLBACK_MSG = "3D model couldn't load right now. Try refreshing the page, or use the text lesson and quiz instead.";
+
+function _m3dShowViewerFallback() {
+  var fallback = document.getElementById('model3d-fallback');
+  var frame = document.getElementById('model3d-frame');
+  if (fallback) {
+    fallback.textContent = MODEL3D_FALLBACK_MSG;
+    fallback.classList.add('visible');
+  }
+  if (frame) frame.style.visibility = 'hidden';
+  var hint = document.querySelector('.m3d-explore-hint');
+  if (hint) hint.textContent = MODEL3D_FALLBACK_MSG;
+}
+
+function _m3dHideViewerFallback() {
+  var fallback = document.getElementById('model3d-fallback');
+  var frame = document.getElementById('model3d-frame');
+  if (fallback) {
+    fallback.textContent = '';
+    fallback.classList.remove('visible');
+  }
+  if (frame) frame.style.visibility = '';
+}
 
 var _model3dLoaded = false;
 var _model3dAPI    = null;
@@ -1509,6 +1575,7 @@ function open3DModel() {
     var s = document.createElement('script');
     s.src = 'https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
     s.onload = function() { _model3dLoaded = true; _initViewer(frame); };
+    s.onerror = function() { _m3dShowViewerFallback(); };
     document.head.appendChild(s);
   } else if (!_model3dAPI) {
     _initViewer(frame);
@@ -1529,8 +1596,14 @@ var _m3dNodeMap = null;
 
 function _initViewer(frame) {
   var uid = '33162ec759e04d2985dbbdf4ec908d66';
-  var client = new Sketchfab(frame);
-  client.init(uid, {
+  try {
+    if (!frame || typeof window.Sketchfab !== 'function') {
+      _m3dShowViewerFallback();
+      return;
+    }
+    _m3dHideViewerFallback();
+    var client = new Sketchfab(frame);
+    client.init(uid, {
     success: function(api) {
       _model3dAPI = api;
       api.addEventListener('viewerready', function() {
@@ -1652,9 +1725,12 @@ function _initViewer(frame) {
       });
       api.start();
     },
-    error: function() { frame.src = 'https://sketchfab.com/models/' + uid + '/embed?autostart=1&ui_hint=0'; },
+    error: function() { _m3dShowViewerFallback(); },
     autostart: 1, ui_hint: 0
-  });
+    });
+  } catch (err) {
+    _m3dShowViewerFallback();
+  }
 }
 
 // ── Helpers for using built-in Sketchfab annotation positions ───────────────
@@ -1756,10 +1832,9 @@ function _m3dSyncQuizAnnotations(choiceItems, correctItem) {
         return;
       }
       var entry = queue[i];
-      // Title = "3. Rectus Femoris" style so clicking the marker shows the name.
-      // Description = definition text.
-      var annotTitle = entry.label + '. ' + entry.item.title;
-      var annotDesc = entry.item.text || '';
+      // Title is the choice number only so Sketchfab's marker tooltip cannot reveal the answer.
+      var annotTitle = entry.label;
+      var annotDesc = '';
       _model3dAPI.createAnnotationFromWorldPosition(
         entry.pos.position,
         entry.pos.eye.slice(),
@@ -2541,6 +2616,7 @@ function close3DModel() {
   if (overlay) overlay.classList.remove('open');
   if (_model3dAPI) { try { _model3dAPI.stop(); } catch(e) {} }
   if (frame) { frame.src = ''; _model3dAPI = null; _model3dLoaded = false; _m3dNodeMap = null; }
+  _m3dHideViewerFallback();
   _m3dAuthorArmed = false;
   _m3dAuthorDraft = null;
   _m3dEditId = null;

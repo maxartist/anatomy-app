@@ -299,6 +299,20 @@
       transition: all .3s ease;
     }
 
+    .cq-model-fallback {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #c8d8e0;
+      font-size: .9rem;
+      line-height: 1.5;
+      background: #060f18;
+    }
+    .cq-model-fallback.visible { display: flex; }
+
     @media (max-width: 700px) {
       .cq-body { flex-direction: column; }
       .cq-panel { width: 100%; min-width: 0; border-right: none; border-bottom: 1px solid #1a3a48; }
@@ -397,15 +411,18 @@
       🧊 3D model loading… Click a numbered marker to answer, or use the buttons on the left.
     </div>
     <iframe class="cq-model-frame" id="cq-model-frame"
+            title="Interactive 3D anatomy model"
             allow="autoplay; fullscreen; xr-spatial-tracking"
             allowfullscreen
             src="about:blank">
     </iframe>
+    <div class="cq-model-fallback" id="cq-model-fallback" role="status"></div>
   </div>
 </div>
 
 <!-- Sketchfab API -->
-<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"
+        onerror="window._cqSketchfabScriptFailed = true;"></script>
 
 <script>
 // ── Data ────────────────────────────────────────────────────────────────────
@@ -436,11 +453,30 @@ var _titleAnnotMap  = {};   // choice title → sketchfab index
 
 function _normKey(s) { return (s || '').trim().toLowerCase().replace(/[\s\-_\.]+/g, ' '); }
 
+var CQ_MODEL_FALLBACK_MSG = "3D model couldn't load right now. Try refreshing the page, or use the text lesson and quiz instead.";
+
+function _cqShowModelFallback() {
+  var fallback = document.getElementById('cq-model-fallback');
+  var frame = document.getElementById('cq-model-frame');
+  var hint = document.getElementById('cq-model-hint');
+  if (fallback) {
+    fallback.textContent = CQ_MODEL_FALLBACK_MSG;
+    fallback.classList.add('visible');
+  }
+  if (frame) frame.style.display = 'none';
+  if (hint) hint.textContent = CQ_MODEL_FALLBACK_MSG;
+}
+
 function _initModel() {
   var frame = document.getElementById('cq-model-frame');
   var uid   = '33162ec759e04d2985dbbdf4ec908d66';
-  var client = new Sketchfab(frame);
-  client.init(uid, {
+  try {
+    if (window._cqSketchfabScriptFailed || !frame || typeof window.Sketchfab !== 'function') {
+      _cqShowModelFallback();
+      return;
+    }
+    var client = new Sketchfab(frame);
+    client.init(uid, {
     success: function(api) {
       _api = api;
       api.addEventListener('viewerready', function() {
@@ -479,11 +515,14 @@ function _initModel() {
       api.start();
     },
     error: function() {
-      frame.src = 'https://sketchfab.com/models/' + uid + '/embed?autostart=1&ui_hint=0';
+      _cqShowModelFallback();
     },
     autostart: 1,
     ui_hint: 0
-  });
+    });
+  } catch (err) {
+    _cqShowModelFallback();
+  }
 }
 
 // Show numbered markers on model for current choices

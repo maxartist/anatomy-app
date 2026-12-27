@@ -4524,6 +4524,7 @@ def book_chapter(ch_num):
         can_edit_hotspots=_has_admin_access(),
         quiz_region_slug=quiz_region_slug,
         quiz_region_name=quiz_region_name,
+        has_3d=ch_num in logic.CHAPTER_3D_CONTENT,
     )
 
 
