@@ -815,6 +815,17 @@ def test_api_leads_optional_consent_and_test_defaults(leads_db):
     assert record["consent_text_sha256"] == leads.CONSENT_TEXT_SHA256
     assert record["is_test"] == 0
 
+    ignored = _api_post(
+        client,
+        "api-consent@example.edu",
+        extra={"is_test": 1, "consent_text_version": "v1-custom"},
+    )
+    assert ignored.status_code == 200
+    unchanged = leads.get_lead("api-consent@example.edu")
+    assert unchanged["is_test"] == 0
+    assert unchanged["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+
+    _grant_admin(client)
     flagged = _api_post(
         client,
         "api-consent@example.edu",
@@ -824,6 +835,157 @@ def test_api_leads_optional_consent_and_test_defaults(leads_db):
     updated = leads.get_lead("api-consent@example.edu")
     assert updated["is_test"] == 1
     assert updated["consent_text_version"] == "v1-custom"
+
+
+def test_non_admin_cannot_spoof_is_test_or_wipe_consent(leads_db):
+    client = _client()
+    unlocked = _unlock(client, email="student-audit@example.edu", career_interest="PT")
+    assert unlocked.status_code == 302
+    before = leads.get_lead("student-audit@example.edu")
+    assert before["is_test"] == 0
+    assert before["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+    assert before["consent_text_sha256"] == leads.CONSENT_TEXT_SHA256
+    assert before["consent_at"]
+
+    with client.session_transaction() as sess:
+        sess["csrf_token"] = "test-csrf-token"
+    wiped = _api_post(
+        client,
+        "student-audit@example.edu",
+        extra={
+            "is_test": True,
+            "consent_text_version": "",
+            "consent_text_sha256": "   ",
+            "consent_at": "",
+        },
+    )
+    assert wiped.status_code == 200
+    after = leads.get_lead("student-audit@example.edu")
+    assert after["is_test"] == 0
+    assert after["consent_text_version"] == before["consent_text_version"]
+    assert after["consent_text_sha256"] == before["consent_text_sha256"]
+    assert after["consent_at"] == before["consent_at"]
+
+    leads.capture_lead(
+        "student-audit@example.edu",
+        "PT",
+        consent_text_version="",
+        consent_text_sha256="",
+        consent_at="",
+        is_test=1,
+    )
+    preserved = leads.get_lead("student-audit@example.edu")
+    assert preserved["is_test"] == 0
+    assert preserved["consent_text_version"] == before["consent_text_version"]
+    assert preserved["consent_text_sha256"] == before["consent_text_sha256"]
+    assert preserved["consent_at"] == before["consent_at"]
+
+
+def test_root_qa_query_marks_lead_as_test(leads_db):
+    client = _client()
+    landing = client.get("/?qa=1", follow_redirects=False)
+    assert landing.status_code == 302
+    location = landing.headers["Location"]
+    assert "/access" in location
+    followed = client.get("/?qa=1", follow_redirects=True)
+    html = followed.get_data(as_text=True)
+    assert followed.status_code == 200
+    assert 'name="qa"' in html
+
+    unlocked = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "email": "root-qa@example.edu",
+            "career_interest": "PT",
+            "next": "/?qa=1",
+        },
+        follow_redirects=False,
+    )
+    assert unlocked.status_code == 302
+    record = leads.get_lead("root-qa@example.edu")
+    assert record is not None
+    assert record["is_test"] == 1
+
+
+def test_nested_next_qa_flag_is_detected(leads_db):
+    client = _client()
+    page = client.get("/access?next=/?qa%3D1")
+    html = page.get_data(as_text=True)
+    assert page.status_code == 200
+    assert 'name="qa"' in html
+    unlocked = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "email": "nested-qa@example.edu",
+            "career_interest": "Nursing",
+            "next": "/?qa=1",
+        },
+        follow_redirects=False,
+    )
+    assert unlocked.status_code == 302
+    assert leads.get_lead("nested-qa@example.edu")["is_test"] == 1
+
+
+def test_real_lead_is_not_flipped_to_test_by_later_qa(leads_db):
+    first = leads.capture_lead("keep-real@example.edu", "PT", is_test=0)
+    assert first["is_test"] == 0
+
+    client = _client()
+    client.get("/access?qa=1")
+    unlocked = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "email": "keep-real@example.edu",
+            "career_interest": "PT",
+            "next": "/",
+            "qa": "1",
+        },
+        follow_redirects=False,
+    )
+    assert unlocked.status_code == 302
+    record = leads.get_lead("keep-real@example.edu")
+    assert record["is_test"] == 0
+    assert record["visit_count"] == 2
+
+
+def test_logout_and_qa_zero_clear_qa_session(leads_db):
+    client = _client()
+    client.get("/access?qa=1")
+    with client.session_transaction() as sess:
+        assert sess.get("qa_lead") is True
+
+    cleared = client.get("/access?qa=0")
+    assert cleared.status_code == 200
+    with client.session_transaction() as sess:
+        assert not sess.get("qa_lead")
+
+    client.get("/access?qa=1")
+    unlocked = _unlock(client, email="qa-logout@example.edu", career_interest="PT")
+    assert unlocked.status_code == 302
+    with client.session_transaction() as sess:
+        sess["username"] = "qa logout"
+        sess["subject"] = "anatomy"
+        assert sess.get("qa_lead") is True
+    response = client.get("/logout", follow_redirects=False)
+    assert response.status_code == 302
+    with client.session_transaction() as sess:
+        assert not sess.get("qa_lead")
+        assert sess.get("app_access_granted") is True
+
+
+def test_as_bool_flag_rejects_non_finite_floats():
+    assert leads._as_bool_flag(float("nan")) is False
+    assert leads._as_bool_flag(float("inf")) is False
+    assert leads._as_bool_flag(float("-inf")) is False
+    assert leads._as_bool_flag(float("nan"), default=True) is True
+    assert leads._as_bool_flag(1) is True
+    assert leads._as_bool_flag(0) is False
 
 
 def test_lead_api_hits_are_pruned_when_over_cap(leads_db):

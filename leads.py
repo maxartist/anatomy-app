@@ -10,6 +10,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import sqlite3
@@ -128,6 +129,8 @@ def _as_bool_flag(value, default=False):
         return bool(default)
     if isinstance(value, bool):
         return value
+    if isinstance(value, float) and not math.isfinite(value):
+        return bool(default)
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return int(value) != 0
     text = str(value).strip().lower()
@@ -322,6 +325,15 @@ def _resolved_consent_at(value, default):
     return normalize_consent_at(text, default=default)
 
 
+def _nonempty_consent_value(incoming, existing):
+    """Keep an existing audit value when the incoming field is empty or whitespace."""
+    incoming_text = "" if incoming is None else str(incoming).strip()
+    existing_text = str(existing or "").strip()
+    if not incoming_text:
+        return existing_text or None
+    return incoming_text
+
+
 def _schema_key(path):
     return os.path.abspath(path)
 
@@ -375,9 +387,6 @@ def _connect(db_path=None):
     conn.execute("PRAGMA foreign_keys=ON")
     if key not in _SCHEMA_READY or not _table_ready(conn):
         _ensure_schema(conn, path)
-    else:
-        _migrate_lead_columns(conn)
-        conn.commit()
     return conn
 
 
@@ -481,6 +490,7 @@ def capture_lead(
     consent_text_sha256=None,
     consent_at=None,
     is_test=None,
+    allow_is_test_override=False,
 ):
     """Insert or update a lead after a successful unlock / API save."""
     if not is_valid_email(email):
@@ -506,10 +516,22 @@ def capture_lead(
                 else:
                     level = ENGAGEMENT_RETURNING
                 interest = incoming_interest or existing["career_interest"]
-                if is_test is None:
-                    test_flag = existing.get("is_test") or 0
+                existing_test = 1 if existing.get("is_test") else 0
+                if allow_is_test_override and is_test is not None:
+                    test_flag = 1 if _as_bool_flag(is_test) else 0
                 else:
-                    test_flag = 1 if _as_bool_flag(is_test) else (existing.get("is_test") or 0)
+                    test_flag = existing_test
+                kept_version = _nonempty_consent_value(
+                    consent_text_version, existing.get("consent_text_version")
+                )
+                kept_sha = _nonempty_consent_value(
+                    consent_text_sha256, existing.get("consent_text_sha256")
+                )
+                kept_at = _nonempty_consent_value(consent_at, existing.get("consent_at"))
+                if kept_at is None and (
+                    consent_text_version is not None or not existing.get("consent_at")
+                ):
+                    kept_at = consent_stamp
                 record = build_lead_record(
                     normalized,
                     interest,
@@ -520,9 +542,9 @@ def capture_lead(
                     forwarded_status=existing["forwarded_status"] or FORWARDED_SKIPPED,
                     source=existing["source"] or SOURCE,
                     extra_tags=existing.get("tags") or [],
-                    consent_text_version=consent_text_version if consent_text_version is not None else (existing.get("consent_text_version") or CONSENT_TEXT_VERSION),
-                    consent_text_sha256=consent_text_sha256 if consent_text_sha256 is not None else (existing.get("consent_text_sha256") or CONSENT_TEXT_SHA256),
-                    consent_at=consent_stamp if (consent_text_version is not None or consent_at is not None or not existing.get("consent_at")) else existing.get("consent_at"),
+                    consent_text_version=kept_version if kept_version is not None else (existing.get("consent_text_version") or CONSENT_TEXT_VERSION),
+                    consent_text_sha256=kept_sha if kept_sha is not None else (existing.get("consent_text_sha256") or CONSENT_TEXT_SHA256),
+                    consent_at=kept_at if kept_at is not None else (existing.get("consent_at") or consent_stamp),
                     is_test=test_flag,
                 )
             else:
@@ -689,6 +711,7 @@ def capture_and_forward(
     consent_text_sha256=None,
     consent_at=None,
     is_test=None,
+    allow_is_test_override=False,
 ):
     """Save locally first, then forward in a daemon thread unless sync=True."""
     record = capture_lead(
@@ -699,6 +722,7 @@ def capture_and_forward(
         consent_text_sha256=consent_text_sha256,
         consent_at=consent_at,
         is_test=is_test,
+        allow_is_test_override=allow_is_test_override,
     )
     if sync:
         return _apply_forwarding(record, db_path=db_path)

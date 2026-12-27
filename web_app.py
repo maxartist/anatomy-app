@@ -24,7 +24,7 @@ import time
 import base64
 import hashlib
 import hmac
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 import smtplib
 from email.mime.text import MIMEText
@@ -290,7 +290,6 @@ def _clear_user_session():
         "admin_access_granted": session.get("admin_access_granted"),
         "subject": session.get("subject"),
         "csrf_token": session.get("csrf_token"),
-        "qa_lead": session.get("qa_lead"),
     }
     session.clear()
     for key, value in keep.items():
@@ -416,6 +415,12 @@ def require_app_access():
     if _has_app_access():
         return None
     next_url = request.full_path if request.query_string else request.path
+    qa_raw = (request.args.get("qa") or "").strip().lower()
+    if qa_raw in {"1", "true", "yes", "on"}:
+        session["qa_lead"] = True
+        return redirect(url_for("access_login", next=next_url, qa="1"))
+    if qa_raw in {"0", "false", "no", "off"}:
+        session.pop("qa_lead", None)
     return redirect(url_for("access_login", next=next_url))
 
 
@@ -458,8 +463,21 @@ def _origin_ok():
     return parsed.netloc == request.host
 
 
+def _qa_flag_from_next(next_url):
+    try:
+        values = parse_qs(urlparse(next_url or "").query).get("qa") or []
+    except Exception:
+        return ""
+    return (values[0] if values else "").strip().lower()
+
+
 def _qa_lead_requested():
     raw = (request.values.get("qa") or "").strip().lower()
+    if not raw:
+        raw = _qa_flag_from_next(request.values.get("next") or "")
+    if raw in {"0", "false", "no", "off"}:
+        session.pop("qa_lead", None)
+        return False
     if raw in {"1", "true", "yes", "on"}:
         session["qa_lead"] = True
         return True
@@ -474,6 +492,7 @@ def _capture_lead_safely(
     consent_text_sha256=None,
     consent_at=None,
     is_test=None,
+    allow_is_test_override=False,
 ):
     try:
         return leads.capture_and_forward(
@@ -483,6 +502,7 @@ def _capture_lead_safely(
             consent_text_sha256=consent_text_sha256,
             consent_at=consent_at,
             is_test=is_test,
+            allow_is_test_override=allow_is_test_override,
         )
     except Exception:
         app.logger.exception("Lead capture failed")
@@ -1313,12 +1333,19 @@ def api_leads():
         if not own_email or email != own_email:
             return jsonify({"ok": False, "error": "forbidden"}), 403
 
-    consent_version = payload.get("consent_text_version")
-    consent_sha = payload.get("consent_text_sha256")
-    consent_at = payload.get("consent_at")
-    is_test = payload.get("is_test")
-    if is_test is None:
+    admin_session = _has_admin_access()
+    if admin_session:
+        consent_version = payload.get("consent_text_version")
+        consent_sha = payload.get("consent_text_sha256")
+        consent_at = payload.get("consent_at")
+        is_test = payload.get("is_test")
+        allow_is_test_override = True
+    else:
+        consent_version = None
+        consent_sha = None
+        consent_at = None
         is_test = True if session.get("qa_lead") else None
+        allow_is_test_override = False
     record = _capture_lead_safely(
         email,
         career_interest,
@@ -1326,6 +1353,7 @@ def api_leads():
         consent_text_sha256=consent_sha,
         consent_at=consent_at,
         is_test=is_test,
+        allow_is_test_override=allow_is_test_override,
     )
     if not record:
         stored = leads.get_lead(email)
