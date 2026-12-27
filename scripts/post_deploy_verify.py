@@ -8,6 +8,7 @@ Never prints secrets or environment-file contents.
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import os
 import shutil
@@ -27,6 +28,7 @@ DEFAULT_BACKUP_DIR = "/var/backups/anatomy-app/leads-weekly"
 DEFAULT_CONTAINER = "anatomy-app"
 HTTP_TIMEOUT_SECONDS = 10
 PROTECTED_STATUSES = {301, 302, 303, 307, 308, 401, 403}
+LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
 
 class _RefuseRedirects(HTTPRedirectHandler):
@@ -39,6 +41,13 @@ _OPENER = build_opener(_RefuseRedirects)
 
 def repo_root():
     return Path(__file__).resolve().parents[1]
+
+
+def _host_ip(hostname):
+    try:
+        return ipaddress.ip_address(hostname)
+    except ValueError:
+        return None
 
 
 def is_safe_http_url(url):
@@ -56,11 +65,18 @@ def is_safe_http_url(url):
         return False
     if "@" in (parsed.netloc or ""):
         return False
-    if not parsed.hostname:
+    host = (parsed.hostname or "").strip().lower()
+    if not host:
         return False
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in raw):
         return False
-    return True
+    address = _host_ip(host)
+    if address is not None and (address.is_link_local or address.is_multicast or address.is_unspecified):
+        return False
+    is_loopback = host in LOOPBACK_HOSTS or (address is not None and address.is_loopback)
+    if is_loopback:
+        return scheme in {"http", "https"}
+    return scheme == "https"
 
 
 def join_url(base_url, path):
@@ -158,6 +174,48 @@ def check_static_image(base_url, verify_images=False, root=None):
     return results
 
 
+def _wal_sidecar(db_path):
+    return Path(str(db_path) + "-wal")
+
+
+def _nonempty_wal_exists(db_path):
+    wal_path = _wal_sidecar(db_path)
+    try:
+        return wal_path.is_file() and wal_path.stat().st_size > 0
+    except OSError:
+        return False
+
+
+def _directory_writable(path):
+    try:
+        return os.access(str(path), os.W_OK)
+    except OSError:
+        return False
+
+
+def open_leads_db_readonly(db_path):
+    """Open anatomy_leads.db read-only, including WAL files in locked-down dirs."""
+    uri = Path(db_path).resolve().as_uri()
+    try:
+        conn = sqlite3.connect(uri + "?mode=ro", uri=True, timeout=5)
+        conn.execute("PRAGMA schema_version").fetchone()
+        return conn, ""
+    except sqlite3.OperationalError as exc:
+        if _nonempty_wal_exists(db_path):
+            parent = Path(db_path).resolve().parent
+            if not _directory_writable(parent):
+                return None, (
+                    "lead DB has a non-empty WAL file in a non-writable directory"
+                )
+            return None, f"lead DB unreadable ({exc.__class__.__name__})"
+        try:
+            conn = sqlite3.connect(uri + "?mode=ro&immutable=1", uri=True, timeout=5)
+            conn.execute("PRAGMA schema_version").fetchone()
+            return conn, ""
+        except Exception as fallback_exc:
+            return None, f"lead DB unreadable ({fallback_exc.__class__.__name__})"
+
+
 def check_lead_db(data_dir):
     data_path = Path(data_dir)
     db_path = data_path / "anatomy_leads.db"
@@ -170,10 +228,16 @@ def check_lead_db(data_dir):
             "detail": "0 leads (DB not yet initialized)",
         })
     else:
+        conn = None
         try:
-            uri = db_path.resolve().as_uri() + "?mode=ro"
-            conn = sqlite3.connect(uri, uri=True, timeout=5)
-            try:
+            conn, error = open_leads_db_readonly(db_path)
+            if conn is None:
+                results.append({
+                    "name": "leads:db",
+                    "ok": False,
+                    "detail": error or "lead DB unreadable",
+                })
+            else:
                 integrity = conn.execute("PRAGMA integrity_check").fetchone()
                 integrity_ok = bool(integrity) and str(integrity[0]).lower() == "ok"
                 tables = {
@@ -198,14 +262,15 @@ def check_lead_db(data_dir):
                             f"{int(count)} leads"
                         ),
                     })
-            finally:
-                conn.close()
         except Exception as exc:
             results.append({
                 "name": "leads:db",
                 "ok": False,
                 "detail": f"lead DB unreadable ({exc.__class__.__name__})",
             })
+        finally:
+            if conn is not None:
+                conn.close()
 
     if progress_path.exists():
         try:

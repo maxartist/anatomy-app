@@ -187,6 +187,31 @@ def test_admin_endpoints_return_503_when_admin_auth_unconfigured(monkeypatch):
     assert summary.headers.get("Cache-Control") == "no-store"
 
 
+def test_empty_progress_file_argument_does_not_fall_back(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    today = spaced_repetition.app_today()
+    user = _base_user()
+    user["study_dates"] = [today.isoformat()]
+    _write_progress(progress_file, "reviewer", user)
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+    snapshot = engagement.read_progress_snapshot("")
+    assert snapshot == {"users": {}}
+    live = engagement.read_progress_snapshot(None)
+    assert "reviewer" in live["users"]
+
+
+def test_admin_no_store_responses_also_set_pragma(tmp_path, monkeypatch):
+    monkeypatch.setenv("LEADS_DB_PATH", str(tmp_path / "anatomy_leads.db"))
+    client = web_app.app.test_client()
+    _grant(client, admin_access_granted=True, username="maxp", app_access_granted=True)
+    page = client.get("/admin/leads")
+    export = client.get("/admin/leads/export")
+    summary = client.get("/admin/engagement/summary")
+    for response in (page, export, summary):
+        assert response.headers.get("Cache-Control") == "no-store"
+        assert response.headers.get("Pragma") == "no-cache"
+
+
 def test_service_worker_still_excludes_admin_prefix():
     sw = (web_app.APP_DIR + "/static/sw.js")
     text = open(sw, encoding="utf-8").read()

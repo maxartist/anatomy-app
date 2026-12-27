@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 
 import leads
@@ -253,6 +254,118 @@ def test_unauthenticated_redirect_preserves_referral_query():
     assert "/access" in location
     assert "utm_source=share" in location
     assert "ref=abc12345" in location
+
+
+def _finish_one_question_quiz(client):
+    start = client.get("/chapter/1?q_count=1", follow_redirects=True)
+    assert start.status_code == 200
+    with client.session_transaction() as sess:
+        qid = sess["quiz_q_ids"][0]
+    question = next(q for q in logic.load_chapter_questions(1) if q["id"] == qid)
+    client.post("/quiz/submit", data={"answer": question["answer"]}, follow_redirects=True)
+    client.post("/quiz/next", follow_redirects=True)
+    results = client.get("/results")
+    assert results.status_code == 200
+    return results
+
+
+def test_quiz_share_does_not_leak_across_user_login(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    progress_file.write_text(
+        json.dumps({"users": {"student1": _base_user("Student One"), "student2": _base_user("Student Two")}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+    monkeypatch.setattr(web_app.logic, "PROGRESS_FILE", str(progress_file))
+    client = web_app.app.test_client()
+    _login(client, username="student1")
+    with client.session_transaction() as sess:
+        sess["csrf_token"] = "test-csrf-token"
+    _finish_one_question_quiz(client)
+    first = _create_share(client, kind="quiz")
+    assert first.status_code == 200
+    student1_card = first.get_json()["card"]
+
+    switched = client.post("/login", data={"name": "student2"}, follow_redirects=False)
+    assert switched.status_code == 302
+    with client.session_transaction() as sess:
+        sess["csrf_token"] = "test-csrf-token"
+        assert "last_quiz_share" not in sess
+        sess["username"] = "student2"
+    leaked = _create_share(client, kind="quiz")
+    assert leaked.status_code == 400
+    assert leaked.get_json()["error"] == "unavailable"
+
+    picked = client.get("/pick/student2", follow_redirects=False)
+    assert picked.status_code == 302
+    with client.session_transaction() as sess:
+        sess["csrf_token"] = "test-csrf-token"
+        sess["last_quiz_share"] = {
+            "kind": "quiz",
+            "username": "student1",
+            "label": "Chapter 1: Levels of Organization",
+            "score": student1_card["score"],
+            "total": student1_card["total"],
+            "pct": student1_card["pct"],
+            "mastered": student1_card["mastered"],
+            "questions": student1_card["questions"],
+        }
+        sess["username"] = "student2"
+    ownership = _create_share(client, kind="quiz")
+    assert ownership.status_code == 400
+    public = web_app.app.test_client().get(first.get_json()["url"])
+    html = public.get_data(as_text=True)
+    assert "student1" not in html
+    assert "student2" not in html
+
+
+def test_share_chunked_oversized_payload_is_rejected(tmp_path, monkeypatch):
+    client, _progress = _client_with_user(tmp_path, monkeypatch)
+    from io import BytesIO
+    from werkzeug.test import EnvironBuilder
+
+    builder = EnvironBuilder(
+        path="/api/share",
+        method="POST",
+        data=b"x" * 50000,
+        content_type="application/json",
+        headers={"X-CSRF-Token": "test-csrf-token"},
+    )
+    environ = builder.get_environ()
+    environ.pop("CONTENT_LENGTH", None)
+    environ["wsgi.input"] = BytesIO(b"x" * 50000)
+    environ["wsgi.input_terminated"] = True
+    response = client.open(environ)
+    assert response.status_code == 413
+    assert response.headers.get("Cache-Control") == "no-store"
+    assert response.get_json()["error"] == "too_large"
+
+
+def test_share_create_hit_map_is_capped(tmp_path, monkeypatch):
+    client, _progress = _client_with_user(tmp_path, monkeypatch)
+    web_app.reset_share_create_rate_limit()
+    now = time.time()
+    with web_app._SHARE_CREATE_HITS_LOCK:
+        for index in range(560):
+            web_app._SHARE_CREATE_HITS[f"user{index}|127.0.0.1"] = [now - index]
+    response = _create_share(client, kind="progress")
+    assert response.status_code == 200
+    assert len(web_app._SHARE_CREATE_HITS) <= web_app.SHARE_CREATE_HITS_CAP
+
+
+def test_public_share_page_ignores_untrusted_query_overrides(tmp_path, monkeypatch):
+    client, _progress = _client_with_user(tmp_path, monkeypatch)
+    created = _create_share(client, kind="progress")
+    token = created.get_json()["token"]
+    public = web_app.app.test_client()
+    page = public.get(f"/share/{token}?utm_source=attacker_src&ref=attacker_ref")
+    html = page.get_data(as_text=True)
+    assert page.status_code == 200
+    assert page.headers.get("Cache-Control") == "public, max-age=300"
+    assert "attacker_src" not in html
+    assert "attacker_ref" not in html
+    assert f"ref={token}" in html
+    assert "utm_source=share" in html
 
 
 def test_share_pages_do_not_use_safe_filter_on_user_input():

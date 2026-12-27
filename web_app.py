@@ -1606,6 +1606,7 @@ def _no_store_json(payload, status=200):
     response = jsonify(payload)
     response.status_code = status
     response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
     return response
 
 
@@ -1660,6 +1661,26 @@ def reset_share_create_rate_limit():
         _SHARE_CREATE_HITS.clear()
 
 
+SHARE_CREATE_HITS_CAP = 500
+
+
+def _evict_share_create_hits_locked(now):
+    stale = [
+        hit_key for hit_key, hit_stamps in _SHARE_CREATE_HITS.items()
+        if not hit_stamps or now - hit_stamps[-1] >= SHARE_CREATE_RATE_WINDOW_SECONDS
+    ]
+    for hit_key in stale:
+        _SHARE_CREATE_HITS.pop(hit_key, None)
+    overflow = len(_SHARE_CREATE_HITS) - SHARE_CREATE_HITS_CAP
+    if overflow > 0:
+        oldest = sorted(
+            _SHARE_CREATE_HITS.items(),
+            key=lambda item: item[1][-1] if item[1] else 0,
+        )
+        for hit_key, _stamps in oldest[:overflow]:
+            _SHARE_CREATE_HITS.pop(hit_key, None)
+
+
 def _share_create_rate_limited():
     username = str(session.get("username") or "").strip().lower() or "anon"
     key = f"{username}|{request.remote_addr or ''}"
@@ -1668,17 +1689,57 @@ def _share_create_rate_limited():
         stamps = [stamp for stamp in _SHARE_CREATE_HITS.get(key, []) if now - stamp < SHARE_CREATE_RATE_WINDOW_SECONDS]
         if len(stamps) >= SHARE_CREATE_RATE_LIMIT:
             _SHARE_CREATE_HITS[key] = stamps
+            _evict_share_create_hits_locked(now)
             return True
         stamps.append(now)
         _SHARE_CREATE_HITS[key] = stamps
-        if len(_SHARE_CREATE_HITS) > 500:
-            stale = [
-                hit_key for hit_key, hit_stamps in _SHARE_CREATE_HITS.items()
-                if not hit_stamps or now - hit_stamps[-1] >= SHARE_CREATE_RATE_WINDOW_SECONDS
-            ]
-            for hit_key in stale:
-                _SHARE_CREATE_HITS.pop(hit_key, None)
+        if len(_SHARE_CREATE_HITS) > SHARE_CREATE_HITS_CAP:
+            _evict_share_create_hits_locked(now)
         return False
+
+
+def _share_api_read_body():
+    """Return (raw_bytes, too_large). Never buffers more than MAX+1 bytes."""
+    length = request.content_length
+    if length is not None and length > SHARE_API_MAX_BYTES:
+        return b"", True
+    if length is None:
+        raw = request.stream.read(SHARE_API_MAX_BYTES + 1) or b""
+    else:
+        raw = request.get_data(cache=True) or b""
+        if len(raw) > SHARE_API_MAX_BYTES:
+            return raw, True
+    if len(raw) > SHARE_API_MAX_BYTES:
+        return raw[: SHARE_API_MAX_BYTES + 1], True
+    request._cached_data = raw
+    return raw, False
+
+
+def _share_api_payload(raw):
+    if request.is_json or (request.content_type or "").startswith("application/json"):
+        try:
+            payload = json.loads((raw or b"").decode("utf-8") or "null")
+        except Exception:
+            payload = None
+        if isinstance(payload, dict):
+            return payload
+        return {}
+    if request.form:
+        return request.form.to_dict()
+    return {}
+
+
+def _clear_exam_and_share_session():
+    session.pop("exam_id", None)
+    session.pop("last_quiz_share", None)
+
+
+def _quiz_share_owner_ok(snapshot):
+    if not isinstance(snapshot, dict):
+        return False
+    owner = str(snapshot.get("username") or "").strip().lower()
+    current = str(session.get("username") or "").strip().lower()
+    return bool(owner) and bool(current) and owner == current
 
 
 def _share_payload_from_server(kind, chapter=None):
@@ -1703,7 +1764,8 @@ def _share_payload_from_server(kind, chapter=None):
         )
     if kind == "quiz":
         snapshot = session.get("last_quiz_share")
-        if not isinstance(snapshot, dict):
+        if not _quiz_share_owner_ok(snapshot):
+            session.pop("last_quiz_share", None)
             return None
         return shares.build_share_payload(
             "quiz",
@@ -1766,8 +1828,6 @@ def share_landing(token):
         response.headers["Cache-Control"] = "no-store"
         return response
     access_args = shares.share_referral_query(view["token"])
-    incoming = _attribution_query_args()
-    access_args.update({key: value for key, value in incoming.items() if value})
     cta_url = url_for("access_login", **access_args)
     response = app.response_class(
         render_template(
@@ -1788,13 +1848,12 @@ def api_create_share():
         return _no_store_json({"ok": False, "error": "login_required"}, 401)
     if _subject() == "algebra":
         return _no_store_json({"ok": False, "error": "algebra_isolated"}, 403)
-    if request.content_length and request.content_length > SHARE_API_MAX_BYTES:
+    raw, too_large = _share_api_read_body()
+    if too_large:
         return _no_store_json({"ok": False, "error": "too_large"}, 413)
     if _share_create_rate_limited():
         return _no_store_json({"ok": False, "error": "rate_limited"}, 429)
-    payload = request.get_json(silent=True) if request.is_json else request.form
-    if not isinstance(payload, dict):
-        payload = {}
+    payload = _share_api_payload(raw)
     if not _origin_ok() or not _funnel_csrf_ok(payload):
         return _no_store_json({"ok": False, "error": "csrf"}, 403)
     kind = str(payload.get("kind") or "").strip().lower()
@@ -1877,6 +1936,7 @@ def set_subject(name):
         session["subject"] = name
         for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
             session.pop(key, None)
+        _clear_exam_and_share_session()
     return redirect(url_for("login"))
 
 
@@ -1914,7 +1974,7 @@ def sso_login():
 
     session.permanent = True
     session["app_access_granted"] = True
-    session.pop("exam_id", None)
+    _clear_exam_and_share_session()
     session["username"] = target_key
     if not session.get("subject"):
         session["subject"] = "anatomy"
@@ -1932,8 +1992,9 @@ def switch_to_algebra():
     if not user.get("algebra_access"):
         return redirect(url_for("home"))
     session["subject"] = "algebra"
-    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid", "exam_id"]:
+    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
         session.pop(key, None)
+    _clear_exam_and_share_session()
     return redirect(url_for("home"))
 
 
@@ -1953,7 +2014,7 @@ def login():
                 error = "This account has been suspended. Please contact your instructor."
             else:
                 _save(progress)
-                session.pop("exam_id", None)
+                _clear_exam_and_share_session()
                 session["username"] = name
                 return redirect(url_for("home"))
     progress = _progress()
@@ -1982,7 +2043,7 @@ def pick_user(name):
     if progress["users"].get(ukey, {}).get("blocked"):
         return redirect(url_for("login"))
     _save(progress)
-    session.pop("exam_id", None)
+    _clear_exam_and_share_session()
     session["username"] = name
     return redirect(url_for("home"))
 
@@ -2852,6 +2913,7 @@ def results():
     if subject != "algebra" and total:
         session["last_quiz_share"] = {
             "kind": "quiz",
+            "username": str(session.get("username") or "").strip().lower(),
             "label": shares.sanitize_label(_active_set_label() or "Quiz session"),
             "score": int(score or 0),
             "total": int(total or 0),
@@ -4565,6 +4627,7 @@ def admin_leads():
     if not _is_admin_user():
         response = redirect(url_for("admin_access_login", next=url_for("admin_leads")))
         response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
         return response
     filters = _admin_lead_filters()
     try:
@@ -4614,6 +4677,7 @@ def admin_leads():
         admin_email=ADMIN_EMAIL,
     ))
     response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
     return response
 
 
@@ -4625,6 +4689,7 @@ def admin_leads_export():
     if not _is_admin_user():
         response = redirect(url_for("admin_access_login", next=url_for("admin_leads_export")))
         response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
         return response
     filters = _admin_lead_filters()
     filtered = leads.list_leads(
@@ -4637,6 +4702,7 @@ def admin_leads_export():
     response = app.response_class(csv_text, mimetype="text/csv")
     response.headers["Content-Disposition"] = "attachment; filename=anatomy-leads.csv"
     response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
     return response
 
 

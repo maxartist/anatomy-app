@@ -31,7 +31,7 @@ def _safe_pct(numerator, denominator):
 
 def read_progress_snapshot(progress_file=None):
     """Read progress.json without creating or rewriting the file."""
-    path = progress_file or logic.PROGRESS_FILE
+    path = logic.PROGRESS_FILE if progress_file is None else progress_file
     if not path or not os.path.exists(path):
         return {"users": {}}
     try:
