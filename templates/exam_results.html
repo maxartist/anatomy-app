@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="margin-top:12px;">Exam Results</h1>
+<div class="card" style="text-align:center;">
+  <div style="font-size:2.4rem; font-weight:bold; color:{% if result.pct >= 80 %}var(--success){% elif result.pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};">
+    {{ result.score }} / {{ result.total }}
+  </div>
+  <div style="font-size:1.05rem; color:var(--muted); margin-bottom:8px;">
+    {{ result.pct }}% correct
+  </div>
+  <p>Time used: {{ time_used_label }}</p>
+  {% if result.timed_out %}
+  <p>Time ran out, so the exam was submitted automatically. Missed questions were added to your review deck.</p>
+  {% else %}
+  <p>Missed questions were added to your review deck for later practice.</p>
+  {% endif %}
+  <div class="progress-wrap" style="max-width:300px; margin:10px auto;">
+    <div class="progress-fill" style="width:{{ result.pct }}%; background:{% if result.pct >= 80 %}var(--success){% elif result.pct >= 60 %}var(--warn){% else %}var(--danger){% endif %};"></div>
+  </div>
+</div>
+
+{% if result.systems %}
+<div class="card">
+  <h2 style="margin-bottom:10px;">Score by Body System</h2>
+  {% for row in result.systems %}
+  <div class="exam-breakdown-row">
+    <div class="exam-breakdown-label">
+      <span>{{ row.name }}</span>
+      <span>{{ row.correct }} / {{ row.total }} · {{ row.pct }}%</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" style="width:{{ row.pct }}%; background:#6b8f3e;"></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if result.chapters %}
+<div class="card">
+  <h2 style="margin-bottom:10px;">Score by Chapter</h2>
+  {% for row in result.chapters %}
+  <div class="exam-breakdown-row">
+    <div class="exam-breakdown-label">
+      <span>Ch {{ row.chapter }} · {{ row.title }}</span>
+      <span>{{ row.correct }} / {{ row.total }} · {{ row.pct }}%</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" style="width:{{ row.pct }}%; background:#c78833;"></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<a href="{{ url_for('exam_setup') }}" class="btn btn-primary btn-full">Take Another Exam</a>
+<a href="{{ url_for('review_due') }}" class="btn btn-muted btn-full">Review Missed Questions</a>
+<a href="{{ url_for('home') }}" class="btn btn-dark btn-full">← Home</a>
+{% endblock %}

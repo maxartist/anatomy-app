@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="quiz-shell fade-in-up exam-take-shell">
+  <div class="quiz-topbar">
+    <div class="quiz-topbar-meta">
+      <span class="quiz-pill">Timed Exam</span>
+      <span class="quiz-pill">Question {{ index + 1 }} of {{ total }}</span>
+      <span class="quiz-pill" id="exam-timer-display">Time left: <span id="exam-timer-count">{{ remaining }}</span></span>
+    </div>
+    <div class="quiz-topbar-actions">
+      <form method="POST" action="{{ url_for('exam_finish') }}">
+        <button type="submit" class="btn btn-muted">Finish Exam</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ index + 1 }}" aria-label="Exam progress">
+    <div class="progress-fill" style="width:{{ ((index + 1) / total * 100) | int }}%; background:#6b8f3e;"></div>
+  </div>
+
+  <div class="quiz-content-panel quiz-question-card">
+    <p class="quiz-topic">{{ q.topic }}</p>
+    <p class="quiz-question-text">{{ q.question }}</p>
+  </div>
+
+  {% if q.source_image %}
+  <div class="quiz-media-panel" style="margin:12px 0;">
+    <img src="{{ url_for('static', filename='images/' + q.source_image) }}"
+         alt="{{ q.topic }} diagram"
+         style="width:100%; border-radius:8px; border:1px solid #ddd;">
+  </div>
+  {% endif %}
+
+  <form method="POST" action="{{ url_for('exam_take') }}" id="exam-answer-form">
+    <input type="hidden" name="timed_out" id="exam-timed-out-field" value="0">
+    {% for key, text in q.options.items() %}
+    <label class="option-label" id="opt-{{ key }}" onclick="selectExamOption('{{ key }}')">
+      <input type="radio" name="answer" value="{{ key }}" required>
+      <strong>{{ key }}.</strong> {{ text }}
+    </label>
+    {% endfor %}
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary" style="flex:2;">Save Answer</button>
+    </div>
+  </form>
+</div>
+
+<script>
+function selectExamOption(key) {
+  document.querySelectorAll(".option-label").forEach(function (el) {
+    el.classList.remove("selected");
+  });
+  var chosen = document.getElementById("opt-" + key);
+  if (chosen) chosen.classList.add("selected");
+}
+(function () {
+  var rem = {{ remaining|int }};
+  var el = document.getElementById("exam-timer-count");
+  var disp = document.getElementById("exam-timer-display");
+  function formatTime(total) {
+    total = Math.max(0, total|0);
+    var minutes = Math.floor(total / 60);
+    var seconds = total % 60;
+    return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+  }
+  if (el) el.textContent = formatTime(rem);
+  var iv = setInterval(function () {
+    rem--;
+    if (el) el.textContent = formatTime(rem);
+    if (rem <= 30 && disp) disp.classList.add("warn");
+    if (rem <= 0) {
+      clearInterval(iv);
+      var timeoutForm = document.createElement("form");
+      timeoutForm.method = "POST";
+      timeoutForm.action = {{ url_for('exam_finish')|tojson }};
+      var field = document.createElement("input");
+      field.type = "hidden";
+      field.name = "timed_out";
+      field.value = "1";
+      timeoutForm.appendChild(field);
+      document.body.appendChild(timeoutForm);
+      timeoutForm.submit();
+    }
+  }, 1000);
+})();
+</script>
+{% endblock %}

@@ -10,6 +10,7 @@ from werkzeug.exceptions import HTTPException
 from werkzeug.utils import secure_filename
 import logic
 import leads
+import funnel
 import random
 import secrets
 import json
@@ -648,12 +649,15 @@ def _parse_passage_updates(raw_text):
 def _inject_avatar():
     """Make current_avatar_url available in every template."""
     username = session.get("username", "")
+    payload = {"current_avatar_url": None, "csrf_token": ""}
     if username:
+        payload["csrf_token"] = _csrf_token()
         for ext in _PHOTO_EXTS:
             path = os.path.join(AVATARS_DIR, f"{username}.{ext}")
             if os.path.exists(path):
-                return {"current_avatar_url": url_for("avatar_file", username=username, ext=ext)}
-    return {"current_avatar_url": None}
+                payload["current_avatar_url"] = url_for("avatar_file", username=username, ext=ext)
+                break
+    return payload
 
 
 SET_LABELS = logic.SET_LABELS
@@ -857,6 +861,49 @@ def _get_user():
 
 def _save(progress):
     logic.save_progress(progress)
+
+
+def _anatomy_user(user):
+    return session.get("subject") != "algebra" and session.get("quiz_subject") != "algebra"
+
+
+def _record_study_activity(user, review=False):
+    if not user or not _anatomy_user(user):
+        return
+    logic.record_study_activity(user, review=review)
+
+
+def _funnel_context_from_session():
+    set_id = session.get("active_set") or ""
+    if set_id == "review":
+        return "review"
+    if set_id == "exam" or session.get("exam_id"):
+        return "exam"
+    if set_id == "custom":
+        return "custom"
+    ch_num = session.get("quiz_ch_num")
+    if ch_num:
+        try:
+            return f"ch{int(ch_num):02d}"
+        except (TypeError, ValueError):
+            return "chapter"
+    if isinstance(set_id, str) and set_id.startswith("ch") and set_id[2:].isdigit():
+        return f"ch{int(set_id[2:]):02d}"
+    if set_id in {"set1", "set2", "set3", "final_exam"}:
+        return set_id
+    return "quiz"
+
+
+def _record_funnel_event(event_name, chapter_or_context=None):
+    if session.get("subject") == "algebra" or session.get("quiz_subject") == "algebra":
+        return
+    funnel.record_event_safely(event_name, chapter_or_context or _funnel_context_from_session())
+
+
+def _quiz_started(context=None):
+    session["funnel_quiz_started"] = True
+    session.pop("funnel_quiz_completed", None)
+    _record_funnel_event("quiz_started", context)
 
 
 def _load_model_hotspots():
@@ -1378,6 +1425,147 @@ def api_leads():
     return jsonify({"ok": True, "lead": record})
 
 
+FUNNEL_API_MAX_BYTES = 1024
+FUNNEL_API_RATE_LIMIT = 20
+FUNNEL_API_RATE_WINDOW_SECONDS = 60
+FUNNEL_API_HITS_CAP = 500
+_FUNNEL_API_HITS = {}
+_FUNNEL_API_HITS_LOCK = threading.Lock()
+_FUNNEL_ALLOWED_KEYS = {"event_name", "chapter_or_context", "csrf_token"}
+
+
+def reset_funnel_api_rate_limit():
+    with _FUNNEL_API_HITS_LOCK:
+        _FUNNEL_API_HITS.clear()
+
+
+def _funnel_api_client_key():
+    username = (session.get("username") or "").strip().lower() or "anon"
+    ip = request.remote_addr or "unknown"
+    return f"{username}|{ip}"
+
+
+def _evict_funnel_api_hits_locked(now):
+    stale = [
+        item for item, stamps in _FUNNEL_API_HITS.items()
+        if not any(now - stamp < FUNNEL_API_RATE_WINDOW_SECONDS for stamp in stamps)
+    ]
+    for item in stale:
+        _FUNNEL_API_HITS.pop(item, None)
+    overflow = len(_FUNNEL_API_HITS) - FUNNEL_API_HITS_CAP
+    if overflow > 0:
+        oldest = sorted(
+            _FUNNEL_API_HITS.items(),
+            key=lambda pair: max(pair[1]) if pair[1] else 0,
+        )
+        for item, _stamps in oldest[:overflow]:
+            _FUNNEL_API_HITS.pop(item, None)
+
+
+def _funnel_api_rate_limited():
+    now = time.time()
+    key = _funnel_api_client_key()
+    with _FUNNEL_API_HITS_LOCK:
+        hits = [stamp for stamp in _FUNNEL_API_HITS.get(key, []) if now - stamp < FUNNEL_API_RATE_WINDOW_SECONDS]
+        if len(hits) >= FUNNEL_API_RATE_LIMIT:
+            _FUNNEL_API_HITS[key] = hits
+            _evict_funnel_api_hits_locked(now)
+            return True
+        hits.append(now)
+        _FUNNEL_API_HITS[key] = hits
+        _evict_funnel_api_hits_locked(now)
+        return False
+
+
+def _funnel_api_read_body():
+    """Return (raw_bytes, too_large). Never buffers more than MAX+1 bytes."""
+    length = request.content_length
+    if length is not None and length > FUNNEL_API_MAX_BYTES:
+        return b"", True
+    if length is None:
+        raw = request.stream.read(FUNNEL_API_MAX_BYTES + 1) or b""
+    else:
+        raw = request.get_data(cache=True) or b""
+        if len(raw) > FUNNEL_API_MAX_BYTES:
+            return raw, True
+    if len(raw) > FUNNEL_API_MAX_BYTES:
+        return raw[: FUNNEL_API_MAX_BYTES + 1], True
+    request._cached_data = raw
+    return raw, False
+
+
+def _funnel_api_payload(raw):
+    if request.is_json or (request.content_type or "").startswith("application/json"):
+        try:
+            payload = json.loads(raw.decode("utf-8") or "null")
+        except Exception:
+            payload = None
+        if isinstance(payload, dict):
+            return payload
+    if request.form:
+        return request.form.to_dict()
+    return {}
+
+
+def _funnel_csrf_ok(payload):
+    expected = session.get("csrf_token") or ""
+    provided = (
+        request.headers.get("X-CSRF-Token")
+        or (payload.get("csrf_token") if isinstance(payload, dict) else "")
+        or request.form.get("csrf_token")
+        or ""
+    )
+    if not expected or not provided:
+        return False
+    return hmac.compare_digest(str(provided), str(expected))
+
+
+def _no_store_json(payload, status=200):
+    response = jsonify(payload)
+    response.status_code = status
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.route("/api/funnel-event", methods=["POST"])
+def api_funnel_event():
+    """Record a zero-PII CollegeConnect CTA click. Rejects identity fields."""
+    if not session.get("username"):
+        return _no_store_json({"ok": False, "error": "login_required"}, 401)
+    raw, too_large = _funnel_api_read_body()
+    if too_large:
+        return _no_store_json({"ok": False, "error": "too_large"}, 413)
+    if _funnel_api_rate_limited():
+        return _no_store_json({"ok": False, "error": "rate_limited"}, 429)
+    payload = _funnel_api_payload(raw)
+    if not _origin_ok() or not _funnel_csrf_ok(payload):
+        return _no_store_json({"ok": False, "error": "csrf"}, 403)
+
+    if funnel.payload_contains_pii(payload):
+        return _no_store_json({"ok": False, "error": "pii_rejected"}, 400)
+    extra = set(payload.keys()) - _FUNNEL_ALLOWED_KEYS
+    if extra:
+        return _no_store_json({"ok": False, "error": "unexpected_fields"}, 400)
+
+    event_name = str(payload.get("event_name") or "").strip()
+    if event_name not in funnel.CLIENT_EVENTS:
+        return _no_store_json({"ok": False, "error": "invalid_event"}, 400)
+    context = funnel.normalize_client_context(payload.get("chapter_or_context") or "cta_footer")
+    if not context:
+        return _no_store_json({"ok": False, "error": "invalid_context"}, 400)
+    if not funnel.record_event_safely(event_name, context):
+        return _no_store_json({"ok": False, "error": "save_failed"}, 500)
+    return _no_store_json({"ok": True})
+
+
+@app.route("/admin/funnel/summary")
+def admin_funnel_summary():
+    if not _is_admin_user():
+        return _no_store_json({"ok": False, "error": "forbidden"}, 403)
+    summary = funnel.summarize_events()
+    return _no_store_json({"ok": True, "counts": summary})
+
+
 @app.route("/admin/access", methods=["GET", "POST"])
 def admin_access_login():
     error = None
@@ -1453,6 +1641,7 @@ def sso_login():
 
     session.permanent = True
     session["app_access_granted"] = True
+    session.pop("exam_id", None)
     session["username"] = target_key
     if not session.get("subject"):
         session["subject"] = "anatomy"
@@ -1470,7 +1659,7 @@ def switch_to_algebra():
     if not user.get("algebra_access"):
         return redirect(url_for("home"))
     session["subject"] = "algebra"
-    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
+    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid", "exam_id"]:
         session.pop(key, None)
     return redirect(url_for("home"))
 
@@ -1491,6 +1680,7 @@ def login():
                 error = "This account has been suspended. Please contact your instructor."
             else:
                 _save(progress)
+                session.pop("exam_id", None)
                 session["username"] = name
                 return redirect(url_for("home"))
     progress = _progress()
@@ -1519,6 +1709,7 @@ def pick_user(name):
     if progress["users"].get(ukey, {}).get("blocked"):
         return redirect(url_for("login"))
     _save(progress)
+    session.pop("exam_id", None)
     session["username"] = name
     return redirect(url_for("home"))
 
@@ -1735,6 +1926,8 @@ def home():
         new_ranks=new_ranks,
         daily_streak=daily_streak,
         due_reviews=due_reviews,
+        study_summary=logic.study_dashboard_summary(user),
+        weakest_chapter=logic.pick_weakest_chapter(user),
         algebra_access=user.get("algebra_access", False) or _is_admin_user(),
         total_oian_muscles=len(logic.OIAN_MUSCLES))
 
@@ -1785,6 +1978,7 @@ def setup():
         session["quiz_state"]     = "asking"
         session["quiz_feedback"]  = None
         session["quiz_wrong_ans"] = None
+        _quiz_started("final_exam")
         return redirect(url_for("prequiz"))
 
     questions = logic.load_questions(set_id)
@@ -1822,6 +2016,7 @@ def setup():
         session["quiz_state"]     = "asking"
         session["quiz_feedback"]  = None
         session["quiz_wrong_ans"] = None
+        _quiz_started(set_id if set_id in {"set1", "set2", "set3"} else "quiz")
         return redirect(url_for("prequiz"))
 
     return render_template("setup.html", topics=topics,
@@ -2098,6 +2293,7 @@ def quiz_submit():
     if timed_out or not _has_answer(selected):
         eff_u = _eff_user(user)
         logic.record_answer(eff_u, q["id"], first_attempt_correct=False, set_id=eff_set_id)
+        _record_study_activity(user, review=(set_id == "review"))
         log = session.get("quiz_log", [])
         log.append({"q": q["id"], "c": 0})
         session["quiz_log"]      = log
@@ -2119,6 +2315,7 @@ def quiz_submit():
         if correct:
             eff_u = _eff_user(user)
             logic.record_answer(eff_u, q["id"], first_attempt_correct=True, set_id=eff_set_id)
+            _record_study_activity(user, review=(set_id == "review"))
             _save(progress)
             new_badges = _check_badges_session(eff_u, questions, eff_set_id)
             if session.get("quiz_subject") == "algebra":
@@ -2150,6 +2347,7 @@ def quiz_submit():
     elif state == "second_chance":
         eff_u = _eff_user(user)
         logic.record_answer(eff_u, q["id"], first_attempt_correct=False, set_id=eff_set_id)
+        _record_study_activity(user, review=(set_id == "review"))
         if correct:
             logic.record_second_attempt(eff_u, q["id"], correct=True, set_id=eff_set_id)
             session["quiz_score"] = session.get("quiz_score", 0) + 1
@@ -2368,6 +2566,14 @@ def results():
             for mb in logic.check_chapter_milestones(user, _ch):
                 new_part_badges.append(mb)
 
+    if subject != "algebra" and not session.get("funnel_quiz_completed"):
+        if set_id == "review":
+            _record_funnel_event("review_session_completed", "review")
+        else:
+            _record_funnel_event("quiz_completed")
+        session["funnel_quiz_completed"] = True
+        _record_study_activity(user, review=False)
+
     _save(progress)
 
     # Collect wrong question IDs for mistake review before clearing session
@@ -2457,6 +2663,7 @@ def review_due():
     session["quiz_subject"]         = "anatomy"
     session["quiz_review_note"]     = review_note
     session.pop("quiz_ch_num", None)
+    _quiz_started("review")
     return redirect(url_for("prequiz"))
 
 
@@ -2699,13 +2906,25 @@ def chapters():
             "quiz2d_star":    ch_num in user.get("quiz2d_stars", []),
             "has_2d":         ch_num in _chapter_2d_content(),
         })
+    mastery_rows = {row["chapter"]: row for row in logic.chapter_mastery_rows(user)}
+    for row in ch_data:
+        mastery = mastery_rows.get(row["chapter"], {})
+        row["mastery_pct"] = mastery.get("mastery_pct", row.get("pct", 0))
+        row["overdue_count"] = mastery.get("overdue_count", 0)
+        row["accuracy_pct"] = mastery.get("accuracy_pct", 0)
+        row["attempted"] = mastery.get("attempted", 0)
     rank = user.get("current_rank", "Pre-Physical Therapist Assistant")
+    weakest_chapter = logic.pick_weakest_chapter(user)
+    weakest_row = mastery_rows.get(weakest_chapter, {})
     return render_template("chapters.html",
         chapters=ch_data,
         body_progress=body_progress,
         rank=rank,
         rank_icon=RANK_ICONS.get(rank, "📚"),
-        subject="anatomy")
+        subject="anatomy",
+        weakest_chapter=weakest_chapter,
+        weakest_title=weakest_row.get("title") or f"Chapter {weakest_chapter}",
+        weakest_mastery=weakest_row.get("mastery_pct", 0))
 @app.route("/api/quiz3d/complete/<int:ch_num>", methods=["POST"])
 def api_quiz3d_complete(ch_num):
     """Record completion of a 3-D anatomy quiz round for a chapter."""
@@ -2780,7 +2999,21 @@ def chapter_quiz(ch_num):
     session["quiz_state"]     = "asking"
     session["quiz_feedback"]  = None
     session["quiz_wrong_ans"] = None
+    if subj != "algebra":
+        _quiz_started(f"ch{int(ch_num):02d}")
     return redirect(url_for("prequiz"))
+
+
+@app.route("/practice/weakest")
+def practice_weakest():
+    """Launch a focused practice quiz for the student's weakest chapter."""
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("chapters"))
+    ch_num = logic.pick_weakest_chapter(user)
+    return redirect(url_for("chapter_quiz", ch_num=int(ch_num), q_count=5))
 
 
 # ─────────────────────── CUSTOM / À LA CARTE QUIZ ───────────────────────────
@@ -2894,7 +3127,335 @@ def custom_quiz():
     session["quiz_feedback"]       = None
     session["quiz_wrong_ans"]      = None
     session.pop("quiz_ch_num", None)
+    if subject != "algebra":
+        _quiz_started("custom")
     return redirect(url_for("prequiz"))
+
+
+_EXAM_STORE_LOCK = threading.Lock()
+
+
+def _exam_store_dir():
+    override = (os.environ.get("EXAM_STORE_DIR") or "").strip()
+    path = override or os.path.join(_PERSIST_DIR, "exam_sessions")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def _exam_store_path(exam_id):
+    safe = re.sub(r"[^a-zA-Z0-9_-]", "", str(exam_id or ""))
+    if not safe:
+        return None
+    return os.path.join(_exam_store_dir(), f"{safe}.json")
+
+
+def _delete_exam_state(exam_id):
+    path = _exam_store_path(exam_id)
+    if not path:
+        return
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+
+
+def _prune_exam_sessions(max_age_seconds=24 * 60 * 60):
+    directory = _exam_store_dir()
+    now = time.time()
+    try:
+        names = os.listdir(directory)
+    except OSError:
+        return 0
+    removed = 0
+    for name in names:
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(directory, name)
+        try:
+            age = now - os.path.getmtime(path)
+        except OSError:
+            continue
+        if age > max_age_seconds:
+            try:
+                os.remove(path)
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
+def get_exam_state():
+    """Load the current user's server-side exam session, if any."""
+    path = _exam_store_path(session.get("exam_id"))
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        session.pop("exam_id", None)
+        return None
+    owner = str(data.get("username") or "").lower().strip()
+    current = str(session.get("username") or "").lower().strip()
+    if not owner or not current or owner != current:
+        session.pop("exam_id", None)
+        return None
+    return data
+
+
+def save_exam_state(state):
+    exam_id = session.get("exam_id")
+    if not exam_id:
+        exam_id = secrets.token_hex(16)
+        session["exam_id"] = exam_id
+    path = _exam_store_path(exam_id)
+    if not path:
+        return None
+    tmp = path + ".tmp"
+    with _EXAM_STORE_LOCK:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(state, fh)
+        os.replace(tmp, path)
+    return state
+
+
+def _exam_remaining_seconds(state=None):
+    state = state if state is not None else get_exam_state() or {}
+    started = state.get("started_at")
+    limit = int(state.get("limit_seconds") or 0)
+    if not started or limit <= 0:
+        return 0
+    elapsed = max(0, int(time.time() - float(started)))
+    return max(0, limit - elapsed)
+
+
+def _exam_question_map(state=None):
+    state = state if state is not None else get_exam_state() or {}
+    chapters = state.get("chapters") or []
+    questions = []
+    for ch in chapters:
+        questions.extend(logic.load_chapter_questions(int(ch)))
+    return {q["id"]: q for q in questions}
+
+
+def _finalize_exam(user, progress, timed_out=False):
+    """Score the exam, record unanswered misses into SM-2, and store results."""
+    state = get_exam_state() or {}
+    q_ids = list(state.get("q_ids") or [])
+    answers = dict(state.get("answers") or {})
+    qid_setid = dict(state.get("qid_setid") or {})
+    qid_chapter = dict(state.get("qid_chapter") or {})
+    for qid in q_ids:
+        if qid in answers:
+            continue
+        set_id = qid_setid.get(qid) or "ch01"
+        logic.record_answer(user, qid, first_attempt_correct=False, set_id=set_id)
+        answers[qid] = {"selected": "", "correct": False, "timed_out": True}
+        _record_study_activity(user, review=False)
+    state["answers"] = answers
+    answer_log = {qid: bool((answers.get(qid) or {}).get("correct")) for qid in q_ids}
+    breakdown = logic.exam_score_breakdown(answer_log, qid_chapter)
+    started = float(state.get("started_at") or time.time())
+    limit = int(state.get("limit_seconds") or 0)
+    used = min(limit, max(0, int(time.time() - started))) if limit else max(0, int(time.time() - started))
+    result = {
+        "score": breakdown["correct"],
+        "total": breakdown["total"] or len(q_ids),
+        "pct": breakdown["pct"],
+        "time_used_seconds": used,
+        "time_limit_seconds": limit,
+        "timed_out": bool(timed_out),
+        "chapters": breakdown["chapters"],
+        "systems": breakdown["systems"],
+        "question_count": len(q_ids),
+    }
+    state["result"] = result
+    state["active"] = False
+    save_exam_state(state)
+    if not session.get("funnel_quiz_completed"):
+        _record_funnel_event("quiz_completed", "exam")
+        session["funnel_quiz_completed"] = True
+    _record_study_activity(user, review=False)
+    _save(progress)
+    return result
+
+
+@app.route("/exam", methods=["GET", "POST"])
+def exam_setup():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
+
+    ch_index = logic.load_chapters_index()
+    systems = logic.EXAM_BODY_SYSTEMS
+    error = None
+    if request.method == "POST":
+        try:
+            q_count = int(request.form.get("question_count") or 10)
+        except (TypeError, ValueError):
+            q_count = 10
+        try:
+            minutes = int(request.form.get("time_limit") or 10)
+        except (TypeError, ValueError):
+            minutes = 10
+        if q_count not in logic.EXAM_QUESTION_COUNTS:
+            q_count = 10
+        if minutes not in logic.EXAM_TIME_LIMITS_MINUTES:
+            minutes = 10
+        scope = (request.form.get("scope") or "all").strip().lower()
+        selected_chs = request.form.getlist("chapters", type=int)
+        selected_systems = request.form.getlist("systems")
+        if scope == "all":
+            chapters = logic.resolve_exam_chapters(scope="all")
+        else:
+            chapters = logic.resolve_exam_chapters(
+                scope="selected", chapters=selected_chs, systems=selected_systems
+            )
+        if not chapters:
+            error = "Pick all chapters, or choose at least one chapter or body system."
+        else:
+            questions, qid_setid, qid_chapter = logic.build_exam_quiz(user, chapters, q_count)
+            if not questions:
+                error = "No questions were available for that exam. Try more chapters."
+            else:
+                previous_exam_id = session.get("exam_id")
+                if previous_exam_id:
+                    _delete_exam_state(previous_exam_id)
+                _prune_exam_sessions()
+                session["exam_id"] = secrets.token_hex(16)
+                save_exam_state({
+                    "username": (session.get("username") or "").lower().strip(),
+                    "active": True,
+                    "q_ids": [q["id"] for q in questions],
+                    "qid_setid": qid_setid,
+                    "qid_chapter": {str(k): int(v) for k, v in qid_chapter.items()},
+                    "chapters": chapters,
+                    "index": 0,
+                    "answers": {},
+                    "started_at": time.time(),
+                    "limit_seconds": minutes * 60,
+                    "question_count": len(questions),
+                    "result": None,
+                })
+                session.pop("funnel_quiz_completed", None)
+                _quiz_started("exam")
+                return redirect(url_for("exam_take"))
+
+    return render_template(
+        "exam.html",
+        ch_index=ch_index,
+        systems=systems,
+        question_counts=logic.EXAM_QUESTION_COUNTS,
+        time_limits=logic.EXAM_TIME_LIMITS_MINUTES,
+        error=error,
+    )
+
+
+@app.route("/exam/take", methods=["GET", "POST"])
+def exam_take():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
+    state = get_exam_state() or {}
+    if not state.get("active") or not state.get("q_ids"):
+        if state.get("result"):
+            return redirect(url_for("exam_results"))
+        return redirect(url_for("exam_setup"))
+
+    remaining = _exam_remaining_seconds(state)
+    if remaining <= 0:
+        _finalize_exam(user, progress, timed_out=True)
+        return redirect(url_for("exam_results"))
+
+    q_ids = state.get("q_ids") or []
+    index = int(state.get("index") or 0)
+    if index >= len(q_ids):
+        _finalize_exam(user, progress, timed_out=False)
+        return redirect(url_for("exam_results"))
+
+    q_map = _exam_question_map(state)
+    qid = q_ids[index]
+    question = q_map.get(qid)
+    if not question:
+        state["index"] = index + 1
+        save_exam_state(state)
+        return redirect(url_for("exam_take"))
+
+    if request.method == "POST":
+        if request.form.get("timed_out") == "1" or _exam_remaining_seconds(state) <= 0:
+            _finalize_exam(user, progress, timed_out=True)
+            return redirect(url_for("exam_results"))
+        selected = (request.form.get("answer") or "").strip()
+        answers = dict(state.get("answers") or {})
+        if qid not in answers:
+            correct = False
+            if selected:
+                correct, _ = _grade_single(question, selected)
+            set_id = (state.get("qid_setid") or {}).get(qid) or "ch01"
+            logic.record_answer(user, qid, first_attempt_correct=bool(correct), set_id=set_id)
+            _record_study_activity(user, review=False)
+            answers[qid] = {"selected": selected, "correct": bool(correct), "timed_out": False}
+            state["answers"] = answers
+            _save(progress)
+        state["index"] = index + 1
+        save_exam_state(state)
+        if state["index"] >= len(q_ids):
+            _finalize_exam(user, progress, timed_out=False)
+            return redirect(url_for("exam_results"))
+        return redirect(url_for("exam_take"))
+
+    return render_template(
+        "exam_take.html",
+        q=question,
+        index=index,
+        total=len(q_ids),
+        remaining=remaining,
+        limit_seconds=int(state.get("limit_seconds") or 0),
+    )
+
+
+@app.route("/exam/finish", methods=["POST"])
+def exam_finish():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
+    state = get_exam_state() or {}
+    if state.get("active") and state.get("q_ids"):
+        timed_out = _exam_remaining_seconds(state) <= 0 or request.form.get("timed_out") == "1"
+        _finalize_exam(user, progress, timed_out=timed_out)
+        return redirect(url_for("exam_results"))
+    if state.get("result"):
+        return redirect(url_for("exam_results"))
+    return redirect(url_for("exam_setup"))
+
+
+@app.route("/exam/results")
+def exam_results():
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
+    state = get_exam_state() or {}
+    result = state.get("result")
+    if not result:
+        return redirect(url_for("exam_setup"))
+    used = int(result.get("time_used_seconds") or 0)
+    minutes = used // 60
+    seconds = used % 60
+    return render_template(
+        "exam_results.html",
+        result=result,
+        time_used_label=f"{minutes} min {seconds} sec",
+    )
 
 
 @app.route("/diagrams")

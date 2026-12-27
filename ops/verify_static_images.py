@@ -44,7 +44,7 @@ def parse_manifest(manifest_path):
         raise ManifestError(f"manifest not found: {path}")
     try:
         text = path.read_text(encoding="utf-8")
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         raise ManifestError(f"manifest unreadable: {path}") from exc
 
     entries = []
@@ -60,16 +60,28 @@ def parse_manifest(manifest_path):
         digest = digest.strip().lower()
         if not rel or not digest:
             raise ManifestError(f"line {line_no}: empty path or hash")
-        if rel.startswith("/") or "\\" in rel or ".." in Path(rel).parts:
+        if "\x00" in rel or "\x00" in digest:
+            raise ManifestError(f"line {line_no}: unsafe path {rel}")
+        parts = Path(rel).parts
+        canonical = Path(rel).as_posix()
+        if (
+            rel.startswith("/")
+            or "\\" in rel
+            or ".." in parts
+            or "." in parts
+            or "//" in rel
+            or "/./" in f"/{rel}/"
+            or rel != canonical
+        ):
             raise ManifestError(f"line {line_no}: unsafe path {rel}")
         if not rel.startswith(IMAGE_PREFIX) or rel == IMAGE_PREFIX:
             raise ManifestError(f"line {line_no}: path must be under {IMAGE_PREFIX}")
         if not SHA256_RE.fullmatch(digest):
             raise ManifestError(f"line {line_no}: invalid sha256")
-        if rel in seen:
+        if canonical in seen:
             raise ManifestError(f"line {line_no}: duplicate path {rel}")
-        seen.add(rel)
-        entries.append((rel, digest))
+        seen.add(canonical)
+        entries.append((canonical, digest))
     if not entries:
         raise ManifestError("manifest is empty")
     return entries

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero fade-in-up">
+  <div class="page-hero-copy">
+    <h1>Timed Exam</h1>
+    <p>Pick how many questions you want, how much time you have, and which chapters to mix.</p>
+  </div>
+</section>
+
+<div class="card surface-muted exam-setup-card">
+  {% if error %}
+  <p class="exam-error">{{ error }}</p>
+  {% endif %}
+  <form method="POST" action="{{ url_for('exam_setup') }}" class="exam-setup-form">
+    <fieldset>
+      <legend>How many questions?</legend>
+      <div class="exam-choice-row">
+        {% for count in question_counts %}
+        <label class="exam-choice">
+          <input type="radio" name="question_count" value="{{ count }}" {% if count == 10 %}checked{% endif %}>
+          {{ count }} questions
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Time limit</legend>
+      <div class="exam-choice-row">
+        {% for minutes in time_limits %}
+        <label class="exam-choice">
+          <input type="radio" name="time_limit" value="{{ minutes }}" {% if minutes == 10 %}checked{% endif %}>
+          {{ minutes }} minutes
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Which chapters?</legend>
+      <label class="exam-choice">
+        <input type="radio" name="scope" value="all" checked>
+        All chapters
+      </label>
+      <label class="exam-choice">
+        <input type="radio" name="scope" value="selected">
+        Pick chapters or body systems
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Body systems</legend>
+      <div class="exam-check-grid">
+        {% for system in systems %}
+        <label class="exam-choice">
+          <input type="checkbox" name="systems" value="{{ system.id }}">
+          {{ system.name }}
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Chapters</legend>
+      <div class="exam-check-grid">
+        {% for ch in ch_index %}
+        <label class="exam-choice">
+          <input type="checkbox" name="chapters" value="{{ ch.chapter }}">
+          Ch {{ ch.chapter }} · {{ ch.title }}
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary btn-full">Start Timed Exam</button>
+  </form>
+</div>
+<a href="{{ url_for('home') }}" class="btn btn-dark btn-full" style="margin-top:16px;">← Home</a>
+{% endblock %}

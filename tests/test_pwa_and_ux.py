@@ -53,7 +53,7 @@ def test_service_worker_headers_and_cache_exclusions():
     assert response.headers.get("Service-Worker-Allowed") == "/"
     body = response.get_data(as_text=True)
     assert body == SW_JS
-    for needle in ("/admin", "/api", "/access", "/stats", "/review", "/quiz"):
+    for needle in ("/admin", "/api", "/access", "/stats", "/review", "/quiz", "/exam"):
         assert needle in body
     assert "request.method !== \"GET\"" in body or "request.method !== 'GET'" in body
     assert "NEVER_CACHE_PREFIXES" in body

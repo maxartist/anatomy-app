@@ -1276,3 +1276,72 @@ nav a:focus-visible,
 @media (min-width: 901px) and (max-width: 1100px) {
   .ch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* SPRINT 3: streaks, mastery, exam */
+.study-streak-card { display:grid; gap:12px; }
+.study-streak-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.study-streak-stats {
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:8px;
+}
+.study-streak-stats div {
+  background:rgba(255,255,255,.55);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 8px;
+  text-align:center;
+}
+.study-streak-stats strong { display:block; font-size:1.2rem; }
+.study-streak-stats span { color:var(--muted); font-size:.78rem; }
+.study-streak-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.study-streak-actions .btn { min-height:44px; }
+.chapter-launch-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-top:12px;
+}
+.chapter-mastery-meta {
+  margin-top:6px;
+  font-size:.75rem;
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+}
+.collegeconnect-cta-row { text-align:center; margin:8px 0 18px; }
+.collegeconnect-cta { font-size:.9rem; }
+.exam-setup-card { max-width:760px; margin:0 auto; }
+.exam-setup-form { display:grid; gap:16px; }
+.exam-setup-form fieldset {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+}
+.exam-setup-form legend { font-weight:700; padding:0 6px; }
+.exam-choice-row, .exam-check-grid { display:grid; gap:8px; }
+.exam-check-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.exam-choice {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+}
+.exam-error { color:var(--danger); font-weight:700; }
+.exam-breakdown-row { margin-bottom:10px; }
+.exam-breakdown-label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:.9rem;
+}
+.exam-take-shell .option-label { min-height:44px; }
+@media (max-width: 640px) {
+  .study-streak-stats { grid-template-columns: 1fr; }
+}
