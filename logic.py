@@ -1013,7 +1013,191 @@ def get_due_reviews(user, today=None):
     }
 
 
+WEAK_EASE_THRESHOLD = 2.1
+WEAK_ACCURACY_THRESHOLD = 0.70
+FOCUS_ACCURACY_THRESHOLD = 0.40
+FOCUS_EASE_THRESHOLD = 1.60
+MIN_ATTEMPTS_FOR_WEAK_TOPICS = 1
 
+
+def _safe_count(value, default=0):
+    """Parse a non-negative integer from legacy progress values."""
+    try:
+        count = int(value)
+    except (TypeError, ValueError):
+        return int(default)
+    return count if count > 0 else 0
+
+
+def _canonical_progress_state(qid, entries, catalog):
+    """Pick one stored state per qid so chapters/sets/final_exam do not double-count."""
+    if not entries:
+        return None
+    catalog_set = (catalog.get(qid) or {}).get("set_id")
+    for set_id, state in entries:
+        if set_id == catalog_set:
+            return state
+    return max(entries, key=lambda item: _safe_count(item[1].get("times_seen")))[1]
+
+
+def _topic_status(accuracy, avg_ease, due_count):
+    if accuracy < FOCUS_ACCURACY_THRESHOLD or avg_ease < FOCUS_EASE_THRESHOLD:
+        return "needs_focus", "Needs Focus"
+    if accuracy < WEAK_ACCURACY_THRESHOLD or avg_ease < WEAK_EASE_THRESHOLD:
+        return "shaky", "Shaky"
+    if due_count > 0:
+        return "due", "Due for Review"
+    return "strong", "Strong"
+
+
+def _is_weak_topic(accuracy, avg_ease, due_count, seen):
+    if seen <= 0:
+        return False
+    if accuracy < WEAK_ACCURACY_THRESHOLD:
+        return True
+    if avg_ease < WEAK_EASE_THRESHOLD:
+        return True
+    if due_count > 0:
+        return True
+    return False
+
+
+def get_weak_topics(user, today=None, limit=8):
+    """Rank anatomy topics that need practice from accuracy, ease, and due reviews.
+
+    Ignores stale question IDs, deduplicates by qid, and tolerates partial or
+    legacy progress.json entries without mutating stored progress.
+    """
+    today = today or spaced_repetition.app_today()
+    catalog = _anatomy_question_catalog()
+    states_by_qid = {}
+    for qid, set_id, state in iter_existing_question_states(user):
+        if qid not in catalog or not isinstance(state, dict):
+            continue
+        states_by_qid.setdefault(qid, []).append((set_id, state))
+
+    topic_totals = {}
+    for meta in catalog.values():
+        key = (meta.get("chapter"), meta.get("topic") or "General")
+        topic_totals[key] = topic_totals.get(key, 0) + 1
+
+    buckets = {}
+    attempted_qids = 0
+    for qid, meta in catalog.items():
+        entries = states_by_qid.get(qid)
+        if not entries:
+            continue
+        state = _canonical_progress_state(qid, entries, catalog)
+        if not isinstance(state, dict):
+            continue
+        seen = _safe_count(state.get("times_seen"))
+        reviewed = spaced_repetition.has_been_reviewed(state)
+        if seen <= 0 and not reviewed:
+            continue
+        if seen <= 0:
+            seen = 1
+        correct = min(seen, _safe_count(state.get("times_correct")))
+        missed = max(0, seen - correct)
+        sm2 = spaced_repetition.read_sm2_state(state)
+        due = spaced_repetition.is_due(state, today)
+        mastered = bool(state.get("mastered"))
+        chapter = meta.get("chapter")
+        topic = meta.get("topic") or "General"
+        key = (chapter, topic)
+        bucket = buckets.setdefault(key, {
+            "topic": topic,
+            "chapter": chapter,
+            "chapter_title": meta.get("chapter_title") or (
+                f"Chapter {chapter}" if chapter else "General"
+            ),
+            "set_id": meta.get("set_id"),
+            "seen": 0,
+            "correct": 0,
+            "missed": 0,
+            "ease_total": 0.0,
+            "ease_count": 0,
+            "due_count": 0,
+            "mastered": 0,
+            "attempted": 0,
+        })
+        bucket["seen"] += seen
+        bucket["correct"] += correct
+        bucket["missed"] += missed
+        bucket["ease_total"] += sm2["ease_factor"]
+        bucket["ease_count"] += 1
+        bucket["attempted"] += 1
+        if due:
+            bucket["due_count"] += 1
+        if mastered:
+            bucket["mastered"] += 1
+        attempted_qids += 1
+
+    ranked = []
+    for key, bucket in buckets.items():
+        seen = bucket["seen"]
+        accuracy = (bucket["correct"] / seen) if seen else 0.0
+        avg_ease = (
+            round(bucket["ease_total"] / bucket["ease_count"], 2)
+            if bucket["ease_count"] else spaced_repetition.DEFAULT_EASE_FACTOR
+        )
+        due_count = bucket["due_count"]
+        if not _is_weak_topic(accuracy, avg_ease, due_count, seen):
+            continue
+        status, status_label = _topic_status(accuracy, avg_ease, due_count)
+        total = topic_totals.get(key, bucket["attempted"])
+        mastered = bucket["mastered"]
+        weakness_score = (
+            (1.0 - accuracy) * 100.0
+            + max(0.0, spaced_repetition.DEFAULT_EASE_FACTOR - avg_ease) * 25.0
+            + due_count * 10.0
+            + bucket["missed"] * 2.0
+        )
+        ranked.append({
+            "topic": bucket["topic"],
+            "chapter": bucket["chapter"],
+            "chapter_title": bucket["chapter_title"],
+            "set_id": bucket["set_id"],
+            "seen": seen,
+            "correct": bucket["correct"],
+            "missed": bucket["missed"],
+            "accuracy": accuracy,
+            "acc_pct": int(accuracy * 100),
+            "avg_ease": avg_ease,
+            "due_count": due_count,
+            "mastered": mastered,
+            "total": total,
+            "mastery_pct": int(mastered / total * 100) if total else 0,
+            "status": status,
+            "status_label": status_label,
+            "weakness_score": round(weakness_score, 2),
+        })
+
+    ranked.sort(key=lambda row: (
+        -row["weakness_score"],
+        row["acc_pct"],
+        row["avg_ease"],
+        -(row["due_count"]),
+        row["chapter"] if row["chapter"] is not None else 99,
+        row["topic"],
+    ))
+    if limit is not None:
+        ranked = ranked[: max(0, int(limit))]
+
+    has_enough_data = attempted_qids >= MIN_ATTEMPTS_FOR_WEAK_TOPICS
+    if not has_enough_data:
+        empty_reason = "insufficient"
+    elif not ranked:
+        empty_reason = "strong"
+    else:
+        empty_reason = None
+
+    return {
+        "topics": ranked,
+        "attempted_count": attempted_qids,
+        "has_enough_data": has_enough_data,
+        "empty_reason": empty_reason,
+        "today": today.isoformat() if hasattr(today, "isoformat") else str(today),
+    }
 
 
 def record_answer(user, qid, first_attempt_correct, set_id="set1"):
