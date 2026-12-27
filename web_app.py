@@ -9,7 +9,9 @@ from flask import (Flask, render_template, request,
 from werkzeug.exceptions import HTTPException
 from werkzeug.utils import secure_filename
 import logic
+import leads
 import random
+import secrets
 import json
 import os
 import re
@@ -119,7 +121,7 @@ _PASSAGE_STOPWORDS = {
 _AMBIGUOUS_ANSWER_TEXTS = {"all of the above", "none of the above"}
 _ACCESS_ALLOWED_ENDPOINTS = {"access_login", "admin_access_login", "admin_auto_login", "static", "healthz",
                              "admin_panel", "admin_user_detail", "admin_action", "admin_stats_json",
-                             "api_tts", "admin_api_grant", "sso_login"}
+                             "api_tts", "admin_api_grant", "sso_login", "api_leads"}
 
 
 def _allowed_photo(filename):
@@ -246,11 +248,13 @@ def _clear_user_session():
         "app_access_granted": session.get("app_access_granted"),
         "admin_access_granted": session.get("admin_access_granted"),
         "subject": session.get("subject"),
+        "csrf_token": session.get("csrf_token"),
     }
     session.clear()
     for key, value in keep.items():
         if value:
             session[key] = value
+    session.pop("lead_email", None)
 
 
 def _b64url_decode(text):
@@ -378,6 +382,96 @@ def _require_admin_access():
         return None
     next_url = request.full_path if request.query_string else request.path
     return redirect(url_for("admin_access_login", next=next_url))
+
+
+def _csrf_token():
+    token = session.get("csrf_token")
+    if not token:
+        token = secrets.token_hex(16)
+        session["csrf_token"] = token
+    return token
+
+
+def _csrf_ok():
+    expected = session.get("csrf_token") or ""
+    provided = (
+        request.headers.get("X-CSRF-Token")
+        or request.form.get("csrf_token")
+        or ((request.get_json(silent=True) or {}).get("csrf_token") if request.is_json else "")
+        or ""
+    )
+    if not expected or not provided:
+        return False
+    return hmac.compare_digest(str(provided), str(expected))
+
+
+def _origin_ok():
+    origin = (request.headers.get("Origin") or "").strip()
+    if not origin:
+        return True
+    try:
+        parsed = urlparse(origin)
+    except Exception:
+        return False
+    return parsed.netloc == request.host
+
+
+def _capture_lead_safely(email, career_interest=""):
+    try:
+        return leads.capture_and_forward(email, career_interest)
+    except Exception:
+        app.logger.exception("Lead capture failed")
+        return None
+
+
+def _mark_lead_quiz_activity():
+    email = session.get("lead_email") or ""
+    if not email:
+        return
+    try:
+        leads.mark_engagement_active(email)
+    except Exception:
+        app.logger.exception("Lead engagement update failed")
+
+
+LEAD_API_MAX_BYTES = 4096
+LEAD_API_RATE_LIMIT = 10
+LEAD_API_RATE_WINDOW_SECONDS = 60
+_LEAD_API_HITS = {}
+_LEAD_API_HITS_LOCK = threading.Lock()
+
+
+def reset_lead_api_rate_limit():
+    with _LEAD_API_HITS_LOCK:
+        _LEAD_API_HITS.clear()
+
+
+def _lead_api_client_key():
+    forwarded = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    ip = forwarded or (request.remote_addr or "unknown")
+    session_key = session.get("csrf_token") or session.get("lead_email") or "anon"
+    return f"{ip}|{session_key}"
+
+
+def _lead_api_rate_limited():
+    now = time.time()
+    key = _lead_api_client_key()
+    with _LEAD_API_HITS_LOCK:
+        hits = [stamp for stamp in _LEAD_API_HITS.get(key, []) if now - stamp < LEAD_API_RATE_WINDOW_SECONDS]
+        if len(hits) >= LEAD_API_RATE_LIMIT:
+            _LEAD_API_HITS[key] = hits
+            return True
+        hits.append(now)
+        _LEAD_API_HITS[key] = hits
+        return False
+
+
+def _lead_api_payload_too_large():
+    length = request.content_length
+    if length is not None and length > LEAD_API_MAX_BYTES:
+        return True
+    raw = request.get_data(cache=True) or b""
+    return len(raw) > LEAD_API_MAX_BYTES
 
 
 def _parse_passage_updates(raw_text):
@@ -1033,13 +1127,21 @@ def access_login():
     now_ts = int(time.time())
     lock_until = int(session.get("app_access_lock_until", 0) or 0)
     lock_remaining = max(0, lock_until - now_ts)
+    username_value = ""
+    email_value = ""
+    career_interest_value = ""
 
     if request.method == "POST":
+        username_value = request.form.get("username", "").strip()
+        email_value = leads.normalize_email(request.form.get("email", ""))
+        career_interest_value = leads.canonicalize_career_interest(
+            request.form.get("career_interest", "")
+        )
         if lock_remaining > 0:
             mins, secs = divmod(lock_remaining, 60)
             error = f"Too many failed attempts. Try again in {mins}m {secs:02d}s."
         else:
-            username = request.form.get("username", "").strip()
+            username = username_value
             password = request.form.get("password", "")
             if username.lower() != APP_ACCESS_USERNAME.lower() or password != APP_ACCESS_PASSWORD:
                 fail_count = int(session.get("app_access_fail_count", 0) or 0) + 1
@@ -1052,11 +1154,15 @@ def access_login():
                 else:
                     plural = "attempt" if attempts_left == 1 else "attempts"
                     error = f"Incorrect username or password. {attempts_left} {plural} remaining."
+            elif not leads.is_valid_email(email_value):
+                error = "Enter a valid email address to unlock the app."
             else:
                 session.permanent = True
                 session["app_access_granted"] = True
+                session["lead_email"] = email_value
                 session.pop("app_access_fail_count", None)
                 session.pop("app_access_lock_until", None)
+                _capture_lead_safely(email_value, career_interest_value)
                 return redirect(next_url)
 
     if lock_remaining <= 0 and lock_until:
@@ -1068,7 +1174,62 @@ def access_login():
         error=error,
         next_url=next_url,
         lock_remaining=lock_remaining,
+        username_value=username_value,
+        email_value=email_value,
+        career_interest_value=career_interest_value,
+        career_interest_choices=leads.CAREER_INTERESTS,
     )
+
+
+@app.route("/api/leads", methods=["GET", "POST"])
+def api_leads():
+    """Save a tagged lead. Requires an app or admin session and a CSRF token."""
+    if not (_has_app_access() or _has_admin_access()):
+        return jsonify({"ok": False, "error": "unauthorized"}), 401
+    if request.method == "GET":
+        return jsonify({"ok": True, "csrf_token": _csrf_token()})
+    if _lead_api_payload_too_large():
+        return jsonify({"ok": False, "error": "payload_too_large"}), 413
+    if _lead_api_rate_limited():
+        return jsonify({"ok": False, "error": "rate_limited"}), 429
+    if not _origin_ok() or not _csrf_ok():
+        return jsonify({"ok": False, "error": "csrf"}), 403
+
+    payload = request.get_json(silent=True) if request.is_json else None
+    if not isinstance(payload, dict):
+        payload = request.form
+    email = leads.normalize_email(payload.get("email", ""))
+    career_interest = payload.get("career_interest", "")
+    if not leads.is_valid_email(email):
+        return jsonify({"ok": False, "error": "invalid_email"}), 400
+
+    if not _is_admin_user():
+        own_email = leads.normalize_email(session.get("lead_email") or "")
+        if not own_email or email != own_email:
+            return jsonify({"ok": False, "error": "forbidden"}), 403
+
+    record = _capture_lead_safely(email, career_interest)
+    if not record:
+        stored = leads.get_lead(email)
+        if not stored:
+            return jsonify({"ok": False, "error": "save_failed"}), 500
+        record = stored
+    if not _is_admin_user():
+        session["lead_email"] = email
+        own_record = {
+            "email": record.get("email"),
+            "career_interest": record.get("career_interest"),
+            "source": record.get("source"),
+            "tags": record.get("tags"),
+            "engagement_level": record.get("engagement_level"),
+            "visit_count": record.get("visit_count"),
+            "created_at": record.get("created_at"),
+            "last_seen_at": record.get("last_seen_at"),
+            "forwarded_status": record.get("forwarded_status"),
+        }
+        return jsonify({"ok": True, "lead": own_record})
+    session["lead_email"] = email
+    return jsonify({"ok": True, "lead": record})
 
 
 @app.route("/admin/access", methods=["GET", "POST"])
@@ -1801,6 +1962,7 @@ def quiz_submit():
         }
         _save(progress)
         _check_badges_session(eff_u, questions, eff_set_id)
+        _mark_lead_quiz_activity()
         if session.get("quiz_subject") != "algebra":
             _handle_exam_complete(user, progress)
         return redirect(url_for("quiz"))
@@ -1820,6 +1982,7 @@ def quiz_submit():
                 logic.check_final_exam_unlock(user)
                 _handle_exam_complete(user, progress)
             _save(progress)
+            _mark_lead_quiz_activity()
             qp = logic.get_question_progress(eff_u, q["id"], eff_set_id)
             session["quiz_score"] = session.get("quiz_score", 0) + 1
             log = session.get("quiz_log", [])
@@ -1846,6 +2009,7 @@ def quiz_submit():
             session["quiz_score"] = session.get("quiz_score", 0) + 1
         _save(progress)
         _check_badges_session(eff_u, questions, eff_set_id)
+        _mark_lead_quiz_activity()
         if session.get("quiz_subject") != "algebra":
             _handle_exam_complete(user, progress)
         log = session.get("quiz_log", [])
@@ -3368,12 +3532,75 @@ def admin_panel():
     book_index = logic.get_book_index() or []
     chapters   = [{"num": i + 1, "title": ch.get("title", f"Chapter {i+1}")}
                   for i, ch in enumerate(book_index)]
+    lead_total = 0
+    try:
+        lead_total = leads.count_leads()
+    except Exception:
+        app.logger.exception("Lead count failed")
     return render_template("admin_panel.html",
                            summaries=summaries,
                            chapters=chapters,
                            admin_email=ADMIN_EMAIL,
                            email_configured=_email_configured(),
-                           mail_from=MAIL_FROM)
+                           mail_from=MAIL_FROM,
+                           lead_total=lead_total)
+
+
+def _admin_lead_filters():
+    return {
+        "source": (request.args.get("source") or "").strip(),
+        "tag": (request.args.get("tag") or "").strip(),
+        "email": (request.args.get("email") or "").strip(),
+    }
+
+
+@app.route("/admin/leads")
+def admin_leads():
+    if not _is_admin_user():
+        return redirect(url_for("admin_access_login", next=url_for("admin_leads")))
+    filters = _admin_lead_filters()
+    filtered = leads.list_leads(
+        source=filters["source"],
+        tag=filters["tag"],
+        email_query=filters["email"],
+    )
+    summary = leads.summarize_leads(filtered, total_count=leads.count_leads())
+    export_url = url_for(
+        "admin_leads_export",
+        source=filters["source"] or None,
+        tag=filters["tag"] or None,
+        email=filters["email"] or None,
+    )
+    return render_template(
+        "admin_leads.html",
+        leads=filtered,
+        summary=summary,
+        source_filter=filters["source"],
+        tag_filter=filters["tag"],
+        email_filter=filters["email"],
+        source_choices=leads.distinct_sources(),
+        tag_choices=leads.distinct_tags(),
+        career_interest_choices=leads.CAREER_INTERESTS,
+        export_url=export_url,
+        admin_email=ADMIN_EMAIL,
+    )
+
+
+@app.route("/admin/leads/export")
+def admin_leads_export():
+    if not _is_admin_user():
+        return redirect(url_for("admin_access_login", next=url_for("admin_leads_export")))
+    filters = _admin_lead_filters()
+    filtered = leads.list_leads(
+        source=filters["source"],
+        tag=filters["tag"],
+        email_query=filters["email"],
+    )
+    csv_text = leads.leads_to_csv(filtered)
+    response = app.response_class(csv_text, mimetype="text/csv")
+    response.headers["Content-Disposition"] = "attachment; filename=anatomy-leads.csv"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.route("/admin/user/<key>")

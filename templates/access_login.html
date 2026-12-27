@@ -12,6 +12,10 @@
       <strong>Next step after unlock:</strong> choose your student name on the next screen to load your personal progress.
     </div>
 
+    <div class="access-privacy-note">
+      We'll use your email for study updates and matching healthcare program info from CollegeConnect.
+    </div>
+
     {% if error %}
     <div style="background:#fdf0ef; border:1px solid var(--danger); border-radius:8px;
                 padding:10px 14px; margin-bottom:14px; color:var(--danger); font-size:.9rem; text-align:left;">
@@ -25,13 +29,25 @@
     </div>
     {% endif %}
 
-    <form method="POST">
+    <form method="POST" id="access-form" novalidate>
       <input type="hidden" name="next" value="{{ next_url }}">
       <label for="username">Username</label>
-      <input type="text" id="username" name="username" autocomplete="username" autofocus {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+      <input type="text" id="username" name="username" autocomplete="username" value="{{ username_value }}" autofocus {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
 
       <label for="password">Password</label>
       <input type="password" id="password" name="password" autocomplete="current-password" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+
+      <label for="email">Email <span style="font-weight:normal; color:var(--muted);">(required)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required
+             value="{{ email_value }}" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+
+      <label for="career_interest">Career interest <span style="font-weight:normal; color:var(--muted);">(optional)</span></label>
+      <select id="career_interest" name="career_interest" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
+        <option value="">Select a career interest</option>
+        {% for choice in career_interest_choices %}
+        <option value="{{ choice }}" {% if career_interest_value == choice %}selected{% endif %}>{{ choice }}</option>
+        {% endfor %}
+      </select>
 
       <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
         Unlock App
@@ -46,4 +62,30 @@
     </p>
   </div>
 </div>
+<script>
+  (function () {
+    var form = document.getElementById("access-form");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      var emailInput = document.getElementById("email");
+      if (!emailInput || emailInput.disabled) return;
+      var email = (emailInput.value || "").trim();
+      var looksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!email || !looksValid) {
+        event.preventDefault();
+        emailInput.focus();
+        emailInput.setCustomValidity("Enter a valid email address.");
+        emailInput.reportValidity();
+      } else {
+        emailInput.setCustomValidity("");
+      }
+    });
+    var emailInput = document.getElementById("email");
+    if (emailInput) {
+      emailInput.addEventListener("input", function () {
+        emailInput.setCustomValidity("");
+      });
+    }
+  })();
+</script>
 {% endblock %}

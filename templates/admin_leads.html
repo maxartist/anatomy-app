@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="adm-leads-page">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0 18px; flex-wrap:wrap;">
+    <div>
+      <h1 style="margin:0; font-size:1.4rem;">Leads</h1>
+      <div style="font-size:.8rem; color:#888; font-family:Arial,sans-serif;">
+        CollegeConnect lead capture · {{ admin_email }}
+      </div>
+    </div>
+    <a href="{{ url_for('admin_panel') }}" class="btn btn-muted">Back to Admin Panel</a>
+  </div>
+
+  <div class="card">
+    <form method="GET" action="{{ url_for('admin_leads') }}" class="leads-toolbar">
+      <div class="leads-field">
+        <label for="source">Source</label>
+        <select id="source" name="source">
+          <option value="">All sources</option>
+          {% for item in source_choices %}
+          <option value="{{ item }}" {% if source_filter == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="leads-field">
+        <label for="tag">Tag</label>
+        <select id="tag" name="tag">
+          <option value="">All tags</option>
+          {% for item in tag_choices %}
+          <option value="{{ item }}" {% if tag_filter == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="leads-field">
+        <label for="email">Email search</label>
+        <input type="search" id="email" name="email" value="{{ email_filter }}" placeholder="name@school.edu">
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </div>
+      <div>
+        <a class="btn btn-dark" href="{{ export_url }}">Export CSV</a>
+      </div>
+    </form>
+
+    <div class="leads-summary">
+      <div class="stat-box">
+        <div class="val">{{ summary.total }}</div>
+        <div class="lbl">Total leads</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">{{ summary.filtered }}</div>
+        <div class="lbl">Filtered leads</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">{{ summary.by_interest.get('PT', 0) }}</div>
+        <div class="lbl">PT interest</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">{{ summary.by_interest.get('Nursing', 0) }}</div>
+        <div class="lbl">Nursing interest</div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1rem; margin-bottom:6px;">Interest breakdown</h2>
+    <div class="leads-breakdown">
+      {% for choice in career_interest_choices %}
+      <span>{{ choice }}: {{ summary.by_interest.get(choice, 0) }}</span>
+      {% endfor %}
+      <span>Unspecified: {{ summary.by_interest.get('', 0) }}</span>
+    </div>
+
+    <h2 style="font-size:1rem; margin:14px 0 6px;">Tag breakdown</h2>
+    <div class="leads-breakdown">
+      {% if summary.by_tag %}
+        {% for tag_name, count in summary.by_tag.items() %}
+        <span>{{ tag_name }}: {{ count }}</span>
+        {% endfor %}
+      {% else %}
+        <span>No tags in the current filter.</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    {% if leads %}
+    <div style="overflow-x:auto;">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Interest</th>
+            <th>Source</th>
+            <th>Tags</th>
+            <th>Engagement</th>
+            <th>Visits</th>
+            <th>Last seen</th>
+            <th>Forwarded</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for lead in leads %}
+          <tr>
+            <td>{{ lead.email }}</td>
+            <td>{{ lead.career_interest or '—' }}</td>
+            <td>{{ lead.source }}</td>
+            <td>
+              {% for tag_name in lead.tags %}
+              <span class="leads-tag">{{ tag_name }}</span>
+              {% endfor %}
+            </td>
+            <td>{{ lead.engagement_level }}</td>
+            <td>{{ lead.visit_count }}</td>
+            <td>{{ lead.last_seen_at }}</td>
+            <td>{{ lead.forwarded_status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="leads-empty">No leads match the current filters.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

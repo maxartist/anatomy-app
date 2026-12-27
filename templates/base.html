@@ -82,7 +82,7 @@
     .btn-row      { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
     /* FORM */
-    input[type=text], input[type=password], input[type=number], select {
+    input[type=text], input[type=password], input[type=number], input[type=email], input[type=search], select {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 8px; font-size: 1rem; margin-bottom: 10px;
       background: #fffef9; font-family: Arial, sans-serif;
@@ -236,6 +236,40 @@
       font-family: Arial, sans-serif;
       color: #5f553f;
     }
+    .access-privacy-note {
+      text-align: left;
+      background: #eef4e6;
+      border: 1px solid #c5d6ae;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 0 0 14px;
+      font-size: .84rem;
+      line-height: 1.45;
+      font-family: Arial, sans-serif;
+      color: #3f5330;
+    }
+    .access-card label,
+    .access-card input,
+    .access-card select { text-align: left; }
+
+    /* ADMIN LEADS */
+    .leads-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-bottom:14px; }
+    .leads-toolbar label { margin-top:0; font-size:.82rem; }
+    .leads-toolbar .leads-field { min-width:160px; flex:1; }
+    .leads-toolbar input, .leads-toolbar select { margin-bottom:0; }
+    .leads-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+    .leads-summary .stat-box { background:#f5f2eb; border-radius:8px; padding:12px; text-align:center; }
+    .leads-tag { display:inline-block; background:#eef4e6; color:#2f4a22; border-radius:999px;
+                 padding:2px 8px; margin:0 4px 4px 0; font-size:.75rem; font-family:Arial,sans-serif; }
+    .leads-breakdown { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .leads-breakdown span { background:#f5f2eb; border-radius:8px; padding:6px 10px; font-size:.8rem; font-family:Arial,sans-serif; }
+    .leads-empty { color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem; padding:12px 0; }
+    .adm-leads-page .adm-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .adm-leads-page .adm-table th { background:#f5f2eb; text-align:left; padding:8px 10px; border-bottom:2px solid #ddd; font-family:Arial,sans-serif; }
+    .adm-leads-page .adm-table td { padding:8px 10px; border-bottom:1px solid #eee; vertical-align:middle; font-family:Arial,sans-serif; }
+    .adm-leads-page .adm-table td:nth-child(3),
+    .adm-leads-page .adm-table td:nth-child(5),
+    .adm-leads-page .adm-table td:nth-child(6) { white-space:nowrap; }
     button[disabled], .btn[disabled] {
       opacity: .55;
       cursor: not-allowed;

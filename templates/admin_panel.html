@@ -45,6 +45,18 @@
   </div>
 </div>
 
+<!-- ── LEADS ──────────────────────────────────────────────── -->
+<div class="adm-section">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+    <h2 style="margin:0; border:none; padding:0;">Leads</h2>
+    <a href="{{ url_for('admin_leads') }}" class="action-btn btn-detail" style="text-decoration:none;">Open lead filters</a>
+  </div>
+  <p style="margin:10px 0 0; font-family:Arial,sans-serif; font-size:.88rem; color:#555;">
+    {{ lead_total }} captured lead{% if lead_total != 1 %}s{% endif %} from app unlocks.
+    Filter by source or tag, review interest counts, and export a CSV from the Leads page.
+  </p>
+</div>
+
 <!-- ── STATS SUMMARY ──────────────────────────────────────── -->
 <div class="adm-section">
   <h2>📊 Overview</h2>
