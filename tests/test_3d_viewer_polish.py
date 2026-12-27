@@ -90,3 +90,8 @@ def test_3d_templates_include_load_fallback_message():
     assert "typeof window.Sketchfab !== 'function'" in CLINICAL3D
     assert "s.onerror" in BOOK_READER
     assert "_cqSketchfabScriptFailed" in CLINICAL3D
+    close_css = BOOK_READER.split(".model3d-close {", 1)[1].split("}", 1)[0]
+    fallback_css = BOOK_READER.split(".model3d-fallback {", 1)[1].split("}", 1)[0]
+    close_z = int(close_css.split("z-index:", 1)[1].split(";", 1)[0].strip())
+    fallback_z = int(fallback_css.split("z-index:", 1)[1].split(";", 1)[0].strip())
+    assert close_z > fallback_z
