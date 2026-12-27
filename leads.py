@@ -84,7 +84,11 @@ CREATE TABLE IF NOT EXISTS leads (
     consent_text_version TEXT NOT NULL DEFAULT '',
     consent_text_sha256 TEXT NOT NULL DEFAULT '',
     consent_at TEXT NOT NULL DEFAULT '',
-    is_test INTEGER NOT NULL DEFAULT 0
+    is_test INTEGER NOT NULL DEFAULT 0,
+    utm_source TEXT NOT NULL DEFAULT '',
+    utm_medium TEXT NOT NULL DEFAULT '',
+    utm_campaign TEXT NOT NULL DEFAULT '',
+    referral_source TEXT NOT NULL DEFAULT ''
 )
 """
 _LEAD_COLUMN_MIGRATIONS = (
@@ -92,12 +96,20 @@ _LEAD_COLUMN_MIGRATIONS = (
     ("consent_text_sha256", "TEXT NOT NULL DEFAULT ''"),
     ("consent_at", "TEXT NOT NULL DEFAULT ''"),
     ("is_test", "INTEGER NOT NULL DEFAULT 0"),
+    ("utm_source", "TEXT NOT NULL DEFAULT ''"),
+    ("utm_medium", "TEXT NOT NULL DEFAULT ''"),
+    ("utm_campaign", "TEXT NOT NULL DEFAULT ''"),
+    ("referral_source", "TEXT NOT NULL DEFAULT ''"),
 )
 _LEAD_SELECT_COLUMNS = (
     "email, career_interest, source, tags, engagement_level, "
     "visit_count, created_at, last_seen_at, forwarded_status, "
-    "consent_text_version, consent_text_sha256, consent_at, is_test"
+    "consent_text_version, consent_text_sha256, consent_at, is_test, "
+    "utm_source, utm_medium, utm_campaign, referral_source"
 )
+ATTRIBUTION_MAX_LEN = 64
+_ATTRIBUTION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$")
+ATTRIBUTION_KEYS = ("utm_source", "utm_medium", "utm_campaign", "referral_source", "ref")
 _DELETE_TRIGGER_SQL = """
 CREATE TRIGGER IF NOT EXISTS prevent_leads_delete
 BEFORE DELETE ON leads
@@ -221,6 +233,40 @@ def is_valid_email(value):
     return all(_DOMAIN_LABEL_RE.fullmatch(label) for label in labels)
 
 
+def sanitize_attribution_value(value):
+    """Return a length-capped attribution token, or empty if unsafe."""
+    text = str(value or "").strip()
+    if not text or len(text) > ATTRIBUTION_MAX_LEN:
+        return ""
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        return ""
+    lowered = text.lower()
+    if "@" in text or "<" in text or ">" in text or "/" in text or "\\" in text:
+        return ""
+    if "javascript:" in lowered or "http:" in lowered or "https:" in lowered:
+        return ""
+    if not _ATTRIBUTION_RE.fullmatch(text):
+        return ""
+    return text
+
+
+def sanitize_attribution(payload=None, **kwargs):
+    """Collect sanitized referral / UTM fields from a mapping or keywords."""
+    source = {}
+    if isinstance(payload, dict):
+        source.update(payload)
+    source.update(kwargs)
+    referral = sanitize_attribution_value(
+        source.get("referral_source") or source.get("ref") or ""
+    )
+    return {
+        "utm_source": sanitize_attribution_value(source.get("utm_source")),
+        "utm_medium": sanitize_attribution_value(source.get("utm_medium")),
+        "utm_campaign": sanitize_attribution_value(source.get("utm_campaign")),
+        "referral_source": referral,
+    }
+
+
 def canonicalize_career_interest(value):
     raw = (value or "").strip()
     if not raw:
@@ -278,6 +324,10 @@ def build_lead_record(
     consent_text_sha256=None,
     consent_at=None,
     is_test=False,
+    utm_source="",
+    utm_medium="",
+    utm_campaign="",
+    referral_source="",
 ):
     normalized = normalize_email(email)
     canonical_interest = canonicalize_career_interest(career_interest)
@@ -287,6 +337,12 @@ def build_lead_record(
     level = engagement_level or ENGAGEMENT_NEW
     resolved_source = (source or SOURCE).strip() or SOURCE
     consent = canonical_consent_fields(consent_at or now)
+    attribution = sanitize_attribution(
+        utm_source=utm_source,
+        utm_medium=utm_medium,
+        utm_campaign=utm_campaign,
+        referral_source=referral_source,
+    )
     return {
         "email": normalized,
         "career_interest": canonical_interest,
@@ -301,6 +357,10 @@ def build_lead_record(
         "consent_text_sha256": _resolved_consent_sha256(consent_text_sha256, consent["consent_text_sha256"]),
         "consent_at": _resolved_consent_at(consent_at, consent["consent_at"]),
         "is_test": 1 if _as_bool_flag(is_test) else 0,
+        "utm_source": attribution["utm_source"],
+        "utm_medium": attribution["utm_medium"],
+        "utm_campaign": attribution["utm_campaign"],
+        "referral_source": attribution["referral_source"],
     }
 
 
@@ -420,6 +480,10 @@ def _row_to_record(row):
         "consent_text_sha256": _row_get(row, "consent_text_sha256", "") or "",
         "consent_at": _row_get(row, "consent_at", "") or "",
         "is_test": 1 if _as_bool_flag(_row_get(row, "is_test", 0)) else 0,
+        "utm_source": sanitize_attribution_value(_row_get(row, "utm_source", "")),
+        "utm_medium": sanitize_attribution_value(_row_get(row, "utm_medium", "")),
+        "utm_campaign": sanitize_attribution_value(_row_get(row, "utm_campaign", "")),
+        "referral_source": sanitize_attribution_value(_row_get(row, "referral_source", "")),
     }
 
 
@@ -452,8 +516,9 @@ def _upsert_record(conn, record):
         INSERT INTO leads (
             email, career_interest, source, tags, engagement_level,
             visit_count, created_at, last_seen_at, forwarded_status,
-            consent_text_version, consent_text_sha256, consent_at, is_test
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            consent_text_version, consent_text_sha256, consent_at, is_test,
+            utm_source, utm_medium, utm_campaign, referral_source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(email) DO UPDATE SET
             career_interest = excluded.career_interest,
             source = excluded.source,
@@ -466,7 +531,11 @@ def _upsert_record(conn, record):
             consent_text_version = excluded.consent_text_version,
             consent_text_sha256 = excluded.consent_text_sha256,
             consent_at = excluded.consent_at,
-            is_test = excluded.is_test
+            is_test = excluded.is_test,
+            utm_source = excluded.utm_source,
+            utm_medium = excluded.utm_medium,
+            utm_campaign = excluded.utm_campaign,
+            referral_source = excluded.referral_source
         """,
         (
             record["email"],
@@ -482,8 +551,22 @@ def _upsert_record(conn, record):
             record.get("consent_text_sha256") or "",
             record.get("consent_at") or "",
             1 if _as_bool_flag(record.get("is_test")) else 0,
+            sanitize_attribution_value(record.get("utm_source")),
+            sanitize_attribution_value(record.get("utm_medium")),
+            sanitize_attribution_value(record.get("utm_campaign")),
+            sanitize_attribution_value(record.get("referral_source")),
         ),
     )
+
+
+def _kept_attribution(existing, incoming):
+    """Keep the first non-empty sanitized attribution value."""
+    existing = existing or {}
+    incoming = sanitize_attribution(incoming or {})
+    kept = {}
+    for key in ("utm_source", "utm_medium", "utm_campaign", "referral_source"):
+        kept[key] = sanitize_attribution_value(existing.get(key)) or incoming.get(key) or ""
+    return kept
 
 
 def capture_lead(
@@ -497,6 +580,11 @@ def capture_lead(
     consent_at=None,
     is_test=None,
     allow_is_test_override=False,
+    utm_source="",
+    utm_medium="",
+    utm_campaign="",
+    referral_source="",
+    ref="",
 ):
     """Insert or update a lead after a successful unlock / API save."""
     if not is_valid_email(email):
@@ -506,6 +594,13 @@ def capture_lead(
     incoming_interest = canonicalize_career_interest(career_interest)
     stamp = now or utc_now_iso()
     consent_stamp = consent_at or stamp
+    incoming_attribution = sanitize_attribution(
+        utm_source=utm_source,
+        utm_medium=utm_medium,
+        utm_campaign=utm_campaign,
+        referral_source=referral_source,
+        ref=ref,
+    )
 
     with _DB_LOCK:
         conn = _connect(db_path)
@@ -552,6 +647,7 @@ def capture_lead(
                     consent_text_sha256=kept_sha if kept_sha is not None else (existing.get("consent_text_sha256") or CONSENT_TEXT_SHA256),
                     consent_at=kept_at if kept_at is not None else (existing.get("consent_at") or consent_stamp),
                     is_test=test_flag,
+                    **_kept_attribution(existing, incoming_attribution),
                 )
             else:
                 record = build_lead_record(
@@ -567,6 +663,7 @@ def capture_lead(
                     consent_text_sha256=consent_text_sha256,
                     consent_at=consent_stamp,
                     is_test=is_test,
+                    **incoming_attribution,
                 )
             _upsert_record(conn, record)
             conn.commit()
@@ -605,6 +702,10 @@ def mark_engagement_active(email, db_path=None, now=None):
                 consent_text_sha256=existing.get("consent_text_sha256") or "",
                 consent_at=existing.get("consent_at") or "",
                 is_test=existing.get("is_test"),
+                utm_source=existing.get("utm_source") or "",
+                utm_medium=existing.get("utm_medium") or "",
+                utm_campaign=existing.get("utm_campaign") or "",
+                referral_source=existing.get("referral_source") or "",
             )
             _upsert_record(conn, record)
             conn.commit()
@@ -922,6 +1023,11 @@ def capture_and_forward(
     consent_at=None,
     is_test=None,
     allow_is_test_override=False,
+    utm_source="",
+    utm_medium="",
+    utm_campaign="",
+    referral_source="",
+    ref="",
 ):
     """Save locally first, then forward in a daemon thread unless sync=True."""
     record = capture_lead(
@@ -933,6 +1039,11 @@ def capture_and_forward(
         consent_at=consent_at,
         is_test=is_test,
         allow_is_test_override=allow_is_test_override,
+        utm_source=utm_source,
+        utm_medium=utm_medium,
+        utm_campaign=utm_campaign,
+        referral_source=referral_source,
+        ref=ref,
     )
     if sync:
         return _apply_forwarding_safe(record, db_path=db_path)
@@ -1066,6 +1177,10 @@ def leads_to_csv(records):
         "consent_text_version",
         "consent_at",
         "is_test",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "referral_source",
     ]
     writer = csv.DictWriter(buffer, fieldnames=fieldnames, extrasaction="ignore")
     writer.writeheader()
@@ -1083,6 +1198,10 @@ def leads_to_csv(records):
             "consent_text_version": record.get("consent_text_version", ""),
             "consent_at": record.get("consent_at", ""),
             "is_test": 1 if _as_bool_flag(record.get("is_test")) else 0,
+            "utm_source": record.get("utm_source", ""),
+            "utm_medium": record.get("utm_medium", ""),
+            "utm_campaign": record.get("utm_campaign", ""),
+            "referral_source": record.get("referral_source", ""),
         }
         writer.writerow({key: neutralize_csv_cell(value) for key, value in row.items()})
     return buffer.getvalue()

@@ -22,6 +22,7 @@ const NEVER_CACHE_PREFIXES = [
   "/review",
   "/quiz",
   "/exam",
+  "/share",
 ];
 
 function pathOf(requestUrl) {

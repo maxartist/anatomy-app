@@ -49,6 +49,41 @@
       </div>
     </form>
 
+    {% if kpis %}
+    <h2 style="font-size:1rem; margin:4px 0 8px;">Engagement KPIs</h2>
+    <div class="leads-summary">
+      <div class="stat-box">
+        <div class="val">{{ kpis.active_learners.active_7d }}</div>
+        <div class="lbl">Active learners (7d)</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">{{ kpis.active_learners.active_30d }}</div>
+        <div class="lbl">Active learners (30d)</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">{{ kpis.sm2_review.completion_pct }}%</div>
+        <div class="lbl">SM-2 review completion</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">{{ kpis.engagement_tiers.active }}</div>
+        <div class="lbl">Active engagement tier</div>
+      </div>
+    </div>
+    <div class="leads-breakdown">
+      <span>New: {{ kpis.engagement_tiers.new }} ({{ kpis.engagement_tiers.pct.new }}%)</span>
+      <span>Returning: {{ kpis.engagement_tiers.returning }} ({{ kpis.engagement_tiers.pct.returning }}%)</span>
+      <span>Active: {{ kpis.engagement_tiers.active }} ({{ kpis.engagement_tiers.pct.active }}%)</span>
+      <span>Reviewed today: {{ kpis.sm2_review.reviewed_today }}</span>
+      <span>Due remaining: {{ kpis.sm2_review.due_remaining }}</span>
+    </div>
+    <h2 style="font-size:1rem; margin:14px 0 6px;">Leads by career interest</h2>
+    <div class="leads-breakdown">
+      {% for row in kpis.leads_by_interest.rows %}
+      <span>{{ row.interest }}: {{ row.count }} ({{ row.pct }}%)</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     <div class="leads-summary">
       <div class="stat-box">
         <div class="val">{{ summary.total }}</div>

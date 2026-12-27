@@ -11,6 +11,8 @@ from werkzeug.utils import secure_filename
 import logic
 import leads
 import funnel
+import shares
+import engagement
 import collegeconnect
 import random
 import secrets
@@ -155,7 +157,7 @@ _ACCESS_ALLOWED_ENDPOINTS = {"access_login", "admin_access_login", "admin_auto_l
                              "admin_panel", "admin_user_detail", "admin_action", "admin_stats_json",
                              "api_tts", "admin_api_grant", "sso_login", "api_leads",
                              "pwa_manifest", "pwa_service_worker", "pwa_offline",
-                             "index", "public_practice", "robots_txt", "sitemap_xml"}
+                             "share_landing", "index", "public_practice", "robots_txt", "sitemap_xml"}
 
 
 def _allowed_photo(filename):
@@ -419,12 +421,13 @@ def require_app_access():
         return None
     next_url = request.full_path if request.query_string else request.path
     qa_raw = (request.args.get("qa") or "").strip().lower()
+    attribution = _attribution_query_args()
     if qa_raw in {"1", "true", "yes", "on"}:
         session["qa_lead"] = True
-        return redirect(url_for("access_login", next=next_url, qa="1"))
+        return redirect(url_for("access_login", next=next_url, qa="1", **attribution))
     if qa_raw in {"0", "false", "no", "off"}:
         session.pop("qa_lead", None)
-    return redirect(url_for("access_login", next=next_url))
+    return redirect(url_for("access_login", next=next_url, **attribution))
 
 
 def _require_admin_access():
@@ -487,6 +490,73 @@ def _qa_lead_requested():
     return bool(session.get("qa_lead"))
 
 
+def _attribution_from_mapping(payload):
+    if payload is None:
+        payload = {}
+    getter = payload.get if hasattr(payload, "get") else lambda key, default="": default
+    return leads.sanitize_attribution(
+        utm_source=getter("utm_source", ""),
+        utm_medium=getter("utm_medium", ""),
+        utm_campaign=getter("utm_campaign", ""),
+        referral_source=getter("referral_source", ""),
+        ref=getter("ref", ""),
+    )
+
+
+def _attribution_query_args(payload=None):
+    clean = _attribution_from_mapping(payload if payload is not None else request.args)
+    args = {}
+    if clean.get("utm_source"):
+        args["utm_source"] = clean["utm_source"]
+    if clean.get("utm_medium"):
+        args["utm_medium"] = clean["utm_medium"]
+    if clean.get("utm_campaign"):
+        args["utm_campaign"] = clean["utm_campaign"]
+    if clean.get("referral_source"):
+        args["ref"] = clean["referral_source"]
+    return args
+
+
+def _remember_attribution(payload=None):
+    incoming = _attribution_from_mapping(payload if payload is not None else request.values)
+    existing = session.get("lead_attribution") if isinstance(session.get("lead_attribution"), dict) else {}
+    merged = {}
+    for key in ("utm_source", "utm_medium", "utm_campaign", "referral_source"):
+        merged[key] = leads.sanitize_attribution_value(existing.get(key)) or incoming.get(key) or ""
+    if any(merged.values()):
+        session["lead_attribution"] = merged
+    return merged
+
+
+def _session_attribution():
+    stored = session.get("lead_attribution") if isinstance(session.get("lead_attribution"), dict) else {}
+    incoming = _attribution_from_mapping(request.values)
+    merged = {}
+    for key in ("utm_source", "utm_medium", "utm_campaign", "referral_source"):
+        merged[key] = incoming.get(key) or leads.sanitize_attribution_value(stored.get(key)) or ""
+    return merged
+
+
+def _admin_auth_configured():
+    return bool((ADMIN_ACCESS_PASSWORD or "").strip() and (ADMIN_ACCESS_USERNAME or "").strip())
+
+
+def _admin_html_denied():
+    if not _admin_auth_configured():
+        response = app.response_class("Admin authentication is not configured.", status=503)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+    return None
+
+
+def _admin_json_denied():
+    if not _admin_auth_configured():
+        return _no_store_json({"ok": False, "error": "admin_unconfigured"}, 503)
+    if not _is_admin_user():
+        return _no_store_json({"ok": False, "error": "unauthorized"}, 401)
+    return None
+
+
 def _capture_lead_safely(
     email,
     career_interest="",
@@ -496,7 +566,9 @@ def _capture_lead_safely(
     consent_at=None,
     is_test=None,
     allow_is_test_override=False,
+    attribution=None,
 ):
+    attribution = leads.sanitize_attribution(attribution or {})
     try:
         return leads.capture_and_forward(
             email,
@@ -506,6 +578,10 @@ def _capture_lead_safely(
             consent_at=consent_at,
             is_test=is_test,
             allow_is_test_override=allow_is_test_override,
+            utm_source=attribution.get("utm_source", ""),
+            utm_medium=attribution.get("utm_medium", ""),
+            utm_campaign=attribution.get("utm_campaign", ""),
+            referral_source=attribution.get("referral_source", ""),
         )
     except Exception:
         app.logger.exception("Lead capture failed")
@@ -1421,6 +1497,7 @@ def access_login():
     error = None
     next_url = _safe_next_url(request.values.get("next"), url_for("index"))
     qa_mode = _qa_lead_requested()
+    attribution = _remember_attribution(request.values)
     now_ts = int(time.time())
     lock_until = int(session.get("app_access_lock_until", 0) or 0)
     lock_remaining = max(0, lock_until - now_ts)
@@ -1466,7 +1543,9 @@ def access_login():
                     consent_text_sha256=leads.CONSENT_TEXT_SHA256,
                     consent_at=leads.utc_now_iso(),
                     is_test=qa_mode,
+                    attribution=_session_attribution(),
                 )
+                session.pop("lead_attribution", None)
                 return redirect(next_url)
 
     if lock_remaining <= 0 and lock_until:
@@ -1483,6 +1562,7 @@ def access_login():
         career_interest_value=career_interest_value,
         career_interest_choices=leads.CAREER_INTERESTS,
         qa_mode=qa_mode,
+        attribution=attribution,
     )
 
 
@@ -1534,6 +1614,7 @@ def api_leads():
         consent_at=consent_at,
         is_test=is_test,
         allow_is_test_override=allow_is_test_override,
+        attribution=_attribution_from_mapping(payload),
     )
     if not record:
         stored = leads.get_lead(email)
@@ -1657,6 +1738,7 @@ def _no_store_json(payload, status=200):
     response = jsonify(payload)
     response.status_code = status
     response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
     return response
 
 
@@ -1699,6 +1781,255 @@ def admin_funnel_summary():
     return _no_store_json({"ok": True, "counts": summary})
 
 
+SHARE_API_MAX_BYTES = 2048
+SHARE_CREATE_RATE_LIMIT = 20
+SHARE_CREATE_RATE_WINDOW_SECONDS = 60
+_SHARE_CREATE_HITS = {}
+_SHARE_CREATE_HITS_LOCK = threading.Lock()
+
+
+def reset_share_create_rate_limit():
+    with _SHARE_CREATE_HITS_LOCK:
+        _SHARE_CREATE_HITS.clear()
+
+
+SHARE_CREATE_HITS_CAP = 500
+
+
+def _evict_share_create_hits_locked(now):
+    stale = [
+        hit_key for hit_key, hit_stamps in _SHARE_CREATE_HITS.items()
+        if not hit_stamps or now - hit_stamps[-1] >= SHARE_CREATE_RATE_WINDOW_SECONDS
+    ]
+    for hit_key in stale:
+        _SHARE_CREATE_HITS.pop(hit_key, None)
+    overflow = len(_SHARE_CREATE_HITS) - SHARE_CREATE_HITS_CAP
+    if overflow > 0:
+        oldest = sorted(
+            _SHARE_CREATE_HITS.items(),
+            key=lambda item: item[1][-1] if item[1] else 0,
+        )
+        for hit_key, _stamps in oldest[:overflow]:
+            _SHARE_CREATE_HITS.pop(hit_key, None)
+
+
+def _share_create_rate_limited():
+    username = str(session.get("username") or "").strip().lower() or "anon"
+    key = f"{username}|{request.remote_addr or ''}"
+    now = time.time()
+    with _SHARE_CREATE_HITS_LOCK:
+        stamps = [stamp for stamp in _SHARE_CREATE_HITS.get(key, []) if now - stamp < SHARE_CREATE_RATE_WINDOW_SECONDS]
+        if len(stamps) >= SHARE_CREATE_RATE_LIMIT:
+            _SHARE_CREATE_HITS[key] = stamps
+            _evict_share_create_hits_locked(now)
+            return True
+        stamps.append(now)
+        _SHARE_CREATE_HITS[key] = stamps
+        if len(_SHARE_CREATE_HITS) > SHARE_CREATE_HITS_CAP:
+            _evict_share_create_hits_locked(now)
+        return False
+
+
+def _share_api_read_body():
+    """Return (raw_bytes, too_large). Never buffers more than MAX+1 bytes."""
+    length = request.content_length
+    if length is not None and length > SHARE_API_MAX_BYTES:
+        return b"", True
+    if length is None:
+        raw = request.stream.read(SHARE_API_MAX_BYTES + 1) or b""
+    else:
+        raw = request.get_data(cache=True) or b""
+        if len(raw) > SHARE_API_MAX_BYTES:
+            return raw, True
+    if len(raw) > SHARE_API_MAX_BYTES:
+        return raw[: SHARE_API_MAX_BYTES + 1], True
+    request._cached_data = raw
+    return raw, False
+
+
+def _share_api_payload(raw):
+    if request.is_json or (request.content_type or "").startswith("application/json"):
+        try:
+            payload = json.loads((raw or b"").decode("utf-8") or "null")
+        except Exception:
+            payload = None
+        if isinstance(payload, dict):
+            return payload
+        return {}
+    if request.form:
+        return request.form.to_dict()
+    return {}
+
+
+def _clear_exam_and_share_session():
+    session.pop("exam_id", None)
+    session.pop("last_quiz_share", None)
+
+
+def _quiz_share_owner_ok(snapshot):
+    if not isinstance(snapshot, dict):
+        return False
+    owner = str(snapshot.get("username") or "").strip().lower()
+    current = str(session.get("username") or "").strip().lower()
+    return bool(owner) and bool(current) and owner == current
+
+
+def _share_payload_from_server(kind, chapter=None):
+    kind = str(kind or "").strip().lower()
+    if kind not in shares.ALLOWED_KINDS:
+        return None
+    progress, user = _get_user()
+    if not user or _subject() == "algebra":
+        return None
+    if kind == "exam":
+        state = get_exam_state() or {}
+        result = state.get("result") if isinstance(state, dict) else None
+        if not isinstance(result, dict):
+            return None
+        return shares.build_share_payload(
+            "exam",
+            "Timed Exam",
+            score=result.get("score"),
+            total=result.get("total"),
+            pct=result.get("pct"),
+            questions=result.get("total"),
+        )
+    if kind == "quiz":
+        snapshot = session.get("last_quiz_share")
+        if not _quiz_share_owner_ok(snapshot):
+            session.pop("last_quiz_share", None)
+            return None
+        return shares.build_share_payload(
+            "quiz",
+            snapshot.get("label") or "Quiz session",
+            score=snapshot.get("score"),
+            total=snapshot.get("total"),
+            pct=snapshot.get("pct"),
+            mastered=snapshot.get("mastered"),
+            questions=snapshot.get("questions") or snapshot.get("total"),
+        )
+    if kind == "chapter":
+        try:
+            ch_num = int(chapter)
+        except (TypeError, ValueError):
+            return None
+        rows = {row["chapter"]: row for row in logic.chapter_mastery_rows(user)}
+        row = rows.get(ch_num)
+        if not row:
+            return None
+        title = row.get("title") or f"Chapter {ch_num}"
+        return shares.build_share_payload(
+            "chapter",
+            f"Chapter {ch_num}: {title}",
+            score=row.get("mastered"),
+            total=row.get("available"),
+            pct=row.get("mastery_pct"),
+            mastered=row.get("mastered"),
+            questions=row.get("available"),
+        )
+    rows = logic.chapter_mastery_rows(user)
+    mastered = sum(int(row.get("mastered") or 0) for row in rows)
+    available = sum(int(row.get("available") or 0) for row in rows)
+    pct = int(round((mastered / available) * 100)) if available else 0
+    attempted = sum(1 for row in rows if row.get("has_progress"))
+    return shares.build_share_payload(
+        "progress",
+        "Chapter mastery",
+        score=mastered,
+        total=available,
+        pct=pct,
+        mastered=mastered,
+        questions=available or attempted,
+    )
+
+
+def _share_public_url(token):
+    query = shares.share_referral_query(token)
+    return url_for("share_landing", token=token, **query, _external=False)
+
+
+@app.route("/share/<token>")
+def share_landing(token):
+    record = shares.get_share(token)
+    view = shares.public_share_view(record) if record else None
+    if not view or not view.get("token"):
+        response = app.response_class(
+            render_template("share_missing.html"),
+            status=404,
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return response
+    access_args = shares.share_referral_query(view["token"])
+    cta_url = url_for("access_login", **access_args)
+    response = app.response_class(
+        render_template(
+            "share_card.html",
+            card=view,
+            cta_url=cta_url,
+            public_host=shares.PUBLIC_BASE_HOST,
+        )
+    )
+    response.headers["Cache-Control"] = "public, max-age=300"
+    response.headers["X-Robots-Tag"] = "noindex"
+    return response
+
+
+@app.route("/api/share", methods=["POST"])
+def api_create_share():
+    if not session.get("username"):
+        return _no_store_json({"ok": False, "error": "login_required"}, 401)
+    if _subject() == "algebra":
+        return _no_store_json({"ok": False, "error": "algebra_isolated"}, 403)
+    raw, too_large = _share_api_read_body()
+    if too_large:
+        return _no_store_json({"ok": False, "error": "too_large"}, 413)
+    if _share_create_rate_limited():
+        return _no_store_json({"ok": False, "error": "rate_limited"}, 429)
+    payload = _share_api_payload(raw)
+    if not _origin_ok() or not _funnel_csrf_ok(payload):
+        return _no_store_json({"ok": False, "error": "csrf"}, 403)
+    kind = str(payload.get("kind") or "").strip().lower()
+    built = _share_payload_from_server(kind, chapter=payload.get("chapter"))
+    if not built:
+        return _no_store_json({"ok": False, "error": "unavailable"}, 400)
+    try:
+        record = shares.create_share(built)
+    except Exception:
+        app.logger.exception("Share card create failed")
+        return _no_store_json({"ok": False, "error": "save_failed"}, 500)
+    view = shares.public_share_view(record)
+    share_path = _share_public_url(record["token"])
+    return _no_store_json({
+        "ok": True,
+        "token": record["token"],
+        "url": share_path,
+        "card": {
+            "kind": view["kind"],
+            "label": view["label"],
+            "score": view["score"],
+            "total": view["total"],
+            "pct": view["pct"],
+            "mastered": view["mastered"],
+            "questions": view["questions"],
+        },
+    })
+
+
+@app.route("/admin/engagement/summary")
+def admin_engagement_summary():
+    denied = _admin_json_denied()
+    if denied:
+        return denied
+    include_raw = (request.args.get("include_test") or "").strip().lower()
+    include_test = include_raw in {"1", "true", "yes", "on"}
+    try:
+        summary = engagement.build_engagement_summary(include_test=include_test)
+    except Exception:
+        app.logger.exception("Engagement summary failed")
+        summary = engagement.build_engagement_summary(include_test=False, progress_file="")
+    return _no_store_json({"ok": True, "summary": summary})
+
+
 @app.route("/admin/access", methods=["GET", "POST"])
 def admin_access_login():
     error = None
@@ -1737,6 +2068,7 @@ def set_subject(name):
         session["subject"] = name
         for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
             session.pop(key, None)
+        _clear_exam_and_share_session()
     return redirect(url_for("login"))
 
 
@@ -1774,7 +2106,7 @@ def sso_login():
 
     session.permanent = True
     session["app_access_granted"] = True
-    session.pop("exam_id", None)
+    _clear_exam_and_share_session()
     session["username"] = target_key
     if not session.get("subject"):
         session["subject"] = "anatomy"
@@ -1792,8 +2124,9 @@ def switch_to_algebra():
     if not user.get("algebra_access"):
         return redirect(url_for("home"))
     session["subject"] = "algebra"
-    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid", "exam_id"]:
+    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
         session.pop(key, None)
+    _clear_exam_and_share_session()
     return redirect(url_for("home"))
 
 
@@ -1813,7 +2146,7 @@ def login():
                 error = "This account has been suspended. Please contact your instructor."
             else:
                 _save(progress)
-                session.pop("exam_id", None)
+                _clear_exam_and_share_session()
                 session["username"] = name
                 return redirect(url_for("home"))
     progress = _progress()
@@ -1842,7 +2175,7 @@ def pick_user(name):
     if progress["users"].get(ukey, {}).get("blocked"):
         return redirect(url_for("login"))
     _save(progress)
-    session.pop("exam_id", None)
+    _clear_exam_and_share_session()
     session["username"] = name
     return redirect(url_for("home"))
 
@@ -2709,6 +3042,20 @@ def results():
 
     _save(progress)
 
+    if subject != "algebra" and total:
+        session["last_quiz_share"] = {
+            "kind": "quiz",
+            "username": str(session.get("username") or "").strip().lower(),
+            "label": shares.sanitize_label(_active_set_label() or "Quiz session"),
+            "score": int(score or 0),
+            "total": int(total or 0),
+            "pct": int(pct or 0),
+            "mastered": int(newly_mastered or 0),
+            "questions": int(total or 0),
+        }
+    elif subject == "algebra":
+        session.pop("last_quiz_share", None)
+
     # Collect wrong question IDs for mistake review before clearing session
     wrong_ids = [l["q"] for l in session_log if not l.get("c")]
     session["review_wrong_ids"] = wrong_ids
@@ -2739,7 +3086,9 @@ def results():
         cum_badge_new=cum_badge_new,
         new_part_badges=new_part_badges,
         subject=subject,
-        restart_url=restart_url)
+        restart_url=restart_url,
+        share_enabled=(subject != "algebra"),
+        share_kind="quiz")
 
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ MASTERED â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -2956,7 +3305,9 @@ def stats():
                            cum_pct=cum_pct, cum_correct=cum_correct, cum_total=cum_total,
                            subject=subject, total_parts=body_progress["total"],
                            body_progress=body_progress,
-                           weak_topics=weak_topics)
+                           weak_topics=weak_topics,
+                           share_enabled=(subject != "algebra"),
+                           share_kind="progress")
 
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ DIAGRAM VIEWER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -3058,7 +3409,9 @@ def chapters():
         subject="anatomy",
         weakest_chapter=weakest_chapter,
         weakest_title=weakest_row.get("title") or f"Chapter {weakest_chapter}",
-        weakest_mastery=weakest_row.get("mastery_pct", 0))
+        weakest_mastery=weakest_row.get("mastery_pct", 0),
+        share_enabled=True,
+        share_kind="progress")
 @app.route("/api/quiz3d/complete/<int:ch_num>", methods=["POST"])
 def api_quiz3d_complete(ch_num):
     """Record completion of a 3-D anatomy quiz round for a chapter."""
@@ -3589,6 +3942,8 @@ def exam_results():
         "exam_results.html",
         result=result,
         time_used_label=f"{minutes} min {seconds} sec",
+        share_enabled=True,
+        share_kind="exam",
     )
 
 
@@ -4399,19 +4754,39 @@ def _admin_lead_filters():
 
 @app.route("/admin/leads")
 def admin_leads():
+    unconfigured = _admin_html_denied()
+    if unconfigured:
+        return unconfigured
     if not _is_admin_user():
-        return redirect(url_for("admin_access_login", next=url_for("admin_leads")))
+        response = redirect(url_for("admin_access_login", next=url_for("admin_leads")))
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
+        return response
     filters = _admin_lead_filters()
-    filtered = leads.list_leads(
-        source=filters["source"],
-        tag=filters["tag"],
-        email_query=filters["email"],
-        include_test=filters["include_test"],
-    )
-    summary = leads.summarize_leads(
-        filtered,
-        total_count=leads.count_leads(include_test=filters["include_test"]),
-    )
+    try:
+        filtered = leads.list_leads(
+            source=filters["source"],
+            tag=filters["tag"],
+            email_query=filters["email"],
+            include_test=filters["include_test"],
+        )
+        summary = leads.summarize_leads(
+            filtered,
+            total_count=leads.count_leads(include_test=filters["include_test"]),
+        )
+        source_choices = leads.distinct_sources(include_test=filters["include_test"])
+        tag_choices = leads.distinct_tags(include_test=filters["include_test"])
+    except Exception:
+        app.logger.exception("Admin leads listing failed")
+        filtered = []
+        summary = leads.summarize_leads([], total_count=0)
+        source_choices = []
+        tag_choices = []
+    try:
+        kpis = engagement.build_engagement_summary(include_test=filters["include_test"])
+    except Exception:
+        app.logger.exception("Admin engagement KPIs failed")
+        kpis = engagement.build_engagement_summary(include_test=False, progress_file="")
     export_url = url_for(
         "admin_leads_export",
         source=filters["source"] or None,
@@ -4419,26 +4794,36 @@ def admin_leads():
         email=filters["email"] or None,
         include_test=1 if filters["include_test"] else None,
     )
-    return render_template(
+    response = app.response_class(render_template(
         "admin_leads.html",
         leads=filtered,
         summary=summary,
+        kpis=kpis,
         source_filter=filters["source"],
         tag_filter=filters["tag"],
         email_filter=filters["email"],
         include_test=filters["include_test"],
-        source_choices=leads.distinct_sources(include_test=filters["include_test"]),
-        tag_choices=leads.distinct_tags(include_test=filters["include_test"]),
+        source_choices=source_choices,
+        tag_choices=tag_choices,
         career_interest_choices=leads.CAREER_INTERESTS,
         export_url=export_url,
         admin_email=ADMIN_EMAIL,
-    )
+    ))
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
+    return response
 
 
 @app.route("/admin/leads/export")
 def admin_leads_export():
+    unconfigured = _admin_html_denied()
+    if unconfigured:
+        return unconfigured
     if not _is_admin_user():
-        return redirect(url_for("admin_access_login", next=url_for("admin_leads_export")))
+        response = redirect(url_for("admin_access_login", next=url_for("admin_leads_export")))
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
+        return response
     filters = _admin_lead_filters()
     filtered = leads.list_leads(
         source=filters["source"],
@@ -4450,6 +4835,7 @@ def admin_leads_export():
     response = app.response_class(csv_text, mimetype="text/csv")
     response.headers["Content-Disposition"] = "attachment; filename=anatomy-leads.csv"
     response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
     return response
 
 

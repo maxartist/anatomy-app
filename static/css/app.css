@@ -337,6 +337,29 @@ label { display: block; font-weight: bold; margin-bottom: 4px; margin-top: 10px;
 .leads-breakdown { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .leads-breakdown span { background:#f5f2eb; border-radius:8px; padding:6px 10px; font-size:.8rem; font-family:Arial,sans-serif; }
 .leads-empty { color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem; padding:12px 0; }
+.share-widget { margin: 12px 0; }
+.share-widget .share-create-btn { margin-top: 10px; }
+.share-widget--compact {
+  grid-column: 1 / -1;
+  padding: 10px 12px;
+  margin: 0 0 4px;
+}
+.share-widget--compact .share-create-btn { margin-top: 0; }
+.share-widget--compact .share-result { margin-top: 8px; }
+.share-widget-title { font-size: 1rem; margin-bottom: 6px; }
+.share-widget-copy, .share-privacy, .share-copy-status, .share-meta, .share-kicker {
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.share-privacy { margin: 12px 0; }
+.share-card-public .btn { margin-top: 8px; }
+.share-url-label { display:block; margin: 10px 0 4px; font-size: .82rem; }
+.share-url-input { width: 100%; margin-bottom: 8px; }
+.share-landing { max-width: 520px; margin: 40px auto; padding: 0 16px; }
+.share-card-public { text-align: center; padding: 24px 20px; }
+.share-score { font-size: 2.6rem; font-weight: bold; color: var(--accent); margin: 8px 0; }
+.share-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
 .adm-leads-page .adm-table { width:100%; border-collapse:collapse; font-size:.88rem; }
 .adm-leads-page .adm-table th { background:#f5f2eb; text-align:left; padding:8px 10px; border-bottom:2px solid #ddd; font-family:Arial,sans-serif; }
 .adm-leads-page .adm-table td { padding:8px 10px; border-bottom:1px solid #eee; vertical-align:middle; font-family:Arial,sans-serif; }

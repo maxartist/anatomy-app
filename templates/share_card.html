@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A classmate shared an A&amp;P study result. Start studying at {{ public_host }}.">
+  <meta property="og:title" content="{{ card.label }} · {{ card.pct }}%">
+  <meta property="og:description" content="Zero-PII A&amp;P study summary. Start studying at {{ public_host }}.">
+  <title>{{ card.label }} · A&amp;P Study</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <main class="share-landing">
+    <section class="card share-card-public">
+      <p class="share-kicker">CollegeConnect A&amp;P Study</p>
+      <h1>{{ card.label }}</h1>
+      <div class="share-score">{{ card.pct }}%</div>
+      <p class="share-meta">
+        {% if card.kind == 'chapter' or card.kind == 'progress' %}
+          {{ card.mastered }} mastered
+          {% if card.questions %} · {{ card.questions }} questions{% endif %}
+        {% else %}
+          {{ card.score }} / {{ card.total }} correct
+          {% if card.questions %} · {{ card.questions }} questions{% endif %}
+        {% endif %}
+      </p>
+      <div class="progress-wrap" style="max-width:280px; margin:12px auto;">
+        <div class="progress-fill" style="width:{{ card.pct }}%; background:#6f9342;"></div>
+      </div>
+      <p class="share-privacy">This card shows a study summary only. No student name or email is included.</p>
+      <a class="btn btn-primary btn-full" href="{{ cta_url }}">Start studying on {{ public_host }}</a>
+    </section>
+  </main>
+</body>
+</html>
