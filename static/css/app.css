@@ -72,28 +72,24 @@ nav .nav-group--primary {
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
 nav .nav-more { width: 100%; }
-nav .nav-more-check {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-nav .nav-more-check:focus-visible + .nav-more-toggle {
-  outline: 3px solid #f0c36a;
-  outline-offset: 2px;
-}
 nav .nav-more-toggle {
   display: none;
   min-height: 44px;
+  min-width: 44px;
   align-items: center;
   justify-content: center;
   padding: 8px 12px;
+  border: none;
   border-radius: 10px;
   color: #f4f1eb;
   background: rgba(255,255,255,.08);
   cursor: pointer;
   font-family: Arial, sans-serif;
   font-weight: 700;
+}
+nav .nav-more-toggle:focus-visible {
+  outline: 3px solid #f0c36a;
+  outline-offset: 2px;
 }
 nav a {
   color: #c9b99a;
@@ -333,6 +329,11 @@ label { display: block; font-weight: bold; margin-bottom: 4px; margin-top: 10px;
 .leads-summary .stat-box { background:#f5f2eb; border-radius:8px; padding:12px; text-align:center; }
 .leads-tag { display:inline-block; background:#eef4e6; color:#2f4a22; border-radius:999px;
              padding:2px 8px; margin:0 4px 4px 0; font-size:.75rem; font-family:Arial,sans-serif; }
+.leads-test-badge { display:inline-block; background:#fff3d6; color:#7a4b00; border-radius:999px;
+                    padding:2px 8px; font-size:.75rem; font-family:Arial,sans-serif; font-weight:700; }
+.leads-consent-at { color:var(--muted); font-size:.75rem; margin-top:2px; }
+.leads-field--check { min-width: 180px; }
+.leads-field--check label { display:flex; align-items:center; gap:8px; min-height:44px; }
 .leads-breakdown { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .leads-breakdown span { background:#f5f2eb; border-radius:8px; padding:6px 10px; font-size:.8rem; font-family:Arial,sans-serif; }
 .leads-empty { color:var(--muted); font-family:Arial,sans-serif; font-size:.9rem; padding:12px 0; }
@@ -1219,13 +1220,13 @@ nav a:focus-visible,
   }
   nav .nav-group--primary a { width: 100%; padding-left: 6px; padding-right: 6px; font-size: .8rem; }
   nav .nav-more-toggle { display: flex; }
-  nav .nav-more-check:not(:checked) ~ .nav-group--secondary { display: none; }
+  nav .nav-more .nav-group--secondary { display: none; }
+  nav .nav-more.is-open .nav-group--secondary { display: flex; }
   nav .nav-group--secondary { margin-top: 8px; }
 }
 @media (min-width: 861px) {
   nav .nav-more { width: auto; }
-  nav .nav-more-toggle,
-  nav .nav-more-check { display: none; }
+  nav .nav-more-toggle { display: none; }
   nav .nav-more .nav-group--secondary { display: flex; }
 }
 

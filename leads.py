@@ -7,8 +7,10 @@ This module never opens or writes the shared YNP runtime leads database.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
+import math
 import os
 import re
 import sqlite3
@@ -48,6 +50,14 @@ FORWARDED_SKIPPED = "skipped"
 FORWARDED_OK = "forwarded"
 FORWARDED_FAILED = "failed"
 
+# Canonical CollegeConnect notice shown on /access. Keep this string identical
+# to templates/access_login.html so stored SHA-256 digests stay auditable.
+CONSENT_TEXT = (
+    "We'll use your email for study updates and matching healthcare program info from CollegeConnect."
+)
+CONSENT_TEXT_VERSION = "v1-2026-12-27"
+CONSENT_TEXT_SHA256 = hashlib.sha256(CONSENT_TEXT.encode("utf-8")).hexdigest()
+
 _LOCAL_RE = re.compile(r"^[a-z0-9._%+\-]+$")
 _DOMAIN_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
 _CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r", "\n")
@@ -64,9 +74,24 @@ CREATE TABLE IF NOT EXISTS leads (
     visit_count INTEGER NOT NULL,
     created_at TEXT NOT NULL,
     last_seen_at TEXT NOT NULL,
-    forwarded_status TEXT NOT NULL
+    forwarded_status TEXT NOT NULL,
+    consent_text_version TEXT NOT NULL DEFAULT '',
+    consent_text_sha256 TEXT NOT NULL DEFAULT '',
+    consent_at TEXT NOT NULL DEFAULT '',
+    is_test INTEGER NOT NULL DEFAULT 0
 )
 """
+_LEAD_COLUMN_MIGRATIONS = (
+    ("consent_text_version", "TEXT NOT NULL DEFAULT ''"),
+    ("consent_text_sha256", "TEXT NOT NULL DEFAULT ''"),
+    ("consent_at", "TEXT NOT NULL DEFAULT ''"),
+    ("is_test", "INTEGER NOT NULL DEFAULT 0"),
+)
+_LEAD_SELECT_COLUMNS = (
+    "email, career_interest, source, tags, engagement_level, "
+    "visit_count, created_at, last_seen_at, forwarded_status, "
+    "consent_text_version, consent_text_sha256, consent_at, is_test"
+)
 _DELETE_TRIGGER_SQL = """
 CREATE TRIGGER IF NOT EXISTS prevent_leads_delete
 BEFORE DELETE ON leads
@@ -88,6 +113,63 @@ _FORWARD_OPENER = build_opener(_RefuseRedirects)
 
 def utc_now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def canonical_consent_fields(now=None):
+    stamp = now or utc_now_iso()
+    return {
+        "consent_text_version": CONSENT_TEXT_VERSION,
+        "consent_text_sha256": CONSENT_TEXT_SHA256,
+        "consent_at": stamp,
+    }
+
+
+def _as_bool_flag(value, default=False):
+    if value is None or value == "":
+        return bool(default)
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float) and not math.isfinite(value):
+        return bool(default)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return int(value) != 0
+    text = str(value).strip().lower()
+    if text in {"1", "true", "yes", "on"}:
+        return True
+    if text in {"0", "false", "no", "off"}:
+        return False
+    return bool(default)
+
+
+def normalize_consent_version(value, default=CONSENT_TEXT_VERSION):
+    text = str(value or "").strip()
+    if not text:
+        return default
+    if len(text) > 64:
+        return default
+    if not re.fullmatch(r"[A-Za-z0-9._:-]+", text):
+        return default
+    return text
+
+
+def normalize_consent_sha256(value, default=CONSENT_TEXT_SHA256):
+    text = str(value or "").strip().lower()
+    if re.fullmatch(r"[0-9a-f]{64}", text):
+        return text
+    return default
+
+
+def normalize_consent_at(value, default=None):
+    text = str(value or "").strip()
+    if text:
+        try:
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        except (TypeError, ValueError):
+            pass
+    return default or utc_now_iso()
 
 
 def default_data_dir():
@@ -186,6 +268,10 @@ def build_lead_record(
     forwarded_status=FORWARDED_SKIPPED,
     source=SOURCE,
     extra_tags=None,
+    consent_text_version=None,
+    consent_text_sha256=None,
+    consent_at=None,
+    is_test=False,
 ):
     normalized = normalize_email(email)
     canonical_interest = canonicalize_career_interest(career_interest)
@@ -194,6 +280,7 @@ def build_lead_record(
     seen = last_seen_at or now
     level = engagement_level or ENGAGEMENT_NEW
     resolved_source = (source or SOURCE).strip() or SOURCE
+    consent = canonical_consent_fields(consent_at or now)
     return {
         "email": normalized,
         "career_interest": canonical_interest,
@@ -204,7 +291,47 @@ def build_lead_record(
         "created_at": created,
         "last_seen_at": seen,
         "forwarded_status": forwarded_status or FORWARDED_SKIPPED,
+        "consent_text_version": _resolved_consent_version(consent_text_version, consent["consent_text_version"]),
+        "consent_text_sha256": _resolved_consent_sha256(consent_text_sha256, consent["consent_text_sha256"]),
+        "consent_at": _resolved_consent_at(consent_at, consent["consent_at"]),
+        "is_test": 1 if _as_bool_flag(is_test) else 0,
     }
+
+
+def _resolved_consent_version(value, default):
+    if value is None:
+        return default
+    text = str(value).strip()
+    if text == "":
+        return ""
+    return normalize_consent_version(text, default=default)
+
+
+def _resolved_consent_sha256(value, default):
+    if value is None:
+        return default
+    text = str(value).strip()
+    if text == "":
+        return ""
+    return normalize_consent_sha256(text, default=default)
+
+
+def _resolved_consent_at(value, default):
+    if value is None:
+        return default
+    text = str(value).strip()
+    if text == "":
+        return ""
+    return normalize_consent_at(text, default=default)
+
+
+def _nonempty_consent_value(incoming, existing):
+    """Keep an existing audit value when the incoming field is empty or whitespace."""
+    incoming_text = "" if incoming is None else str(incoming).strip()
+    existing_text = str(existing or "").strip()
+    if not incoming_text:
+        return existing_text or None
+    return incoming_text
 
 
 def _schema_key(path):
@@ -221,10 +348,25 @@ def _table_ready(conn):
     return bool(row) and bool(trigger)
 
 
+def _existing_lead_columns(conn):
+    return {row[1] for row in conn.execute("PRAGMA table_info(leads)").fetchall()}
+
+
+def _migrate_lead_columns(conn):
+    """Add consent/QA columns to existing databases without dropping rows or the trigger."""
+    existing = _existing_lead_columns(conn)
+    if not existing:
+        return
+    for name, decl in _LEAD_COLUMN_MIGRATIONS:
+        if name not in existing:
+            conn.execute(f"ALTER TABLE leads ADD COLUMN {name} {decl}")
+
+
 def _ensure_schema(conn, path):
     key = _schema_key(path)
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute(_SCHEMA_SQL)
+    _migrate_lead_columns(conn)
     conn.execute(_DELETE_TRIGGER_SQL)
     conn.commit()
     _SCHEMA_READY.add(key)
@@ -268,7 +410,18 @@ def _row_to_record(row):
         "created_at": row["created_at"] or "",
         "last_seen_at": row["last_seen_at"] or "",
         "forwarded_status": row["forwarded_status"] or FORWARDED_SKIPPED,
+        "consent_text_version": _row_get(row, "consent_text_version", "") or "",
+        "consent_text_sha256": _row_get(row, "consent_text_sha256", "") or "",
+        "consent_at": _row_get(row, "consent_at", "") or "",
+        "is_test": 1 if _as_bool_flag(_row_get(row, "is_test", 0)) else 0,
     }
+
+
+def _row_get(row, key, default=""):
+    try:
+        return row[key]
+    except (IndexError, KeyError):
+        return default
 
 
 def get_lead(email, db_path=None):
@@ -279,9 +432,7 @@ def get_lead(email, db_path=None):
         conn = _connect(db_path)
         try:
             row = conn.execute(
-                "SELECT email, career_interest, source, tags, engagement_level, "
-                "visit_count, created_at, last_seen_at, forwarded_status "
-                "FROM leads WHERE email = ?",
+                "SELECT " + _LEAD_SELECT_COLUMNS + " FROM leads WHERE email = ?",
                 (normalized,),
             ).fetchone()
             return _row_to_record(row)
@@ -294,8 +445,9 @@ def _upsert_record(conn, record):
         """
         INSERT INTO leads (
             email, career_interest, source, tags, engagement_level,
-            visit_count, created_at, last_seen_at, forwarded_status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            visit_count, created_at, last_seen_at, forwarded_status,
+            consent_text_version, consent_text_sha256, consent_at, is_test
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(email) DO UPDATE SET
             career_interest = excluded.career_interest,
             source = excluded.source,
@@ -304,7 +456,11 @@ def _upsert_record(conn, record):
             visit_count = excluded.visit_count,
             created_at = excluded.created_at,
             last_seen_at = excluded.last_seen_at,
-            forwarded_status = excluded.forwarded_status
+            forwarded_status = excluded.forwarded_status,
+            consent_text_version = excluded.consent_text_version,
+            consent_text_sha256 = excluded.consent_text_sha256,
+            consent_at = excluded.consent_at,
+            is_test = excluded.is_test
         """,
         (
             record["email"],
@@ -316,11 +472,26 @@ def _upsert_record(conn, record):
             record["created_at"],
             record["last_seen_at"],
             record["forwarded_status"],
+            record.get("consent_text_version") or "",
+            record.get("consent_text_sha256") or "",
+            record.get("consent_at") or "",
+            1 if _as_bool_flag(record.get("is_test")) else 0,
         ),
     )
 
 
-def capture_lead(email, career_interest="", db_path=None, now=None):
+def capture_lead(
+    email,
+    career_interest="",
+    db_path=None,
+    now=None,
+    *,
+    consent_text_version=None,
+    consent_text_sha256=None,
+    consent_at=None,
+    is_test=None,
+    allow_is_test_override=False,
+):
     """Insert or update a lead after a successful unlock / API save."""
     if not is_valid_email(email):
         raise ValueError("A valid email is required")
@@ -328,14 +499,13 @@ def capture_lead(email, career_interest="", db_path=None, now=None):
     normalized = normalize_email(email)
     incoming_interest = canonicalize_career_interest(career_interest)
     stamp = now or utc_now_iso()
+    consent_stamp = consent_at or stamp
 
     with _DB_LOCK:
         conn = _connect(db_path)
         try:
             existing_row = conn.execute(
-                "SELECT email, career_interest, source, tags, engagement_level, "
-                "visit_count, created_at, last_seen_at, forwarded_status "
-                "FROM leads WHERE email = ?",
+                "SELECT " + _LEAD_SELECT_COLUMNS + " FROM leads WHERE email = ?",
                 (normalized,),
             ).fetchone()
             existing = _row_to_record(existing_row)
@@ -346,6 +516,22 @@ def capture_lead(email, career_interest="", db_path=None, now=None):
                 else:
                     level = ENGAGEMENT_RETURNING
                 interest = incoming_interest or existing["career_interest"]
+                existing_test = 1 if existing.get("is_test") else 0
+                if allow_is_test_override and is_test is not None:
+                    test_flag = 1 if _as_bool_flag(is_test) else 0
+                else:
+                    test_flag = existing_test
+                kept_version = _nonempty_consent_value(
+                    consent_text_version, existing.get("consent_text_version")
+                )
+                kept_sha = _nonempty_consent_value(
+                    consent_text_sha256, existing.get("consent_text_sha256")
+                )
+                kept_at = _nonempty_consent_value(consent_at, existing.get("consent_at"))
+                if kept_at is None and (
+                    consent_text_version is not None or not existing.get("consent_at")
+                ):
+                    kept_at = consent_stamp
                 record = build_lead_record(
                     normalized,
                     interest,
@@ -356,6 +542,10 @@ def capture_lead(email, career_interest="", db_path=None, now=None):
                     forwarded_status=existing["forwarded_status"] or FORWARDED_SKIPPED,
                     source=existing["source"] or SOURCE,
                     extra_tags=existing.get("tags") or [],
+                    consent_text_version=kept_version if kept_version is not None else (existing.get("consent_text_version") or CONSENT_TEXT_VERSION),
+                    consent_text_sha256=kept_sha if kept_sha is not None else (existing.get("consent_text_sha256") or CONSENT_TEXT_SHA256),
+                    consent_at=kept_at if kept_at is not None else (existing.get("consent_at") or consent_stamp),
+                    is_test=test_flag,
                 )
             else:
                 record = build_lead_record(
@@ -367,6 +557,10 @@ def capture_lead(email, career_interest="", db_path=None, now=None):
                     last_seen_at=stamp,
                     forwarded_status=FORWARDED_SKIPPED,
                     source=SOURCE,
+                    consent_text_version=consent_text_version,
+                    consent_text_sha256=consent_text_sha256,
+                    consent_at=consent_stamp,
+                    is_test=is_test,
                 )
             _upsert_record(conn, record)
             conn.commit()
@@ -385,9 +579,7 @@ def mark_engagement_active(email, db_path=None, now=None):
         conn = _connect(db_path)
         try:
             existing_row = conn.execute(
-                "SELECT email, career_interest, source, tags, engagement_level, "
-                "visit_count, created_at, last_seen_at, forwarded_status "
-                "FROM leads WHERE email = ?",
+                "SELECT " + _LEAD_SELECT_COLUMNS + " FROM leads WHERE email = ?",
                 (normalized,),
             ).fetchone()
             existing = _row_to_record(existing_row)
@@ -403,6 +595,10 @@ def mark_engagement_active(email, db_path=None, now=None):
                 forwarded_status=existing["forwarded_status"],
                 source=existing["source"] or SOURCE,
                 extra_tags=existing.get("tags") or [],
+                consent_text_version=existing.get("consent_text_version") or "",
+                consent_text_sha256=existing.get("consent_text_sha256") or "",
+                consent_at=existing.get("consent_at") or "",
+                is_test=existing.get("is_test"),
             )
             _upsert_record(conn, record)
             conn.commit()
@@ -505,9 +701,29 @@ def _apply_forwarding(record, db_path=None):
     return record
 
 
-def capture_and_forward(email, career_interest="", db_path=None, sync=False):
+def capture_and_forward(
+    email,
+    career_interest="",
+    db_path=None,
+    sync=False,
+    *,
+    consent_text_version=None,
+    consent_text_sha256=None,
+    consent_at=None,
+    is_test=None,
+    allow_is_test_override=False,
+):
     """Save locally first, then forward in a daemon thread unless sync=True."""
-    record = capture_lead(email, career_interest, db_path=db_path)
+    record = capture_lead(
+        email,
+        career_interest,
+        db_path=db_path,
+        consent_text_version=consent_text_version,
+        consent_text_sha256=consent_text_sha256,
+        consent_at=consent_at,
+        is_test=is_test,
+        allow_is_test_override=allow_is_test_override,
+    )
     if sync:
         return _apply_forwarding(record, db_path=db_path)
     worker = threading.Thread(
@@ -529,23 +745,27 @@ def escape_like_pattern(value):
     )
 
 
-def list_leads(source="", tag="", email_query="", db_path=None):
+def list_leads(source="", tag="", email_query="", db_path=None, include_test=False):
     source = (source or "").strip()
     tag = (tag or "").strip()
     email_query = normalize_email(email_query)
     like_query = f"%{escape_like_pattern(email_query)}%" if email_query else ""
+    include_test_flag = 1 if _as_bool_flag(include_test) else 0
     sql = (
-        "SELECT email, career_interest, source, tags, engagement_level, "
-        "visit_count, created_at, last_seen_at, forwarded_status "
+        "SELECT " + _LEAD_SELECT_COLUMNS + " "
         "FROM leads "
         "WHERE (? = '' OR source = ?) "
         "AND (? = '' OR email LIKE ? ESCAPE '\\') "
+        "AND (? = 1 OR is_test = 0) "
         "ORDER BY last_seen_at DESC, email ASC"
     )
     with _DB_LOCK:
         conn = _connect(db_path)
         try:
-            rows = conn.execute(sql, (source, source, email_query, like_query)).fetchall()
+            rows = conn.execute(
+                sql,
+                (source, source, email_query, like_query, include_test_flag),
+            ).fetchall()
         finally:
             conn.close()
     records = [_row_to_record(row) for row in rows]
@@ -578,21 +798,25 @@ def summarize_leads(records, total_count=None):
     }
 
 
-def distinct_sources(db_path=None):
+def distinct_sources(db_path=None, include_test=False):
+    include_test_flag = 1 if _as_bool_flag(include_test) else 0
     with _DB_LOCK:
         conn = _connect(db_path)
         try:
             rows = conn.execute(
-                "SELECT DISTINCT source FROM leads ORDER BY source ASC"
+                "SELECT DISTINCT source FROM leads "
+                "WHERE (? = 1 OR is_test = 0) "
+                "ORDER BY source ASC",
+                (include_test_flag,),
             ).fetchall()
         finally:
             conn.close()
     return [row["source"] for row in rows if row["source"]]
 
 
-def distinct_tags(db_path=None):
+def distinct_tags(db_path=None, include_test=False):
     tags = set()
-    for record in list_leads(db_path=db_path):
+    for record in list_leads(db_path=db_path, include_test=include_test):
         tags.update(record.get("tags") or [])
     return sorted(tags)
 
@@ -617,6 +841,9 @@ def leads_to_csv(records):
         "created_at",
         "last_seen_at",
         "forwarded_status",
+        "consent_text_version",
+        "consent_at",
+        "is_test",
     ]
     writer = csv.DictWriter(buffer, fieldnames=fieldnames, extrasaction="ignore")
     writer.writeheader()
@@ -631,16 +858,23 @@ def leads_to_csv(records):
             "created_at": record.get("created_at", ""),
             "last_seen_at": record.get("last_seen_at", ""),
             "forwarded_status": record.get("forwarded_status", ""),
+            "consent_text_version": record.get("consent_text_version", ""),
+            "consent_at": record.get("consent_at", ""),
+            "is_test": 1 if _as_bool_flag(record.get("is_test")) else 0,
         }
         writer.writerow({key: neutralize_csv_cell(value) for key, value in row.items()})
     return buffer.getvalue()
 
 
-def count_leads(db_path=None):
+def count_leads(db_path=None, include_test=False):
+    include_test_flag = 1 if _as_bool_flag(include_test) else 0
     with _DB_LOCK:
         conn = _connect(db_path)
         try:
-            row = conn.execute("SELECT COUNT(*) AS n FROM leads").fetchone()
+            row = conn.execute(
+                "SELECT COUNT(*) AS n FROM leads WHERE (? = 1 OR is_test = 0)",
+                (include_test_flag,),
+            ).fetchone()
             return int(row["n"] if row else 0)
         finally:
             conn.close()

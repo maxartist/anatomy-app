@@ -77,6 +77,17 @@ def test_save_progress_writes_atomically(tmp_path, monkeypatch):
     assert leftovers == []
 
 
+def test_as_int_rejects_bool_nan_and_overflow():
+    assert sr._as_int(True) == 0
+    assert sr._as_int(False) == 0
+    assert sr._as_int(True, default=4) == 4
+    assert sr._as_int(float("inf")) == 0
+    assert sr._as_int(float("-inf")) == 0
+    assert sr._as_int(float("nan")) == 0
+    assert sr._as_int("3") == 3
+    assert sr._as_int(6) == 6
+
+
 def test_legacy_progress_reads_safe_sm2_defaults():
     legacy = {
         "times_seen": 4,

@@ -31,6 +31,9 @@
 
     <form method="POST" id="access-form" novalidate>
       <input type="hidden" name="next" value="{{ next_url }}">
+      {% if qa_mode %}
+      <input type="hidden" name="qa" value="1">
+      {% endif %}
       <label for="username">Username</label>
       <input type="text" id="username" name="username" autocomplete="username" value="{{ username_value }}" autofocus {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
 

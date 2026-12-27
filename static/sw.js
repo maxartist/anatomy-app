@@ -103,7 +103,16 @@ self.addEventListener("fetch", function (event) {
         return cached;
       }
       return fetch(request).then(function (response) {
-        if (response && response.ok && response.type === "basic") {
+        var cacheControl = (response && response.headers && response.headers.get("Cache-Control")) || "";
+        if (
+          response &&
+          response.ok &&
+          response.status === 200 &&
+          !response.redirected &&
+          !response.headers.has("Set-Cookie") &&
+          !/no-store/i.test(cacheControl) &&
+          response.type === "basic"
+        ) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
             cache.put(request, copy);

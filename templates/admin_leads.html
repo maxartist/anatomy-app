@@ -35,6 +35,12 @@
         <label for="email">Email search</label>
         <input type="search" id="email" name="email" value="{{ email_filter }}" placeholder="name@school.edu">
       </div>
+      <div class="leads-field leads-field--check">
+        <label for="include_test">
+          <input type="checkbox" id="include_test" name="include_test" value="1" {% if include_test %}checked{% endif %}>
+          Include test leads
+        </label>
+      </div>
       <div>
         <button type="submit" class="btn btn-primary">Filter</button>
       </div>
@@ -96,6 +102,8 @@
             <th>Visits</th>
             <th>Last seen</th>
             <th>Forwarded</th>
+            <th>Consent</th>
+            <th>Test</th>
           </tr>
         </thead>
         <tbody>
@@ -113,6 +121,17 @@
             <td data-label="Visits">{{ lead.visit_count }}</td>
             <td data-label="Last seen">{{ lead.last_seen_at }}</td>
             <td data-label="Forwarded">{{ lead.forwarded_status }}</td>
+            <td data-label="Consent">
+              {{ lead.consent_text_version or '—' }}
+              {% if lead.consent_at %}<div class="leads-consent-at">{{ lead.consent_at }}</div>{% endif %}
+            </td>
+            <td data-label="Test">
+              {% if lead.is_test %}
+              <span class="leads-test-badge">Test</span>
+              {% else %}
+              Real
+              {% endif %}
+            </td>
           </tr>
           {% endfor %}
         </tbody>
