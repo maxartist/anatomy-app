@@ -518,6 +518,12 @@ def _context_questions(subject=None, set_id=None):
     if set_id == "custom":
         chapters = session.get("quiz_custom_chapters", [])
         return [q for ch in chapters for q in _subject_chapter_questions(int(ch), subject)]
+    if set_id == "review":
+        wanted = set(session.get("quiz_q_ids") or [])
+        bank = _review_question_bank(subject)
+        if wanted:
+            return [q for q in bank if q.get("id") in wanted]
+        return bank
     if set_id.startswith("ch") and set_id[2:].isdigit():
         return _subject_chapter_questions(int(set_id[2:]), subject)
     if subject == "algebra":
@@ -527,10 +533,22 @@ def _context_questions(subject=None, set_id=None):
     return logic.load_questions(set_id)
 
 
+def _review_question_bank(subject=None):
+    """All questions that can appear in a spaced-repetition review session."""
+    subject = subject or _quiz_subject()
+    if subject == "algebra":
+        return _subject_all_chapter_questions(subject)
+    questions = list(_subject_all_chapter_questions("anatomy"))
+    all_q = logic.load_all_questions()
+    for qs in all_q.values():
+        questions.extend(qs)
+    return questions
+
+
 def _question_set_id(q, subject=None, set_id=None):
     subject = subject or _subject()
     set_id = set_id or _active_set()
-    if set_id == "custom":
+    if set_id in ("custom", "review"):
         return session.get("quiz_qid_setid", {}).get(q.get("id"), set_id)
     if set_id.startswith("ch") and set_id[2:].isdigit():
         return set_id
@@ -931,6 +949,8 @@ def _active_set_label():
         if chapters:
             return "🧪 Custom Mix — Ch " + ", ".join(str(c) for c in sorted(chapters))
         return "🧪 Custom Mix Quiz"
+    if set_id == "review":
+        return "Review Due Today"
     if set_id.startswith("ch"):
         try:
             ch_num = int(set_id[2:])
@@ -1374,6 +1394,7 @@ def home():
     rank        = user.get("current_rank", "Pre-Physical Therapist Assistant")
     rank_icon   = RANK_ICONS.get(rank, "")
     daily_streak = user.get("daily_streak", 0)
+    due_reviews = logic.get_due_reviews(user)
 
     return render_template("home.html",
         display_name=user["display_name"],
@@ -1385,6 +1406,7 @@ def home():
         quote=quote, src=src,
         new_ranks=new_ranks,
         daily_streak=daily_streak,
+        due_reviews=due_reviews,
         algebra_access=user.get("algebra_access", False) or _is_admin_user(),
         total_oian_muscles=len(logic.OIAN_MUSCLES))
 
@@ -1627,7 +1649,10 @@ def quiz():
         return redirect(url_for("results"))
 
     # Load question map — custom quiz pulls from multiple chapters
-    if set_id == "custom":
+    if set_id == "review":
+        all_flat = _review_question_bank(_quiz_subject())
+        q_map = {q["id"]: q for q in all_flat}
+    elif set_id == "custom":
         custom_chapters = session.get("quiz_custom_chapters", [])
         all_ch_qs = [q for ch in custom_chapters
                      for q in _subject_chapter_questions(int(ch), _quiz_subject())]
@@ -1648,7 +1673,7 @@ def quiz():
         return redirect(url_for("results"))
 
     # For custom quizzes use the per-question chapter bucket for progress display
-    eff_set_id = _q_setid(q["id"]) if set_id in ("custom", "evaluation") else set_id
+    eff_set_id = _q_setid(q["id"]) if set_id in ("custom", "evaluation", "review") else set_id
 
     total_qs   = len(q_ids)
     timer_secs = session.get("quiz_timer", 0)
@@ -1708,7 +1733,10 @@ def quiz_submit():
         return redirect(url_for("results"))
 
     # Load question map — custom pulls from multiple chapters; single chapter or sets otherwise
-    if set_id == "custom":
+    if set_id == "review":
+        all_flat = _review_question_bank(_quiz_subject())
+        q_map = {q["id"]: q for q in all_flat}
+    elif set_id == "custom":
         custom_chapters = session.get("quiz_custom_chapters", [])
         all_flat = [q for ch in custom_chapters
                     for q in _subject_chapter_questions(int(ch), _quiz_subject())]
@@ -1728,7 +1756,7 @@ def quiz_submit():
     q = q_map[q_ids[index]]
 
     # Resolve effective set_id for progress recording
-    eff_set_id = _q_setid(q["id"]) if set_id in ("custom", "evaluation") else set_id
+    eff_set_id = _q_setid(q["id"]) if set_id in ("custom", "evaluation", "review") else set_id
 
     timed_out = (request.form.get("timed_out") == "1")
     selected  = (request.form.get("answer", "") or "").strip()
@@ -1850,6 +1878,10 @@ def results():
         custom_chapters = session.get("quiz_custom_chapters", [])
         questions = [q for ch in custom_chapters for q in _subject_chapter_questions(int(ch), subject)]
         stats = _context_stats(user_data, questions, subject, set_id) if questions else {}
+    elif set_id == "review":
+        q_map = {q["id"]: q for q in _review_question_bank(subject)}
+        questions = [q_map[qid] for qid in quiz_q_ids if qid in q_map]
+        stats = _context_stats(user_data, questions, subject, set_id) if questions else {}
     elif set_id == "evaluation" and subject == "algebra":
         questions = [question_lookup[qid] for qid in quiz_q_ids if qid in question_lookup]
         stats = _context_stats(user_data, questions, subject, set_id) if questions else {}
@@ -1958,6 +1990,8 @@ def results():
 
     if set_id == "evaluation" and subject == "algebra":
         restart_url = url_for("algebra_evaluation")
+    elif set_id == "review":
+        restart_url = url_for("review_due")
     elif set_id == "custom":
         restart_url = url_for("custom_quiz")
     elif ch_num:
@@ -2034,6 +2068,53 @@ def results():
 
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ MASTERED â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+@app.route("/review/due")
+def review_due():
+    """Start a quiz session containing questions currently due for SM-2 review."""
+    progress, user = _get_user()
+    if not user:
+        return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
+
+    due = logic.get_due_reviews(user)
+    due_items = [item for item in due.get("items", []) if item.get("qid")]
+    if not due_items:
+        return redirect(url_for("home"))
+
+    q_map = {q["id"]: q for q in _review_question_bank("anatomy")}
+    session_ids = []
+    qid_setid = {}
+    chapters = []
+    for item in due_items:
+        qid = item["qid"]
+        if qid not in q_map or qid in qid_setid:
+            continue
+        session_ids.append(qid)
+        qid_setid[qid] = item.get("set_id") or "set1"
+        chapter = item.get("chapter")
+        if chapter and chapter not in chapters:
+            chapters.append(chapter)
+
+    if not session_ids:
+        return redirect(url_for("home"))
+
+    session["active_set"]           = "review"
+    session["quiz_q_ids"]           = session_ids
+    session["quiz_index"]           = 0
+    session["quiz_score"]           = 0
+    session["quiz_log"]             = []
+    session["quiz_timer"]           = 0
+    session["quiz_state"]           = "asking"
+    session["quiz_feedback"]        = None
+    session["quiz_wrong_ans"]       = None
+    session["quiz_qid_setid"]       = qid_setid
+    session["quiz_custom_chapters"] = chapters
+    session["quiz_subject"]         = "anatomy"
+    session.pop("quiz_ch_num", None)
+    return redirect(url_for("prequiz"))
+
 
 @app.route("/review/mistakes")
 def review_mistakes():

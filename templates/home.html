@@ -1,6 +1,60 @@
 {% extends "base.html" %}
 {% block content %}
 
+<style>
+.review-due-card {
+  display:grid;
+  gap:14px;
+}
+.review-due-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.review-due-count {
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  font-family:var(--font-display);
+}
+.review-due-count strong {
+  font-size:2rem;
+  line-height:1;
+}
+.review-due-empty {
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.6;
+}
+.review-due-list {
+  display:grid;
+  gap:8px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.review-due-item {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.7);
+  font-size:.88rem;
+}
+.review-due-item span {
+  color:var(--muted);
+}
+.review-due-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+</style>
+
 <div class="home-shell">
   <section class="hero-panel">
     <div class="hero-copy">
@@ -49,6 +103,40 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="surface-card review-due-card" aria-labelledby="review-due-heading">
+    <div class="review-due-head">
+      <div>
+        <div class="eyebrow">Spaced Repetition</div>
+        <h2 id="review-due-heading">Review Due Today</h2>
+        {% if due_reviews and due_reviews.due_count %}
+        <p class="review-due-empty">Questions scheduled for review today or overdue, based on your last answers.</p>
+        {% elif due_reviews and due_reviews.has_reviewed %}
+        <p class="review-due-empty">You are caught up. No questions are due for review today.</p>
+        {% else %}
+        <p class="review-due-empty">No questions have been reviewed yet. Answer a few quiz questions and they will appear here when they are due.</p>
+        {% endif %}
+      </div>
+      <div class="review-due-count">
+        <strong>{{ due_reviews.due_count if due_reviews else 0 }}</strong>
+        <span>due</span>
+      </div>
+    </div>
+
+    {% if due_reviews and due_reviews.due_count %}
+    <ul class="review-due-list">
+      {% for row in due_reviews.breakdown %}
+      <li class="review-due-item">
+        <strong>{{ row.chapter_title }}</strong>
+        <span>{{ row.count }} question{{ '' if row.count == 1 else 's' }}{% if row.topics %} · {{ row.topics[:3] | join(', ') }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="review-due-actions">
+      <a href="{{ url_for('review_due') }}" class="btn btn-primary">Start Review</a>
+    </div>
+    {% endif %}
   </section>
 
   <section class="action-grid">

@@ -15,6 +15,8 @@ import threading
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 
+import spaced_repetition
+
 # Single global lock — prevents concurrent Flask threads from interleaving writes
 _PROGRESS_LOCK = threading.Lock()
 
@@ -617,7 +619,11 @@ def _q_state(user, qid, set_id):
 
         qs[qid] = {"times_seen": 0, "times_correct": 0, "correct_count": 0, "mastered": False}
 
-    return qs[qid]
+    st = qs[qid]
+    if not isinstance(st, dict):
+        st = {"times_seen": 0, "times_correct": 0, "correct_count": 0, "mastered": False}
+        qs[qid] = st
+    return st
 
 
 
@@ -832,6 +838,148 @@ def get_question_progress(user, qid, set_id="set1"):
     return _q_state(user, qid, set_id)
 
 
+def iter_existing_question_states(user):
+    """Yield (qid, set_id, state) for stored question progress without creating entries."""
+    if not isinstance(user, dict):
+        return
+
+    chapters = user.get("chapters", {})
+    if isinstance(chapters, dict):
+        for set_id, sd in chapters.items():
+            if not isinstance(sd, dict):
+                continue
+            questions = sd.get("questions", {})
+            if not isinstance(questions, dict):
+                continue
+            for qid, st in questions.items():
+                if isinstance(st, dict):
+                    yield qid, set_id, st
+
+    sets = user.get("sets", {})
+    if isinstance(sets, dict):
+        for set_id, sd in sets.items():
+            if not isinstance(sd, dict):
+                continue
+            questions = sd.get("questions", {})
+            if not isinstance(questions, dict):
+                continue
+            for qid, st in questions.items():
+                if isinstance(st, dict):
+                    yield qid, set_id, st
+
+    final_exam = user.get("final_exam", {})
+    if isinstance(final_exam, dict):
+        questions = final_exam.get("questions", {})
+        if isinstance(questions, dict):
+            for qid, st in questions.items():
+                if isinstance(st, dict):
+                    yield qid, "final_exam", st
+
+
+def _anatomy_question_catalog():
+    """Map question IDs to chapter/topic metadata for due-review display."""
+    catalog = {}
+    for ch in load_chapters_index():
+        ch_num = int(ch["chapter"])
+        set_id = f"ch{ch_num:02d}"
+        title = ch.get("title") or f"Chapter {ch_num}"
+        for q in load_chapter_questions(ch_num):
+            catalog[q["id"]] = {
+                "id": q["id"],
+                "set_id": set_id,
+                "chapter": ch_num,
+                "chapter_title": q.get("chapter_title") or title,
+                "topic": q.get("topic") or "General",
+            }
+    for set_id in ("set1", "set2", "set3"):
+        for q in load_questions(set_id):
+            catalog.setdefault(q["id"], {
+                "id": q["id"],
+                "set_id": set_id,
+                "chapter": None,
+                "chapter_title": SET_LABELS.get(set_id, set_id),
+                "topic": q.get("topic") or "General",
+            })
+    return catalog
+
+
+def _bucket_label(set_id):
+    if isinstance(set_id, str) and set_id.startswith("ch") and set_id[2:].isdigit():
+        ch_num = int(set_id[2:])
+        for ch in load_chapters_index():
+            if int(ch["chapter"]) == ch_num:
+                return ch.get("title") or f"Chapter {ch_num}"
+        return f"Chapter {ch_num}"
+    if set_id == "final_exam":
+        return "Final Exam"
+    return SET_LABELS.get(set_id, set_id or "General")
+
+
+def get_due_reviews(user, today=None):
+    """Return questions due for spaced-repetition review, with a chapter/topic breakdown."""
+    today = today or spaced_repetition.utc_today()
+    catalog = _anatomy_question_catalog()
+    items = []
+    reviewed_count = 0
+    seen_keys = set()
+
+    for qid, set_id, st in iter_existing_question_states(user):
+        key = (qid, set_id)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        if spaced_repetition.has_been_reviewed(st):
+            reviewed_count += 1
+        if not spaced_repetition.is_due(st, today):
+            continue
+        meta = catalog.get(qid, {})
+        chapter = meta.get("chapter")
+        if chapter is None and isinstance(set_id, str) and set_id.startswith("ch") and set_id[2:].isdigit():
+            chapter = int(set_id[2:])
+        items.append({
+            "qid": qid,
+            "set_id": set_id,
+            "chapter": chapter,
+            "chapter_title": meta.get("chapter_title") or _bucket_label(set_id),
+            "topic": meta.get("topic") or "General",
+            "next_review_date": st.get("next_review_date"),
+            "overdue": spaced_repetition.is_overdue(st, today),
+        })
+
+    items.sort(key=lambda item: (
+        item.get("next_review_date") or "0000-00-00",
+        item.get("chapter") or 99,
+        item["qid"],
+    ))
+
+    breakdown_map = {}
+    for item in items:
+        label = item["chapter_title"]
+        bucket = breakdown_map.setdefault(label, {
+            "chapter": item.get("chapter"),
+            "chapter_title": label,
+            "count": 0,
+            "topics": [],
+        })
+        bucket["count"] += 1
+        topic = item.get("topic") or "General"
+        if topic not in bucket["topics"]:
+            bucket["topics"].append(topic)
+
+    breakdown = sorted(
+        breakdown_map.values(),
+        key=lambda row: (row.get("chapter") is None, row.get("chapter") or 99, row["chapter_title"]),
+    )
+    return {
+        "due_count": len(items),
+        "reviewed_count": reviewed_count,
+        "has_reviewed": reviewed_count > 0,
+        "items": items,
+        "breakdown": breakdown,
+        "today": today.isoformat() if hasattr(today, "isoformat") else str(today),
+    }
+
+
 
 
 
@@ -856,6 +1004,10 @@ def record_answer(user, qid, first_attempt_correct, set_id="set1"):
     else:
 
         st["correct_count"] = 0  # reset streak on wrong answer
+
+    # SM-2 schedule updates on every recorded quiz/review answer.
+    # Existing mastery fields stay intact; missing SM-2 keys are filled with defaults.
+    spaced_repetition.apply_review(st, bool(first_attempt_correct))
 
 
 
