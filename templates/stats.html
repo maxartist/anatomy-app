@@ -23,6 +23,100 @@
   </div>
 </section>
 
+{% if subject != 'algebra' %}
+<section class="weak-topics-panel fade-in-up" aria-labelledby="weak-topics-heading">
+  <div class="weak-topics-head">
+    <div>
+      <div class="eyebrow">Needs Practice</div>
+      <h2 id="weak-topics-heading">Weak Topics / Needs Practice</h2>
+      <p class="weak-topics-lead">
+        Ranked from accuracy, missed answers, SM-2 ease, and questions due for review.
+      </p>
+    </div>
+    {% if weak_topics.topics %}
+    {% set shown_weak = weak_topics.topics | length %}
+    {% set total_weak = weak_topics.total_weak_count | default(shown_weak) %}
+    <div class="weak-topics-count">
+      {% if total_weak > shown_weak %}
+      <strong>Top {{ shown_weak }} of {{ total_weak }}</strong>
+      <span>topics to revisit</span>
+      {% else %}
+      <strong>{{ shown_weak }}</strong>
+      <span>topic{% if shown_weak != 1 %}s{% endif %} to revisit</span>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if weak_topics.empty_reason == 'insufficient' %}
+  <div class="weak-topics-empty">
+    Answer a few quiz questions to see your weak topics here.
+  </div>
+  {% elif weak_topics.empty_reason == 'strong' %}
+  <div class="weak-topics-empty weak-topics-empty--strong">
+    No weak topics right now — great work!
+  </div>
+  {% else %}
+  <ol class="weak-topics-list">
+    {% for item in weak_topics.topics %}
+    <li class="weak-topic-card weak-topic-card--{{ item.status }}">
+      <div class="weak-topic-card-top">
+        <div>
+          <div class="weak-topic-rank">#{{ loop.index }}</div>
+          <div class="weak-topic-name">{{ item.topic }}</div>
+          <div class="weak-topic-meta">
+            {% if item.chapter %}Ch {{ item.chapter }} · {% endif %}{{ item.chapter_title }}
+          </div>
+        </div>
+        <span class="weak-topic-badge weak-topic-badge--{{ item.status }}">{{ item.status_label }}</span>
+      </div>
+      <div class="weak-topic-stats">
+        <div>
+          <strong>{{ item.acc_pct }}%</strong>
+          <span>Accuracy</span>
+        </div>
+        <div>
+          <strong>{{ item.missed }}</strong>
+          <span>Missed</span>
+        </div>
+        <div>
+          <strong>{{ item.due_count }}</strong>
+          <span>Due</span>
+        </div>
+        <div>
+          <strong>{{ '%.2f'|format(item.avg_ease) }}</strong>
+          <span>Avg ease</span>
+        </div>
+      </div>
+      <div class="weak-topic-mastery">
+        <div class="weak-topic-mastery-label">
+          Mastery {{ item.mastered }}/{{ item.total }}
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill weak-topic-mastery-fill weak-topic-mastery-fill--{{ item.status }}"
+               style="width:{{ item.mastery_pct }}%;"></div>
+        </div>
+      </div>
+      <div class="weak-topic-actions">
+        {% if item.chapter %}
+        <a class="btn btn-warn"
+           href="{{ url_for('chapter_quiz', ch_num=item.chapter, topic=item.topic, q_count=10) }}">
+          Practice this topic
+        </a>
+        {% else %}
+        <a class="btn btn-warn" href="{{ url_for('custom_quiz') }}">Practice this topic</a>
+        {% endif %}
+        {% if item.due_count > 0 %}
+        <a class="btn btn-muted" href="{{ url_for('review_due') }}">Start due review</a>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>
+{% endif %}
+
 {% if subject == 'algebra' %}
 <div class="card surface-muted fade-in-up" style="padding:16px 18px; margin-bottom:14px; background:linear-gradient(135deg,#111827,#1e2d45); border-color:#3a7abf;">
   <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">

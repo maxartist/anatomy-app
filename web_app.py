@@ -1540,7 +1540,7 @@ def prequiz():
         set_label=_active_set_label(),
         q_count=len(session.get("quiz_q_ids", [])),
         ch_num=ch_num,
-        review_note=session.get("quiz_review_note"))
+        review_note=session.get("quiz_review_note") if active == "review" else None)
 
 
 @app.route("/evaluation")
@@ -2286,6 +2286,17 @@ def stats():
     cum_total   = user_data.get("total_answered", 0)
     cum_correct = user_data.get("total_correct", 0)
     cum_pct     = int(cum_correct / cum_total * 100) if cum_total else 0
+    weak_topics = (
+        logic.get_weak_topics(user)
+        if subject != "algebra"
+        else {
+            "topics": [],
+            "total_weak_count": 0,
+            "attempted_count": 0,
+            "has_enough_data": False,
+            "empty_reason": None,
+        }
+    )
     return render_template("stats.html", rows=rows, set_label=_active_set_label(),
                            body_regions=body_regions, total_earned=total_earned,
                            body_parts=body_parts,
@@ -2293,7 +2304,8 @@ def stats():
                            milestone_total=body_progress["milestone_total"],
                            cum_pct=cum_pct, cum_correct=cum_correct, cum_total=cum_total,
                            subject=subject, total_parts=body_progress["total"],
-                           body_progress=body_progress)
+                           body_progress=body_progress,
+                           weak_topics=weak_topics)
 
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ DIAGRAM VIEWER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -2434,13 +2446,20 @@ def chapter_quiz(ch_num):
     except (ValueError, TypeError):
         requested_count = 5
     q_count = max(1, min(requested_count, len(questions)))
+    topic = (request.args.get("topic") or "").strip()
+    topics = [topic] if topic else None
     set_id = f"ch{ch_num:02d}"
     session["active_set"]     = set_id
     session["quiz_ch_num"]    = ch_num
     session["quiz_subject"]   = subj
+    session.pop("quiz_review_note", None)
     session_qs = logic.get_session_questions(
         eff_user, questions, q_count, set_id=set_id,
-        topics=None, include_mastered=True)
+        topics=topics, include_mastered=True)
+    if not session_qs and topics:
+        session_qs = logic.get_session_questions(
+            eff_user, questions, q_count, set_id=set_id,
+            topics=None, include_mastered=True)
     logic.update_streak(eff_user, set_id=set_id)
     _save(progress)
     session["quiz_q_ids"]     = [q["id"] for q in session_qs]
