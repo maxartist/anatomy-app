@@ -1,81 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
 
-<style>
-.quiz-shell { display:grid; gap:14px; margin-top:12px; }
-.quiz-topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:14px 16px;
-  border-radius:18px;
-  background:linear-gradient(135deg, #2f2618, #463a2b);
-  color:#f4f1eb;
-  box-shadow: var(--shadow-md);
-}
-.quiz-topbar-meta {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  align-items:center;
-  font-family:var(--font-ui);
-}
-.quiz-pill {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border-radius:999px;
-  padding:7px 11px;
-  background:rgba(255,255,255,.08);
-  font-size:.8rem;
-  font-weight:700;
-}
-.quiz-main {
-  display:grid;
-  grid-template-columns:minmax(220px, 280px) minmax(0, 1fr);
-  gap:16px;
-  align-items:start;
-}
-.quiz-media-panel,
-.quiz-content-panel,
-.quiz-surface {
-  border-radius:18px;
-  background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(249,246,239,.96));
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-sm);
-}
-.quiz-media-panel { padding:14px; position:sticky; top:12px; }
-.quiz-content-panel { padding:16px; }
-.quiz-question-card { padding:18px; }
-.quiz-topic {
-  color:var(--muted);
-  font-size:.8rem;
-  margin-bottom:10px;
-  font-family:var(--font-ui);
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  font-weight:700;
-}
-.quiz-question-text {
-  font-size:1.05rem;
-  line-height:1.7;
-  white-space:pre-wrap;
-}
-.quiz-side-note {
-  font-size:.72rem;
-  color:var(--muted);
-  text-align:center;
-  margin-top:5px;
-}
-.quiz-feedback-wrap { display:grid; gap:12px; }
-@media (max-width: 860px) {
-  .quiz-main { grid-template-columns:1fr; }
-  .quiz-media-panel { position:static; }
-}
-</style>
-
 <!-- Top bar -->
 <div class="quiz-shell fade-in-up">
 <div class="quiz-topbar">
@@ -88,9 +13,9 @@
     <span class="quiz-pill" id="timer-display">⏱ <span id="timer-count">{{ timer_secs }}</span>s</span>
     {% endif %}
   </div>
-  <div style="display:flex; gap:8px;">
-    <a href="{{ url_for('home') }}" class="btn btn-muted" style="padding:7px 12px; font-size:.85rem;">Home</a>
-    <a href="{{ url_for('logout') }}" class="btn btn-danger" style="padding:7px 12px; font-size:.85rem;"
+  <div class="quiz-topbar-actions">
+    <a href="{{ url_for('home') }}" class="btn btn-muted">Home</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-danger"
        onclick="return confirm('Save and quit?')">Quit</a>
   </div>
 </div>

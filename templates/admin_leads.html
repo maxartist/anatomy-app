@@ -84,7 +84,7 @@
 
   <div class="card">
     {% if leads %}
-    <div style="overflow-x:auto;">
+    <div class="leads-table-wrap">
       <table class="adm-table">
         <thead>
           <tr>
@@ -101,18 +101,18 @@
         <tbody>
           {% for lead in leads %}
           <tr>
-            <td>{{ lead.email }}</td>
-            <td>{{ lead.career_interest or '—' }}</td>
-            <td>{{ lead.source }}</td>
-            <td>
+            <td data-label="Email">{{ lead.email }}</td>
+            <td data-label="Interest">{{ lead.career_interest or '—' }}</td>
+            <td data-label="Source">{{ lead.source }}</td>
+            <td data-label="Tags">
               {% for tag_name in lead.tags %}
               <span class="leads-tag">{{ tag_name }}</span>
               {% endfor %}
             </td>
-            <td>{{ lead.engagement_level }}</td>
-            <td>{{ lead.visit_count }}</td>
-            <td>{{ lead.last_seen_at }}</td>
-            <td>{{ lead.forwarded_status }}</td>
+            <td data-label="Engagement">{{ lead.engagement_level }}</td>
+            <td data-label="Visits">{{ lead.visit_count }}</td>
+            <td data-label="Last seen">{{ lead.last_seen_at }}</td>
+            <td data-label="Forwarded">{{ lead.forwarded_status }}</td>
           </tr>
           {% endfor %}
         </tbody>
