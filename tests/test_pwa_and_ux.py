@@ -59,6 +59,11 @@ def test_service_worker_headers_and_cache_exclusions():
     assert "NEVER_CACHE_PREFIXES" in body
     assert "caches.delete" in body
     assert "/offline" in body
+    assert "response.status === 200" in body
+    assert "!response.redirected" in body
+    assert 'response.headers.has("Set-Cookie")' in body
+    assert "/no-store/i.test" in body
+    assert "/logout" in body
     # Dynamic HTML must not be added to the static precache list.
     precache_block = body.split("PRECACHE_URLS", 1)[1].split("];", 1)[0]
     for blocked in ("/admin", "/api", "/access", "/stats", "/review", "/quiz", "/home"):
@@ -88,6 +93,11 @@ def test_base_template_includes_pwa_and_viewport_tags():
     assert "<style>" not in BASE_HTML
     assert "nav-more" in BASE_HTML
     assert "nav-more-toggle" in BASE_HTML
+    assert 'aria-label="More navigation options"' in BASE_HTML
+    assert 'aria-expanded="false"' in BASE_HTML
+    assert 'aria-controls="nav-more-links"' in BASE_HTML
+    assert 'id="nav-more-links"' in BASE_HTML
+    assert "<button type=\"button\" id=\"nav-more-toggle\"" in BASE_HTML
 
 
 def test_key_pages_render_with_shared_layout(tmp_path, monkeypatch):
@@ -179,3 +189,10 @@ def test_static_css_is_served():
     assert ":focus-visible" in css
     assert "min-height: 44px" in css
     assert "nav-group--primary" in css
+    assert "nav-more.is-open" in css
+
+
+def test_unused_register_sw_file_is_removed():
+    assert not (ROOT / "static" / "js" / "register-sw.js").exists()
+    assert "register-sw.js" not in BASE_HTML
+    assert "/sw.js" in BASE_HTML

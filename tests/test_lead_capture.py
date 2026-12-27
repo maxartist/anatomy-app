@@ -7,6 +7,7 @@ import sqlite3
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 import pytest
 
@@ -209,7 +210,8 @@ def test_sqlite_persistence_survives_reconnect_and_uses_bound_parameters(leads_d
     assert "TRUNCATE" not in source.upper()
     assert "CREATE TABLE IF NOT EXISTS" in source
     assert 'f"SELECT' not in source
-    assert "execute(sql, (source, source, email_query, like_query))" in source
+    assert "execute(" in source
+    assert "email_query, like_query, include_test_flag" in source
 
     injected = leads.list_leads(email_query="persist@example.edu' OR '1'='1")
     assert injected == []
@@ -656,3 +658,184 @@ def test_logout_clears_lead_email(leads_db):
     with client.session_transaction() as sess:
         assert not sess.get("lead_email")
         assert sess.get("app_access_granted") is True
+
+
+def test_consent_audit_fields_recorded_on_access_unlock(leads_db):
+    client = _client()
+    response = _unlock(client, email="consent@example.edu", career_interest="PT")
+    assert response.status_code == 302
+    record = leads.get_lead("consent@example.edu")
+    assert record["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+    assert record["consent_text_sha256"] == leads.CONSENT_TEXT_SHA256
+    assert record["consent_at"].endswith("Z")
+    assert record["is_test"] == 0
+    access_html = (Path(__file__).resolve().parents[1] / "templates" / "access_login.html").read_text(encoding="utf-8")
+    assert leads.CONSENT_TEXT in access_html
+
+
+def test_schema_migration_adds_consent_columns_without_dropping_rows(tmp_path, monkeypatch):
+    db_path = tmp_path / "legacy_leads.db"
+    monkeypatch.setenv("LEADS_DB_PATH", str(db_path))
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.execute(
+            """
+            CREATE TABLE leads (
+                email TEXT PRIMARY KEY,
+                career_interest TEXT NOT NULL DEFAULT '',
+                source TEXT NOT NULL,
+                tags TEXT NOT NULL,
+                engagement_level TEXT NOT NULL,
+                visit_count INTEGER NOT NULL,
+                created_at TEXT NOT NULL,
+                last_seen_at TEXT NOT NULL,
+                forwarded_status TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TRIGGER prevent_leads_delete
+            BEFORE DELETE ON leads
+            BEGIN
+                SELECT RAISE(ABORT, 'leads table is append-only');
+            END;
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO leads (
+                email, career_interest, source, tags, engagement_level,
+                visit_count, created_at, last_seen_at, forwarded_status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "legacy@example.edu",
+                "PT",
+                "anatomy-app",
+                json.dumps(["engagement:new", "interest:pt", "source:anatomy-app"]),
+                "new",
+                1,
+                "2026-12-01T00:00:00Z",
+                "2026-12-01T00:00:00Z",
+                "skipped",
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    leads._SCHEMA_READY.discard(os.path.abspath(str(db_path)))
+    record = leads.get_lead("legacy@example.edu")
+    assert record["email"] == "legacy@example.edu"
+    assert record["career_interest"] == "PT"
+    assert record["consent_text_version"] == ""
+    assert record["is_test"] == 0
+
+    conn = sqlite3.connect(str(db_path))
+    try:
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(leads)")}
+        trigger = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'trigger' AND name = 'prevent_leads_delete'"
+        ).fetchone()
+        remaining = conn.execute("SELECT COUNT(*) FROM leads").fetchone()[0]
+    finally:
+        conn.close()
+    assert {"consent_text_version", "consent_text_sha256", "consent_at", "is_test"} <= columns
+    assert trigger is not None
+    assert remaining == 1
+    source = inspect.getsource(leads)
+    assert "DROP TABLE" not in source.upper()
+
+
+def test_qa_flag_marks_test_leads_and_admin_hides_them_by_default(leads_db):
+    client = _client()
+    landing = client.get("/access?qa=1")
+    html = landing.get_data(as_text=True)
+    assert landing.status_code == 200
+    assert 'name="qa"' in html
+    assert 'value="1"' in html
+
+    unlocked = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "email": "qa-student@example.edu",
+            "career_interest": "Nursing",
+            "next": "/",
+            "qa": "1",
+        },
+        follow_redirects=False,
+    )
+    assert unlocked.status_code == 302
+    qa_record = leads.get_lead("qa-student@example.edu")
+    assert qa_record["is_test"] == 1
+    assert qa_record["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+
+    leads.capture_lead("real-student@example.edu", "PT")
+    _grant_admin(client)
+    default_page = client.get("/admin/leads")
+    default_html = default_page.get_data(as_text=True)
+    assert default_page.status_code == 200
+    assert "real-student@example.edu" in default_html
+    assert "qa-student@example.edu" not in default_html
+    assert "Include test leads" in default_html
+
+    included = client.get("/admin/leads?include_test=1")
+    included_html = included.get_data(as_text=True)
+    assert "qa-student@example.edu" in included_html
+    assert "real-student@example.edu" in included_html
+    assert "Test" in included_html
+
+    default_export = client.get("/admin/leads/export")
+    default_rows = list(csv.DictReader(io.StringIO(default_export.get_data(as_text=True))))
+    assert [row["email"] for row in default_rows] == ["real-student@example.edu"]
+    assert "consent_text_version" in default_rows[0]
+    assert "consent_at" in default_rows[0]
+    assert "is_test" in default_rows[0]
+    assert default_export.headers.get("Cache-Control") == "no-store"
+
+    test_export = client.get("/admin/leads/export?include_test=1")
+    exported = list(csv.DictReader(io.StringIO(test_export.get_data(as_text=True))))
+    emails = {row["email"] for row in exported}
+    assert emails == {"real-student@example.edu", "qa-student@example.edu"}
+    qa_row = next(row for row in exported if row["email"] == "qa-student@example.edu")
+    assert qa_row["is_test"] == "1"
+    assert qa_row["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+
+
+def test_api_leads_optional_consent_and_test_defaults(leads_db):
+    client = _client()
+    _grant_app_access(client, email="api-consent@example.edu")
+    saved = _api_post(client, "api-consent@example.edu")
+    assert saved.status_code == 200
+    record = leads.get_lead("api-consent@example.edu")
+    assert record["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+    assert record["consent_text_sha256"] == leads.CONSENT_TEXT_SHA256
+    assert record["is_test"] == 0
+
+    flagged = _api_post(
+        client,
+        "api-consent@example.edu",
+        extra={"is_test": 1, "consent_text_version": "v1-custom"},
+    )
+    assert flagged.status_code == 200
+    updated = leads.get_lead("api-consent@example.edu")
+    assert updated["is_test"] == 1
+    assert updated["consent_text_version"] == "v1-custom"
+
+
+def test_lead_api_hits_are_pruned_when_over_cap(leads_db):
+    web_app.reset_lead_api_rate_limit()
+    now = time.time()
+    with web_app._LEAD_API_HITS_LOCK:
+        for index in range(web_app.LEAD_API_HITS_PRUNE_CAP + 20):
+            web_app._LEAD_API_HITS[f"stale-{index}|anon"] = [now - 120]
+        web_app._LEAD_API_HITS["fresh|anon"] = [now]
+    removed = web_app.prune_lead_api_hits(now=now, force=True)
+    assert removed >= web_app.LEAD_API_HITS_PRUNE_CAP
+    assert "fresh|anon" in web_app._LEAD_API_HITS
+    assert all(not key.startswith("stale-") for key in web_app._LEAD_API_HITS)
+    assert len(web_app._LEAD_API_HITS) == 1
+

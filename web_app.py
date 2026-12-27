@@ -43,6 +43,36 @@ app = Flask(__name__)
 app.secret_key = _required_env("APP_SECRET_KEY")
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 
+
+def _env_flag_disabled(name):
+    value = os.environ.get(name)
+    if value is None:
+        return False
+    return value.strip().lower() in {"0", "false", "no", "off"}
+
+
+def session_cookie_secure_enabled(testing=None):
+    """Production cookies default to Secure; local HTTP/testing can opt out."""
+    if testing is None:
+        testing = bool(app.config.get("TESTING") or app.testing)
+    if testing:
+        return False
+    if _env_flag_disabled("ANATOMY_COOKIE_SECURE"):
+        return False
+    flask_env = (os.environ.get("FLASK_ENV") or os.environ.get("ENV") or "").strip().lower()
+    if flask_env in {"testing", "development"}:
+        return False
+    return True
+
+
+def apply_session_cookie_config():
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = session_cookie_secure_enabled()
+
+
+apply_session_cookie_config()
+
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 APP_DATA_DIR = os.environ.get("APP_DATA_DIR", "/data" if os.path.isdir("/data") else APP_DIR)
 os.makedirs(APP_DATA_DIR, exist_ok=True)
@@ -231,16 +261,26 @@ def _has_admin_access():
     return bool(session.get("admin_access_granted"))
 
 
-def _safe_next_url(next_url, fallback):
+def _safe_next_url(next_url, default="/admin/leads"):
     next_url = (next_url or "").strip()
     if not next_url:
-        return fallback
-    if not next_url.startswith("/"):
-        return fallback
-    if next_url.startswith("//"):
-        return fallback
+        return default
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in next_url):
+        return default
     if "\\" in next_url:
-        return fallback
+        return default
+    if not next_url.startswith("/"):
+        return default
+    if next_url.startswith("//"):
+        return default
+    try:
+        parsed = urlparse(next_url)
+    except Exception:
+        return default
+    if parsed.scheme or parsed.netloc:
+        return default
+    if not (parsed.path or "").startswith("/") or (parsed.path or "").startswith("//"):
+        return default
     return next_url
 
 
@@ -250,6 +290,7 @@ def _clear_user_session():
         "admin_access_granted": session.get("admin_access_granted"),
         "subject": session.get("subject"),
         "csrf_token": session.get("csrf_token"),
+        "qa_lead": session.get("qa_lead"),
     }
     session.clear()
     for key, value in keep.items():
@@ -417,9 +458,32 @@ def _origin_ok():
     return parsed.netloc == request.host
 
 
-def _capture_lead_safely(email, career_interest=""):
+def _qa_lead_requested():
+    raw = (request.values.get("qa") or "").strip().lower()
+    if raw in {"1", "true", "yes", "on"}:
+        session["qa_lead"] = True
+        return True
+    return bool(session.get("qa_lead"))
+
+
+def _capture_lead_safely(
+    email,
+    career_interest="",
+    *,
+    consent_text_version=None,
+    consent_text_sha256=None,
+    consent_at=None,
+    is_test=None,
+):
     try:
-        return leads.capture_and_forward(email, career_interest)
+        return leads.capture_and_forward(
+            email,
+            career_interest,
+            consent_text_version=consent_text_version,
+            consent_text_sha256=consent_text_sha256,
+            consent_at=consent_at,
+            is_test=is_test,
+        )
     except Exception:
         app.logger.exception("Lead capture failed")
         return None
@@ -438,13 +502,41 @@ def _mark_lead_quiz_activity():
 LEAD_API_MAX_BYTES = 4096
 LEAD_API_RATE_LIMIT = 10
 LEAD_API_RATE_WINDOW_SECONDS = 60
+LEAD_API_HITS_PRUNE_CAP = 500
+LEAD_API_HITS_PRUNE_EVERY = 25
 _LEAD_API_HITS = {}
 _LEAD_API_HITS_LOCK = threading.Lock()
+_LEAD_API_HITS_REQUESTS = 0
 
 
 def reset_lead_api_rate_limit():
+    global _LEAD_API_HITS_REQUESTS
     with _LEAD_API_HITS_LOCK:
         _LEAD_API_HITS.clear()
+        _LEAD_API_HITS_REQUESTS = 0
+
+
+def _prune_lead_api_hits_locked(now=None, force=False):
+    """Drop expired IP keys. Caller must hold _LEAD_API_HITS_LOCK."""
+    now = time.time() if now is None else now
+    if not force and len(_LEAD_API_HITS) <= LEAD_API_HITS_PRUNE_CAP:
+        if _LEAD_API_HITS_REQUESTS % LEAD_API_HITS_PRUNE_EVERY != 0:
+            return 0
+    stale = []
+    for key, stamps in _LEAD_API_HITS.items():
+        fresh = [stamp for stamp in stamps if now - stamp < LEAD_API_RATE_WINDOW_SECONDS]
+        if fresh:
+            _LEAD_API_HITS[key] = fresh
+        else:
+            stale.append(key)
+    for key in stale:
+        _LEAD_API_HITS.pop(key, None)
+    return len(stale)
+
+
+def prune_lead_api_hits(now=None, force=False):
+    with _LEAD_API_HITS_LOCK:
+        return _prune_lead_api_hits_locked(now=now, force=force)
 
 
 def _lead_api_client_key():
@@ -455,9 +547,12 @@ def _lead_api_client_key():
 
 
 def _lead_api_rate_limited():
+    global _LEAD_API_HITS_REQUESTS
     now = time.time()
     key = _lead_api_client_key()
     with _LEAD_API_HITS_LOCK:
+        _LEAD_API_HITS_REQUESTS += 1
+        _prune_lead_api_hits_locked(now=now, force=len(_LEAD_API_HITS) > LEAD_API_HITS_PRUNE_CAP)
         hits = [stamp for stamp in _LEAD_API_HITS.get(key, []) if now - stamp < LEAD_API_RATE_WINDOW_SECONDS]
         if len(hits) >= LEAD_API_RATE_LIMIT:
             _LEAD_API_HITS[key] = hits
@@ -1125,6 +1220,7 @@ def index():
 def access_login():
     error = None
     next_url = _safe_next_url(request.values.get("next"), url_for("index"))
+    qa_mode = _qa_lead_requested()
     now_ts = int(time.time())
     lock_until = int(session.get("app_access_lock_until", 0) or 0)
     lock_remaining = max(0, lock_until - now_ts)
@@ -1163,7 +1259,14 @@ def access_login():
                 session["lead_email"] = email_value
                 session.pop("app_access_fail_count", None)
                 session.pop("app_access_lock_until", None)
-                _capture_lead_safely(email_value, career_interest_value)
+                _capture_lead_safely(
+                    email_value,
+                    career_interest_value,
+                    consent_text_version=leads.CONSENT_TEXT_VERSION,
+                    consent_text_sha256=leads.CONSENT_TEXT_SHA256,
+                    consent_at=leads.utc_now_iso(),
+                    is_test=qa_mode,
+                )
                 return redirect(next_url)
 
     if lock_remaining <= 0 and lock_until:
@@ -1179,6 +1282,7 @@ def access_login():
         email_value=email_value,
         career_interest_value=career_interest_value,
         career_interest_choices=leads.CAREER_INTERESTS,
+        qa_mode=qa_mode,
     )
 
 
@@ -1209,7 +1313,20 @@ def api_leads():
         if not own_email or email != own_email:
             return jsonify({"ok": False, "error": "forbidden"}), 403
 
-    record = _capture_lead_safely(email, career_interest)
+    consent_version = payload.get("consent_text_version")
+    consent_sha = payload.get("consent_text_sha256")
+    consent_at = payload.get("consent_at")
+    is_test = payload.get("is_test")
+    if is_test is None:
+        is_test = True if session.get("qa_lead") else None
+    record = _capture_lead_safely(
+        email,
+        career_interest,
+        consent_text_version=consent_version,
+        consent_text_sha256=consent_sha,
+        consent_at=consent_at,
+        is_test=is_test,
+    )
     if not record:
         stored = leads.get_lead(email)
         if not stored:
@@ -1236,7 +1353,7 @@ def api_leads():
 @app.route("/admin/access", methods=["GET", "POST"])
 def admin_access_login():
     error = None
-    next_url = request.values.get("next") or url_for("admin_passages")
+    next_url = _safe_next_url(request.values.get("next"), default="/admin/leads")
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
@@ -3548,10 +3665,12 @@ def admin_panel():
 
 
 def _admin_lead_filters():
+    include_raw = (request.args.get("include_test") or "").strip().lower()
     return {
         "source": (request.args.get("source") or "").strip(),
         "tag": (request.args.get("tag") or "").strip(),
         "email": (request.args.get("email") or "").strip(),
+        "include_test": include_raw in {"1", "true", "yes", "on"},
     }
 
 
@@ -3564,13 +3683,18 @@ def admin_leads():
         source=filters["source"],
         tag=filters["tag"],
         email_query=filters["email"],
+        include_test=filters["include_test"],
     )
-    summary = leads.summarize_leads(filtered, total_count=leads.count_leads())
+    summary = leads.summarize_leads(
+        filtered,
+        total_count=leads.count_leads(include_test=filters["include_test"]),
+    )
     export_url = url_for(
         "admin_leads_export",
         source=filters["source"] or None,
         tag=filters["tag"] or None,
         email=filters["email"] or None,
+        include_test=1 if filters["include_test"] else None,
     )
     return render_template(
         "admin_leads.html",
@@ -3579,8 +3703,9 @@ def admin_leads():
         source_filter=filters["source"],
         tag_filter=filters["tag"],
         email_filter=filters["email"],
-        source_choices=leads.distinct_sources(),
-        tag_choices=leads.distinct_tags(),
+        include_test=filters["include_test"],
+        source_choices=leads.distinct_sources(include_test=filters["include_test"]),
+        tag_choices=leads.distinct_tags(include_test=filters["include_test"]),
         career_interest_choices=leads.CAREER_INTERESTS,
         export_url=export_url,
         admin_email=ADMIN_EMAIL,
@@ -3596,6 +3721,7 @@ def admin_leads_export():
         source=filters["source"],
         tag=filters["tag"],
         email_query=filters["email"],
+        include_test=filters["include_test"],
     )
     csv_text = leads.leads_to_csv(filtered)
     response = app.response_class(csv_text, mimetype="text/csv")

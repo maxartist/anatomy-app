@@ -45,9 +45,10 @@
       <a href="{{ url_for('chapters') }}" class="{% if chapters_active %}active{% endif %}" {% if chapters_active %}aria-current="page"{% endif %}>Chapters</a>
     </div>
     <div class="nav-more">
-      <input type="checkbox" id="nav-more-toggle" class="nav-more-check">
-      <label for="nav-more-toggle" class="nav-more-toggle">More</label>
-      <div class="nav-links nav-group nav-group--secondary" aria-label="More">
+      <button type="button" id="nav-more-toggle" class="nav-more-toggle"
+              aria-label="More navigation options" aria-expanded="false"
+              aria-controls="nav-more-links">More</button>
+      <div id="nav-more-links" class="nav-links nav-group nav-group--secondary" aria-label="More">
         {% if session.subject != 'algebra' %}
         <a href="{{ url_for('book') }}" class="{% if ep in ['book', 'book_chapter'] %}active{% endif %}">📘 Book</a>
         <a href="{{ url_for('quiz3d_select') }}" class="{% if ep in ['quiz3d_select', 'quiz3d'] %}active{% endif %}">🦴 3D Anatomy</a>
@@ -290,6 +291,20 @@ function _shareClipboard() {
 </script>
 
 
+<script>
+(function () {
+  var toggle = document.getElementById("nav-more-toggle");
+  var panel = document.getElementById("nav-more-links");
+  if (!toggle || !panel) return;
+  function setOpen(open) {
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.parentElement.classList.toggle("is-open", open);
+  }
+  toggle.addEventListener("click", function () {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {

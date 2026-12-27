@@ -90,9 +90,13 @@ def _as_float(value, default):
 
 
 def _as_int(value, default=0):
+    if isinstance(value, bool):
+        return int(default)
     try:
+        if isinstance(value, float) and not math.isfinite(value):
+            return int(default)
         return int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return int(default)
 
 
