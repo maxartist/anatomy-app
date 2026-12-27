@@ -94,64 +94,6 @@
 </div>
 {% else %}
 
-<style>
-.ch-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-.ch-header {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  margin-top: 10px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(248,244,236,.85));
-  box-shadow: var(--shadow-sm);
-}
-.ch-header:first-child { margin-top: 0; }
-.ch-tile {
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(248,244,236,.94));
-  box-shadow: var(--shadow-sm);
-}
-.ch-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.ch-tile-strip { height: 5px; flex-shrink: 0; }
-.ch-tile-body { padding: 11px 13px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.ch-tile-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-family: Arial,sans-serif; }
-.ch-tile-title { font-weight: 700; font-size: .9rem; font-family: Arial,sans-serif; line-height: 1.3; }
-.ch-tile-sub   { font-size: .74rem; color: var(--muted); font-family: Arial,sans-serif; }
-.ch-tile-footer {
-  padding: 8px 13px;
-  border-top: 1px solid var(--border);
-  text-decoration: none;
-  text-align: center;
-  font-size: .78rem;
-  font-weight: bold;
-  font-family: Arial,sans-serif;
-  letter-spacing: .02em;
-  cursor: pointer;
-}
-@media (max-width: 640px) {
-  .ch-grid { grid-template-columns: 1fr; }
-  .ch-header { margin-top: 14px; }
-}
-@media (min-width: 641px) and (max-width: 900px) {
-  .ch-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 901px) and (max-width: 1100px) {
-  .ch-grid { grid-template-columns: repeat(3, 1fr); }
-}
-</style>
-
 <div class="ch-grid">
 {% for ch in chapters %}
 
@@ -227,7 +169,7 @@
   <!-- ── TILE 2: Chapter Review ─────────────────────── -->
   {% if subject != 'algebra' %}
   <a href="{{ url_for('chapter_summary', ch_num=ch.chapter) }}" style="text-decoration:none; color:inherit;">
-  <div class="ch-tile fade-in-up" style="border-color:#3d4a2e; background:linear-gradient(180deg, rgba(29,45,20,.96), rgba(42,58,26,.94)); color:#f6f5ef;">
+  <div class="ch-tile ch-tile--review fade-in-up" style="border-color:#3d4a2e; background:linear-gradient(180deg, rgba(29,45,20,.96), rgba(42,58,26,.94)); color:#f6f5ef;">
     <div class="ch-tile-strip" style="background:linear-gradient(90deg,#7c9a3a,#b5c96a);"></div>
     <div class="ch-tile-body">
       <div class="ch-tile-label">📖 Chapter Review</div>

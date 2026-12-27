@@ -5,7 +5,7 @@ Open: http://localhost:5000
 """
 
 from flask import (Flask, render_template, request,
-                   redirect, url_for, session, jsonify)
+                   redirect, url_for, session, jsonify, send_from_directory)
 from werkzeug.exceptions import HTTPException
 from werkzeug.utils import secure_filename
 import logic
@@ -121,7 +121,8 @@ _PASSAGE_STOPWORDS = {
 _AMBIGUOUS_ANSWER_TEXTS = {"all of the above", "none of the above"}
 _ACCESS_ALLOWED_ENDPOINTS = {"access_login", "admin_access_login", "admin_auto_login", "static", "healthz",
                              "admin_panel", "admin_user_detail", "admin_action", "admin_stats_json",
-                             "api_tts", "admin_api_grant", "sso_login", "api_leads"}
+                             "api_tts", "admin_api_grant", "sso_login", "api_leads",
+                             "pwa_manifest", "pwa_service_worker", "pwa_offline"}
 
 
 def _allowed_photo(filename):
@@ -4055,6 +4056,33 @@ def nerve_quiz(region):
         question_count=len(questions),
         already_completed=False,
     )
+
+
+@app.route("/manifest.webmanifest")
+def pwa_manifest():
+    """Public PWA manifest. Contains no user or session data."""
+    response = send_from_directory(os.path.join(APP_DIR, "static"), "manifest.webmanifest")
+    response.headers["Content-Type"] = "application/manifest+json"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.route("/sw.js")
+def pwa_service_worker():
+    """Public service worker with root scope. Never caches authenticated HTML."""
+    response = send_from_directory(os.path.join(APP_DIR, "static"), "sw.js")
+    response.headers["Content-Type"] = "application/javascript"
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
+
+@app.route("/offline")
+def pwa_offline():
+    """Static offline fallback page with no user or session state."""
+    response = send_from_directory(os.path.join(APP_DIR, "static"), "offline.html")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 @app.route("/healthz")
