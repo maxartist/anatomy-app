@@ -1333,7 +1333,7 @@ def api_leads():
         if not own_email or email != own_email:
             return jsonify({"ok": False, "error": "forbidden"}), 403
 
-    admin_session = _has_admin_access()
+    admin_session = _is_admin_user()
     if admin_session:
         consent_version = payload.get("consent_text_version")
         consent_sha = payload.get("consent_text_sha256")

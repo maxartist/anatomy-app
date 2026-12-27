@@ -22,7 +22,8 @@ docker run -d --name anatomy-app --restart unless-stopped -p 5003:5001 \
 `ops/anatomy-watchdog.sh` is the health watchdog, run every 5 minutes by the systemd timer in `ops/anatomy-watchdog.timer` (installed at `/opt/anatomy-watchdog.sh`). Disk/image cleanup is handled separately by `ops/docker-safe-prune.sh`, which never deletes rollback or live image tags.
 
 ## Not in git
-- `static/images/` (~215 MB of diagram images, unchanged since the image was built).
+- `static/images/` (~224 MB of diagram images, unchanged since the image was built).
   `ops/static_images_manifest.tsv` lists every file with its SHA-256. They exist in the server
   build directory `/opt/anatomy-app-src` and in the Docker images on the server.
+  Verify a mounted or restored tree with `python3 ops/verify_static_images.py`.
 - Runtime data (`/data`: progress, settings, avatars, TTS cache), backups (`*.bak_*`, `*.pre-*`), env files.

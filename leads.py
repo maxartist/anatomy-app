@@ -10,11 +10,13 @@ import csv
 import hashlib
 import io
 import json
+import logging
 import math
 import os
 import re
 import sqlite3
 import threading
+import time
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -23,6 +25,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 SOURCE = "anatomy-app"
 SOURCE_TAG = "source:anatomy-app"
 FORWARD_TIMEOUT_SECONDS = 2.0
+FORWARD_MAX_ATTEMPTS = 3
+FORWARD_RETRY_BACKOFF_SECONDS = (0.25, 0.75)
+FORWARD_RETRY_BACKOFF_CAP_SECONDS = 5.0
+_LOGGER = logging.getLogger("anatomy.leads")
 
 CAREER_INTERESTS = (
     "PT",
@@ -654,14 +660,102 @@ def is_safe_forward_endpoint(endpoint):
     return False
 
 
-def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
-    """POST the lead to CollegeConnect when configured. Never raises."""
-    endpoint = (os.environ.get("COLLEGECONNECT_LEAD_ENDPOINT") or "").strip()
-    if not endpoint:
-        return FORWARDED_SKIPPED
-    if not is_safe_forward_endpoint(endpoint):
-        return FORWARDED_FAILED
-    token = (os.environ.get("COLLEGECONNECT_LEAD_TOKEN") or "").strip()
+def mask_email_for_log(email):
+    """Return a log-safe email: first local character plus domain only."""
+    normalized = normalize_email(email)
+    if not normalized or normalized.count("@") != 1:
+        return "***"
+    local, domain = normalized.split("@", 1)
+    if not domain:
+        return "***"
+    prefix = local[:1] if local else "*"
+    return f"{prefix}***@{domain}"
+
+
+def _forward_max_attempts():
+    raw = (os.environ.get("COLLEGECONNECT_LEAD_FORWARD_ATTEMPTS") or "").strip()
+    if not raw:
+        return FORWARD_MAX_ATTEMPTS
+    try:
+        value = int(raw)
+    except ValueError:
+        return FORWARD_MAX_ATTEMPTS
+    if value < 1:
+        return FORWARD_MAX_ATTEMPTS
+    return min(value, FORWARD_MAX_ATTEMPTS)
+
+
+def resolve_forward_retry_backoff():
+    """Return bounded retry delays. Tests can set COLLEGECONNECT_LEAD_RETRY_BACKOFF=0,0."""
+    raw = (os.environ.get("COLLEGECONNECT_LEAD_RETRY_BACKOFF") or "").strip()
+    if not raw:
+        return tuple(FORWARD_RETRY_BACKOFF_SECONDS)
+    delays = []
+    for part in raw.split(","):
+        text = part.strip()
+        if not text:
+            continue
+        try:
+            value = float(text)
+        except ValueError:
+            return tuple(FORWARD_RETRY_BACKOFF_SECONDS)
+        if not math.isfinite(value) or value < 0:
+            return tuple(FORWARD_RETRY_BACKOFF_SECONDS)
+        delays.append(min(value, FORWARD_RETRY_BACKOFF_CAP_SECONDS))
+    return tuple(delays) if delays else tuple(FORWARD_RETRY_BACKOFF_SECONDS)
+
+
+def _retry_delay_after_attempt(attempt, delays):
+    if not delays:
+        return 0.0
+    index = max(int(attempt) - 1, 0)
+    if index < len(delays):
+        return float(delays[index])
+    return float(delays[-1])
+
+
+def _sleep_forward_backoff(seconds):
+    delay = float(seconds or 0)
+    if delay > 0:
+        time.sleep(delay)
+
+
+def _is_retryable_http_status(status):
+    try:
+        code = int(status)
+    except (TypeError, ValueError):
+        return False
+    return code == 429 or 500 <= code <= 599
+
+
+def _close_http_error(exc):
+    fp = getattr(exc, "fp", None)
+    if fp is None:
+        return
+    try:
+        fp.close()
+    except Exception:
+        return
+
+
+def _log_forward_health(event, *, email, attempt, max_attempts, status_code=None, reason=""):
+    """Structured health log. Never includes tokens, Authorization, or raw emails."""
+    try:
+        status_text = "-" if status_code is None else str(int(status_code))
+    except (TypeError, ValueError):
+        status_text = "-"
+    _LOGGER.info(
+        "lead_forward event=%s email=%s status=%s attempt=%s/%s reason=%s",
+        event,
+        mask_email_for_log(email),
+        status_text,
+        int(attempt or 0),
+        int(max_attempts or 0),
+        reason or "-",
+    )
+
+
+def _build_forward_request(endpoint, record, token):
     payload = json.dumps(record).encode("utf-8")
     headers = {
         "Content-Type": "application/json",
@@ -670,16 +764,110 @@ def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    request = Request(endpoint, data=payload, headers=headers, method="POST")
+    return Request(endpoint, data=payload, headers=headers, method="POST")
+
+
+def _post_lead_once(endpoint, record, token, timeout):
+    """POST once. Returns (ok, status_code, retryable, reason). Never raises."""
+    request = _build_forward_request(endpoint, record, token)
     try:
         with _FORWARD_OPENER.open(request, timeout=timeout) as response:
-            status = getattr(response, "status", 200) or 200
-            if 200 <= int(status) < 300:
-                return FORWARDED_OK
+            status = int(getattr(response, "status", 200) or 200)
+            if 200 <= status < 300:
+                return True, status, False, "ok"
+            return False, status, _is_retryable_http_status(status), "http_status"
+    except HTTPError as exc:
+        status = getattr(exc, "code", None)
+        _close_http_error(exc)
+        try:
+            status_code = int(status)
+        except (TypeError, ValueError):
+            status_code = None
+        retryable = _is_retryable_http_status(status_code)
+        return False, status_code, retryable, "http_error"
+    except (TimeoutError, URLError, OSError) as exc:
+        return False, None, True, type(exc).__name__
+    except ValueError:
+        return False, None, False, "ValueError"
+    except Exception as exc:
+        return False, None, False, type(exc).__name__
+
+
+def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
+    """POST the lead to CollegeConnect when configured. Never raises."""
+    email = ""
+    try:
+        email = (record or {}).get("email") or ""
+    except Exception:
+        email = ""
+    max_attempts = _forward_max_attempts()
+    try:
+        endpoint = (os.environ.get("COLLEGECONNECT_LEAD_ENDPOINT") or "").strip()
+        if not endpoint:
+            return FORWARDED_SKIPPED
+        if not is_safe_forward_endpoint(endpoint):
+            _log_forward_health(
+                "failure",
+                email=email,
+                attempt=0,
+                max_attempts=max_attempts,
+                reason="unsafe_endpoint",
+            )
             return FORWARDED_FAILED
-    except (HTTPError, URLError, TimeoutError, OSError, ValueError):
+        token = (os.environ.get("COLLEGECONNECT_LEAD_TOKEN") or "").strip()
+        delays = resolve_forward_retry_backoff()
+        last_status = None
+        last_reason = "failed"
+        last_attempt = 0
+        for attempt in range(1, max_attempts + 1):
+            last_attempt = attempt
+            ok, status_code, retryable, reason = _post_lead_once(
+                endpoint, record, token, timeout
+            )
+            last_status = status_code
+            last_reason = reason
+            if ok:
+                _log_forward_health(
+                    "success",
+                    email=email,
+                    attempt=attempt,
+                    max_attempts=max_attempts,
+                    status_code=status_code,
+                    reason=reason,
+                )
+                return FORWARDED_OK
+            if retryable and attempt < max_attempts:
+                _log_forward_health(
+                    "retry",
+                    email=email,
+                    attempt=attempt,
+                    max_attempts=max_attempts,
+                    status_code=status_code,
+                    reason=reason,
+                )
+                _sleep_forward_backoff(_retry_delay_after_attempt(attempt, delays))
+                continue
+            break
+        _log_forward_health(
+            "failure",
+            email=email,
+            attempt=last_attempt,
+            max_attempts=max_attempts,
+            status_code=last_status,
+            reason=last_reason,
+        )
         return FORWARDED_FAILED
     except Exception:
+        try:
+            _log_forward_health(
+                "failure",
+                email=email,
+                attempt=0,
+                max_attempts=max_attempts,
+                reason="unexpected_error",
+            )
+        except Exception:
+            pass
         return FORWARDED_FAILED
 
 
@@ -699,6 +887,24 @@ def _apply_forwarding(record, db_path=None):
         record = dict(record)
         record["forwarded_status"] = next_status
     return record
+
+
+def _apply_forwarding_safe(record, db_path=None):
+    """Forward without raising into the caller or daemon thread."""
+    try:
+        return _apply_forwarding(record, db_path=db_path)
+    except Exception:
+        try:
+            _log_forward_health(
+                "failure",
+                email=(record or {}).get("email") if isinstance(record, dict) else "",
+                attempt=0,
+                max_attempts=_forward_max_attempts(),
+                reason="forward_apply_error",
+            )
+        except Exception:
+            pass
+        return record
 
 
 def capture_and_forward(
@@ -725,14 +931,26 @@ def capture_and_forward(
         allow_is_test_override=allow_is_test_override,
     )
     if sync:
-        return _apply_forwarding(record, db_path=db_path)
-    worker = threading.Thread(
-        target=_apply_forwarding,
-        args=(record, db_path),
-        daemon=True,
-        name="lead-forward",
-    )
-    worker.start()
+        return _apply_forwarding_safe(record, db_path=db_path)
+    try:
+        worker = threading.Thread(
+            target=_apply_forwarding_safe,
+            args=(record, db_path),
+            daemon=True,
+            name="lead-forward",
+        )
+        worker.start()
+    except Exception:
+        try:
+            _log_forward_health(
+                "failure",
+                email=record.get("email") if isinstance(record, dict) else "",
+                attempt=0,
+                max_attempts=_forward_max_attempts(),
+                reason="forward_thread_error",
+            )
+        except Exception:
+            pass
     return record
 
 
