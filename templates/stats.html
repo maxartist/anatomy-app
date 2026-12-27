@@ -319,6 +319,10 @@
 
 {% endif %}
 
+{% if subject != 'algebra' %}
+{% set collegeconnect_cta_id = "cta_progress" %}
+{% include "collegeconnect_recommendation.html" %}
+{% endif %}
 <a href="{{ url_for('home') }}" class="btn btn-dark btn-full" style="margin-top:8px;">← Home</a>
 
 {% endblock %}

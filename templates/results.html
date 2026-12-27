@@ -160,6 +160,10 @@
   🔁 Review {{ wrong_count }} Missed Question{% if wrong_count != 1 %}s{% endif %}
 </a>
 {% endif %}
+{% if subject != 'algebra' %}
+{% set collegeconnect_cta_id = "cta_quiz_results" %}
+{% include "collegeconnect_recommendation.html" %}
+{% endif %}
 <a href="{{ restart_url }}"   class="btn btn-primary btn-full">Study Again →</a>
 <a href="{{ url_for('home') }}"    class="btn btn-dark btn-full">← Home</a>
 <a href="{{ url_for('mastered') }}" class="btn btn-success btn-full">⭐ View Mastered</a>

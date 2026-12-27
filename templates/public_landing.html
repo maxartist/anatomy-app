@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f2618">
+  <title>{{ landing_headline }}</title>
+  <meta name="description" content="{{ landing_subhead }}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ landing_headline }}">
+  <meta property="og:description" content="{{ landing_subhead }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:site_name" content="CollegeConnect A&amp;P Study">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ landing_headline }}">
+  <meta name="twitter:description" content="{{ landing_subhead }}">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script type="application/ld+json">
+  {{ structured_data|tojson }}
+  </script>
+</head>
+<body class="public-landing">
+  <main class="public-landing-shell">
+    <header class="public-landing-hero">
+      <p class="eyebrow">CollegeConnect A&amp;P Study</p>
+      <h1>{{ landing_headline }}</h1>
+      <p class="public-landing-subhead">{{ landing_subhead }}</p>
+    </header>
+
+    <section class="card public-sample-intro" aria-labelledby="sample-quiz-heading">
+      <h2 id="sample-quiz-heading">{{ landing_sample_prompt }}</h2>
+    </section>
+
+    <section id="sample-quiz" class="public-sample-quiz" aria-label="Sample anatomy and physiology questions">
+      {% for item in sample_questions %}
+      <article class="card sample-question"
+               data-answer="{{ item.answer }}"
+               data-explanation="{{ item.explanation }}">
+        <p class="sample-question-meta">Chapter {{ item.chapter }} · {{ item.chapter_title }}</p>
+        <h3 class="sample-question-text">{{ loop.index }}. {{ item.question }}</h3>
+        <div class="sample-options" role="group" aria-label="Answer choices for question {{ loop.index }}">
+          {% for key, label in item.options.items() %}
+          <button type="button" class="sample-option" data-choice="{{ key }}">
+            <strong>{{ key }}.</strong> {{ label }}
+          </button>
+          {% endfor %}
+        </div>
+        <p class="sample-feedback" hidden></p>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="card public-gate-card">
+      <p class="public-gate-copy">{{ landing_gate_cta }}</p>
+      <a href="{{ url_for('access_login') }}" class="btn btn-primary btn-full">{{ landing_gate_cta }}</a>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/sample-quiz.js') }}"></script>
+</body>
+</html>
