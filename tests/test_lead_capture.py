@@ -2,6 +2,7 @@ import csv
 import inspect
 import io
 import json
+import logging
 import os
 import sqlite3
 import threading
@@ -27,6 +28,7 @@ def leads_db(tmp_path, monkeypatch):
     monkeypatch.setenv("LEADS_DB_PATH", str(db_path))
     monkeypatch.delenv("COLLEGECONNECT_LEAD_ENDPOINT", raising=False)
     monkeypatch.delenv("COLLEGECONNECT_LEAD_TOKEN", raising=False)
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_RETRY_BACKOFF", "0,0")
     web_app.reset_lead_api_rate_limit()
     return db_path
 
@@ -1000,4 +1002,196 @@ def test_lead_api_hits_are_pruned_when_over_cap(leads_db):
     assert "fresh|anon" in web_app._LEAD_API_HITS
     assert all(not key.startswith("stale-") for key in web_app._LEAD_API_HITS)
     assert len(web_app._LEAD_API_HITS) == 1
+
+
+def _start_status_server(statuses):
+    received = {"count": 0, "auth": []}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", "0"))
+            self.rfile.read(length)
+            received["count"] += 1
+            received["auth"].append(self.headers.get("Authorization"))
+            index = min(received["count"] - 1, len(statuses) - 1)
+            self.send_response(int(statuses[index]))
+            self.end_headers()
+            self.wfile.write(b'{"ok":true}')
+
+        def log_message(self, format, *args):
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, received
+
+
+def test_forwarding_retries_transient_5xx_then_succeeds(leads_db, monkeypatch):
+    server, received = _start_status_server([500, 503, 200])
+    try:
+        monkeypatch.setenv(
+            "COLLEGECONNECT_LEAD_ENDPOINT",
+            f"http://127.0.0.1:{server.server_port}/lead",
+        )
+        monkeypatch.setenv("COLLEGECONNECT_LEAD_TOKEN", "retry-secret-token")
+        record = leads.capture_and_forward("retry-ok@example.edu", "PT", sync=True)
+        assert record["forwarded_status"] == "forwarded"
+        assert received["count"] == 3
+        assert received["auth"] == ["Bearer retry-secret-token"] * 3
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_forwarding_retries_429_then_succeeds(leads_db, monkeypatch):
+    server, received = _start_status_server([429, 200])
+    try:
+        monkeypatch.setenv(
+            "COLLEGECONNECT_LEAD_ENDPOINT",
+            f"http://127.0.0.1:{server.server_port}/lead",
+        )
+        record = leads.capture_and_forward("retry-429@example.edu", "Nursing", sync=True)
+        assert record["forwarded_status"] == "forwarded"
+        assert received["count"] == 2
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_forwarding_does_not_retry_4xx_client_errors(leads_db, monkeypatch):
+    server, received = _start_status_server([400, 200])
+    try:
+        monkeypatch.setenv(
+            "COLLEGECONNECT_LEAD_ENDPOINT",
+            f"http://127.0.0.1:{server.server_port}/lead",
+        )
+        record = leads.capture_and_forward("no-retry-400@example.edu", "PTA", sync=True)
+        assert record["forwarded_status"] == "failed"
+        assert received["count"] == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_forwarding_retries_network_errors_up_to_three_attempts(leads_db, monkeypatch):
+    attempts = {"count": 0}
+
+    def boom(*args, **kwargs):
+        attempts["count"] += 1
+        raise leads.URLError("temporary failure")
+
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_ENDPOINT", "https://collegeconnect.example/leads")
+    monkeypatch.setattr(leads._FORWARD_OPENER, "open", boom)
+    record = leads.capture_and_forward("retry-net@example.edu", "Other", sync=True)
+    assert record["forwarded_status"] == "failed"
+    assert attempts["count"] == 3
+
+
+def test_forwarding_health_logs_are_secret_safe(leads_db, monkeypatch, caplog):
+    secret = "super-secret-lead-token"
+    email = "secret.student@example.edu"
+    server, received = _start_status_server([500, 200])
+    caplog.set_level(logging.INFO, logger="anatomy.leads")
+    try:
+        monkeypatch.setenv(
+            "COLLEGECONNECT_LEAD_ENDPOINT",
+            f"http://127.0.0.1:{server.server_port}/lead",
+        )
+        monkeypatch.setenv("COLLEGECONNECT_LEAD_TOKEN", secret)
+        record = leads.capture_and_forward(email, "PT", sync=True)
+        assert record["forwarded_status"] == "forwarded"
+        assert received["count"] == 2
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    text = caplog.text
+    assert "lead_forward event=retry" in text
+    assert "lead_forward event=success" in text
+    assert "email=s***@example.edu" in text
+    assert "status=500" in text
+    assert "status=200" in text
+    assert "attempt=1/3" in text
+    assert "attempt=2/3" in text
+    assert secret not in text
+    assert "Authorization" not in text
+    assert "Bearer" not in text
+    assert email not in text
+    assert "COLLEGECONNECT_LEAD_TOKEN" not in text
+
+
+def test_forwarding_final_failure_is_logged_without_raw_email(leads_db, monkeypatch, caplog):
+    email = "fail.log@example.edu"
+    caplog.set_level(logging.INFO, logger="anatomy.leads")
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_ENDPOINT", "http://example.com/leads")
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_TOKEN", "unsafe-secret-token")
+    record = leads.capture_and_forward(email, "PT", sync=True)
+    assert record["forwarded_status"] == "failed"
+    text = caplog.text
+    assert "lead_forward event=failure" in text
+    assert "email=f***@example.edu" in text
+    assert email not in text
+    assert "unsafe-secret-token" not in text
+    assert "Authorization" not in text
+
+
+def test_capture_and_forward_never_raises_when_forwarding_breaks(leads_db, monkeypatch):
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_ENDPOINT", "https://collegeconnect.example/leads")
+
+    def explode(*args, **kwargs):
+        raise RuntimeError("forwarder exploded")
+
+    monkeypatch.setattr(leads, "forward_lead", explode)
+    record = leads.capture_and_forward("safe-path@example.edu", "PT", sync=True)
+    assert record["email"] == "safe-path@example.edu"
+    stored = leads.get_lead("safe-path@example.edu")
+    assert stored is not None
+    assert stored["career_interest"] == "PT"
+
+
+def test_retry_backoff_is_configurable_and_bounded(monkeypatch):
+    monkeypatch.delenv("COLLEGECONNECT_LEAD_RETRY_BACKOFF", raising=False)
+    assert leads.resolve_forward_retry_backoff() == (0.25, 0.75)
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_RETRY_BACKOFF", "0,0")
+    assert leads.resolve_forward_retry_backoff() == (0.0, 0.0)
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_RETRY_BACKOFF", "9,9")
+    assert leads.resolve_forward_retry_backoff() == (5.0, 5.0)
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_RETRY_BACKOFF", "nope")
+    assert leads.resolve_forward_retry_backoff() == (0.25, 0.75)
+
+
+def test_admin_lead_overrides_require_admin_user_helper(leads_db):
+    leads.capture_lead("override@example.edu", "PT")
+    client = _client()
+    with client.session_transaction() as sess:
+        sess["app_access_granted"] = True
+        sess["admin_access_granted"] = True
+        sess["username"] = "student"
+        sess["lead_email"] = "override@example.edu"
+        sess["csrf_token"] = "test-csrf-token"
+
+    denied_other = _api_post(client, "other@example.edu", career_interest="Nursing")
+    assert denied_other.status_code == 403
+
+    spoofed = _api_post(
+        client,
+        "override@example.edu",
+        extra={"is_test": 1, "consent_text_version": "v1-spoofed"},
+    )
+    assert spoofed.status_code == 200
+    record = leads.get_lead("override@example.edu")
+    assert record["is_test"] == 0
+    assert record["consent_text_version"] == leads.CONSENT_TEXT_VERSION
+
+    _grant_admin(client)
+    allowed = _api_post(
+        client,
+        "override@example.edu",
+        extra={"is_test": 1, "consent_text_version": "v1-admin"},
+    )
+    assert allowed.status_code == 200
+    updated = leads.get_lead("override@example.edu")
+    assert updated["is_test"] == 1
+    assert updated["consent_text_version"] == "v1-admin"
 
