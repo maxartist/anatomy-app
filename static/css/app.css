@@ -1340,6 +1340,76 @@ nav a:focus-visible,
 }
 .collegeconnect-cta-row { text-align:center; margin:8px 0 18px; }
 .collegeconnect-cta { font-size:.9rem; }
+.collegeconnect-recommend {
+  margin: 14px 0;
+  padding: 16px 18px;
+}
+.collegeconnect-recommend-copy {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.collegeconnect-recommend-link { width: 100%; text-align: center; }
+.public-landing {
+  background:
+    radial-gradient(circle at top center, rgba(201,136,51,0.09), transparent 24%),
+    linear-gradient(180deg, #f8f4ec 0%, var(--bg) 100%);
+}
+.public-landing-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+.public-landing-hero { margin-bottom: 18px; }
+.public-landing-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.2;
+  margin: 6px 0 10px;
+}
+.public-landing-subhead {
+  color: var(--primary-soft);
+  font-size: 1.02rem;
+}
+.public-sample-intro h2 { font-size: 1.05rem; }
+.sample-question { margin-bottom: 12px; }
+.sample-question-meta {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-bottom: 6px;
+}
+.sample-question-text {
+  font-size: 1.02rem;
+  margin-bottom: 12px;
+}
+.sample-options { display: grid; gap: 8px; }
+.sample-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fffef9;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+}
+.sample-option:hover { border-color: var(--accent); }
+.sample-option.is-correct {
+  border-color: var(--success);
+  background: #eef6ea;
+}
+.sample-option.is-incorrect {
+  border-color: var(--danger);
+  background: #fdf0ef;
+}
+.sample-feedback { margin-top: 10px; font-size: .92rem; }
+.sample-feedback.is-correct { color: var(--success); }
+.sample-feedback.is-incorrect { color: var(--danger); }
+.public-gate-card { margin-top: 8px; }
+.public-gate-copy { margin-bottom: 12px; }
 .exam-setup-card { max-width:760px; margin:0 auto; }
 .exam-setup-form { display:grid; gap:16px; }
 .exam-setup-form fieldset {

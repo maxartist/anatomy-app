@@ -18,6 +18,7 @@ const NEVER_CACHE_PREFIXES = [
   "/access",
   "/logout",
   "/stats",
+  "/progress",
   "/review",
   "/quiz",
   "/exam",

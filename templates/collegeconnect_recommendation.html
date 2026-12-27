@@ -1,0 +1,37 @@
+{% if collegeconnect_cta and collegeconnect_cta_id %}
+<aside class="collegeconnect-recommend card" aria-label="CollegeConnect program recommendation">
+  <p class="collegeconnect-recommend-copy">{{ collegeconnect_cta.copy_text }}</p>
+  <a href="{{ collegeconnect_cta.href }}"
+     class="btn btn-primary collegeconnect-recommend-link"
+     data-funnel-cta="{{ collegeconnect_cta_id }}"
+     target="_blank"
+     rel="noopener noreferrer">Compare programs on CollegeConnect</a>
+</aside>
+<script>
+(function () {
+  var links = document.querySelectorAll("[data-funnel-cta='{{ collegeconnect_cta_id }}']");
+  if (!links.length) return;
+  var token = {{ csrf_token|tojson }};
+  links.forEach(function (link) {
+    if (link.getAttribute("data-funnel-bound") === "1") return;
+    link.setAttribute("data-funnel-bound", "1");
+    link.addEventListener("click", function () {
+      var context = link.getAttribute("data-funnel-cta") || "";
+      var body = JSON.stringify({
+        event_name: "collegeconnect_cta_clicked",
+        chapter_or_context: context,
+        csrf_token: token
+      });
+      try {
+        fetch("/api/funnel-event", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
+          body: body,
+          keepalive: true
+        }).catch(function () {});
+      } catch (err) {}
+    });
+  });
+})();
+</script>
+{% endif %}

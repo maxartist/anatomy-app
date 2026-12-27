@@ -22,10 +22,20 @@ ALLOWED_EVENTS = (
 )
 CLIENT_EVENTS = ("collegeconnect_cta_clicked",)
 # Exact CTA IDs rendered by templates and accepted from POST /api/funnel-event.
-ALLOWED_CLIENT_CONTEXTS = frozenset({"cta_footer"})
+ALLOWED_CLIENT_CONTEXTS = frozenset(
+    {
+        "cta_footer",
+        "cta_quiz_results",
+        "cta_exam_results",
+        "cta_progress",
+    }
+)
 ALLOWED_SERVER_CONTEXTS = frozenset(
     {
         "cta_footer",
+        "cta_quiz_results",
+        "cta_exam_results",
+        "cta_progress",
         "exam",
         "review",
         "custom",
