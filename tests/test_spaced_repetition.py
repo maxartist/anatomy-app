@@ -67,6 +67,16 @@ def test_ease_factor_never_drops_below_floor():
     assert state["ease_factor"] == sr.MIN_EASE_FACTOR
 
 
+def test_save_progress_writes_atomically(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+    logic.save_progress({"users": {"atomic": {"display_name": "Atomic"}}})
+    loaded = json.loads(progress_file.read_text(encoding="utf-8"))
+    assert loaded["users"]["atomic"]["display_name"] == "Atomic"
+    leftovers = list(tmp_path.glob("progress.*.tmp"))
+    assert leftovers == []
+
+
 def test_legacy_progress_reads_safe_sm2_defaults():
     legacy = {
         "times_seen": 4,

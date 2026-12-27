@@ -2,18 +2,45 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date, datetime, timedelta, timezone
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None
 
 
 DEFAULT_EASE_FACTOR = 2.5
 MIN_EASE_FACTOR = 1.3
-QUALITY_CORRECT = 4
+MAX_EASE_FACTOR = 2.5
+MAX_INTERVAL_DAYS = 3650
+QUALITY_CORRECT = 5
 QUALITY_INCORRECT = 1
+APP_TIMEZONE_NAME = "America/New_York"
+
+
+def app_timezone():
+    """Shared calendar timezone for streaks and SM-2 due dates."""
+    if ZoneInfo is None:
+        return None
+    try:
+        return ZoneInfo(APP_TIMEZONE_NAME)
+    except Exception:
+        return None
+
+
+def app_today():
+    """Return today's date in the app timezone (America/New_York)."""
+    tz = app_timezone()
+    if tz is None:
+        return date.today()
+    return datetime.now(tz).date()
 
 
 def utc_today():
-    """Return the current UTC calendar date."""
-    return datetime.now(timezone.utc).date()
+    """Backward-compatible alias for the shared app calendar date."""
+    return app_today()
 
 
 def utc_now_iso():
@@ -29,13 +56,30 @@ def parse_iso_date(value):
         return value.date()
     if isinstance(value, date):
         return value
-    text = str(value).strip()
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        text = str(value)
+    else:
+        text = str(value).strip()
     if not text:
         return None
     try:
         return date.fromisoformat(text[:10])
     except ValueError:
-        return None
+        pass
+    if text.isdigit() and len(text) == 8:
+        try:
+            return date(int(text[:4]), int(text[4:6]), int(text[6:8]))
+        except ValueError:
+            return None
+    return None
+
+
+def normalized_review_date(value):
+    """Return a YYYY-MM-DD string for sorting/display, or None if unparseable."""
+    parsed = parse_iso_date(value)
+    return parsed.isoformat() if parsed else None
 
 
 def _as_float(value, default):
@@ -53,11 +97,23 @@ def _as_int(value, default=0):
 
 
 def clamp_ease_factor(value):
-    """Return a valid SM-2 ease factor, never below the 1.3 floor."""
+    """Return a valid SM-2 ease factor, never below 1.3 or above the recovery cap."""
     ease = _as_float(value, DEFAULT_EASE_FACTOR)
+    if not math.isfinite(ease):
+        return DEFAULT_EASE_FACTOR
     if ease < MIN_EASE_FACTOR:
         return MIN_EASE_FACTOR
+    if ease > MAX_EASE_FACTOR:
+        return MAX_EASE_FACTOR
     return round(ease, 2)
+
+
+def clamp_interval(value):
+    """Keep SM-2 intervals inside a safe positive day range."""
+    interval = _as_int(value, 0)
+    if interval < 0:
+        return 0
+    return min(MAX_INTERVAL_DAYS, interval)
 
 
 def quality_from_correct(correct):
@@ -71,7 +127,7 @@ def read_sm2_state(progress_state):
     next_review = parse_iso_date(state.get("next_review_date"))
     return {
         "ease_factor": clamp_ease_factor(state.get("ease_factor", DEFAULT_EASE_FACTOR)),
-        "interval": max(0, _as_int(state.get("interval", 0), 0)),
+        "interval": clamp_interval(state.get("interval", 0)),
         "repetitions": max(0, _as_int(state.get("repetitions", 0), 0)),
         "next_review_date": next_review.isoformat() if next_review else None,
         "last_reviewed_at": state.get("last_reviewed_at") or None,
@@ -95,7 +151,7 @@ def has_been_reviewed(progress_state):
 
 def is_due(progress_state, today=None):
     """A reviewed question is due when next_review_date is missing or on/before today."""
-    today = today or utc_today()
+    today = today or app_today()
     if not has_been_reviewed(progress_state):
         return False
     next_review = parse_iso_date(
@@ -108,7 +164,7 @@ def is_due(progress_state, today=None):
 
 
 def is_overdue(progress_state, today=None):
-    today = today or utc_today()
+    today = today or app_today()
     if not is_due(progress_state, today):
         return False
     next_review = parse_iso_date(
@@ -125,9 +181,10 @@ def schedule_sm2(progress_state, quality, today=None, reviewed_at=None):
       - second success -> interval 6 days
       - later success  -> interval round(previous_interval * ease_factor)
     Failed reviews reset repetitions to 0 and interval to 1 day.
-    Ease is always adjusted and floored at 1.3.
+    Ease is always adjusted, floored at 1.3, and capped at 2.5 so correct
+    answers can recover from earlier misses.
     """
-    today = today or utc_today()
+    today = today or app_today()
     reviewed_at = reviewed_at or utc_now_iso()
     current = read_sm2_state(progress_state)
     quality = max(0, min(5, _as_int(quality, QUALITY_INCORRECT)))
@@ -148,6 +205,7 @@ def schedule_sm2(progress_state, quality, today=None, reviewed_at=None):
         repetitions = 0
         interval = 1
 
+    interval = clamp_interval(max(1, interval))
     ease = ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
     ease = clamp_ease_factor(ease)
 

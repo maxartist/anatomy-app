@@ -533,6 +533,9 @@ def _context_questions(subject=None, set_id=None):
     return logic.load_questions(set_id)
 
 
+REVIEW_BATCH_LIMIT = 20
+
+
 def _review_question_bank(subject=None):
     """All questions that can appear in a spaced-repetition review session."""
     subject = subject or _quiz_subject()
@@ -543,6 +546,17 @@ def _review_question_bank(subject=None):
     for qs in all_q.values():
         questions.extend(qs)
     return questions
+
+
+def _badge_questions_for_set(eff_set_id, fallback=None):
+    """Return only the questions that belong to the progress bucket being scored."""
+    if isinstance(eff_set_id, str) and eff_set_id.startswith("ch") and eff_set_id[2:].isdigit():
+        return _subject_chapter_questions(int(eff_set_id[2:]), _quiz_subject())
+    if eff_set_id in ("set1", "set2", "set3"):
+        return logic.load_questions(eff_set_id)
+    if eff_set_id == "final_exam":
+        return fallback or []
+    return fallback or []
 
 
 def _question_set_id(q, subject=None, set_id=None):
@@ -1395,6 +1409,13 @@ def home():
     rank_icon   = RANK_ICONS.get(rank, "")
     daily_streak = user.get("daily_streak", 0)
     due_reviews = logic.get_due_reviews(user)
+    due_reviews["batch_limit"] = REVIEW_BATCH_LIMIT
+    if due_reviews.get("due_count", 0) > REVIEW_BATCH_LIMIT:
+        due_reviews["batch_note"] = (
+            f"Reviewing next {REVIEW_BATCH_LIMIT} of {due_reviews['due_count']} due"
+        )
+    else:
+        due_reviews["batch_note"] = None
 
     return render_template("home.html",
         display_name=user["display_name"],
@@ -1518,7 +1539,8 @@ def prequiz():
         quote=quote, src=src,
         set_label=_active_set_label(),
         q_count=len(session.get("quiz_q_ids", [])),
-        ch_num=ch_num)
+        ch_num=ch_num,
+        review_note=session.get("quiz_review_note"))
 
 
 @app.route("/evaluation")
@@ -1702,7 +1724,7 @@ def quiz():
             mode="feedback", q=q, index=index, total=total_qs,
             score=session.get("quiz_score", 0),
             mastered_n=mastered_n, qp=qp,
-            mastery_bar=_mastery_bar(qp["correct_count"], qp["mastered"], eff_set_id),
+            mastery_bar=_mastery_bar(qp.get("correct_count", 0), qp.get("mastered", False), eff_set_id),
             fb=fb, set_label=_active_set_label(), set_id=eff_set_id,
             hint_text=hint_text, passage=passage, img_caption=img_caption)
 
@@ -1711,7 +1733,7 @@ def quiz():
         q=q, index=index, total=total_qs,
         score=session.get("quiz_score", 0),
         mastered_n=mastered_n, qp=qp,
-        mastery_bar=_mastery_bar(qp["correct_count"], qp["mastered"], eff_set_id),
+        mastery_bar=_mastery_bar(qp.get("correct_count", 0), qp.get("mastered", False), eff_set_id),
         timer_secs=timer_secs,
         wrong_ans=session.get("quiz_wrong_ans"),
         fb=None, set_label=_active_set_label(), set_id=eff_set_id,
@@ -1761,7 +1783,10 @@ def quiz_submit():
     timed_out = (request.form.get("timed_out") == "1")
     selected  = (request.form.get("answer", "") or "").strip()
 
-    questions = all_flat  # used only for badge threshold count
+    questions = _badge_questions_for_set(eff_set_id, all_flat)
+
+    if state == "feedback":
+        return redirect(url_for("quiz"))
 
     if timed_out or not _has_answer(selected):
         eff_u = _eff_user(user)
@@ -1806,7 +1831,7 @@ def quiz_submit():
                 "selected": selected,
                 "new_badges": new_badges,
                 "new_ranks":  new_ranks,
-                "mastered_now": qp["mastered"],
+                "mastered_now": qp.get("mastered", False),
             }
         else:
             session["quiz_state"]     = "second_chance"
@@ -2045,7 +2070,8 @@ def results():
 
     for k in ["quiz_q_ids", "quiz_index", "quiz_score", "quiz_log",
               "quiz_timer", "quiz_state", "quiz_feedback", "quiz_wrong_ans",
-              "quiz_ch_num", "quiz_qid_setid", "quiz_custom_chapters", "quiz_subject"]:
+              "quiz_ch_num", "quiz_qid_setid", "quiz_custom_chapters", "quiz_subject",
+              "quiz_review_note"]:
         session.pop(k, None)
 
     return render_template("results.html",
@@ -2096,9 +2122,16 @@ def review_due():
         chapter = item.get("chapter")
         if chapter and chapter not in chapters:
             chapters.append(chapter)
+        if len(session_ids) >= REVIEW_BATCH_LIMIT:
+            break
 
     if not session_ids:
         return redirect(url_for("home"))
+
+    total_due = int(due.get("due_count") or len(due_items))
+    review_note = None
+    if total_due > len(session_ids):
+        review_note = f"Reviewing next {len(session_ids)} of {total_due} due"
 
     session["active_set"]           = "review"
     session["quiz_q_ids"]           = session_ids
@@ -2112,6 +2145,7 @@ def review_due():
     session["quiz_qid_setid"]       = qid_setid
     session["quiz_custom_chapters"] = chapters
     session["quiz_subject"]         = "anatomy"
+    session["quiz_review_note"]     = review_note
     session.pop("quiz_ch_num", None)
     return redirect(url_for("prequiz"))
 

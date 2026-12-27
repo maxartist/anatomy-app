@@ -10,6 +10,8 @@ import os
 
 import random
 
+import tempfile
+
 import threading
 
 from datetime import date, datetime, timedelta
@@ -408,8 +410,20 @@ def load_progress():
 
 def save_progress(progress):
     with _PROGRESS_LOCK:
-        with open(PROGRESS_FILE, "w", encoding="utf-8") as f:
-            json.dump(progress, f, indent=2)
+        directory = os.path.dirname(PROGRESS_FILE) or "."
+        fd, tmp_path = tempfile.mkstemp(prefix="progress.", suffix=".tmp", dir=directory)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(progress, f, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_path, PROGRESS_FILE)
+        except Exception:
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+            raise
 
 
 
@@ -613,16 +627,19 @@ def _q_state(user, qid, set_id):
 
     sd = _set_data(user, set_id)
 
-    qs = sd.get("questions", {})
+    qs = sd.get("questions")
+    if not isinstance(qs, dict):
+        qs = {}
+        sd["questions"] = qs
 
-    if qid not in qs:
-
+    if qid not in qs or not isinstance(qs.get(qid), dict):
         qs[qid] = {"times_seen": 0, "times_correct": 0, "correct_count": 0, "mastered": False}
 
     st = qs[qid]
-    if not isinstance(st, dict):
-        st = {"times_seen": 0, "times_correct": 0, "correct_count": 0, "mastered": False}
-        qs[qid] = st
+    st.setdefault("times_seen", 0)
+    st.setdefault("times_correct", 0)
+    st.setdefault("correct_count", 0)
+    st.setdefault("mastered", False)
     return st
 
 
@@ -876,6 +893,7 @@ def iter_existing_question_states(user):
                     yield qid, "final_exam", st
 
 
+@lru_cache(maxsize=1)
 def _anatomy_question_catalog():
     """Map question IDs to chapter/topic metadata for due-review display."""
     catalog = {}
@@ -915,42 +933,57 @@ def _bucket_label(set_id):
     return SET_LABELS.get(set_id, set_id or "General")
 
 
+def _due_item_sort_key(item):
+    return (
+        item.get("next_review_date") or "0000-00-00",
+        item.get("chapter") or 99,
+        item.get("qid") or "",
+    )
+
+
+def _canonical_due_item(existing, candidate, catalog):
+    """Keep one due entry per qid: prefer the catalog bucket, else the most overdue."""
+    catalog_set = (catalog.get(candidate["qid"]) or {}).get("set_id")
+    if candidate.get("set_id") == catalog_set and existing.get("set_id") != catalog_set:
+        return candidate
+    if existing.get("set_id") == catalog_set and candidate.get("set_id") != catalog_set:
+        return existing
+    if _due_item_sort_key(candidate) < _due_item_sort_key(existing):
+        return candidate
+    return existing
+
+
 def get_due_reviews(user, today=None):
     """Return questions due for spaced-repetition review, with a chapter/topic breakdown."""
-    today = today or spaced_repetition.utc_today()
+    today = today or spaced_repetition.app_today()
     catalog = _anatomy_question_catalog()
-    items = []
-    reviewed_count = 0
-    seen_keys = set()
+    due_by_qid = {}
+    reviewed_qids = set()
 
     for qid, set_id, st in iter_existing_question_states(user):
-        key = (qid, set_id)
-        if key in seen_keys:
+        if qid not in catalog:
             continue
-        seen_keys.add(key)
         if spaced_repetition.has_been_reviewed(st):
-            reviewed_count += 1
+            reviewed_qids.add(qid)
         if not spaced_repetition.is_due(st, today):
             continue
         meta = catalog.get(qid, {})
         chapter = meta.get("chapter")
         if chapter is None and isinstance(set_id, str) and set_id.startswith("ch") and set_id[2:].isdigit():
             chapter = int(set_id[2:])
-        items.append({
+        item = {
             "qid": qid,
             "set_id": set_id,
             "chapter": chapter,
             "chapter_title": meta.get("chapter_title") or _bucket_label(set_id),
             "topic": meta.get("topic") or "General",
-            "next_review_date": st.get("next_review_date"),
+            "next_review_date": spaced_repetition.normalized_review_date(st.get("next_review_date")),
             "overdue": spaced_repetition.is_overdue(st, today),
-        })
+        }
+        existing = due_by_qid.get(qid)
+        due_by_qid[qid] = item if existing is None else _canonical_due_item(existing, item, catalog)
 
-    items.sort(key=lambda item: (
-        item.get("next_review_date") or "0000-00-00",
-        item.get("chapter") or 99,
-        item["qid"],
-    ))
+    items = sorted(due_by_qid.values(), key=_due_item_sort_key)
 
     breakdown_map = {}
     for item in items:
@@ -972,8 +1005,8 @@ def get_due_reviews(user, today=None):
     )
     return {
         "due_count": len(items),
-        "reviewed_count": reviewed_count,
-        "has_reviewed": reviewed_count > 0,
+        "reviewed_count": len(reviewed_qids),
+        "has_reviewed": bool(reviewed_qids),
         "items": items,
         "breakdown": breakdown,
         "today": today.isoformat() if hasattr(today, "isoformat") else str(today),
@@ -1008,6 +1041,28 @@ def record_answer(user, qid, first_attempt_correct, set_id="set1"):
     # SM-2 schedule updates on every recorded quiz/review answer.
     # Existing mastery fields stay intact; missing SM-2 keys are filled with defaults.
     spaced_repetition.apply_review(st, bool(first_attempt_correct))
+    sync_sm2_fields(user, qid, st)
+
+
+SM2_SYNC_FIELDS = (
+    "ease_factor",
+    "interval",
+    "repetitions",
+    "next_review_date",
+    "last_reviewed_at",
+)
+
+
+def sync_sm2_fields(user, qid, source_state):
+    """Copy SM-2 schedule fields to every progress bucket that stores this qid."""
+    if not isinstance(source_state, dict):
+        return
+    for other_qid, _set_id, st in iter_existing_question_states(user):
+        if other_qid != qid or st is source_state:
+            continue
+        for field in SM2_SYNC_FIELDS:
+            if field in source_state:
+                st[field] = source_state[field]
 
 
 
@@ -1633,7 +1688,7 @@ def update_streak(user, set_id="set1"):
 
     sd   = _set_data(user, set_id)
 
-    today = date.today().isoformat()
+    today = spaced_repetition.app_today().isoformat()
 
     last  = sd.get("last_session_date")
 
@@ -1670,7 +1725,7 @@ def update_streak(user, set_id="set1"):
 
 def update_global_streak(user):
     """Track a single daily study streak across all sets/chapters."""
-    today    = date.today().isoformat()
+    today    = spaced_repetition.app_today().isoformat()
     last     = user.get("daily_last_date")
     streak   = int(user.get("daily_streak", 0))
 
