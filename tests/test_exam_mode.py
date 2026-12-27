@@ -140,3 +140,55 @@ def test_exam_score_breakdown_groups_by_system():
     assert "Nervous" in names
     assert breakdown["correct"] == 1
     assert breakdown["total"] == 2
+
+
+def test_exam_is_isolated_across_login_and_algebra_mode(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    student1 = _base_user("Student One")
+    student2 = _base_user("Student Two")
+    student1["algebra_access"] = True
+    progress_file.write_text(
+        json.dumps({"users": {"student1": student1, "student2": student2}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+    monkeypatch.setattr(web_app.logic, "PROGRESS_FILE", str(progress_file))
+    monkeypatch.setenv("EXAM_STORE_DIR", str(tmp_path / "exam_sessions"))
+
+    client = web_app.app.test_client()
+    with client.session_transaction() as sess:
+        sess["app_access_granted"] = True
+        sess["username"] = "student1"
+        sess["subject"] = "anatomy"
+    start = client.post(
+        "/exam",
+        data={"question_count": "10", "time_limit": "10", "scope": "all"},
+        follow_redirects=False,
+    )
+    assert start.status_code == 302
+    take = client.get("/exam/take")
+    assert take.status_code == 200
+
+    switched = client.post("/login", data={"name": "student2"}, follow_redirects=False)
+    assert switched.status_code == 302
+    leaked = client.get("/exam/take", follow_redirects=False)
+    assert leaked.status_code == 302
+    assert "/exam/take" not in (leaked.headers.get("Location") or "")
+    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    assert saved["users"]["student2"].get("chapters") in ({}, None) or not saved["users"]["student2"].get("chapters")
+
+    with client.session_transaction() as sess:
+        sess["username"] = "student1"
+        sess["subject"] = "anatomy"
+        sess["app_access_granted"] = True
+    client.post(
+        "/exam",
+        data={"question_count": "10", "time_limit": "10", "scope": "all"},
+        follow_redirects=False,
+    )
+    algebra = client.get("/switch-to-algebra", follow_redirects=False)
+    assert algebra.status_code == 302
+    for path, method in (("/exam/take", "get"), ("/exam/finish", "post"), ("/exam/results", "get")):
+        response = getattr(client, method)(path, follow_redirects=False)
+        assert response.status_code == 302
+        assert response.headers["Location"].endswith("/home")

@@ -1428,6 +1428,7 @@ def api_leads():
 FUNNEL_API_MAX_BYTES = 1024
 FUNNEL_API_RATE_LIMIT = 20
 FUNNEL_API_RATE_WINDOW_SECONDS = 60
+FUNNEL_API_HITS_CAP = 500
 _FUNNEL_API_HITS = {}
 _FUNNEL_API_HITS_LOCK = threading.Lock()
 _FUNNEL_ALLOWED_KEYS = {"event_name", "chapter_or_context", "csrf_token"}
@@ -1439,10 +1440,26 @@ def reset_funnel_api_rate_limit():
 
 
 def _funnel_api_client_key():
-    forwarded = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-    ip = forwarded or (request.remote_addr or "unknown")
-    session_key = session.get("csrf_token") or "anon"
-    return f"{ip}|{session_key}"
+    username = (session.get("username") or "").strip().lower() or "anon"
+    ip = request.remote_addr or "unknown"
+    return f"{username}|{ip}"
+
+
+def _evict_funnel_api_hits_locked(now):
+    stale = [
+        item for item, stamps in _FUNNEL_API_HITS.items()
+        if not any(now - stamp < FUNNEL_API_RATE_WINDOW_SECONDS for stamp in stamps)
+    ]
+    for item in stale:
+        _FUNNEL_API_HITS.pop(item, None)
+    overflow = len(_FUNNEL_API_HITS) - FUNNEL_API_HITS_CAP
+    if overflow > 0:
+        oldest = sorted(
+            _FUNNEL_API_HITS.items(),
+            key=lambda pair: max(pair[1]) if pair[1] else 0,
+        )
+        for item, _stamps in oldest[:overflow]:
+            _FUNNEL_API_HITS.pop(item, None)
 
 
 def _funnel_api_rate_limited():
@@ -1452,23 +1469,55 @@ def _funnel_api_rate_limited():
         hits = [stamp for stamp in _FUNNEL_API_HITS.get(key, []) if now - stamp < FUNNEL_API_RATE_WINDOW_SECONDS]
         if len(hits) >= FUNNEL_API_RATE_LIMIT:
             _FUNNEL_API_HITS[key] = hits
+            _evict_funnel_api_hits_locked(now)
             return True
         hits.append(now)
         _FUNNEL_API_HITS[key] = hits
-        if len(_FUNNEL_API_HITS) > 500:
-            stale = [item for item, stamps in _FUNNEL_API_HITS.items()
-                     if not any(now - stamp < FUNNEL_API_RATE_WINDOW_SECONDS for stamp in stamps)]
-            for item in stale:
-                _FUNNEL_API_HITS.pop(item, None)
+        _evict_funnel_api_hits_locked(now)
         return False
 
 
-def _funnel_api_payload_too_large():
+def _funnel_api_read_body():
+    """Return (raw_bytes, too_large). Never buffers more than MAX+1 bytes."""
     length = request.content_length
     if length is not None and length > FUNNEL_API_MAX_BYTES:
-        return True
-    raw = request.get_data(cache=True) or b""
-    return len(raw) > FUNNEL_API_MAX_BYTES
+        return b"", True
+    if length is None:
+        raw = request.stream.read(FUNNEL_API_MAX_BYTES + 1) or b""
+    else:
+        raw = request.get_data(cache=True) or b""
+        if len(raw) > FUNNEL_API_MAX_BYTES:
+            return raw, True
+    if len(raw) > FUNNEL_API_MAX_BYTES:
+        return raw[: FUNNEL_API_MAX_BYTES + 1], True
+    request._cached_data = raw
+    return raw, False
+
+
+def _funnel_api_payload(raw):
+    if request.is_json or (request.content_type or "").startswith("application/json"):
+        try:
+            payload = json.loads(raw.decode("utf-8") or "null")
+        except Exception:
+            payload = None
+        if isinstance(payload, dict):
+            return payload
+    if request.form:
+        return request.form.to_dict()
+    return {}
+
+
+def _funnel_csrf_ok(payload):
+    expected = session.get("csrf_token") or ""
+    provided = (
+        request.headers.get("X-CSRF-Token")
+        or (payload.get("csrf_token") if isinstance(payload, dict) else "")
+        or request.form.get("csrf_token")
+        or ""
+    )
+    if not expected or not provided:
+        return False
+    return hmac.compare_digest(str(provided), str(expected))
 
 
 def _no_store_json(payload, status=200):
@@ -1483,16 +1532,15 @@ def api_funnel_event():
     """Record a zero-PII CollegeConnect CTA click. Rejects identity fields."""
     if not session.get("username"):
         return _no_store_json({"ok": False, "error": "login_required"}, 401)
-    if _funnel_api_payload_too_large():
+    raw, too_large = _funnel_api_read_body()
+    if too_large:
         return _no_store_json({"ok": False, "error": "too_large"}, 413)
     if _funnel_api_rate_limited():
         return _no_store_json({"ok": False, "error": "rate_limited"}, 429)
-    if not _origin_ok() or not _csrf_ok():
+    payload = _funnel_api_payload(raw)
+    if not _origin_ok() or not _funnel_csrf_ok(payload):
         return _no_store_json({"ok": False, "error": "csrf"}, 403)
 
-    payload = request.get_json(silent=True) if request.is_json else None
-    if not isinstance(payload, dict):
-        payload = request.form.to_dict() if request.form else {}
     if funnel.payload_contains_pii(payload):
         return _no_store_json({"ok": False, "error": "pii_rejected"}, 400)
     extra = set(payload.keys()) - _FUNNEL_ALLOWED_KEYS
@@ -1502,10 +1550,10 @@ def api_funnel_event():
     event_name = str(payload.get("event_name") or "").strip()
     if event_name not in funnel.CLIENT_EVENTS:
         return _no_store_json({"ok": False, "error": "invalid_event"}, 400)
-    context = funnel.sanitize_context(payload.get("chapter_or_context") or "cta_footer", default="")
+    context = funnel.normalize_client_context(payload.get("chapter_or_context") or "cta_footer")
     if not context:
         return _no_store_json({"ok": False, "error": "invalid_context"}, 400)
-    if not funnel.record_event(event_name, context):
+    if not funnel.record_event_safely(event_name, context):
         return _no_store_json({"ok": False, "error": "save_failed"}, 500)
     return _no_store_json({"ok": True})
 
@@ -1593,6 +1641,7 @@ def sso_login():
 
     session.permanent = True
     session["app_access_granted"] = True
+    session.pop("exam_id", None)
     session["username"] = target_key
     if not session.get("subject"):
         session["subject"] = "anatomy"
@@ -1610,7 +1659,7 @@ def switch_to_algebra():
     if not user.get("algebra_access"):
         return redirect(url_for("home"))
     session["subject"] = "algebra"
-    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid"]:
+    for key in ["active_set", "quiz_subject", "quiz_ch_num", "quiz_custom_chapters", "quiz_qid_setid", "exam_id"]:
         session.pop(key, None)
     return redirect(url_for("home"))
 
@@ -1631,6 +1680,7 @@ def login():
                 error = "This account has been suspended. Please contact your instructor."
             else:
                 _save(progress)
+                session.pop("exam_id", None)
                 session["username"] = name
                 return redirect(url_for("home"))
     progress = _progress()
@@ -1659,6 +1709,7 @@ def pick_user(name):
     if progress["users"].get(ukey, {}).get("blocked"):
         return redirect(url_for("login"))
     _save(progress)
+    session.pop("exam_id", None)
     session["username"] = name
     return redirect(url_for("home"))
 
@@ -2949,8 +3000,6 @@ def chapter_quiz(ch_num):
     session["quiz_feedback"]  = None
     session["quiz_wrong_ans"] = None
     if subj != "algebra":
-        _record_study_activity(user, review=False)
-        _save(progress)
         _quiz_started(f"ch{int(ch_num):02d}")
     return redirect(url_for("prequiz"))
 
@@ -3079,8 +3128,6 @@ def custom_quiz():
     session["quiz_wrong_ans"]      = None
     session.pop("quiz_ch_num", None)
     if subject != "algebra":
-        _record_study_activity(user, review=False)
-        _save(progress)
         _quiz_started("custom")
     return redirect(url_for("prequiz"))
 
@@ -3102,6 +3149,41 @@ def _exam_store_path(exam_id):
     return os.path.join(_exam_store_dir(), f"{safe}.json")
 
 
+def _delete_exam_state(exam_id):
+    path = _exam_store_path(exam_id)
+    if not path:
+        return
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+
+
+def _prune_exam_sessions(max_age_seconds=24 * 60 * 60):
+    directory = _exam_store_dir()
+    now = time.time()
+    try:
+        names = os.listdir(directory)
+    except OSError:
+        return 0
+    removed = 0
+    for name in names:
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(directory, name)
+        try:
+            age = now - os.path.getmtime(path)
+        except OSError:
+            continue
+        if age > max_age_seconds:
+            try:
+                os.remove(path)
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
 def get_exam_state():
     """Load the current user's server-side exam session, if any."""
     path = _exam_store_path(session.get("exam_id"))
@@ -3112,7 +3194,15 @@ def get_exam_state():
             data = json.load(fh)
     except Exception:
         return None
-    return data if isinstance(data, dict) else None
+    if not isinstance(data, dict):
+        session.pop("exam_id", None)
+        return None
+    owner = str(data.get("username") or "").lower().strip()
+    current = str(session.get("username") or "").lower().strip()
+    if not owner or not current or owner != current:
+        session.pop("exam_id", None)
+        return None
+    return data
 
 
 def save_exam_state(state):
@@ -3232,8 +3322,13 @@ def exam_setup():
             if not questions:
                 error = "No questions were available for that exam. Try more chapters."
             else:
+                previous_exam_id = session.get("exam_id")
+                if previous_exam_id:
+                    _delete_exam_state(previous_exam_id)
+                _prune_exam_sessions()
                 session["exam_id"] = secrets.token_hex(16)
                 save_exam_state({
+                    "username": (session.get("username") or "").lower().strip(),
                     "active": True,
                     "q_ids": [q["id"] for q in questions],
                     "qid_setid": qid_setid,
@@ -3247,8 +3342,6 @@ def exam_setup():
                     "result": None,
                 })
                 session.pop("funnel_quiz_completed", None)
-                _record_study_activity(user, review=False)
-                _save(progress)
                 _quiz_started("exam")
                 return redirect(url_for("exam_take"))
 
@@ -3267,6 +3360,8 @@ def exam_take():
     progress, user = _get_user()
     if not user:
         return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
     state = get_exam_state() or {}
     if not state.get("active") or not state.get("q_ids"):
         if state.get("result"):
@@ -3330,6 +3425,8 @@ def exam_finish():
     progress, user = _get_user()
     if not user:
         return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
     state = get_exam_state() or {}
     if state.get("active") and state.get("q_ids"):
         timed_out = _exam_remaining_seconds(state) <= 0 or request.form.get("timed_out") == "1"
@@ -3345,6 +3442,8 @@ def exam_results():
     progress, user = _get_user()
     if not user:
         return redirect(url_for("login"))
+    if _subject() == "algebra":
+        return redirect(url_for("home"))
     state = get_exam_state() or {}
     result = state.get("result")
     if not result:

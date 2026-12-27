@@ -21,6 +21,23 @@ ALLOWED_EVENTS = (
     "collegeconnect_cta_clicked",
 )
 CLIENT_EVENTS = ("collegeconnect_cta_clicked",)
+# Exact CTA IDs rendered by templates and accepted from POST /api/funnel-event.
+ALLOWED_CLIENT_CONTEXTS = frozenset({"cta_footer"})
+ALLOWED_SERVER_CONTEXTS = frozenset(
+    {
+        "cta_footer",
+        "exam",
+        "review",
+        "custom",
+        "quiz",
+        "app",
+        "set1",
+        "set2",
+        "set3",
+        "final_exam",
+    }
+    | {f"ch{n:02d}" for n in range(1, 29)}
+)
 CONTEXT_RE = re.compile(r"^[a-z0-9_]{1,32}$")
 MAX_CONTEXT_LEN = 32
 
@@ -79,7 +96,11 @@ def get_funnel_db_path():
 
 
 def sanitize_context(value, default="app"):
-    """Return a short allowlisted-style label such as ch01, exam, or cta_footer."""
+    """Return a short label such as ch01, exam, or cta_footer.
+
+    This only normalizes characters. Callers that persist events must still
+    check the result against ALLOWED_SERVER_CONTEXTS / ALLOWED_CLIENT_CONTEXTS.
+    """
     text = str(value or "").strip().lower()
     text = text.replace("-", "_")
     text = re.sub(r"[^a-z0-9_]", "", text)
@@ -89,6 +110,19 @@ def sanitize_context(value, default="app"):
     if not CONTEXT_RE.fullmatch(text):
         return default
     return text
+
+
+def normalize_client_context(value):
+    """Return an allowlisted client CTA context, or empty if it is not allowed."""
+    text = str(value or "").strip().lower().replace("-", "_")
+    if text in ALLOWED_CLIENT_CONTEXTS:
+        return text
+    return ""
+
+
+def is_allowed_server_context(value):
+    text = str(value or "").strip().lower()
+    return text in ALLOWED_SERVER_CONTEXTS
 
 
 def is_allowed_event(event_name):
@@ -123,6 +157,7 @@ def ensure_schema(db_path=None):
             return path
         conn = _connect(path)
         try:
+            conn.execute("PRAGMA journal_mode=WAL")
             conn.execute(_SCHEMA_SQL)
             conn.commit()
         finally:
@@ -136,7 +171,9 @@ def record_event(event_name, chapter_or_context="app", db_path=None, created_at=
     name = str(event_name or "").strip()
     if name not in ALLOWED_EVENTS:
         return False
-    context = sanitize_context(chapter_or_context)
+    context = str(chapter_or_context or "").strip().lower()
+    if context not in ALLOWED_SERVER_CONTEXTS:
+        return False
     stamp = created_at or utc_now_iso()
     path = ensure_schema(db_path)
     with _DB_LOCK:

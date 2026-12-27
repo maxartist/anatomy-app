@@ -100,3 +100,76 @@ def test_chapters_view_shows_mastery_and_weakest_launcher(tmp_path, monkeypatch)
     launch = client.get("/practice/weakest", follow_redirects=False)
     assert launch.status_code == 302
     assert "/chapter/1" in launch.headers["Location"]
+
+
+def test_weakest_chapter_prefers_attempted_weak_over_untouched():
+    today = sr.app_today()
+    yesterday = (today - timedelta(days=1)).isoformat()
+    user = _base_user()
+    ch1_states = {}
+    for question in logic.load_chapter_questions(1):
+        ch1_states[question["id"]] = {
+            "times_seen": 3,
+            "times_correct": 3,
+            "correct_count": 3,
+            "mastered": True,
+            "ease_factor": 2.5,
+            "interval": 6,
+            "repetitions": 2,
+            "next_review_date": (today + timedelta(days=6)).isoformat(),
+            "last_reviewed_at": f"{today.isoformat()}T12:00:00Z",
+        }
+    ch2_questions = logic.load_chapter_questions(2)
+    ch2_states = {}
+    for index, question in enumerate(ch2_questions):
+        ch2_states[question["id"]] = {
+            "times_seen": 2,
+            "times_correct": 0,
+            "correct_count": 0,
+            "mastered": False,
+            "ease_factor": 1.3,
+            "interval": 1,
+            "repetitions": 0,
+            "next_review_date": yesterday,
+            "last_reviewed_at": f"{yesterday}T12:00:00Z",
+        }
+        if index >= 1:
+            break
+    user["chapters"] = {
+        "ch01": _chapter_bucket(ch1_states),
+        "ch02": _chapter_bucket(ch2_states),
+    }
+    rows = {row["chapter"]: row for row in logic.chapter_mastery_rows(user, today=today)}
+    assert rows[1]["mastery_pct"] == 100
+    assert rows[2]["has_progress"] is True
+    assert rows[2]["overdue_count"] >= 1
+    assert rows[3]["has_progress"] is False
+    assert logic.pick_weakest_chapter(user, today=today) == 2
+
+
+def test_weakest_chapter_falls_back_to_lowest_unattempted_when_attempted_are_done():
+    today = sr.app_today()
+    user = _base_user()
+    chapters = {}
+    for ch_num in (1, 2):
+        states = {}
+        for question in logic.load_chapter_questions(ch_num):
+            states[question["id"]] = {
+                "times_seen": 3,
+                "times_correct": 3,
+                "correct_count": 3,
+                "mastered": True,
+                "ease_factor": 2.5,
+                "interval": 6,
+                "repetitions": 2,
+                "next_review_date": (today + timedelta(days=6)).isoformat(),
+                "last_reviewed_at": f"{today.isoformat()}T12:00:00Z",
+            }
+        chapters[f"ch{ch_num:02d}"] = _chapter_bucket(states)
+    user["chapters"] = chapters
+    rows = {row["chapter"]: row for row in logic.chapter_mastery_rows(user, today=today)}
+    assert rows[1]["mastery_pct"] == 100
+    assert rows[2]["mastery_pct"] == 100
+    assert rows[1]["due_count"] == 0
+    assert rows[2]["due_count"] == 0
+    assert logic.pick_weakest_chapter(user, today=today) == 3

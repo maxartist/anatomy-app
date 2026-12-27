@@ -2027,7 +2027,7 @@ def record_study_activity(user, today=None, review=False):
         if user.get("sm2_reviewed_date") != today_iso:
             user["sm2_reviewed_today"] = 0
             user["sm2_reviewed_date"] = today_iso
-        user["sm2_reviewed_today"] = int(user.get("sm2_reviewed_today") or 0) + 1
+        user["sm2_reviewed_today"] = _safe_count(user.get("sm2_reviewed_today"), 0) + 1
     return user
 
 
@@ -2038,7 +2038,7 @@ def compute_study_streaks(user, today=None):
     A gap of two or more days resets the current streak to 0.
     """
     today = today or spaced_repetition.app_today()
-    dates = _study_date_objects(user, today=today)
+    dates = [day for day in _study_date_objects(user, today=today) if day <= today]
     longest = 0
     run = 0
     previous = None
@@ -2078,11 +2078,7 @@ def reviewed_today_count(user, today=None):
         return 0
     if user.get("sm2_reviewed_date") != today_iso:
         return 0
-    try:
-        count = int(user.get("sm2_reviewed_today") or 0)
-    except (TypeError, ValueError):
-        return 0
-    return max(0, count)
+    return _safe_count(user.get("sm2_reviewed_today"), 0)
 
 
 def today_review_summary(user, today=None):
@@ -2134,7 +2130,14 @@ def _chapter_question_states(user, ch_num):
 
 
 def chapter_mastery_rows(user, today=None):
-    """Per-chapter mastery using progress, SM-2 accuracy, and overdue counts."""
+    """Per-chapter mastery using progress, SM-2 accuracy, and overdue counts.
+
+    Mastery counts come from the chapter buckets (`user["chapters"]["chNN"]`),
+    which is the same source the Chapters view already uses. Legacy `sets` and
+    `final_exam` buckets stay separate study paths and are not mixed into these
+    chapter mastery percentages. Due/overdue counts still use `get_due_reviews()`,
+    which resolves SM-2 cards across buckets by question id.
+    """
     today = today or spaced_repetition.app_today()
     due = get_due_reviews(user, today=today)
     overdue_by_chapter = {}
@@ -2204,25 +2207,42 @@ def chapter_mastery_rows(user, today=None):
 
 
 def pick_weakest_chapter(user, today=None):
-    """Pick the chapter with the lowest mastery, then the most overdue reviews.
+    """Pick the weakest attempted chapter, then the next untouched chapter.
 
-    Falls back to Chapter 1 when the student has no chapter progress yet.
+    When any chapter has progress, rank attempted chapters that are below 100%
+    mastery or still have due/overdue reviews. Fall back to the lowest
+    unattempted chapter only when every attempted chapter is fully mastered
+    with nothing due. Fall back to Chapter 1 when no chapter has progress yet.
     """
     rows = chapter_mastery_rows(user, today=today)
     if not rows:
         return 1
     if not any(row.get("has_progress") for row in rows):
         return 1
-    weakest = min(
-        rows,
-        key=lambda row: (
+
+    def _rank(row):
+        return (
             int(row.get("mastery_pct") or 0),
             -int(row.get("overdue_count") or 0),
             -int(row.get("due_count") or 0),
             int(row.get("chapter") or 99),
-        ),
-    )
-    return int(weakest.get("chapter") or 1)
+        )
+
+    weak_attempted = [
+        row for row in rows
+        if row.get("has_progress") and (
+            int(row.get("mastery_pct") or 0) < 100
+            or int(row.get("overdue_count") or 0) > 0
+            or int(row.get("due_count") or 0) > 0
+        )
+    ]
+    if weak_attempted:
+        return int(min(weak_attempted, key=_rank).get("chapter") or 1)
+
+    unattempted = [row for row in rows if not row.get("has_progress")]
+    if unattempted:
+        return int(min(unattempted, key=lambda row: int(row.get("chapter") or 99)).get("chapter") or 1)
+    return int(min(rows, key=_rank).get("chapter") or 1)
 
 
 def resolve_exam_chapters(scope="all", chapters=None, systems=None):

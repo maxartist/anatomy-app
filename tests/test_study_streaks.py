@@ -131,3 +131,43 @@ def test_quiz_answer_records_study_date(tmp_path, monkeypatch):
     saved = json.loads(progress_file.read_text(encoding="utf-8"))
     stored = saved["users"]["reviewer"]
     assert sr.app_today().isoformat() in stored.get("study_dates", [])
+
+
+def test_chapter_page_load_does_not_record_study_day(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    user = _base_user()
+    _write_progress(progress_file, "reviewer", user)
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+    monkeypatch.setattr(web_app.logic, "PROGRESS_FILE", str(progress_file))
+
+    client = web_app.app.test_client()
+    _login(client)
+    start = client.get("/chapter/1?q_count=1", follow_redirects=False)
+    assert start.status_code == 302
+    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    stored = saved["users"]["reviewer"]
+    assert stored.get("study_dates") in (None, [])
+
+
+def test_corrupt_review_counts_and_future_dates_do_not_crash_or_wipe_streaks():
+    today = sr.app_today()
+    yesterday = today - timedelta(days=1)
+    user = {
+        "study_dates": [yesterday.isoformat(), today.isoformat(), (today + timedelta(days=3)).isoformat()],
+        "sm2_reviewed_date": today.isoformat(),
+        "sm2_reviewed_today": float("inf"),
+    }
+    assert logic.reviewed_today_count(user, today=today) == 0
+    summary = logic.compute_study_streaks(user, today=today)
+    assert summary["current_streak_days"] == 2
+    assert summary["studied_today"] is True
+
+    for bad in (float("inf"), float("nan"), True, "bad", -4):
+        broken = {
+            "study_dates": [today.isoformat()],
+            "sm2_reviewed_date": today.isoformat(),
+            "sm2_reviewed_today": bad,
+        }
+        assert logic.reviewed_today_count(broken, today=today) == 0
+        logic.record_study_activity(broken, today=today, review=True)
+        assert broken["sm2_reviewed_today"] == 1
