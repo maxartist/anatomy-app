@@ -51,6 +51,43 @@
     </div>
   </section>
 
+  <section class="surface-card review-due-card" aria-labelledby="review-due-heading">
+    <div class="review-due-head">
+      <div>
+        <div class="eyebrow">Spaced Repetition</div>
+        <h2 id="review-due-heading">Review Due Today</h2>
+        {% if due_reviews and due_reviews.due_count %}
+        <p class="review-due-empty">Questions scheduled for review today or overdue, based on your last answers.</p>
+        {% if due_reviews.batch_note %}
+        <p class="review-due-empty">{{ due_reviews.batch_note }}</p>
+        {% endif %}
+        {% elif due_reviews and due_reviews.has_reviewed %}
+        <p class="review-due-empty">You are caught up. No questions are due for review today.</p>
+        {% else %}
+        <p class="review-due-empty">No questions have been reviewed yet. Answer a few quiz questions and they will appear here when they are due.</p>
+        {% endif %}
+      </div>
+      <div class="review-due-count">
+        <strong>{{ due_reviews.due_count if due_reviews else 0 }}</strong>
+        <span>due</span>
+      </div>
+    </div>
+
+    {% if due_reviews and due_reviews.due_count %}
+    <ul class="review-due-list">
+      {% for row in due_reviews.breakdown %}
+      <li class="review-due-item">
+        <strong>{{ row.chapter_title }}</strong>
+        <span>{{ row.count }} question{{ '' if row.count == 1 else 's' }}{% if row.topics %} · {{ row.topics[:3] | join(', ') }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="review-due-actions">
+      <a href="{{ url_for('review_due') }}" class="btn btn-primary">Start Review</a>
+    </div>
+    {% endif %}
+  </section>
+
   <section class="action-grid">
     <a href="{{ url_for('chapters') }}" class="action-card action-card--primary">
       <div class="action-card-top">
