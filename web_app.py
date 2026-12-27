@@ -11,6 +11,7 @@ from werkzeug.utils import secure_filename
 import logic
 import leads
 import funnel
+import collegeconnect
 import random
 import secrets
 import json
@@ -153,7 +154,8 @@ _AMBIGUOUS_ANSWER_TEXTS = {"all of the above", "none of the above"}
 _ACCESS_ALLOWED_ENDPOINTS = {"access_login", "admin_access_login", "admin_auto_login", "static", "healthz",
                              "admin_panel", "admin_user_detail", "admin_action", "admin_stats_json",
                              "api_tts", "admin_api_grant", "sso_login", "api_leads",
-                             "pwa_manifest", "pwa_service_worker", "pwa_offline"}
+                             "pwa_manifest", "pwa_service_worker", "pwa_offline",
+                             "index", "public_practice", "robots_txt", "sitemap_xml"}
 
 
 def _allowed_photo(filename):
@@ -649,7 +651,7 @@ def _parse_passage_updates(raw_text):
 def _inject_avatar():
     """Make current_avatar_url available in every template."""
     username = session.get("username", "")
-    payload = {"current_avatar_url": None, "csrf_token": ""}
+    payload = {"current_avatar_url": None, "csrf_token": "", "collegeconnect_cta": None}
     if username:
         payload["csrf_token"] = _csrf_token()
         for ext in _PHOTO_EXTS:
@@ -657,7 +659,26 @@ def _inject_avatar():
             if os.path.exists(path):
                 payload["current_avatar_url"] = url_for("avatar_file", username=username, ext=ext)
                 break
+        if session.get("subject") != "algebra" and session.get("quiz_subject") != "algebra":
+            payload["collegeconnect_cta"] = collegeconnect.build_cta(
+                _session_career_interest(),
+                "",
+            )
     return payload
+
+
+def _session_career_interest():
+    """Return the lead/profile career interest for the current session, if any."""
+    email = leads.normalize_email(session.get("lead_email") or "")
+    if not email:
+        return ""
+    try:
+        record = leads.get_lead(email)
+    except Exception:
+        return ""
+    if not record:
+        return ""
+    return leads.canonicalize_career_interest(record.get("career_interest") or "")
 
 
 SET_LABELS = logic.SET_LABELS
@@ -1275,12 +1296,124 @@ def _check_badges_session(user, questions, set_id):
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ LOGIN / LOGOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
+def _public_landing_response():
+    """Indexable public landing page with four client-side sample questions."""
+    sample_questions = list(collegeconnect.load_sample_questions())
+    structured_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": collegeconnect.LANDING_HEADLINE,
+                "url": collegeconnect.PUBLIC_CANONICAL_URL,
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Any",
+                "description": collegeconnect.LANDING_SUBHEAD,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            },
+            {
+                "@type": "Quiz",
+                "name": collegeconnect.LANDING_HEADLINE,
+                "about": "Anatomy and Physiology",
+                "educationalLevel": "Undergraduate",
+                "numberOfQuestions": len(sample_questions),
+                "hasPart": [
+                    {
+                        "@type": "Question",
+                        "name": item["question"],
+                        "eduQuestionType": "Multiple choice",
+                    }
+                    for item in sample_questions
+                ],
+            },
+        ],
+    }
+    response = app.make_response(
+        render_template(
+            "public_landing.html",
+            landing_headline=collegeconnect.LANDING_HEADLINE,
+            landing_subhead=collegeconnect.LANDING_SUBHEAD,
+            landing_sample_prompt=collegeconnect.LANDING_SAMPLE_PROMPT,
+            landing_gate_cta=collegeconnect.LANDING_GATE_CTA,
+            canonical_url=collegeconnect.PUBLIC_CANONICAL_URL,
+            sample_questions=sample_questions,
+            structured_data=structured_data,
+        )
+    )
+    response.headers["Cache-Control"] = "public, max-age=120"
+    return response
+
+
 @app.route("/")
 def index():
-    """Root: show subject selector if no subject chosen, else go to login."""
+    """Public landing page for visitors; logged-in students go to their dashboard."""
+    qa_raw = (request.args.get("qa") or "").strip().lower()
+    if not _has_app_access():
+        if qa_raw in {"1", "true", "yes", "on"}:
+            session["qa_lead"] = True
+            return redirect(url_for("access_login", next=request.full_path, qa="1"))
+        return _public_landing_response()
+    if session.get("username"):
+        return redirect(url_for("home"))
     if not session.get("subject"):
         return render_template("subject_select.html")
     return redirect(url_for("login"))
+
+
+@app.route("/practice")
+def public_practice():
+    """Dedicated public practice URL that mirrors the logged-out landing page."""
+    if session.get("username"):
+        return redirect(url_for("home"))
+    if _has_app_access():
+        if not session.get("subject"):
+            return render_template("subject_select.html")
+        return redirect(url_for("login"))
+    return _public_landing_response()
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    """Allow the public landing page and keep authenticated areas out of the index."""
+    body = "\n".join(
+        [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /admin/",
+            "Disallow: /api/",
+            "Disallow: /exam/",
+            "Disallow: /progress",
+            "Disallow: /stats",
+            "Disallow: /home",
+            "Disallow: /chapters",
+            "Disallow: /review",
+            "Disallow: /quiz",
+            "Disallow: /login",
+            "Sitemap: https://ap.collegeconnect.biz/sitemap.xml",
+            "",
+        ]
+    )
+    response = app.make_response(body)
+    response.headers["Content-Type"] = "text/plain; charset=utf-8"
+    response.headers["Cache-Control"] = "public, max-age=300"
+    return response
+
+
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    """Public sitemap listing the indexable landing page."""
+    body = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        f"    <loc>{collegeconnect.PUBLIC_CANONICAL_URL}</loc>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    response = app.make_response(body)
+    response.headers["Content-Type"] = "application/xml; charset=utf-8"
+    response.headers["Cache-Control"] = "public, max-age=300"
+    return response
 
 
 @app.route("/access", methods=["GET", "POST"])
@@ -2738,6 +2871,7 @@ def mastered():
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ STATS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @app.route("/stats")
+@app.route("/progress")
 def stats():
     progress, user = _get_user()
     if not user:

@@ -53,6 +53,8 @@
 </div>
 {% endif %}
 
+{% set collegeconnect_cta_id = "cta_exam_results" %}
+{% include "collegeconnect_recommendation.html" %}
 <a href="{{ url_for('exam_setup') }}" class="btn btn-primary btn-full">Take Another Exam</a>
 <a href="{{ url_for('review_due') }}" class="btn btn-muted btn-full">Review Missed Questions</a>
 <a href="{{ url_for('home') }}" class="btn btn-dark btn-full">← Home</a>
