@@ -34,9 +34,16 @@
       </p>
     </div>
     {% if weak_topics.topics %}
+    {% set shown_weak = weak_topics.topics | length %}
+    {% set total_weak = weak_topics.total_weak_count | default(shown_weak) %}
     <div class="weak-topics-count">
-      <strong>{{ weak_topics.topics | length }}</strong>
-      <span>topic{% if weak_topics.topics | length != 1 %}s{% endif %} to revisit</span>
+      {% if total_weak > shown_weak %}
+      <strong>Top {{ shown_weak }} of {{ total_weak }}</strong>
+      <span>topics to revisit</span>
+      {% else %}
+      <strong>{{ shown_weak }}</strong>
+      <span>topic{% if shown_weak != 1 %}s{% endif %} to revisit</span>
+      {% endif %}
     </div>
     {% endif %}
   </div>

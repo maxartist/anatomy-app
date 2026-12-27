@@ -124,6 +124,7 @@ def test_empty_progress_reports_insufficient_data():
     result = logic.get_weak_topics(_base_user(), today=TODAY)
     assert result["topics"] == []
     assert result["attempted_count"] == 0
+    assert result["total_weak_count"] == 0
     assert result["empty_reason"] == "insufficient"
 
 
@@ -284,3 +285,150 @@ def test_abandoning_due_review_does_not_leak_review_note_onto_chapter_quiz(tmp_p
     assert chapter_ready.status_code == 200
     assert "Reviewing next 20 of 30 due" not in chapter_html
     assert "Review Due Today" not in chapter_html
+
+
+def _zeroed_chapter_stub(**extra):
+    stub = {
+        "times_seen": 0,
+        "times_correct": 0,
+        "correct_count": 0,
+        "mastered": False,
+    }
+    stub.update(extra)
+    return stub
+
+
+def test_safe_count_rejects_bool_nan_and_infinite_values():
+    assert logic._safe_count(float("inf")) == 0
+    assert logic._safe_count(float("-inf")) == 0
+    assert logic._safe_count(float("nan")) == 0
+    assert logic._safe_count(True) == 0
+    assert logic._safe_count(False) == 0
+    assert logic._safe_count(True, default=4) == 4
+    assert logic._safe_count("3") == 3
+    assert logic._safe_count(-2) == 0
+
+
+def test_zeroed_chapter_stub_does_not_turn_correct_final_exam_answers_into_needs_focus():
+    exam_state = _attempt_state(
+        times_seen=3,
+        times_correct=3,
+        ease_factor=2.5,
+        next_review_date=TOMORROW,
+    )
+    user = _user_with_chapters(
+        {"ch01": _chapter_bucket({"ch01_q001": _zeroed_chapter_stub()})},
+        final_exam={
+            **logic._empty_final_exam(),
+            "questions": {"ch01_q001": dict(exam_state)},
+        },
+    )
+    logic.sync_sm2_fields(user, "ch01_q001", user["final_exam"]["questions"]["ch01_q001"])
+    stub = user["chapters"]["ch01"]["questions"]["ch01_q001"]
+    assert stub["times_seen"] == 0
+    assert stub.get("last_reviewed_at")
+
+    result = logic.get_weak_topics(user, today=TODAY)
+    assert result["attempted_count"] == 1
+    assert result["topics"] == []
+    assert result["empty_reason"] == "strong"
+    assert result["total_weak_count"] == 0
+
+
+def test_zeroed_chapter_stub_does_not_hide_failing_final_exam_answers():
+    exam_state = _attempt_state(
+        times_seen=3,
+        times_correct=0,
+        ease_factor=1.4,
+        next_review_date=TOMORROW,
+    )
+    user = _user_with_chapters(
+        {"ch01": _chapter_bucket({"ch01_q001": _zeroed_chapter_stub()})},
+        final_exam={
+            **logic._empty_final_exam(),
+            "questions": {"ch01_q001": dict(exam_state)},
+        },
+    )
+    result = logic.get_weak_topics(user, today=TODAY)
+    assert result["attempted_count"] == 1
+    assert len(result["topics"]) == 1
+    topic = result["topics"][0]
+    assert topic["topic"] == "Overview of Anatomy and Physiology"
+    assert topic["seen"] == 3
+    assert topic["correct"] == 0
+    assert topic["acc_pct"] == 0
+    assert topic["status_label"] == "Needs Focus"
+
+
+def test_weak_topics_limit_reports_total_count_when_truncated():
+    chapters = {}
+    topic_seeds = [
+        (1, "ch01_q001"),
+        (1, "ch01_q003"),
+        (1, "ch01_q006"),
+        (1, "ch01_q009"),
+        (1, "ch01_q012"),
+        (1, "ch01_q015"),
+        (1, "ch01_q019"),
+        (2, "ch02_q001"),
+        (2, "ch02_q006"),
+    ]
+    for ch_num, qid in topic_seeds:
+        set_id = f"ch{ch_num:02d}"
+        chapters.setdefault(set_id, _chapter_bucket({}))
+        chapters[set_id]["questions"][qid] = _attempt_state(
+            times_seen=4, times_correct=1, ease_factor=1.8
+        )
+    user = _user_with_chapters(chapters)
+    result = logic.get_weak_topics(user, today=TODAY, limit=8)
+    assert result["total_weak_count"] == 9
+    assert len(result["topics"]) == 8
+
+
+def test_stats_page_shows_truncated_weak_topic_count(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    chapters = {}
+    topic_seeds = [
+        (1, "ch01_q001"),
+        (1, "ch01_q003"),
+        (1, "ch01_q006"),
+        (1, "ch01_q009"),
+        (1, "ch01_q012"),
+        (1, "ch01_q015"),
+        (1, "ch01_q019"),
+        (2, "ch02_q001"),
+        (2, "ch02_q006"),
+    ]
+    for ch_num, qid in topic_seeds:
+        set_id = f"ch{ch_num:02d}"
+        chapters.setdefault(set_id, _chapter_bucket({}))
+        chapters[set_id]["questions"][qid] = _attempt_state(
+            times_seen=4, times_correct=1, ease_factor=1.8
+        )
+    _write_progress(progress_file, "reviewer", _user_with_chapters(chapters))
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+
+    client = web_app.app.test_client()
+    _login(client)
+    html = client.get("/stats").get_data(as_text=True)
+    assert "Top 8 of 9" in html
+    assert "8 topics to revisit" not in html
+
+
+def test_stats_page_keeps_plain_count_when_weak_topics_are_not_truncated(tmp_path, monkeypatch):
+    progress_file = tmp_path / "progress.json"
+    user = _user_with_chapters({
+        "ch01": _chapter_bucket({
+            "ch01_q001": _attempt_state(times_seen=5, times_correct=1, ease_factor=1.4),
+            "ch01_q003": _attempt_state(times_seen=5, times_correct=2, ease_factor=2.0),
+        }),
+    })
+    _write_progress(progress_file, "reviewer", user)
+    monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+
+    client = web_app.app.test_client()
+    _login(client)
+    html = client.get("/stats").get_data(as_text=True)
+    assert "2" in html
+    assert "topics to revisit" in html
+    assert "Top 2 of" not in html

@@ -2289,7 +2289,13 @@ def stats():
     weak_topics = (
         logic.get_weak_topics(user)
         if subject != "algebra"
-        else {"topics": [], "attempted_count": 0, "has_enough_data": False, "empty_reason": None}
+        else {
+            "topics": [],
+            "total_weak_count": 0,
+            "attempted_count": 0,
+            "has_enough_data": False,
+            "empty_reason": None,
+        }
     )
     return render_template("stats.html", rows=rows, set_label=_active_set_label(),
                            body_regions=body_regions, total_earned=total_earned,

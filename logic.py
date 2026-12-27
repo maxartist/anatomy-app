@@ -1022,9 +1022,11 @@ MIN_ATTEMPTS_FOR_WEAK_TOPICS = 1
 
 def _safe_count(value, default=0):
     """Parse a non-negative integer from legacy progress values."""
+    if isinstance(value, bool):
+        return int(default)
     try:
         count = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return int(default)
     return count if count > 0 else 0
 
@@ -1033,11 +1035,16 @@ def _canonical_progress_state(qid, entries, catalog):
     """Pick one stored state per qid so chapters/sets/final_exam do not double-count."""
     if not entries:
         return None
+    attempted = [
+        item for item in entries
+        if _safe_count(item[1].get("times_seen")) > 0
+    ]
+    pool = attempted or entries
     catalog_set = (catalog.get(qid) or {}).get("set_id")
-    for set_id, state in entries:
+    for set_id, state in pool:
         if set_id == catalog_set:
             return state
-    return max(entries, key=lambda item: _safe_count(item[1].get("times_seen")))[1]
+    return max(pool, key=lambda item: _safe_count(item[1].get("times_seen")))[1]
 
 
 def _topic_status(accuracy, avg_ease, due_count):
@@ -1180,6 +1187,7 @@ def get_weak_topics(user, today=None, limit=8):
         row["chapter"] if row["chapter"] is not None else 99,
         row["topic"],
     ))
+    total_weak_count = len(ranked)
     if limit is not None:
         ranked = ranked[: max(0, int(limit))]
 
@@ -1193,6 +1201,7 @@ def get_weak_topics(user, today=None, limit=8):
 
     return {
         "topics": ranked,
+        "total_weak_count": total_weak_count,
         "attempted_count": attempted_qids,
         "has_enough_data": has_enough_data,
         "empty_reason": empty_reason,
