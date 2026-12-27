@@ -34,6 +34,12 @@
       {% if qa_mode %}
       <input type="hidden" name="qa" value="1">
       {% endif %}
+      {% if attribution %}
+      {% if attribution.utm_source %}<input type="hidden" name="utm_source" value="{{ attribution.utm_source }}">{% endif %}
+      {% if attribution.utm_medium %}<input type="hidden" name="utm_medium" value="{{ attribution.utm_medium }}">{% endif %}
+      {% if attribution.utm_campaign %}<input type="hidden" name="utm_campaign" value="{{ attribution.utm_campaign }}">{% endif %}
+      {% if attribution.referral_source %}<input type="hidden" name="ref" value="{{ attribution.referral_source }}">{% endif %}
+      {% endif %}
       <label for="username">Username</label>
       <input type="text" id="username" name="username" autocomplete="username" value="{{ username_value }}" autofocus {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
 

@@ -1,0 +1,83 @@
+{% if share_enabled %}
+<script>
+(function () {
+  var widgets = document.querySelectorAll(".share-widget");
+  if (!widgets.length) return;
+  var token = {{ csrf_token|default('')|tojson }};
+
+  function fallbackCopy(input) {
+    input.focus();
+    input.select();
+    try {
+      return document.execCommand("copy");
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyText(text, input, statusEl) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        statusEl.textContent = "Share link copied.";
+      }).catch(function () {
+        statusEl.textContent = fallbackCopy(input) ? "Share link copied." : "Copy failed. Select the link and copy it manually.";
+      });
+      return;
+    }
+    statusEl.textContent = fallbackCopy(input) ? "Share link copied." : "Copy failed. Select the link and copy it manually.";
+  }
+
+  widgets.forEach(function (widget) {
+    var createBtn = widget.querySelector(".share-create-btn");
+    var copyBtn = widget.querySelector(".share-copy-btn");
+    var result = widget.querySelector(".share-result");
+    var input = widget.querySelector(".share-url-input");
+    var statusEl = widget.querySelector(".share-copy-status");
+    if (!createBtn || !copyBtn || !result || !input || !statusEl) return;
+
+    createBtn.addEventListener("click", function () {
+      createBtn.disabled = true;
+      statusEl.textContent = "";
+      var body = {
+        kind: widget.getAttribute("data-share-kind") || "quiz",
+        csrf_token: token
+      };
+      var chapter = widget.getAttribute("data-share-chapter");
+      if (chapter) body.chapter = chapter;
+      fetch("/api/share", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
+        body: JSON.stringify(body)
+      }).then(function (response) {
+        return response.json().then(function (payload) {
+          return { ok: response.ok, payload: payload };
+        });
+      }).then(function (resultPayload) {
+        createBtn.disabled = false;
+        if (!resultPayload.ok || !resultPayload.payload || !resultPayload.payload.url) {
+          statusEl.textContent = "Could not create a share link right now.";
+          result.hidden = false;
+          return;
+        }
+        var absolute = window.location.origin + resultPayload.payload.url;
+        input.value = absolute;
+        result.hidden = false;
+        statusEl.textContent = "Share link ready.";
+      }).catch(function () {
+        createBtn.disabled = false;
+        result.hidden = false;
+        statusEl.textContent = "Could not create a share link right now.";
+      });
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!input.value) {
+        statusEl.textContent = "Create a share link first.";
+        return;
+      }
+      copyText(input.value, input, statusEl);
+    });
+  });
+})();
+</script>
+{% endif %}

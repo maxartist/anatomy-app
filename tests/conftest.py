@@ -19,8 +19,10 @@ os.environ.setdefault("ANATOMY_COOKIE_SECURE", "0")
 @pytest.fixture(autouse=True)
 def isolate_funnel_db(tmp_path, monkeypatch):
     monkeypatch.setenv("FUNNEL_DB_PATH", str(tmp_path / "funnel_events.db"))
+    monkeypatch.setenv("SHARE_DB_PATH", str(tmp_path / "share_cards.db"))
     try:
         import web_app
         web_app.reset_funnel_api_rate_limit()
+        web_app.reset_share_create_rate_limit()
     except Exception:
         pass

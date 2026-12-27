@@ -93,6 +93,10 @@
   {% endif %}
 </div>
 
+{% if share_enabled %}
+{% include "_share_widget.html" %}
+{% endif %}
+
 {% if not chapters %}
 <div class="card" style="text-align:center; color:var(--muted);">
   <div style="font-size:2rem; margin-bottom:8px;">⏳</div>
@@ -129,6 +133,11 @@
                 font-family:Arial,sans-serif;">{{ ch.pct }}%</div>
     {% endif %}
   </div>
+  {% if share_enabled and subject != 'algebra' %}
+  {% with share_kind='chapter', share_chapter=ch.chapter, share_compact=true %}
+  {% include "_share_widget.html" %}
+  {% endwith %}
+  {% endif %}
 
   <!-- ── TILE 1: Study Quiz ─────────────────────────── -->
   <a href="{{ url_for('chapter_quiz', ch_num=ch.chapter) }}"
@@ -294,5 +303,6 @@
 {% endif %}
 
 <a href="{{ url_for('home') }}" class="btn btn-dark btn-full" style="margin-top:20px;">← Home</a>
+{% include "_share_script.html" %}
 
 {% endblock %}

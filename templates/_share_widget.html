@@ -1,0 +1,17 @@
+{% if share_enabled %}
+<div class="card share-widget{% if share_compact %} share-widget--compact{% endif %}" data-share-kind="{{ share_kind }}" {% if share_chapter %}data-share-chapter="{{ share_chapter }}"{% endif %}>
+  {% if share_compact %}
+  <button type="button" class="btn btn-muted share-create-btn">Share chapter mastery</button>
+  {% else %}
+  <h2 class="share-widget-title">Share with classmates</h2>
+  <p class="share-widget-copy">Create a zero-PII summary card. The link never includes your name or email.</p>
+  <button type="button" class="btn btn-primary share-create-btn">Create share link</button>
+  {% endif %}
+  <div class="share-result" hidden>
+    <label class="share-url-label" for="share-url-{{ share_kind }}{% if share_chapter %}-{{ share_chapter }}{% endif %}">Share link</label>
+    <input class="share-url-input" id="share-url-{{ share_kind }}{% if share_chapter %}-{{ share_chapter }}{% endif %}" type="text" readonly>
+    <button type="button" class="btn btn-muted share-copy-btn">Copy share link</button>
+    <p class="share-copy-status" aria-live="polite"></p>
+  </div>
+</div>
+{% endif %}
