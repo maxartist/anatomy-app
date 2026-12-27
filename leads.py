@@ -15,7 +15,8 @@ import sqlite3
 import threading
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.parse import urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SOURCE = "anatomy-app"
 SOURCE_TAG = "source:anatomy-app"
@@ -47,9 +48,12 @@ FORWARDED_SKIPPED = "skipped"
 FORWARDED_OK = "forwarded"
 FORWARDED_FAILED = "failed"
 
-_EMAIL_RE = re.compile(r"^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$")
-_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+_LOCAL_RE = re.compile(r"^[a-z0-9._%+\-]+$")
+_DOMAIN_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r", "\n")
+_CSV_FORMULA_MARKERS = ("=", "+", "-", "@")
 _DB_LOCK = threading.Lock()
+_SCHEMA_READY = set()
 _SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS leads (
     email TEXT PRIMARY KEY,
@@ -63,6 +67,23 @@ CREATE TABLE IF NOT EXISTS leads (
     forwarded_status TEXT NOT NULL
 )
 """
+_DELETE_TRIGGER_SQL = """
+CREATE TRIGGER IF NOT EXISTS prevent_leads_delete
+BEFORE DELETE ON leads
+BEGIN
+    SELECT RAISE(ABORT, 'leads table is append-only');
+END;
+"""
+
+
+class _RefuseRedirects(HTTPRedirectHandler):
+    """Block redirect following so Authorization headers cannot leak."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, "redirects disabled", headers, fp)
+
+
+_FORWARD_OPENER = build_opener(_RefuseRedirects)
 
 
 def utc_now_iso():
@@ -95,11 +116,21 @@ def normalize_email(value):
 
 def is_valid_email(value):
     email = normalize_email(value)
-    if not email or len(email) > 254:
+    if not email or len(email) > 254 or email.count("@") != 1:
         return False
-    if ".." in email or email.startswith(".") or email.endswith("."):
+    local, domain = email.split("@", 1)
+    if not local or len(local) > 64:
         return False
-    return bool(_EMAIL_RE.fullmatch(email))
+    if local.startswith(".") or local.endswith(".") or ".." in local:
+        return False
+    if not _LOCAL_RE.fullmatch(local):
+        return False
+    if not domain or domain.startswith(".") or domain.endswith(".") or ".." in domain:
+        return False
+    labels = domain.split(".")
+    if len(labels) < 2 or len(labels[-1]) < 2:
+        return False
+    return all(_DOMAIN_LABEL_RE.fullmatch(label) for label in labels)
 
 
 def canonicalize_career_interest(value):
@@ -124,11 +155,23 @@ def engagement_tag_for(level):
     return f"engagement:{level}"
 
 
-def build_tags(career_interest="", engagement_level=ENGAGEMENT_NEW):
-    tags = {SOURCE_TAG, engagement_tag_for(engagement_level)}
+def source_tag_for(source):
+    return f"source:{(source or SOURCE).strip() or SOURCE}"
+
+
+def build_tags(career_interest="", engagement_level=ENGAGEMENT_NEW, source=SOURCE, extra_tags=None):
+    resolved_source = (source or SOURCE).strip() or SOURCE
+    tags = {source_tag_for(resolved_source), engagement_tag_for(engagement_level)}
     interest_tag = interest_tag_for(career_interest)
     if interest_tag:
         tags.add(interest_tag)
+    for tag in extra_tags or []:
+        clean = str(tag).strip()
+        if not clean:
+            continue
+        if clean.startswith(("engagement:", "interest:", "source:")):
+            continue
+        tags.add(clean)
     return sorted(tags)
 
 
@@ -142,6 +185,7 @@ def build_lead_record(
     last_seen_at=None,
     forwarded_status=FORWARDED_SKIPPED,
     source=SOURCE,
+    extra_tags=None,
 ):
     normalized = normalize_email(email)
     canonical_interest = canonicalize_career_interest(career_interest)
@@ -149,11 +193,12 @@ def build_lead_record(
     created = created_at or now
     seen = last_seen_at or now
     level = engagement_level or ENGAGEMENT_NEW
+    resolved_source = (source or SOURCE).strip() or SOURCE
     return {
         "email": normalized,
         "career_interest": canonical_interest,
-        "source": source or SOURCE,
-        "tags": build_tags(canonical_interest, level),
+        "source": resolved_source,
+        "tags": build_tags(canonical_interest, level, resolved_source, extra_tags),
         "engagement_level": level,
         "visit_count": int(visit_count or 1),
         "created_at": created,
@@ -162,17 +207,44 @@ def build_lead_record(
     }
 
 
+def _schema_key(path):
+    return os.path.abspath(path)
+
+
+def _table_ready(conn):
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'leads'"
+    ).fetchone()
+    trigger = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'trigger' AND name = 'prevent_leads_delete'"
+    ).fetchone()
+    return bool(row) and bool(trigger)
+
+
+def _ensure_schema(conn, path):
+    key = _schema_key(path)
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute(_SCHEMA_SQL)
+    conn.execute(_DELETE_TRIGGER_SQL)
+    conn.commit()
+    _SCHEMA_READY.add(key)
+
+
 def _connect(db_path=None):
     path = db_path or get_leads_db_path()
     directory = os.path.dirname(os.path.abspath(path))
     if directory:
         os.makedirs(directory, exist_ok=True)
+    existed = os.path.exists(path)
+    key = _schema_key(path)
+    if not existed:
+        _SCHEMA_READY.discard(key)
     conn = sqlite3.connect(path, timeout=5)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=5000")
     conn.execute("PRAGMA foreign_keys=ON")
-    conn.execute(_SCHEMA_SQL)
-    conn.commit()
+    if key not in _SCHEMA_READY or not _table_ready(conn):
+        _ensure_schema(conn, path)
     return conn
 
 
@@ -282,7 +354,8 @@ def capture_lead(email, career_interest="", db_path=None, now=None):
                     created_at=existing["created_at"] or stamp,
                     last_seen_at=stamp,
                     forwarded_status=existing["forwarded_status"] or FORWARDED_SKIPPED,
-                    source=SOURCE,
+                    source=existing["source"] or SOURCE,
+                    extra_tags=existing.get("tags") or [],
                 )
             else:
                 record = build_lead_record(
@@ -329,6 +402,7 @@ def mark_engagement_active(email, db_path=None, now=None):
                 last_seen_at=stamp,
                 forwarded_status=existing["forwarded_status"],
                 source=existing["source"] or SOURCE,
+                extra_tags=existing.get("tags") or [],
             )
             _upsert_record(conn, record)
             conn.commit()
@@ -344,14 +418,44 @@ def update_forwarded_status(email, status, db_path=None):
     with _DB_LOCK:
         conn = _connect(db_path)
         try:
-            conn.execute(
-                "UPDATE leads SET forwarded_status = ? WHERE email = ?",
-                (status, normalized),
-            )
-            conn.commit()
+            current = conn.execute(
+                "SELECT forwarded_status FROM leads WHERE email = ?",
+                (normalized,),
+            ).fetchone()
+            if (
+                current
+                and current["forwarded_status"] == FORWARDED_OK
+                and status == FORWARDED_SKIPPED
+            ):
+                conn.commit()
+            else:
+                conn.execute(
+                    "UPDATE leads SET forwarded_status = ? WHERE email = ?",
+                    (status, normalized),
+                )
+                conn.commit()
         finally:
             conn.close()
     return get_lead(normalized, db_path=db_path)
+
+
+def is_safe_forward_endpoint(endpoint):
+    raw = (endpoint or "").strip()
+    if not raw:
+        return False
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    scheme = (parsed.scheme or "").lower()
+    host = (parsed.hostname or "").lower()
+    if not scheme or not parsed.netloc or not host:
+        return False
+    if scheme == "https":
+        return True
+    if scheme == "http" and host in {"localhost", "127.0.0.1"}:
+        return True
+    return False
 
 
 def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
@@ -359,6 +463,8 @@ def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
     endpoint = (os.environ.get("COLLEGECONNECT_LEAD_ENDPOINT") or "").strip()
     if not endpoint:
         return FORWARDED_SKIPPED
+    if not is_safe_forward_endpoint(endpoint):
+        return FORWARDED_FAILED
     token = (os.environ.get("COLLEGECONNECT_LEAD_TOKEN") or "").strip()
     payload = json.dumps(record).encode("utf-8")
     headers = {
@@ -370,7 +476,7 @@ def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
         headers["Authorization"] = f"Bearer {token}"
     request = Request(endpoint, data=payload, headers=headers, method="POST")
     try:
-        with urlopen(request, timeout=timeout) as response:
+        with _FORWARD_OPENER.open(request, timeout=timeout) as response:
             status = getattr(response, "status", 200) or 200
             if 200 <= int(status) < 300:
                 return FORWARDED_OK
@@ -381,30 +487,59 @@ def forward_lead(record, timeout=FORWARD_TIMEOUT_SECONDS):
         return FORWARDED_FAILED
 
 
-def capture_and_forward(email, career_interest="", db_path=None):
-    """Save locally first, then attempt optional non-blocking forwarding."""
-    record = capture_lead(email, career_interest, db_path=db_path)
+def _next_forwarded_status(current, incoming):
+    if current == FORWARDED_OK and incoming == FORWARDED_SKIPPED:
+        return FORWARDED_OK
+    return incoming
+
+
+def _apply_forwarding(record, db_path=None):
     status = forward_lead(record)
-    if status != record.get("forwarded_status"):
-        updated = update_forwarded_status(record["email"], status, db_path=db_path)
+    next_status = _next_forwarded_status(record.get("forwarded_status"), status)
+    if next_status != record.get("forwarded_status"):
+        updated = update_forwarded_status(record["email"], next_status, db_path=db_path)
         if updated:
-            record = updated
-        else:
-            record["forwarded_status"] = status
+            return updated
+        record = dict(record)
+        record["forwarded_status"] = next_status
     return record
+
+
+def capture_and_forward(email, career_interest="", db_path=None, sync=False):
+    """Save locally first, then forward in a daemon thread unless sync=True."""
+    record = capture_lead(email, career_interest, db_path=db_path)
+    if sync:
+        return _apply_forwarding(record, db_path=db_path)
+    worker = threading.Thread(
+        target=_apply_forwarding,
+        args=(record, db_path),
+        daemon=True,
+        name="lead-forward",
+    )
+    worker.start()
+    return record
+
+
+def escape_like_pattern(value):
+    return (
+        (value or "")
+        .replace("\\", "\\\\")
+        .replace("%", "\\%")
+        .replace("_", "\\_")
+    )
 
 
 def list_leads(source="", tag="", email_query="", db_path=None):
     source = (source or "").strip()
     tag = (tag or "").strip()
     email_query = normalize_email(email_query)
-    like_query = f"%{email_query}%" if email_query else ""
+    like_query = f"%{escape_like_pattern(email_query)}%" if email_query else ""
     sql = (
         "SELECT email, career_interest, source, tags, engagement_level, "
         "visit_count, created_at, last_seen_at, forwarded_status "
         "FROM leads "
         "WHERE (? = '' OR source = ?) "
-        "AND (? = '' OR email LIKE ?) "
+        "AND (? = '' OR email LIKE ? ESCAPE '\\') "
         "ORDER BY last_seen_at DESC, email ASC"
     )
     with _DB_LOCK:
@@ -464,7 +599,8 @@ def distinct_tags(db_path=None):
 
 def neutralize_csv_cell(value):
     text = "" if value is None else str(value)
-    if text.startswith(_CSV_FORMULA_PREFIXES):
+    stripped = text.lstrip(" \t\r\n")
+    if text.startswith(_CSV_FORMULA_PREFIXES) or stripped.startswith(_CSV_FORMULA_MARKERS):
         return "'" + text
     return text
 

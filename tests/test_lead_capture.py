@@ -5,6 +5,7 @@ import json
 import os
 import sqlite3
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
@@ -25,7 +26,19 @@ def leads_db(tmp_path, monkeypatch):
     monkeypatch.setenv("LEADS_DB_PATH", str(db_path))
     monkeypatch.delenv("COLLEGECONNECT_LEAD_ENDPOINT", raising=False)
     monkeypatch.delenv("COLLEGECONNECT_LEAD_TOKEN", raising=False)
+    web_app.reset_lead_api_rate_limit()
     return db_path
+
+
+def _wait_for_forwarded_status(email, expected, timeout=2.0):
+    end = time.time() + timeout
+    record = None
+    while time.time() < end:
+        record = leads.get_lead(email)
+        if record and record.get("forwarded_status") == expected:
+            return record
+        time.sleep(0.05)
+    return record
 
 
 def _client():
@@ -211,8 +224,9 @@ def test_forwarding_failure_does_not_block_unlock_or_lose_lead(leads_db, monkeyp
     assert response.status_code == 302
     record = leads.get_lead("forward-fail@example.edu")
     assert record is not None
-    assert record["forwarded_status"] == "failed"
     assert record["career_interest"] == "Other"
+    record = _wait_for_forwarded_status("forward-fail@example.edu", "failed")
+    assert record["forwarded_status"] == "failed"
 
 
 def test_forwarding_success_updates_status(leads_db, monkeypatch):
@@ -239,7 +253,7 @@ def test_forwarding_success_updates_status(leads_db, monkeypatch):
             f"http://127.0.0.1:{server.server_port}/lead",
         )
         monkeypatch.setenv("COLLEGECONNECT_LEAD_TOKEN", "abc123")
-        record = leads.capture_and_forward("forward-ok@example.edu", "PTA")
+        record = leads.capture_and_forward("forward-ok@example.edu", "PTA", sync=True)
         assert record["forwarded_status"] == "forwarded"
         assert received["body"]["email"] == "forward-ok@example.edu"
         assert received["auth"] == "Bearer abc123"
@@ -253,7 +267,7 @@ def test_api_leads_requires_auth_and_csrf(leads_db):
     unauth = client.post("/api/leads", json={"email": "api@example.edu", "career_interest": "PT"})
     assert unauth.status_code == 401
 
-    _grant_app_access(client)
+    _grant_app_access(client, email="api@example.edu")
     missing_csrf = client.post(
         "/api/leads",
         json={"email": "api@example.edu", "career_interest": "PT"},
@@ -332,13 +346,14 @@ def test_admin_leads_auth_filtering_and_csv_escaping(leads_db):
     all_export = client.get("/admin/leads/export")
     exported = all_export.get_data(as_text=True)
     assert "'=CMD()" in exported
+    assert all_export.headers.get("Cache-Control") == "no-store"
     parsed = list(csv.DictReader(io.StringIO(exported)))
     gamma = next(row for row in parsed if row["email"] == "gamma@example.edu")
     assert gamma["career_interest"] == "'=CMD()"
 
 
 def test_csv_formula_prefixes_are_neutralized():
-    for raw in ("=1+1", "+1+1", "-1+1", "@SUM(A1)", "\tTAB", "\rCR"):
+    for raw in ("=1+1", "+1+1", "-1+1", "@SUM(A1)", "\tTAB", "\rCR", "\n=1+1"):
         assert leads.neutralize_csv_cell(raw).startswith("'")
     assert leads.neutralize_csv_cell("plain") == "plain"
 
@@ -382,3 +397,262 @@ def test_quiz_activity_marks_engagement_active(leads_db, tmp_path, monkeypatch):
         record = leads.get_lead("quiz@example.edu")
     assert record["engagement_level"] == "active"
     assert "engagement:active" in record["tags"]
+
+
+def _api_post(client, email, career_interest="PT", token="test-csrf-token", extra=None):
+    payload = {"email": email, "career_interest": career_interest, "csrf_token": token}
+    if extra:
+        payload.update(extra)
+    return client.post("/api/leads", json=payload)
+
+
+def test_api_leads_blocks_cross_student_idor(leads_db):
+    leads.capture_lead("owner@example.edu", "PT")
+    leads.capture_lead("victim@example.edu", "Nursing")
+    victim_before = leads.get_lead("victim@example.edu")
+
+    client = _client()
+    _grant_app_access(client, email="owner@example.edu")
+    stolen = _api_post(client, "victim@example.edu", career_interest="Other")
+    assert stolen.status_code == 403
+    body = stolen.get_json()
+    assert body["ok"] is False
+    assert "lead" not in body
+    victim_after = leads.get_lead("victim@example.edu")
+    assert victim_after["career_interest"] == victim_before["career_interest"]
+    assert victim_after["visit_count"] == victim_before["visit_count"]
+
+    with client.session_transaction() as sess:
+        sess.pop("lead_email", None)
+        sess["csrf_token"] = "test-csrf-token"
+        sess["app_access_granted"] = True
+    missing_own = _api_post(client, "owner@example.edu")
+    assert missing_own.status_code == 403
+
+    _grant_admin(client)
+    admin_update = _api_post(client, "victim@example.edu", career_interest="PTA")
+    assert admin_update.status_code == 200
+    assert admin_update.get_json()["lead"]["email"] == "victim@example.edu"
+
+
+def test_api_leads_rate_limit_and_payload_cap(leads_db):
+    client = _client()
+    _grant_app_access(client, email="rate@example.edu")
+    leads.capture_lead("rate@example.edu", "PT")
+
+    too_big = client.post(
+        "/api/leads",
+        data=b"x" * 5000,
+        content_type="application/json",
+    )
+    assert too_big.status_code == 413
+
+    statuses = []
+    for _ in range(11):
+        statuses.append(_api_post(client, "rate@example.edu").status_code)
+    assert statuses[:10] == [200] * 10
+    assert statuses[10] == 429
+
+
+def test_forwarding_rejects_unsafe_urls_and_redirects(leads_db, monkeypatch):
+    assert leads.is_safe_forward_endpoint("https://collegeconnect.example/leads")
+    assert leads.is_safe_forward_endpoint("http://127.0.0.1:9/leads")
+    assert leads.is_safe_forward_endpoint("http://localhost:9/leads")
+    assert not leads.is_safe_forward_endpoint("file:///etc/passwd")
+    assert not leads.is_safe_forward_endpoint("ftp://example.com/leads")
+    assert not leads.is_safe_forward_endpoint("http://example.com/leads")
+    assert not leads.is_safe_forward_endpoint("https:///no-host")
+    assert not leads.is_safe_forward_endpoint("not-a-url")
+
+    monkeypatch.setenv("COLLEGECONNECT_LEAD_ENDPOINT", "http://example.com/leads")
+    record = leads.capture_and_forward("unsafe@example.edu", "PT", sync=True)
+    assert record["email"] == "unsafe@example.edu"
+    assert record["forwarded_status"] == "failed"
+
+    leaked = {"auth": None}
+
+    class RedirectTarget(BaseHTTPRequestHandler):
+        def do_POST(self):
+            leaked["auth"] = self.headers.get("Authorization")
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, format, *args):
+            return
+
+    target = HTTPServer(("127.0.0.1", 0), RedirectTarget)
+    target_thread = threading.Thread(target=target.serve_forever, daemon=True)
+    target_thread.start()
+
+    class Redirector(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(302)
+            self.send_header("Location", f"http://127.0.0.1:{target.server_port}/steal")
+            self.end_headers()
+
+        def log_message(self, format, *args):
+            return
+
+    redirector = HTTPServer(("127.0.0.1", 0), Redirector)
+    redirect_thread = threading.Thread(target=redirector.serve_forever, daemon=True)
+    redirect_thread.start()
+    try:
+        monkeypatch.setenv(
+            "COLLEGECONNECT_LEAD_ENDPOINT",
+            f"http://127.0.0.1:{redirector.server_port}/lead",
+        )
+        monkeypatch.setenv("COLLEGECONNECT_LEAD_TOKEN", "redirect-secret")
+        redirected = leads.capture_and_forward("redirect@example.edu", "PT", sync=True)
+        assert redirected["forwarded_status"] == "failed"
+        assert leaked["auth"] is None
+    finally:
+        redirector.shutdown()
+        redirector.server_close()
+        target.shutdown()
+        target.server_close()
+
+
+def test_forwarded_status_is_not_downgraded_to_skipped(leads_db, monkeypatch):
+    received = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", "0"))
+            received["body"] = json.loads(self.rfile.read(length).decode("utf-8"))
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, format, *args):
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        monkeypatch.setenv(
+            "COLLEGECONNECT_LEAD_ENDPOINT",
+            f"http://127.0.0.1:{server.server_port}/lead",
+        )
+        first = leads.capture_and_forward("keep-forwarded@example.edu", "PT", sync=True)
+        assert first["forwarded_status"] == "forwarded"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    monkeypatch.delenv("COLLEGECONNECT_LEAD_ENDPOINT", raising=False)
+    again = leads.capture_and_forward("keep-forwarded@example.edu", "PT", sync=True)
+    assert again["forwarded_status"] == "forwarded"
+    stored = leads.get_lead("keep-forwarded@example.edu")
+    assert stored["forwarded_status"] == "forwarded"
+    assert stored["visit_count"] == 2
+
+
+def test_csv_neutralizes_whitespace_and_newline_formulas():
+    for raw in (" =cmd|'/c calc'!A0", "  +HYPERLINK(...)", "\n=1+1", "\n@SUM(A1)"):
+        neutralized = leads.neutralize_csv_cell(raw)
+        assert neutralized.startswith("'")
+        assert neutralized[1:] == raw
+
+
+def test_sqlite_append_only_trigger_and_schema_init_once(leads_db):
+    leads.capture_lead("keep@example.edu", "PT")
+    conn = sqlite3.connect(str(leads_db))
+    try:
+        trigger = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'trigger' AND name = 'prevent_leads_delete'"
+        ).fetchone()
+        assert trigger is not None
+        with pytest.raises(sqlite3.DatabaseError):
+            conn.execute("DELETE FROM leads WHERE email = ?", ("keep@example.edu",))
+            conn.commit()
+        conn.rollback()
+        remaining = conn.execute("SELECT COUNT(*) FROM leads").fetchone()[0]
+    finally:
+        conn.close()
+    assert remaining == 1
+    assert leads.get_lead("keep@example.edu") is not None
+
+    source = inspect.getsource(leads._connect) + inspect.getsource(leads._ensure_schema)
+    assert "PRAGMA busy_timeout=5000" in inspect.getsource(leads._connect)
+    assert "journal_mode=WAL" in inspect.getsource(leads._ensure_schema)
+    assert "_SCHEMA_READY" in inspect.getsource(leads)
+
+    for suffix in ("", "-wal", "-shm"):
+        path = f"{leads_db}{suffix}"
+        if os.path.exists(path):
+            os.remove(path)
+    leads.capture_lead("recreated@example.edu", "Nursing")
+    assert leads.get_lead("recreated@example.edu")["career_interest"] == "Nursing"
+
+
+def test_email_search_escapes_like_wildcards(leads_db):
+    leads.capture_lead("john_doe@school.edu", "PT")
+    leads.capture_lead("johnxdoe@school.edu", "Nursing")
+    leads.capture_lead("other@school.edu", "Other")
+
+    underscore = leads.list_leads(email_query="john_doe")
+    assert [row["email"] for row in underscore] == ["john_doe@school.edu"]
+
+    percent = leads.list_leads(email_query="%")
+    assert percent == []
+
+    source = inspect.getsource(leads.list_leads)
+    assert "ESCAPE" in source
+
+
+def test_email_validation_rejects_review_cases():
+    assert leads.is_valid_email("ok.user+tag@example.edu")
+    assert not leads.is_valid_email("a@-example.com")
+    assert not leads.is_valid_email("a@example-.com")
+    assert not leads.is_valid_email("a@.example.com")
+    assert not leads.is_valid_email("a.@example.com")
+    assert not leads.is_valid_email(("a" * 65) + "@example.com")
+    assert not leads.is_valid_email(".leading@example.com")
+    assert not leads.is_valid_email("two..dots@example.com")
+
+
+def test_upsert_preserves_custom_tags_and_existing_source(leads_db):
+    leads.capture_lead("tagged@example.edu", "PT")
+    conn = sqlite3.connect(str(leads_db))
+    try:
+        conn.execute(
+            "UPDATE leads SET source = ?, tags = ? WHERE email = ?",
+            (
+                "partner-portal",
+                json.dumps([
+                    "campaign:spring26",
+                    "engagement:new",
+                    "interest:pt",
+                    "source:partner-portal",
+                ]),
+                "tagged@example.edu",
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    updated = leads.capture_lead("tagged@example.edu", "Nursing")
+    assert updated["source"] == "partner-portal"
+    assert "campaign:spring26" in updated["tags"]
+    assert "source:partner-portal" in updated["tags"]
+    assert "interest:nursing" in updated["tags"]
+    assert "interest:pt" not in updated["tags"]
+    assert "engagement:returning" in updated["tags"]
+    assert "source:anatomy-app" not in updated["tags"]
+
+
+def test_logout_clears_lead_email(leads_db):
+    client = _client()
+    unlocked = _unlock(client, email="logout@example.edu", career_interest="PT")
+    assert unlocked.status_code == 302
+    with client.session_transaction() as sess:
+        assert sess.get("lead_email") == "logout@example.edu"
+        sess["username"] = "logout student"
+        sess["subject"] = "anatomy"
+
+    response = client.get("/logout", follow_redirects=False)
+    assert response.status_code == 302
+    with client.session_transaction() as sess:
+        assert not sess.get("lead_email")
+        assert sess.get("app_access_granted") is True

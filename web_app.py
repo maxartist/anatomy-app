@@ -248,13 +248,13 @@ def _clear_user_session():
         "app_access_granted": session.get("app_access_granted"),
         "admin_access_granted": session.get("admin_access_granted"),
         "subject": session.get("subject"),
-        "lead_email": session.get("lead_email"),
         "csrf_token": session.get("csrf_token"),
     }
     session.clear()
     for key, value in keep.items():
         if value:
             session[key] = value
+    session.pop("lead_email", None)
 
 
 def _b64url_decode(text):
@@ -432,6 +432,46 @@ def _mark_lead_quiz_activity():
         leads.mark_engagement_active(email)
     except Exception:
         app.logger.exception("Lead engagement update failed")
+
+
+LEAD_API_MAX_BYTES = 4096
+LEAD_API_RATE_LIMIT = 10
+LEAD_API_RATE_WINDOW_SECONDS = 60
+_LEAD_API_HITS = {}
+_LEAD_API_HITS_LOCK = threading.Lock()
+
+
+def reset_lead_api_rate_limit():
+    with _LEAD_API_HITS_LOCK:
+        _LEAD_API_HITS.clear()
+
+
+def _lead_api_client_key():
+    forwarded = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    ip = forwarded or (request.remote_addr or "unknown")
+    session_key = session.get("csrf_token") or session.get("lead_email") or "anon"
+    return f"{ip}|{session_key}"
+
+
+def _lead_api_rate_limited():
+    now = time.time()
+    key = _lead_api_client_key()
+    with _LEAD_API_HITS_LOCK:
+        hits = [stamp for stamp in _LEAD_API_HITS.get(key, []) if now - stamp < LEAD_API_RATE_WINDOW_SECONDS]
+        if len(hits) >= LEAD_API_RATE_LIMIT:
+            _LEAD_API_HITS[key] = hits
+            return True
+        hits.append(now)
+        _LEAD_API_HITS[key] = hits
+        return False
+
+
+def _lead_api_payload_too_large():
+    length = request.content_length
+    if length is not None and length > LEAD_API_MAX_BYTES:
+        return True
+    raw = request.get_data(cache=True) or b""
+    return len(raw) > LEAD_API_MAX_BYTES
 
 
 def _parse_passage_updates(raw_text):
@@ -1148,6 +1188,10 @@ def api_leads():
         return jsonify({"ok": False, "error": "unauthorized"}), 401
     if request.method == "GET":
         return jsonify({"ok": True, "csrf_token": _csrf_token()})
+    if _lead_api_payload_too_large():
+        return jsonify({"ok": False, "error": "payload_too_large"}), 413
+    if _lead_api_rate_limited():
+        return jsonify({"ok": False, "error": "rate_limited"}), 429
     if not _origin_ok() or not _csrf_ok():
         return jsonify({"ok": False, "error": "csrf"}), 403
 
@@ -1159,12 +1203,31 @@ def api_leads():
     if not leads.is_valid_email(email):
         return jsonify({"ok": False, "error": "invalid_email"}), 400
 
+    if not _is_admin_user():
+        own_email = leads.normalize_email(session.get("lead_email") or "")
+        if not own_email or email != own_email:
+            return jsonify({"ok": False, "error": "forbidden"}), 403
+
     record = _capture_lead_safely(email, career_interest)
     if not record:
         stored = leads.get_lead(email)
         if not stored:
             return jsonify({"ok": False, "error": "save_failed"}), 500
         record = stored
+    if not _is_admin_user():
+        session["lead_email"] = email
+        own_record = {
+            "email": record.get("email"),
+            "career_interest": record.get("career_interest"),
+            "source": record.get("source"),
+            "tags": record.get("tags"),
+            "engagement_level": record.get("engagement_level"),
+            "visit_count": record.get("visit_count"),
+            "created_at": record.get("created_at"),
+            "last_seen_at": record.get("last_seen_at"),
+            "forwarded_status": record.get("forwarded_status"),
+        }
+        return jsonify({"ok": True, "lead": own_record})
     session["lead_email"] = email
     return jsonify({"ok": True, "lead": record})
 
@@ -3517,6 +3580,7 @@ def admin_leads_export():
     csv_text = leads.leads_to_csv(filtered)
     response = app.response_class(csv_text, mimetype="text/csv")
     response.headers["Content-Disposition"] = "attachment; filename=anatomy-leads.csv"
+    response.headers["Cache-Control"] = "no-store"
     return response
 
 
