@@ -561,6 +561,12 @@ def get_user(progress, username):
 
             "algebra":       _empty_algebra_data(),
 
+            "study_dates":   [],
+
+            "sm2_reviewed_today": 0,
+
+            "sm2_reviewed_date": None,
+
         }
 
     else:
@@ -594,6 +600,11 @@ def get_user(progress, username):
 
         # Clinical 3D quiz stars (added v3)
         user.setdefault("clinical3d_stars", [])
+
+        # Daily study tracking (added for streaks / today's review summary).
+        user.setdefault("study_dates", [])
+        user.setdefault("sm2_reviewed_today", 0)
+        user.setdefault("sm2_reviewed_date", None)
 
     return progress["users"][key]
 
@@ -1937,6 +1948,383 @@ def update_global_streak(user):
 
     user["daily_streak"]    = streak
     user["daily_last_date"] = today
+
+
+STUDY_DATES_CAP = 800
+EXAM_QUESTION_COUNTS = (10, 20, 30)
+EXAM_TIME_LIMITS_MINUTES = (10, 20, 30)
+
+# Body-system groups used by timed exam mode and score breakdowns.
+EXAM_BODY_SYSTEMS = (
+    {"id": "foundation", "name": "Foundation", "chapters": (1, 2, 3, 4)},
+    {"id": "skeletal", "name": "Skeletal", "chapters": (5, 6, 7, 8, 9)},
+    {"id": "muscular", "name": "Muscular", "chapters": (10, 11)},
+    {"id": "nervous", "name": "Nervous", "chapters": (12, 13, 14, 15, 16)},
+    {"id": "endocrine", "name": "Endocrine", "chapters": (17,)},
+    {"id": "cardiovascular", "name": "Cardiovascular", "chapters": (18, 19, 20)},
+    {"id": "immune", "name": "Lymph and Immune", "chapters": (21,)},
+    {"id": "respiratory", "name": "Respiratory", "chapters": (22,)},
+    {"id": "digestive", "name": "Digestive", "chapters": (23, 24)},
+    {"id": "urinary", "name": "Urinary and Fluid", "chapters": (25, 26)},
+    {"id": "reproductive", "name": "Reproductive and Development", "chapters": (27, 28)},
+)
+
+
+def _normalize_study_dates(raw_dates):
+    """Return unique YYYY-MM-DD study dates in America/New_York calendar order."""
+    dates = []
+    seen = set()
+    if not isinstance(raw_dates, (list, tuple)):
+        return dates
+    for value in raw_dates:
+        parsed = spaced_repetition.parse_iso_date(value)
+        if parsed is None:
+            continue
+        iso = parsed.isoformat()
+        if iso in seen:
+            continue
+        seen.add(iso)
+        dates.append(iso)
+    dates.sort()
+    if len(dates) > STUDY_DATES_CAP:
+        dates = dates[-STUDY_DATES_CAP:]
+    return dates
+
+
+def _study_date_objects(user, today=None):
+    dates = []
+    for iso in _normalize_study_dates((user or {}).get("study_dates")):
+        parsed = spaced_repetition.parse_iso_date(iso)
+        if parsed is not None:
+            dates.append(parsed)
+    last = spaced_repetition.parse_iso_date((user or {}).get("daily_last_date"))
+    if last is not None and last not in dates:
+        dates.append(last)
+        dates.sort()
+    return dates
+
+
+def record_study_activity(user, today=None, review=False):
+    """Record a study day after a quiz or SM-2 review answer.
+
+    Dates are stored as YYYY-MM-DD strings in the app timezone (America/New_York).
+    Existing daily_streak fields stay in sync for older dashboard chips.
+    """
+    if not isinstance(user, dict):
+        return user
+    today = today or spaced_repetition.app_today()
+    today_iso = today.isoformat() if hasattr(today, "isoformat") else str(today)
+    dates = _normalize_study_dates(user.get("study_dates"))
+    if today_iso not in dates:
+        dates.append(today_iso)
+        dates.sort()
+        if len(dates) > STUDY_DATES_CAP:
+            dates = dates[-STUDY_DATES_CAP:]
+    user["study_dates"] = dates
+    update_global_streak(user)
+
+    if review:
+        if user.get("sm2_reviewed_date") != today_iso:
+            user["sm2_reviewed_today"] = 0
+            user["sm2_reviewed_date"] = today_iso
+        user["sm2_reviewed_today"] = int(user.get("sm2_reviewed_today") or 0) + 1
+    return user
+
+
+def compute_study_streaks(user, today=None):
+    """Return current and longest consecutive-day study streaks.
+
+    A streak stays alive when the student studied today or yesterday.
+    A gap of two or more days resets the current streak to 0.
+    """
+    today = today or spaced_repetition.app_today()
+    dates = _study_date_objects(user, today=today)
+    longest = 0
+    run = 0
+    previous = None
+    for day in dates:
+        if previous is not None and (day - previous).days == 1:
+            run += 1
+        else:
+            run = 1
+        if run > longest:
+            longest = run
+        previous = day
+
+    current = 0
+    if dates:
+        last = dates[-1]
+        gap = (today - last).days
+        if 0 <= gap <= 1:
+            current = 1
+            for index in range(len(dates) - 2, -1, -1):
+                if (dates[index + 1] - dates[index]).days == 1:
+                    current += 1
+                else:
+                    break
+    return {
+        "current_streak_days": int(current),
+        "longest_streak_days": int(longest),
+        "studied_today": bool(dates and dates[-1] == today),
+        "last_study_date": dates[-1].isoformat() if dates else None,
+    }
+
+
+def reviewed_today_count(user, today=None):
+    """Return how many SM-2 review answers were completed today."""
+    today = today or spaced_repetition.app_today()
+    today_iso = today.isoformat() if hasattr(today, "isoformat") else str(today)
+    if not isinstance(user, dict):
+        return 0
+    if user.get("sm2_reviewed_date") != today_iso:
+        return 0
+    try:
+        count = int(user.get("sm2_reviewed_today") or 0)
+    except (TypeError, ValueError):
+        return 0
+    return max(0, count)
+
+
+def today_review_summary(user, today=None):
+    """Today's SM-2 review progress for the home dashboard."""
+    today = today or spaced_repetition.app_today()
+    due = get_due_reviews(user, today=today)
+    reviewed_today = reviewed_today_count(user, today=today)
+    due_remaining = int(due.get("due_count") or 0)
+    total_today = reviewed_today + due_remaining
+    pct = int(round((reviewed_today / total_today) * 100)) if total_today else 0
+    return {
+        "reviewed_today": reviewed_today,
+        "due_remaining": due_remaining,
+        "total_today": total_today,
+        "pct": pct,
+        "today": today.isoformat() if hasattr(today, "isoformat") else str(today),
+    }
+
+
+def study_dashboard_summary(user, today=None):
+    """Combined streak + today's review payload for the home card."""
+    today = today or spaced_repetition.app_today()
+    streaks = compute_study_streaks(user, today=today)
+    review = today_review_summary(user, today=today)
+    summary = {}
+    summary.update(streaks)
+    summary.update(review)
+    return summary
+
+
+def chapter_body_system(ch_num):
+    """Return the exam body-system dict for a chapter number."""
+    try:
+        chapter = int(ch_num)
+    except (TypeError, ValueError):
+        return {"id": "other", "name": "Other", "chapters": ()}
+    for system in EXAM_BODY_SYSTEMS:
+        if chapter in system["chapters"]:
+            return system
+    return {"id": "other", "name": "Other", "chapters": ()}
+
+
+def _chapter_question_states(user, ch_num):
+    ch_key = f"ch{int(ch_num):02d}"
+    chapters = (user or {}).get("chapters") if isinstance(user, dict) else {}
+    bucket = chapters.get(ch_key, {}) if isinstance(chapters, dict) else {}
+    questions = bucket.get("questions", {}) if isinstance(bucket, dict) else {}
+    return questions if isinstance(questions, dict) else {}
+
+
+def chapter_mastery_rows(user, today=None):
+    """Per-chapter mastery using progress, SM-2 accuracy, and overdue counts."""
+    today = today or spaced_repetition.app_today()
+    due = get_due_reviews(user, today=today)
+    overdue_by_chapter = {}
+    due_by_chapter = {}
+    for item in due.get("items") or []:
+        chapter = item.get("chapter")
+        if not chapter:
+            continue
+        due_by_chapter[chapter] = due_by_chapter.get(chapter, 0) + 1
+        if item.get("overdue"):
+            overdue_by_chapter[chapter] = overdue_by_chapter.get(chapter, 0) + 1
+
+    rows = []
+    for ch in load_chapters_index():
+        ch_num = int(ch["chapter"])
+        available = int(ch.get("count") or 0)
+        questions = load_chapter_questions(ch_num)
+        if questions:
+            available = len(questions)
+        states = _chapter_question_states(user, ch_num)
+        mastered = 0
+        attempted = 0
+        seen_total = 0
+        correct_total = 0
+        accurate_cards = 0
+        for question in questions:
+            state = states.get(question["id"]) if isinstance(states.get(question["id"]), dict) else {}
+            times_seen = _safe_count(state.get("times_seen"), 0)
+            times_correct = _safe_count(state.get("times_correct"), 0)
+            if state.get("mastered"):
+                mastered += 1
+            if times_seen > 0 or spaced_repetition.has_been_reviewed(state):
+                attempted += 1
+                seen_total += times_seen
+                correct_total += times_correct
+                if times_seen > 0 and (times_correct / times_seen) >= 0.7:
+                    accurate_cards += 1
+        mastered_ratio = (mastered / available) if available else 0.0
+        accuracy_ratio = (correct_total / seen_total) if seen_total else 0.0
+        accurate_ratio = (accurate_cards / attempted) if attempted else 0.0
+        if attempted == 0:
+            mastery_pct = 0
+        else:
+            mastery_pct = int(round(100 * (
+                (0.55 * mastered_ratio) + (0.25 * accuracy_ratio) + (0.20 * accurate_ratio)
+            )))
+            mastery_pct = max(0, min(100, mastery_pct))
+        overdue_count = int(overdue_by_chapter.get(ch_num, 0))
+        due_count = int(due_by_chapter.get(ch_num, 0))
+        system = chapter_body_system(ch_num)
+        rows.append({
+            "chapter": ch_num,
+            "title": ch.get("title") or f"Chapter {ch_num}",
+            "available": available,
+            "attempted": attempted,
+            "mastered": mastered,
+            "accurate_cards": accurate_cards,
+            "accuracy_pct": int(round(accuracy_ratio * 100)) if seen_total else 0,
+            "mastery_pct": mastery_pct,
+            "overdue_count": overdue_count,
+            "due_count": due_count,
+            "system_id": system["id"],
+            "system_name": system["name"],
+            "has_progress": attempted > 0,
+        })
+    return rows
+
+
+def pick_weakest_chapter(user, today=None):
+    """Pick the chapter with the lowest mastery, then the most overdue reviews.
+
+    Falls back to Chapter 1 when the student has no chapter progress yet.
+    """
+    rows = chapter_mastery_rows(user, today=today)
+    if not rows:
+        return 1
+    if not any(row.get("has_progress") for row in rows):
+        return 1
+    weakest = min(
+        rows,
+        key=lambda row: (
+            int(row.get("mastery_pct") or 0),
+            -int(row.get("overdue_count") or 0),
+            -int(row.get("due_count") or 0),
+            int(row.get("chapter") or 99),
+        ),
+    )
+    return int(weakest.get("chapter") or 1)
+
+
+def resolve_exam_chapters(scope="all", chapters=None, systems=None):
+    """Return a sorted unique chapter list for an exam scope."""
+    valid = {int(ch["chapter"]) for ch in load_chapters_index()}
+    selected = set()
+    scope = (scope or "all").strip().lower()
+    if scope == "all" and not chapters and not systems:
+        return sorted(valid)
+    for value in chapters or []:
+        try:
+            ch_num = int(value)
+        except (TypeError, ValueError):
+            continue
+        if ch_num in valid:
+            selected.add(ch_num)
+    system_ids = {(system.get("id") or "") for system in EXAM_BODY_SYSTEMS}
+    for value in systems or []:
+        system_id = str(value or "").strip().lower()
+        if system_id not in system_ids:
+            continue
+        for system in EXAM_BODY_SYSTEMS:
+            if system["id"] == system_id:
+                selected.update(system["chapters"])
+    if not selected and scope == "all":
+        return sorted(valid)
+    return sorted(ch for ch in selected if ch in valid)
+
+
+def build_exam_quiz(user, chapter_nums, count):
+    """Build a mixed-chapter exam question list and qid→chapter map."""
+    chapters = resolve_exam_chapters(scope="selected", chapters=chapter_nums)
+    try:
+        wanted = int(count)
+    except (TypeError, ValueError):
+        wanted = 10
+    if wanted not in EXAM_QUESTION_COUNTS:
+        wanted = 10
+    questions, qid_setid = build_custom_quiz(
+        user, chapters, wanted, topics=None, include_mastered=True
+    )
+    qid_chapter = {}
+    for qid, set_id in qid_setid.items():
+        if isinstance(set_id, str) and set_id.startswith("ch") and set_id[2:].isdigit():
+            qid_chapter[qid] = int(set_id[2:])
+    return questions, qid_setid, qid_chapter
+
+
+def exam_score_breakdown(answer_log, qid_chapter):
+    """Score an exam by chapter and body system from {qid: correct_bool}."""
+    chapter_titles = {
+        int(ch["chapter"]): ch.get("title") or f"Chapter {int(ch['chapter'])}"
+        for ch in load_chapters_index()
+    }
+    by_chapter = {}
+    by_system = {}
+    correct = 0
+    total = 0
+    for qid, is_correct in (answer_log or {}).items():
+        total += 1
+        chapter = qid_chapter.get(qid)
+        try:
+            chapter = int(chapter)
+        except (TypeError, ValueError):
+            chapter = None
+        hit = 1 if is_correct else 0
+        correct += hit
+        if chapter:
+            bucket = by_chapter.setdefault(chapter, {
+                "chapter": chapter,
+                "title": chapter_titles.get(chapter, f"Chapter {chapter}"),
+                "correct": 0,
+                "total": 0,
+            })
+            bucket["total"] += 1
+            bucket["correct"] += hit
+            system = chapter_body_system(chapter)
+            sys_bucket = by_system.setdefault(system["id"], {
+                "id": system["id"],
+                "name": system["name"],
+                "correct": 0,
+                "total": 0,
+            })
+            sys_bucket["total"] += 1
+            sys_bucket["correct"] += hit
+
+    def _with_pct(row):
+        row = dict(row)
+        row["pct"] = int(round((row["correct"] / row["total"]) * 100)) if row["total"] else 0
+        return row
+
+    chapters = [_with_pct(by_chapter[key]) for key in sorted(by_chapter)]
+    systems = [_with_pct(by_system[system["id"]]) for system in EXAM_BODY_SYSTEMS if system["id"] in by_system]
+    if "other" in by_system:
+        systems.append(_with_pct(by_system["other"]))
+    return {
+        "correct": correct,
+        "total": total,
+        "pct": int(round((correct / total) * 100)) if total else 0,
+        "chapters": chapters,
+        "systems": systems,
+    }
 
 
 

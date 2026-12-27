@@ -651,6 +651,8 @@ def is_safe_forward_endpoint(endpoint):
         return False
     scheme = (parsed.scheme or "").lower()
     host = (parsed.hostname or "").lower()
+    if parsed.username or parsed.password:
+        return False
     if not scheme or not parsed.netloc or not host:
         return False
     if scheme == "https":

@@ -467,6 +467,9 @@ def test_forwarding_rejects_unsafe_urls_and_redirects(leads_db, monkeypatch):
     assert not leads.is_safe_forward_endpoint("http://example.com/leads")
     assert not leads.is_safe_forward_endpoint("https:///no-host")
     assert not leads.is_safe_forward_endpoint("not-a-url")
+    assert not leads.is_safe_forward_endpoint("https://user:pass@collegeconnect.example/leads")
+    assert not leads.is_safe_forward_endpoint("https://user@collegeconnect.example/leads")
+    assert not leads.is_safe_forward_endpoint("http://user:pass@127.0.0.1:9/leads")
 
     monkeypatch.setenv("COLLEGECONNECT_LEAD_ENDPOINT", "http://example.com/leads")
     record = leads.capture_and_forward("unsafe@example.edu", "PT", sync=True)

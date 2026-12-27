@@ -51,6 +51,61 @@
     </div>
   </section>
 
+  <section class="surface-card study-streak-card" aria-labelledby="study-streak-heading">
+    <div class="study-streak-head">
+      <div>
+        <div class="eyebrow">Daily Study</div>
+        <h2 id="study-streak-heading">Study Streak and Today's Review</h2>
+        {% if study_summary and study_summary.current_streak_days %}
+        <p class="review-due-empty">
+          You studied {{ study_summary.current_streak_days }} day{% if study_summary.current_streak_days != 1 %}s{% endif %} in a row.
+          Your longest streak is {{ study_summary.longest_streak_days }} day{% if study_summary.longest_streak_days != 1 %}s{% endif %}.
+        </p>
+        {% else %}
+        <p class="review-due-empty">Study today to start a streak. Come back tomorrow to keep it going.</p>
+        {% endif %}
+      </div>
+      <div class="review-due-count">
+        <strong>{{ study_summary.current_streak_days if study_summary else 0 }}</strong>
+        <span>day streak</span>
+      </div>
+    </div>
+    <div class="study-streak-stats">
+      <div>
+        <strong>{{ study_summary.longest_streak_days if study_summary else 0 }}</strong>
+        <span>Longest streak</span>
+      </div>
+      <div>
+        <strong>{{ study_summary.reviewed_today if study_summary else 0 }}</strong>
+        <span>Reviewed today</span>
+      </div>
+      <div>
+        <strong>{{ study_summary.due_remaining if study_summary else 0 }}</strong>
+        <span>Still due</span>
+      </div>
+    </div>
+    {% set review_total = study_summary.total_today if study_summary else 0 %}
+    {% set review_done = study_summary.reviewed_today if study_summary else 0 %}
+    {% set review_pct = study_summary.pct if study_summary else 0 %}
+    <p class="review-due-empty">
+      {% if review_total %}
+      Today's review: {{ review_done }} of {{ review_total }} done.
+      {% else %}
+      No review questions are waiting today.
+      {% endif %}
+    </p>
+    <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ review_pct }}" aria-label="Today's review progress">
+      <div class="progress-fill" style="width:{{ review_pct }}%; background:#6b8f3e;"></div>
+    </div>
+    <div class="review-due-actions study-streak-actions">
+      {% if study_summary and study_summary.due_remaining %}
+      <a href="{{ url_for('review_due') }}" class="btn btn-primary">Start Review</a>
+      {% endif %}
+      <a href="{{ url_for('exam_setup') }}" class="btn btn-muted">Timed Exam</a>
+      <a href="{{ url_for('practice_weakest') }}" class="btn btn-muted">Practice Weakest Chapter</a>
+    </div>
+  </section>
+
   <section class="surface-card review-due-card" aria-labelledby="review-due-heading">
     <div class="review-due-head">
       <div>
@@ -270,6 +325,37 @@
     <a href="{{ url_for('stats') }}" class="btn btn-primary">📊 Stats</a>
     <a href="{{ url_for('diagrams') }}" class="btn btn-dark">🖼 Diagrams</a>
   </section>
+  <p class="collegeconnect-cta-row">
+    <a href="https://collegeconnect.biz"
+       class="collegeconnect-cta"
+       data-funnel-cta="cta_footer"
+       rel="noopener noreferrer">CollegeConnect</a>
+  </p>
 </div>
+<script>
+(function () {
+  var links = document.querySelectorAll("[data-funnel-cta]");
+  if (!links.length) return;
+  var token = {{ csrf_token|tojson }};
+  links.forEach(function (link) {
+    link.addEventListener("click", function () {
+      var context = link.getAttribute("data-funnel-cta") || "cta_footer";
+      var body = JSON.stringify({
+        event_name: "collegeconnect_cta_clicked",
+        chapter_or_context: context,
+        csrf_token: token
+      });
+      try {
+        fetch("/api/funnel-event", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
+          body: body,
+          keepalive: true
+        }).catch(function () {});
+      } catch (err) {}
+    });
+  });
+})();
+</script>
 
 {% endblock %}

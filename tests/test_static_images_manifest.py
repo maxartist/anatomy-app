@@ -91,6 +91,39 @@ def test_verifier_catches_hash_mismatches(tmp_path):
     assert "static/images/changed.jpeg" in summary
 
 
+def test_manifest_rejects_noncanonical_duplicate_paths(tmp_path):
+    digest = _sha256_bytes(b"diagram")
+    manifest = tmp_path / "dup.tsv"
+    manifest.write_text(
+        "static/images/diagram.png\t{digest}\n"
+        "static/images/./diagram.png\t{digest}\n".format(digest=digest),
+        encoding="utf-8",
+    )
+    with pytest.raises(verify_static_images.ManifestError):
+        verify_static_images.parse_manifest(manifest)
+
+    slash_manifest = tmp_path / "slash.tsv"
+    slash_manifest.write_text(
+        f"static/images//diagram.png\t{digest}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(verify_static_images.ManifestError):
+        verify_static_images.parse_manifest(slash_manifest)
+
+
+def test_manifest_rejects_null_bytes_and_undecodable_text(tmp_path):
+    digest = _sha256_bytes(b"diagram")
+    nul_manifest = tmp_path / "nul.tsv"
+    nul_manifest.write_bytes(f"static/images/ok.jpeg\x00\t{digest}\n".encode("utf-8"))
+    with pytest.raises(verify_static_images.ManifestError):
+        verify_static_images.parse_manifest(nul_manifest)
+
+    bad_utf = tmp_path / "badutf.tsv"
+    bad_utf.write_bytes(b"static/images/ok.jpeg\t" + (b"a" * 64) + b"\n\xff")
+    with pytest.raises(verify_static_images.ManifestError):
+        verify_static_images.parse_manifest(bad_utf)
+
+
 def test_malformed_manifest_is_rejected(tmp_path):
     manifest = tmp_path / "bad.tsv"
     manifest.write_text("static/images/ok.jpeg not-a-hash\n", encoding="utf-8")

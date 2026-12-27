@@ -43,6 +43,9 @@
       {% endif %}
       <a href="{{ url_for('stats') }}" class="{% if ep == 'stats' %}active{% endif %}" {% if ep == 'stats' %}aria-current="page"{% endif %}>Progress</a>
       <a href="{{ url_for('chapters') }}" class="{% if chapters_active %}active{% endif %}" {% if chapters_active %}aria-current="page"{% endif %}>Chapters</a>
+      {% if session.subject != 'algebra' %}
+      <a href="{{ url_for('exam_setup') }}" class="{% if ep in ['exam_setup', 'exam_take', 'exam_results', 'exam_finish'] %}active{% endif %}" {% if ep in ['exam_setup', 'exam_take', 'exam_results', 'exam_finish'] %}aria-current="page"{% endif %}>Exam</a>
+      {% endif %}
     </div>
     <div class="nav-more">
       <button type="button" id="nav-more-toggle" class="nav-more-toggle"
