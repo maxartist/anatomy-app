@@ -28,7 +28,7 @@ import time
 import base64
 import hashlib
 import hmac
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 from urllib.request import Request, urlopen
 import smtplib
 from email.mime.text import MIMEText
@@ -100,6 +100,13 @@ APP_ACCESS_MAX_FAILS = int(os.environ.get("APP_ACCESS_MAX_FAILS", "5"))
 APP_ACCESS_LOCK_SECONDS = int(os.environ.get("APP_ACCESS_LOCK_SECONDS", "300"))
 AP_SSO_SHARED_SECRET = os.environ.get("AP_SSO_SHARED_SECRET", "").strip()  # empty disables /sso
 AP_SSO_MAX_AGE_SECONDS = int(os.environ.get("AP_SSO_MAX_AGE_SECONDS", "300"))
+COLLEGECONNECT_SSO_URL = (
+    os.environ.get("COLLEGECONNECT_SSO_URL", "").strip()
+    or "https://collegeconnect.biz/profile/ap-sso?provider=google"
+)
+_SSO_NONCE_MAX_ENTRIES = 4096
+_SSO_SEEN_NONCES = {}
+_SSO_NONCE_LOCK = threading.Lock()
 _GOOGLE_PHOTO_HOST_SUFFIXES = (
     "googleusercontent.com",
     "ggpht.com",
@@ -356,7 +363,96 @@ def _verify_ap_sso_token(token):
     payload["user_key"] = user_key
     payload["name"] = name
     payload["picture"] = str(payload.get("picture") or "").strip()
+    payload["nonce"] = str(payload.get("nonce") or "").strip()
+    payload["exp"] = exp
     return payload
+
+
+def reset_sso_nonce_cache():
+    with _SSO_NONCE_LOCK:
+        _SSO_SEEN_NONCES.clear()
+
+
+def _sso_enabled():
+    return bool((AP_SSO_SHARED_SECRET or "").strip())
+
+
+def _google_sso_start_url(raw_next=None):
+    """Build the CollegeConnect Google SSO start URL, forwarding a safe relative next."""
+    if not _sso_enabled():
+        return ""
+    base = (COLLEGECONNECT_SSO_URL or "").strip() or (
+        "https://collegeconnect.biz/profile/ap-sso?provider=google"
+    )
+    raw_next = (raw_next or "").strip()
+    if not raw_next:
+        return base
+    safe_next = _safe_next_url(raw_next, default="")
+    if not safe_next:
+        return base
+    separator = "&" if "?" in base else "?"
+    return f"{base}{separator}next={quote(safe_next, safe='')}"
+
+
+def _consume_sso_nonce(nonce, exp):
+    """Record a one-time SSO nonce until exp. Missing nonce is allowed; replay is not."""
+    nonce = str(nonce or "").strip()
+    if not nonce:
+        return True
+    if len(nonce) > 128:
+        return False
+    now = int(time.time())
+    try:
+        expires_at = int(exp or 0)
+    except (TypeError, ValueError):
+        expires_at = 0
+    if expires_at <= now:
+        return False
+    with _SSO_NONCE_LOCK:
+        expired = [key for key, until in _SSO_SEEN_NONCES.items() if until <= now]
+        for key in expired:
+            _SSO_SEEN_NONCES.pop(key, None)
+        if nonce in _SSO_SEEN_NONCES:
+            return False
+        if len(_SSO_SEEN_NONCES) >= _SSO_NONCE_MAX_ENTRIES:
+            oldest = min(_SSO_SEEN_NONCES, key=_SSO_SEEN_NONCES.get)
+            _SSO_SEEN_NONCES.pop(oldest, None)
+        _SSO_SEEN_NONCES[nonce] = expires_at
+        return True
+
+
+def _sso_secure_response(response):
+    if not hasattr(response, "headers"):
+        response = app.make_response(response)
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+def _resolve_sso_profile_key(users, user_key):
+    """Reuse only a profile already bound to this SSO user_key; never match by display name."""
+    user_key = (user_key or "").strip().lower()
+    if not user_key or not isinstance(users, dict):
+        return None
+    for key, profile in users.items():
+        if not isinstance(profile, dict):
+            continue
+        bound = str(profile.get("sso_user_key") or "").strip().lower()
+        if bound == user_key:
+            return key
+    existing = users.get(user_key)
+    if not isinstance(existing, dict):
+        return user_key
+    bound = str(existing.get("sso_user_key") or "").strip().lower()
+    if bound == user_key:
+        return user_key
+    # The user_key slot is occupied by a local or differently bound profile.
+    suffix = 1
+    candidate = f"{user_key}-sso"
+    while candidate in users:
+        suffix += 1
+        candidate = f"{user_key}-sso{suffix}"
+    return candidate
 
 
 def _sync_avatar_from_google_photo(username, photo_url):
@@ -1566,6 +1662,7 @@ def access_login():
         career_interest_choices=leads.CAREER_INTERESTS,
         qa_mode=qa_mode,
         attribution=attribution,
+        google_sso_url=_google_sso_start_url(request.values.get("next")),
     )
 
 
@@ -2078,31 +2175,33 @@ def set_subject(name):
 @app.route("/sso")
 def sso_login():
     """Signed SSO handoff from College Connect to auto-select the matching A&P student profile."""
+    fail_redirect = _sso_secure_response(
+        redirect(url_for("access_login", next=url_for("login")))
+    )
     payload = _verify_ap_sso_token(request.args.get("token", ""))
     if not payload:
-        return redirect(url_for("access_login", next=url_for("login")))
+        return fail_redirect
 
     display_name = payload.get("name", "").strip()
     canonical_user_key = (payload.get("user_key") or "").strip().lower()
-    if not canonical_user_key:
-        canonical_user_key = display_name.lower().strip()
-    if not display_name:
-        return redirect(url_for("access_login", next=url_for("login")))
+    if not display_name or not canonical_user_key:
+        return fail_redirect
+    if not _consume_sso_nonce(payload.get("nonce"), payload.get("exp")):
+        return fail_redirect
 
     progress = _progress()
     users = progress.setdefault("users", {}) if isinstance(progress, dict) else {}
-    target_key = canonical_user_key
-    legacy_key = display_name.lower().strip()
+    target_key = _resolve_sso_profile_key(users, canonical_user_key)
+    if not target_key:
+        return fail_redirect
 
-    # Backward-compatible migration: if this is the first SSO login for this identity,
-    # and an old name-based user exists, keep that history instead of creating a duplicate.
-    if target_key not in users and legacy_key in users and isinstance(users.get(legacy_key), dict):
-        legacy_user = users.get(legacy_key, {})
-        bound = str(legacy_user.get("sso_user_key") or "").strip().lower()
-        if not bound or bound == canonical_user_key:
-            target_key = legacy_key
+    existing = users.get(target_key)
+    if isinstance(existing, dict) and existing.get("blocked"):
+        return fail_redirect
 
     user = logic.get_user(progress, target_key)
+    if user.get("blocked"):
+        return fail_redirect
     user["display_name"] = display_name
     user["sso_user_key"] = canonical_user_key
     _save(progress)
@@ -2115,7 +2214,8 @@ def sso_login():
         session["subject"] = "anatomy"
 
     _sync_avatar_from_google_photo(target_key, payload.get("picture", ""))
-    return redirect(url_for("home"))
+    next_url = _safe_next_url(request.args.get("next"), default=url_for("home"))
+    return _sso_secure_response(redirect(next_url))
 
 
 @app.route("/switch-to-algebra")

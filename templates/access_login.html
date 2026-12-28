@@ -63,6 +63,11 @@
       </button>
     </form>
 
+    {% if google_sso_url %}
+    <div class="access-divider" role="separator" aria-label="or"><span>or</span></div>
+    <a class="btn btn-google btn-full" href="{{ google_sso_url }}" rel="nofollow">Continue with Google</a>
+    {% endif %}
+
     <p style="font-size:.8rem; color:var(--muted); margin-top:10px; font-family:Arial,sans-serif;">
       Access stays remembered on this browser for up to 30 days.
     </p>
