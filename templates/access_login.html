@@ -13,7 +13,7 @@
     </div>
 
     <div class="access-privacy-note">
-      We'll use your email for study updates and matching healthcare program info from CollegeConnect.
+      Optional — enter your email for study updates and matching healthcare program info from CollegeConnect.
     </div>
 
     {% if error %}
@@ -46,8 +46,8 @@
       <label for="password">Password</label>
       <input type="password" id="password" name="password" autocomplete="current-password" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
 
-      <label for="email">Email <span style="font-weight:normal; color:var(--muted);">(required)</span></label>
-      <input type="email" id="email" name="email" autocomplete="email" required
+      <label for="email">Email <span style="font-weight:normal; color:var(--muted);">(optional)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email"
              value="{{ email_value }}" {% if lock_remaining and lock_remaining > 0 %}disabled{% endif %}>
 
       <label for="career_interest">Career interest <span style="font-weight:normal; color:var(--muted);">(optional)</span></label>
@@ -80,7 +80,7 @@
       if (!emailInput || emailInput.disabled) return;
       var email = (emailInput.value || "").trim();
       var looksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!email || !looksValid) {
+      if (email && !looksValid) {
         event.preventDefault();
         emailInput.focus();
         emailInput.setCustomValidity("Enter a valid email address.");

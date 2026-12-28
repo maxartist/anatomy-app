@@ -59,9 +59,9 @@ FORWARDED_FAILED = "failed"
 # Canonical CollegeConnect notice shown on /access. Keep this string identical
 # to templates/access_login.html so stored SHA-256 digests stay auditable.
 CONSENT_TEXT = (
-    "We'll use your email for study updates and matching healthcare program info from CollegeConnect."
+    "Optional — enter your email for study updates and matching healthcare program info from CollegeConnect."
 )
-CONSENT_TEXT_VERSION = "v1-2026-12-27"
+CONSENT_TEXT_VERSION = "v2-2026-12-28"
 CONSENT_TEXT_SHA256 = hashlib.sha256(CONSENT_TEXT.encode("utf-8")).hexdigest()
 
 _LOCAL_RE = re.compile(r"^[a-z0-9._%+\-]+$")

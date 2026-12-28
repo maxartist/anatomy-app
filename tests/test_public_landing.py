@@ -16,7 +16,7 @@ SUBHEAD = (
 SAMPLE_PROMPT = "Try 4 sample questions right now — no sign-up needed."
 GATE_CTA = (
     "Want all 28 chapters, spaced review, and timed practice exams? "
-    "Enter your email for free access."
+    "Sign in for free access."
 )
 
 
@@ -42,7 +42,7 @@ def test_logged_out_root_is_indexable_public_landing(tmp_path, monkeypatch):
     assert "<h1>Free Anatomy &amp; Physiology Practice Quizzes</h1>" in html
     assert "Test yourself with interactive A&amp;P practice questions, spaced review, and timed exams built for future healthcare students." in html
     assert SAMPLE_PROMPT in html
-    assert "Want all 28 chapters, spaced review, and timed practice exams? Enter your email for free access." in html
+    assert "Want all 28 chapters, spaced review, and timed practice exams? Sign in for free access." in html
     assert 'href="/access"' in html
     assert '<link rel="canonical" href="https://ap.collegeconnect.biz/">' in html
     assert 'content="Test yourself with interactive A&amp;P practice questions, spaced review, and timed exams built for future healthcare students."' in html

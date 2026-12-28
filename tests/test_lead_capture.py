@@ -88,7 +88,13 @@ def test_access_form_includes_email_interest_and_privacy_note(leads_db):
     assert 'name="career_interest"' in html
     for choice in ("PT", "PTA", "Nursing", "Radiology", "Medical Assistant", "Other"):
         assert f'value="{choice}"' in html
-    assert "We'll use your email for study updates and matching healthcare program info from CollegeConnect." in html
+    assert "Email <span" in html
+    assert "(optional)" in html
+    assert 'id="email"' in html
+    assert 'name="email"' in html
+    email_input = html.split('id="email"', 1)[1].split(">", 1)[0]
+    assert "required" not in email_input
+    assert "Optional — enter your email for study updates and matching healthcare program info from CollegeConnect." in html
 
 
 def test_access_requires_valid_email_and_preserves_fields(leads_db):
@@ -111,6 +117,86 @@ def test_access_requires_valid_email_and_preserves_fields(leads_db):
     with client.session_transaction() as sess:
         assert not sess.get("app_access_granted")
     assert leads.get_lead("not-an-email") is None
+    assert leads.count_leads(include_test=True) == 0
+
+
+def test_access_blank_email_unlocks_without_writing_lead(leads_db):
+    client = _client()
+    omitted = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "career_interest": "PT",
+            "next": "/",
+        },
+        follow_redirects=False,
+    )
+    assert omitted.status_code == 302
+    with client.session_transaction() as sess:
+        assert sess.get("app_access_granted") is True
+        assert not sess.get("lead_email")
+    assert leads.count_leads(include_test=True) == 0
+
+    client = _client()
+    whitespace = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "email": "   ",
+            "career_interest": "PT",
+            "next": "/",
+        },
+        follow_redirects=False,
+    )
+    assert whitespace.status_code == 302
+    with client.session_transaction() as sess:
+        assert sess.get("app_access_granted") is True
+        assert not sess.get("lead_email")
+    assert leads.count_leads(include_test=True) == 0
+
+
+def test_access_invalid_nonempty_email_is_rejected_without_lead(leads_db):
+    client = _client()
+    response = client.post(
+        "/access",
+        data={
+            "username": ACCESS_USER,
+            "password": ACCESS_PASS,
+            "email": "not-an-email",
+            "career_interest": "Nursing",
+            "next": "/",
+        },
+        follow_redirects=False,
+    )
+    html = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert "Enter a valid email address" in html
+    with client.session_transaction() as sess:
+        assert not sess.get("app_access_granted")
+    assert leads.get_lead("not-an-email") is None
+    assert leads.count_leads(include_test=True) == 0
+
+
+def test_access_valid_email_unlocks_and_writes_tagged_lead(leads_db):
+    client = _client()
+    response = _unlock(client, email=TEST_EMAIL, career_interest="PT")
+    assert response.status_code == 302
+    with client.session_transaction() as sess:
+        assert sess.get("app_access_granted") is True
+        assert sess.get("lead_email") == NORMALIZED_EMAIL
+    record = leads.get_lead(NORMALIZED_EMAIL)
+    assert record is not None
+    assert record["email"] == NORMALIZED_EMAIL
+    assert record["career_interest"] == "PT"
+    assert record["source"] == "anatomy-app"
+    assert record["tags"] == [
+        "engagement:new",
+        "interest:pt",
+        "source:anatomy-app",
+    ]
+    assert leads.count_leads(include_test=True) == 1
 
 
 def test_access_optional_career_interest_allowlist(leads_db):
