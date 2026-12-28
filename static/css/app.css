@@ -319,6 +319,28 @@ label { display: block; font-weight: bold; margin-bottom: 4px; margin-top: 10px;
 .access-card label,
 .access-card input,
 .access-card select { text-align: left; }
+.access-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-family: Arial, sans-serif;
+}
+.access-divider::before,
+.access-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.btn-google {
+  background: #fff;
+  color: #3c4043;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 12px rgba(47, 38, 24, 0.08);
+}
 
 /* ADMIN LEADS */
 .leads-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-bottom:14px; }
