@@ -37,7 +37,7 @@ LANDING_SUBHEAD = (
 LANDING_SAMPLE_PROMPT = "Try 4 sample questions right now — no sign-up needed."
 LANDING_GATE_CTA = (
     "Want all 28 chapters, spaced review, and timed practice exams? "
-    "Enter your email for free access."
+    "Sign in for free access."
 )
 LANDING_META_DESCRIPTION = LANDING_SUBHEAD
 

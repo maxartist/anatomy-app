@@ -1528,23 +1528,26 @@ def access_login():
                 else:
                     plural = "attempt" if attempts_left == 1 else "attempts"
                     error = f"Incorrect username or password. {attempts_left} {plural} remaining."
-            elif not leads.is_valid_email(email_value):
+            elif email_value and not leads.is_valid_email(email_value):
                 error = "Enter a valid email address to unlock the app."
             else:
                 session.permanent = True
                 session["app_access_granted"] = True
-                session["lead_email"] = email_value
                 session.pop("app_access_fail_count", None)
                 session.pop("app_access_lock_until", None)
-                _capture_lead_safely(
-                    email_value,
-                    career_interest_value,
-                    consent_text_version=leads.CONSENT_TEXT_VERSION,
-                    consent_text_sha256=leads.CONSENT_TEXT_SHA256,
-                    consent_at=leads.utc_now_iso(),
-                    is_test=qa_mode,
-                    attribution=_session_attribution(),
-                )
+                if email_value:
+                    session["lead_email"] = email_value
+                    _capture_lead_safely(
+                        email_value,
+                        career_interest_value,
+                        consent_text_version=leads.CONSENT_TEXT_VERSION,
+                        consent_text_sha256=leads.CONSENT_TEXT_SHA256,
+                        consent_at=leads.utc_now_iso(),
+                        is_test=qa_mode,
+                        attribution=_session_attribution(),
+                    )
+                else:
+                    session.pop("lead_email", None)
                 session.pop("lead_attribution", None)
                 return redirect(next_url)
 
