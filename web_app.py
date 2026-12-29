@@ -4270,10 +4270,14 @@ def update_app():
     app_dir       = os.path.dirname(os.path.abspath(__file__))
     progress_path = os.path.join(app_dir, "progress.json")
     backup_path   = os.path.join(app_dir, "progress.json.bak")
+    progress_db   = logic.progress_db_path()
+    progress_db_bak = progress_db + ".bak"
 
-    # 1) Back up progress data
+    # 1) Back up progress data (JSON remains a fallback; SQLite is the live store)
     if os.path.exists(progress_path):
         shutil.copy(progress_path, backup_path)
+    if os.path.exists(progress_db):
+        shutil.copy(progress_db, progress_db_bak)
 
     # 2) Check git is available
     if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
@@ -4289,6 +4293,8 @@ def update_app():
     # 4) Restore progress data (git pull must not clobber it)
     if os.path.exists(backup_path):
         shutil.copy(backup_path, progress_path)
+    if os.path.exists(progress_db_bak):
+        shutil.copy(progress_db_bak, progress_db)
 
     # 5) Auto-restart on Linux/Android; instruct user to restart on Windows
     is_linux = platform.system() != "Windows"
@@ -5513,10 +5519,35 @@ def unhandled_exception(exc):
 
 _apply_settings_overrides()
 
+_progress_store_started = False
+_progress_store_start_lock = threading.Lock()
+
+
+def ensure_progress_store_started():
+    """Import progress.json into SQLite once per process when the DB is empty."""
+    global _progress_store_started
+    if _progress_store_started:
+        return
+    with _progress_store_start_lock:
+        if _progress_store_started:
+            return
+        try:
+            logic.ensure_progress_store()
+        except Exception:
+            app.logger.exception("progress store startup failed")
+        _progress_store_started = True
+
+
+@app.before_request
+def _ensure_progress_store_on_request():
+    ensure_progress_store_started()
+
+
 if __name__ == "__main__":
     print("\n  Anatomy & Physiology Practice App\n")
     print("  Local:   http://localhost:5001")
     print("  Network: http://<your-ip>:5001\n")
+    ensure_progress_store_started()
     app.run(host="0.0.0.0", port=5001, debug=False)
 
 

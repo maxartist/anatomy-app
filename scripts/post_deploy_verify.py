@@ -220,6 +220,7 @@ def check_lead_db(data_dir):
     data_path = Path(data_dir)
     db_path = data_path / "anatomy_leads.db"
     progress_path = data_path / "progress.json"
+    progress_db_path = data_path / "progress.db"
     results = []
     if not db_path.exists():
         results.append({
@@ -286,6 +287,52 @@ def check_lead_db(data_dir):
             "name": "progress:json",
             "ok": True,
             "detail": "progress.json not present",
+        })
+
+    if progress_db_path.exists():
+        conn = None
+        try:
+            conn = sqlite3.connect(str(progress_db_path), timeout=5)
+            integrity = conn.execute("PRAGMA integrity_check").fetchone()
+            integrity_ok = bool(integrity) and str(integrity[0]).lower() == "ok"
+            tables = {
+                row[0]
+                for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                ).fetchall()
+            }
+            if "users" not in tables:
+                results.append({
+                    "name": "progress:db",
+                    "ok": False,
+                    "detail": "progress.db is missing the users table",
+                })
+            else:
+                count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+                mode = conn.execute("PRAGMA journal_mode").fetchone()
+                journal = str(mode[0]).lower() if mode else ""
+                results.append({
+                    "name": "progress:db",
+                    "ok": integrity_ok,
+                    "detail": (
+                        f"integrity_check={'ok' if integrity_ok else integrity[0]}; "
+                        f"journal_mode={journal}; {int(count)} users"
+                    ),
+                })
+        except Exception as exc:
+            results.append({
+                "name": "progress:db",
+                "ok": False,
+                "detail": f"progress.db unreadable ({exc.__class__.__name__})",
+            })
+        finally:
+            if conn is not None:
+                conn.close()
+    else:
+        results.append({
+            "name": "progress:db",
+            "ok": True,
+            "detail": "progress.db not yet initialized",
         })
     return results
 

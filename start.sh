@@ -3,7 +3,7 @@
 APP_DIR="$HOME/anatomy"
 cd "$APP_DIR"
 
-# Pull latest code — progress.json is local user data, never overwritten
+# Pull latest code — progress.json / progress.db are local user data, never overwritten
 git rm --cached progress.json 2>/dev/null || true
 git pull origin main --quiet 2>/dev/null || true
 

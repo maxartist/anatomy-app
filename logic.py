@@ -10,16 +10,15 @@ import os
 
 import random
 
-import tempfile
-
 import threading
 
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 
+import progress_store
 import spaced_repetition
 
-# Single global lock — prevents concurrent Flask threads from interleaving writes
+# Process-local lock; SQLite WAL + busy_timeout serialize writers across workers.
 _PROGRESS_LOCK = threading.Lock()
 
 
@@ -32,6 +31,23 @@ _DATA_DIR = (
     BASE_DIR
 )
 PROGRESS_FILE = os.path.join(_DATA_DIR, "progress.json")
+
+
+def progress_db_path():
+    override = (os.environ.get("PROGRESS_DB_PATH") or "").strip()
+    if override:
+        return override
+    directory = os.path.dirname(PROGRESS_FILE) or "."
+    return os.path.join(directory, "progress.db")
+
+
+def _progress_paths():
+    return PROGRESS_FILE, progress_db_path()
+
+
+def ensure_progress_store():
+    json_path, db_path = _progress_paths()
+    return progress_store.ensure_ready(json_path, db_path)
 PASSAGE_OVERRIDES_FILE = os.environ.get(
     "PASSAGE_OVERRIDES_FILE",
     os.path.join(BASE_DIR, "passage_overrides.json"),
@@ -362,39 +378,18 @@ def get_topic_passage(ch_num, topic):
 
 def list_users():
     """Return a sorted list of display_name strings for all saved users."""
-    if not os.path.exists(PROGRESS_FILE):
-        return []
     try:
         with _PROGRESS_LOCK:
-            with open(PROGRESS_FILE, "r", encoding="utf-8-sig") as f:
-                data = json.load(f)
-        return sorted(u.get("display_name", k) for k, u in data.get("users", {}).items())
+            json_path, db_path = _progress_paths()
+            return progress_store.list_display_names(json_path, db_path)
     except Exception:
         return []
 
 
 def load_progress():
     with _PROGRESS_LOCK:
-        if not os.path.exists(PROGRESS_FILE):
-            data = {"users": {}}
-            # write initial file still under the lock
-            with open(PROGRESS_FILE, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2)
-            return data
-        try:
-            with open(PROGRESS_FILE, "r", encoding="utf-8-sig") as f:
-                data = json.load(f)
-        except Exception:
-            stamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-            corrupt_copy = f"{PROGRESS_FILE}.corrupt_{stamp}"
-            try:
-                os.replace(PROGRESS_FILE, corrupt_copy)
-            except Exception:
-                pass
-            data = {"users": {}}
-            with open(PROGRESS_FILE, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2)
-            return data
+        json_path, db_path = _progress_paths()
+        data = progress_store.load_progress(json_path, db_path)
 
     if not isinstance(data, dict):
         data = {"users": {}}
@@ -410,20 +405,8 @@ def load_progress():
 
 def save_progress(progress):
     with _PROGRESS_LOCK:
-        directory = os.path.dirname(PROGRESS_FILE) or "."
-        fd, tmp_path = tempfile.mkstemp(prefix="progress.", suffix=".tmp", dir=directory)
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                json.dump(progress, f, indent=2)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp_path, PROGRESS_FILE)
-        except Exception:
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
-            raise
+        json_path, db_path = _progress_paths()
+        progress_store.save_progress(progress, json_path, db_path)
 
 
 

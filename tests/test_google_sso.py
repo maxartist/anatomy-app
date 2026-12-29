@@ -46,7 +46,7 @@ def _write_progress(path, users):
 
 
 def _load_users(path):
-    return json.loads(path.read_text(encoding="utf-8")).get("users", {})
+    return logic.load_progress().get("users", {})
 
 
 @pytest.fixture

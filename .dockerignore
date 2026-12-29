@@ -31,4 +31,7 @@ keys/
 # Live progress data comes from the mounted volume — don't bake stale state in
 progress.json
 progress.json.bak
+progress.db
+progress.db-wal
+progress.db-shm
 

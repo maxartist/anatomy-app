@@ -69,10 +69,14 @@ def test_ease_factor_never_drops_below_floor():
 
 def test_save_progress_writes_atomically(tmp_path, monkeypatch):
     progress_file = tmp_path / "progress.json"
+    progress_db = tmp_path / "progress.db"
     monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+    monkeypatch.setenv("PROGRESS_DB_PATH", str(progress_db))
     logic.save_progress({"users": {"atomic": {"display_name": "Atomic"}}})
-    loaded = json.loads(progress_file.read_text(encoding="utf-8"))
+    loaded = logic.load_progress()
     assert loaded["users"]["atomic"]["display_name"] == "Atomic"
+    assert progress_db.exists()
+    assert not progress_file.exists()
     leftovers = list(tmp_path.glob("progress.*.tmp"))
     assert leftovers == []
 
