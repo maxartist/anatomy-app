@@ -4277,7 +4277,8 @@ def update_app():
     if os.path.exists(progress_path):
         shutil.copy(progress_path, backup_path)
     if os.path.exists(progress_db):
-        shutil.copy(progress_db, progress_db_bak)
+        import progress_store
+        progress_store.backup_db(progress_db, progress_db_bak)
 
     # 2) Check git is available
     if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
@@ -4290,11 +4291,9 @@ def update_app():
     )
     output = (result.stdout + result.stderr).strip()
 
-    # 4) Restore progress data (git pull must not clobber it)
+    # 4) Restore the JSON fallback only. Never copy a backup over a live WAL database.
     if os.path.exists(backup_path):
         shutil.copy(backup_path, progress_path)
-    if os.path.exists(progress_db_bak):
-        shutil.copy(progress_db_bak, progress_db)
 
     # 5) Auto-restart on Linux/Android; instruct user to restart on Windows
     is_linux = platform.system() != "Windows"
@@ -5541,6 +5540,12 @@ def ensure_progress_store_started():
 @app.before_request
 def _ensure_progress_store_on_request():
     ensure_progress_store_started()
+
+
+@app.teardown_request
+def _clear_progress_snapshot(_exc):
+    import progress_store
+    progress_store.reset_thread_state()
 
 
 if __name__ == "__main__":

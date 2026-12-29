@@ -37,3 +37,11 @@ python3 scripts/migrate_progress_to_sqlite.py
 ```
 
 The migration never deletes or rewrites `progress.json`. Optional override: `PROGRESS_DB_PATH`.
+
+Rollback before reverting this change: export the live database to JSON, then restore that file only after the old JSON-backed code is running again.
+
+```
+python3 scripts/migrate_progress_to_sqlite.py --export --export-path /opt/anatomy-app-data/progress.export.json
+```
+
+Do not copy `progress.db` with `cp`/`shutil.copy`; WAL files would be skipped. Use the export command or `sqlite3` `.backup`.

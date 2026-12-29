@@ -38,6 +38,16 @@ def build_parser():
         action="store_true",
         help="Report counts and equivalence without writing the database",
     )
+    parser.add_argument(
+        "--export",
+        action="store_true",
+        help="Export progress.db to JSON for rollback; does not modify progress.json",
+    )
+    parser.add_argument(
+        "--export-path",
+        default="",
+        help="Destination JSON path for --export (default: <data dir>/progress.export.json)",
+    )
     return parser
 
 
@@ -45,6 +55,15 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     json_path = args.json_path.strip() or logic.PROGRESS_FILE
     db_path = args.db_path.strip() or logic.progress_db_path()
+    if args.export:
+        export_path = args.export_path.strip() or os.path.join(
+            os.path.dirname(db_path) or ".",
+            "progress.export.json",
+        )
+        counts = progress_store.export_to_json(db_path, export_path)
+        print(progress_store.format_report(counts, action="export"))
+        print(export_path)
+        return 0
     report = progress_store.migrate_from_json(json_path, db_path, dry_run=args.dry_run)
     counts = report.get("counts") or {}
     line = progress_store.format_report(

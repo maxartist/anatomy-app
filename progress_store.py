@@ -4,8 +4,10 @@ Replaces progress.json as the live read/write path. The JSON file is never
 deleted or rewritten; it remains a fallback backup and the one-time import
 source when the database is empty.
 
-Safe for multiple gunicorn workers: WAL mode, busy timeout, parameterized
-queries, and BEGIN IMMEDIATE transactions.
+WAL mode, a busy timeout, parameterized queries, and BEGIN IMMEDIATE
+transactions keep overlapping threads from corrupting the file. Production
+currently runs a single `python web_app.py` process; this module does not
+claim multi-worker gunicorn safety.
 """
 
 from __future__ import annotations
@@ -24,6 +26,9 @@ BUSY_TIMEOUT_MS = 30000
 SCHEMA_VERSION = "1"
 MIGRATION_META_KEY = "json_migration"
 MIGRATION_DONE = "done"
+SQLITE_INT_MIN = -(2 ** 63)
+SQLITE_INT_MAX = (2 ** 63) - 1
+RESERVED_USER_KEYS = frozenset({"__containers__", "__user_keys__"})
 
 PROGRESS_BUCKET_KEYS = ("sets", "chapters", "final_exam", "algebra")
 
@@ -107,6 +112,8 @@ FINAL_EXAM_KNOWN_FIELDS = frozenset(("questions",) + FINAL_EXAM_BOOL_FIELDS + FI
 _LOCK = threading.RLock()
 _TLS = threading.local()
 _SCHEMA_READY = set()
+_IMPORT_SETTLED = set()
+_CORRUPT_LOGGED = set()
 
 _SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -252,6 +259,8 @@ def default_db_path():
 def reset_thread_state():
     _TLS.snapshot = None
     _TLS.loaded = False
+    _TLS.root = None
+    _TLS.db_path = None
 
 
 def _json_dump(value):
@@ -264,16 +273,44 @@ def _json_load(text, default=None):
     return json.loads(text)
 
 
+def _is_plain_int(value):
+    return type(value) is int and SQLITE_INT_MIN <= value <= SQLITE_INT_MAX
+
+
+def _is_plain_float(value):
+    return type(value) is float
+
+
+def _is_plain_str(value):
+    return type(value) is str
+
+
+def _is_plain_bool(value):
+    return type(value) is bool
+
+
 def _as_bool_int(value):
     if value is None:
         return None
-    return 1 if bool(value) else 0
+    if not _is_plain_bool(value):
+        return None
+    return 1 if value else 0
 
 
 def _from_bool_int(value):
     if value is None:
         return None
     return bool(value)
+
+
+def _store_typed(extra, field, value, predicate):
+    """Return a SQLite-safe column value, or None after parking mismatches in extra."""
+    if value is None:
+        return None
+    if predicate(value):
+        return value
+    extra[field] = value
+    return None
 
 
 def _restrict_permissions(path):
@@ -287,21 +324,60 @@ def _restrict_permissions(path):
             pass
 
 
-def connect(db_path):
+def _ensure_db_file(db_path):
     directory = os.path.dirname(db_path)
     if directory:
         os.makedirs(directory, exist_ok=True)
+    if os.path.exists(db_path):
+        return
+    old_umask = os.umask(0o077)
+    try:
+        try:
+            fd = os.open(db_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            os.close(fd)
+        except FileExistsError:
+            pass
+    finally:
+        os.umask(old_umask)
+    try:
+        os.chmod(db_path, 0o600)
+    except OSError:
+        pass
+
+
+def connect(db_path):
+    _ensure_db_file(db_path)
     conn = sqlite3.connect(db_path, timeout=BUSY_TIMEOUT_MS / 1000.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA busy_timeout = 30000")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA synchronous=NORMAL")
+    _restrict_permissions(db_path)
+    return conn
+
+
+def connect_readonly(db_path):
+    """Open an existing database read-only. Does not create files or change journal mode."""
+    uri = os.path.abspath(db_path)
+    conn = sqlite3.connect(f"file:{uri}?mode=ro", uri=True, timeout=BUSY_TIMEOUT_MS / 1000.0)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout = 30000")
+    conn.execute("PRAGMA query_only=ON")
+    return conn
+
+
+def connect_memory():
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
     return conn
 
 
 def ensure_schema(db_path):
     with _LOCK:
+        if db_path in _SCHEMA_READY and os.path.exists(db_path) and os.path.getsize(db_path) > 0:
+            return db_path
         conn = connect(db_path)
         try:
             conn.executescript(_SCHEMA_SQL)
@@ -361,6 +437,14 @@ def ensure_schema_on_conn(conn):
         "INSERT OR IGNORE INTO schema_meta (key, value) VALUES (?, ?)",
         ("schema_version", SCHEMA_VERSION),
     )
+
+
+def _log_corrupt_once(json_path, reason):
+    key = (os.path.abspath(json_path) if json_path else "", reason)
+    if key in _CORRUPT_LOGGED:
+        return
+    _CORRUPT_LOGGED.add(key)
+    logger.error("progress migration failed: %s", reason)
 
 
 def read_json_file(json_path):
@@ -463,33 +547,37 @@ def _split_known(mapping, known_fields):
 def _insert_user(conn, user_key, user):
     profile_keys = [
         key for key in user.keys()
-        if key not in PROGRESS_BUCKET_KEYS and not str(key).startswith("__")
+        if key not in PROGRESS_BUCKET_KEYS and key not in RESERVED_USER_KEYS
     ]
     extra = _split_known({key: user[key] for key in profile_keys}, USER_KNOWN_FIELDS)
+    for name in PROGRESS_BUCKET_KEYS:
+        if name in user and not isinstance(user[name], dict):
+            extra[name] = user[name]
     values = {
         "user_key": user_key,
         "profile_keys": _json_dump(profile_keys),
         "extra_json": _json_dump(extra),
     }
     for field in USER_TEXT_FIELDS:
+        if field not in user:
+            values[field] = None
+        else:
+            values[field] = _store_typed(extra, field, user[field], _is_plain_str)
+    for field in USER_INT_FIELDS:
+        if field not in user:
+            values[field] = None
+        else:
+            values[field] = _store_typed(extra, field, user[field], _is_plain_int)
+    for field in USER_BOOL_FIELDS:
         if field not in user or user[field] is None:
             values[field] = None
-        elif isinstance(user[field], str):
-            values[field] = user[field]
+            if field in user and user[field] is None:
+                pass
+        elif _is_plain_bool(user[field]):
+            values[field] = 1 if user[field] else 0
         else:
             extra[field] = user[field]
             values[field] = None
-    for field in USER_INT_FIELDS:
-        if field not in user or user[field] is None:
-            values[field] = None
-        else:
-            try:
-                values[field] = int(user[field])
-            except (TypeError, ValueError):
-                values[field] = None
-                extra[field] = user[field]
-    for field in USER_BOOL_FIELDS:
-        values[field] = _as_bool_int(user[field]) if field in user else None
     for field in USER_JSON_FIELDS:
         values[field] = _json_dump(user[field]) if field in user else None
     values["extra_json"] = _json_dump(extra)
@@ -580,26 +668,32 @@ def _insert_user(conn, user_key, user):
 def _insert_bucket(conn, user_key, kind, bucket_id, bucket):
     field_keys = list(bucket.keys())
     extra = _split_known(bucket, BUCKET_KNOWN_FIELDS)
+    if "questions" in bucket and not isinstance(bucket.get("questions"), dict):
+        extra["questions"] = bucket.get("questions")
     values = {
         "user_key": user_key,
         "bucket_kind": kind,
         "bucket_id": bucket_id,
         "badges_earned": _json_dump(bucket["badges_earned"]) if "badges_earned" in bucket else None,
-        "trophy_earned": _as_bool_int(bucket["trophy_earned"]) if "trophy_earned" in bucket else None,
+        "trophy_earned": None,
         "streak": None,
-        "last_session_date": bucket.get("last_session_date") if "last_session_date" in bucket else None,
+        "last_session_date": None,
         "session_history": _json_dump(bucket["session_history"]) if "session_history" in bucket else None,
         "field_keys": _json_dump(field_keys),
         "extra_json": _json_dump(extra),
     }
-    if "streak" in bucket and bucket["streak"] is not None:
-        try:
-            values["streak"] = int(bucket["streak"])
-        except (TypeError, ValueError):
-            extra["streak"] = bucket["streak"]
-            values["extra_json"] = _json_dump(extra)
-    if "last_session_date" in bucket and bucket["last_session_date"] is not None:
-        values["last_session_date"] = str(bucket["last_session_date"])
+    if "trophy_earned" in bucket:
+        if bucket["trophy_earned"] is None or _is_plain_bool(bucket["trophy_earned"]):
+            values["trophy_earned"] = _as_bool_int(bucket["trophy_earned"])
+        else:
+            extra["trophy_earned"] = bucket["trophy_earned"]
+    if "streak" in bucket:
+        values["streak"] = _store_typed(extra, "streak", bucket["streak"], _is_plain_int)
+    if "last_session_date" in bucket:
+        values["last_session_date"] = _store_typed(
+            extra, "last_session_date", bucket["last_session_date"], _is_plain_str
+        )
+    values["extra_json"] = _json_dump(extra)
     conn.execute(
         """
         INSERT INTO buckets (
@@ -634,28 +728,31 @@ def _insert_question(conn, user_key, kind, bucket_id, question_id, state):
         "times_seen": None,
         "times_correct": None,
         "correct_count": None,
-        "mastered": _as_bool_int(state["mastered"]) if "mastered" in state else None,
+        "mastered": None,
         "ease_factor": None,
         "interval": None,
         "repetitions": None,
-        "next_review_date": state.get("next_review_date") if "next_review_date" in state else None,
-        "last_reviewed_at": state.get("last_reviewed_at") if "last_reviewed_at" in state else None,
+        "next_review_date": None,
+        "last_reviewed_at": None,
     }
+    if "mastered" in state:
+        if state["mastered"] is None or _is_plain_bool(state["mastered"]):
+            values["mastered"] = _as_bool_int(state["mastered"])
+        else:
+            extra["mastered"] = state["mastered"]
     for field in QUESTION_INT_FIELDS:
-        if field in state and state[field] is not None:
-            try:
-                values[field] = int(state[field])
-            except (TypeError, ValueError):
-                extra[field] = state[field]
-    if "ease_factor" in state and state["ease_factor"] is not None:
-        try:
-            values["ease_factor"] = float(state["ease_factor"])
-        except (TypeError, ValueError):
-            extra["ease_factor"] = state["ease_factor"]
-    if "next_review_date" in state and state["next_review_date"] is not None:
-        values["next_review_date"] = str(state["next_review_date"])
-    if "last_reviewed_at" in state and state["last_reviewed_at"] is not None:
-        values["last_reviewed_at"] = str(state["last_reviewed_at"])
+        if field in state:
+            values[field] = _store_typed(extra, field, state[field], _is_plain_int)
+    if "ease_factor" in state:
+        values["ease_factor"] = _store_typed(extra, "ease_factor", state["ease_factor"], _is_plain_float)
+    if "next_review_date" in state:
+        values["next_review_date"] = _store_typed(
+            extra, "next_review_date", state["next_review_date"], _is_plain_str
+        )
+    if "last_reviewed_at" in state:
+        values["last_reviewed_at"] = _store_typed(
+            extra, "last_reviewed_at", state["last_reviewed_at"], _is_plain_str
+        )
     conn.execute(
         """
         INSERT INTO question_states (
@@ -690,6 +787,20 @@ def _insert_final_exam(conn, user_key, final_exam):
         {key: final_exam[key] for key in field_keys},
         FINAL_EXAM_KNOWN_FIELDS,
     )
+    if "questions" in final_exam and not isinstance(final_exam.get("questions"), dict):
+        extra["questions"] = final_exam.get("questions")
+    unlocked = None
+    completed = None
+    if "unlocked" in final_exam:
+        if final_exam["unlocked"] is None or _is_plain_bool(final_exam["unlocked"]):
+            unlocked = _as_bool_int(final_exam["unlocked"])
+        else:
+            extra["unlocked"] = final_exam["unlocked"]
+    if "completed" in final_exam:
+        if final_exam["completed"] is None or _is_plain_bool(final_exam["completed"]):
+            completed = _as_bool_int(final_exam["completed"])
+        else:
+            extra["completed"] = final_exam["completed"]
     conn.execute(
         """
         INSERT INTO final_exam_meta (
@@ -698,8 +809,8 @@ def _insert_final_exam(conn, user_key, final_exam):
         """,
         (
             user_key,
-            _as_bool_int(final_exam["unlocked"]) if "unlocked" in final_exam else None,
-            _as_bool_int(final_exam["completed"]) if "completed" in final_exam else None,
+            unlocked,
+            completed,
             _json_dump(final_exam["question_ids"]) if "question_ids" in final_exam else None,
             _json_dump(list(final_exam.keys())),
             _json_dump(extra),
@@ -713,27 +824,33 @@ def _insert_algebra(conn, user_key, algebra):
         {key: algebra[key] for key in algebra.keys() if key != "chapters"},
         ALGEBRA_KNOWN_FIELDS,
     )
+    if "chapters" in algebra and not isinstance(algebra.get("chapters"), dict):
+        extra["chapters"] = algebra.get("chapters")
     values = {
-        "current_rank": algebra.get("current_rank") if "current_rank" in algebra else None,
+        "current_rank": None,
         "ranks_earned": _json_dump(algebra["ranks_earned"]) if "ranks_earned" in algebra else None,
-        "belt_earned": _as_bool_int(algebra["belt_earned"]) if "belt_earned" in algebra else None,
+        "belt_earned": None,
         "chapter_badges": _json_dump(algebra["chapter_badges"]) if "chapter_badges" in algebra else None,
         "daily_streak": None,
-        "daily_last_date": algebra.get("daily_last_date") if "daily_last_date" in algebra else None,
+        "daily_last_date": None,
         "total_correct": None,
         "total_answered": None,
         "seen_quotes": _json_dump(algebra["seen_quotes"]) if "seen_quotes" in algebra else None,
     }
-    if values["current_rank"] is not None:
-        values["current_rank"] = str(values["current_rank"])
-    if values["daily_last_date"] is not None:
-        values["daily_last_date"] = str(values["daily_last_date"])
+    if "current_rank" in algebra:
+        values["current_rank"] = _store_typed(extra, "current_rank", algebra["current_rank"], _is_plain_str)
+    if "daily_last_date" in algebra:
+        values["daily_last_date"] = _store_typed(
+            extra, "daily_last_date", algebra["daily_last_date"], _is_plain_str
+        )
+    if "belt_earned" in algebra:
+        if algebra["belt_earned"] is None or _is_plain_bool(algebra["belt_earned"]):
+            values["belt_earned"] = _as_bool_int(algebra["belt_earned"])
+        else:
+            extra["belt_earned"] = algebra["belt_earned"]
     for field in ("daily_streak", "total_correct", "total_answered"):
-        if field in algebra and algebra[field] is not None:
-            try:
-                values[field] = int(algebra[field])
-            except (TypeError, ValueError):
-                extra[field] = algebra[field]
+        if field in algebra:
+            values[field] = _store_typed(extra, field, algebra[field], _is_plain_int)
     conn.execute(
         """
         INSERT INTO algebra_profiles (
@@ -800,15 +917,15 @@ def _reconstruct_bucket(row, questions):
     extra = _json_load(row["extra_json"], {})
     bucket = {}
     if "questions" in keys:
-        bucket["questions"] = questions
+        bucket["questions"] = extra["questions"] if "questions" in extra else questions
     if "badges_earned" in keys:
         bucket["badges_earned"] = _json_load(row["badges_earned"], [])
     if "trophy_earned" in keys:
-        bucket["trophy_earned"] = _from_bool_int(row["trophy_earned"])
+        bucket["trophy_earned"] = extra["trophy_earned"] if "trophy_earned" in extra else _from_bool_int(row["trophy_earned"])
     if "streak" in keys:
         bucket["streak"] = extra["streak"] if "streak" in extra else row["streak"]
     if "last_session_date" in keys:
-        bucket["last_session_date"] = row["last_session_date"]
+        bucket["last_session_date"] = extra["last_session_date"] if "last_session_date" in extra else row["last_session_date"]
     if "session_history" in keys:
         bucket["session_history"] = _json_load(row["session_history"], [])
     for key, value in extra.items():
@@ -816,9 +933,7 @@ def _reconstruct_bucket(row, questions):
             bucket[key] = value
     ordered = {}
     for key in keys:
-        if key == "questions":
-            ordered[key] = questions
-        elif key in bucket:
+        if key in bucket:
             ordered[key] = bucket[key]
     for key, value in bucket.items():
         if key not in ordered:
@@ -872,7 +987,7 @@ def load_from_db(conn):
             if field in profile_keys:
                 user[field] = extra[field] if field in extra else _json_load(row[field])
         for key, value in extra.items():
-            if str(key).startswith("__"):
+            if key in RESERVED_USER_KEYS:
                 continue
             if key not in user:
                 user[key] = value
@@ -909,16 +1024,24 @@ def load_from_db(conn):
             if user_key in algebra_rows:
                 container_keys.append("algebra")
 
-        if "sets" in container_keys or saw_sets:
+        if "sets" in extra:
+            user["sets"] = extra["sets"]
+        elif "sets" in container_keys or saw_sets:
             user["sets"] = sets
-        if "chapters" in container_keys or saw_chapters:
+        if "chapters" in extra:
+            user["chapters"] = extra["chapters"]
+        elif "chapters" in container_keys or saw_chapters:
             user["chapters"] = chapters
-        if user_key in final_exam_rows or "final_exam" in container_keys:
+        if "final_exam" in extra:
+            user["final_exam"] = extra["final_exam"]
+        elif user_key in final_exam_rows or "final_exam" in container_keys:
             user["final_exam"] = _reconstruct_final_exam(
                 final_exam_rows.get(user_key),
                 questions_by_bucket.get((user_key, "final_exam", ""), {}),
             )
-        if user_key in algebra_rows or "algebra" in container_keys:
+        if "algebra" in extra:
+            user["algebra"] = extra["algebra"]
+        elif user_key in algebra_rows or "algebra" in container_keys:
             user["algebra"] = _reconstruct_algebra(
                 algebra_rows.get(user_key),
                 algebra_chapters,
@@ -945,21 +1068,19 @@ def _reconstruct_final_exam(row, questions):
     extra = _json_load(row["extra_json"], {})
     final_exam = {}
     if "unlocked" in keys:
-        final_exam["unlocked"] = _from_bool_int(row["unlocked"])
+        final_exam["unlocked"] = extra["unlocked"] if "unlocked" in extra else _from_bool_int(row["unlocked"])
     if "completed" in keys:
-        final_exam["completed"] = _from_bool_int(row["completed"])
+        final_exam["completed"] = extra["completed"] if "completed" in extra else _from_bool_int(row["completed"])
     if "question_ids" in keys:
         final_exam["question_ids"] = _json_load(row["question_ids"], [])
     if "questions" in keys:
-        final_exam["questions"] = questions
+        final_exam["questions"] = extra["questions"] if "questions" in extra else questions
     for key, value in extra.items():
         if key not in final_exam:
             final_exam[key] = value
     ordered = {}
     for key in keys:
-        if key == "questions":
-            ordered[key] = questions
-        elif key in final_exam:
+        if key in final_exam:
             ordered[key] = final_exam[key]
     for key, value in final_exam.items():
         if key not in ordered:
@@ -974,17 +1095,17 @@ def _reconstruct_algebra(row, chapters):
     extra = _json_load(row["extra_json"], {})
     algebra = {}
     if "current_rank" in keys:
-        algebra["current_rank"] = row["current_rank"]
+        algebra["current_rank"] = extra["current_rank"] if "current_rank" in extra else row["current_rank"]
     if "ranks_earned" in keys:
         algebra["ranks_earned"] = _json_load(row["ranks_earned"], [])
     if "belt_earned" in keys:
-        algebra["belt_earned"] = _from_bool_int(row["belt_earned"])
+        algebra["belt_earned"] = extra["belt_earned"] if "belt_earned" in extra else _from_bool_int(row["belt_earned"])
     if "chapter_badges" in keys:
         algebra["chapter_badges"] = _json_load(row["chapter_badges"], [])
     if "daily_streak" in keys:
         algebra["daily_streak"] = extra["daily_streak"] if "daily_streak" in extra else row["daily_streak"]
     if "daily_last_date" in keys:
-        algebra["daily_last_date"] = row["daily_last_date"]
+        algebra["daily_last_date"] = extra["daily_last_date"] if "daily_last_date" in extra else row["daily_last_date"]
     if "total_correct" in keys:
         algebra["total_correct"] = extra["total_correct"] if "total_correct" in extra else row["total_correct"]
     if "total_answered" in keys:
@@ -992,15 +1113,13 @@ def _reconstruct_algebra(row, chapters):
     if "seen_quotes" in keys:
         algebra["seen_quotes"] = _json_load(row["seen_quotes"], [])
     if "chapters" in keys:
-        algebra["chapters"] = chapters
+        algebra["chapters"] = extra["chapters"] if "chapters" in extra else chapters
     for key, value in extra.items():
         if key not in algebra:
             algebra[key] = value
     ordered = {}
     for key in keys:
-        if key == "chapters":
-            ordered[key] = chapters
-        elif key in algebra:
+        if key in algebra:
             ordered[key] = algebra[key]
     for key, value in algebra.items():
         if key not in ordered:
@@ -1075,7 +1194,7 @@ def payloads_equivalent(left, right):
 
 
 def _canonical(value):
-    return json.loads(json.dumps(value, sort_keys=True, default=str))
+    return json.loads(json.dumps(value, sort_keys=True))
 
 
 def format_report(counts, equivalent=None, action="import"):
@@ -1091,6 +1210,48 @@ def format_report(counts, equivalent=None, action="import"):
     if equivalent is not None:
         parts.append(f"equivalent={'yes' if equivalent else 'no'}")
     return "progress migration: " + " ".join(parts)
+
+
+def _expected_payload(source):
+    expected = dict(source)
+    expected["users"] = {
+        str(key): value
+        for key, value in (source.get("users") or {}).items()
+        if isinstance(value, dict)
+    }
+    return expected
+
+
+def round_trip_in_memory(source):
+    conn = connect_memory()
+    try:
+        ensure_schema_on_conn(conn)
+        _replace_all(conn, source)
+        return load_from_db(conn)
+    finally:
+        conn.close()
+
+
+def _readonly_db_populated(db_path):
+    if not db_path or not os.path.exists(db_path) or os.path.getsize(db_path) == 0:
+        return False
+    conn = None
+    try:
+        conn = connect_readonly(db_path)
+        tables = {
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            ).fetchall()
+        }
+        if "schema_meta" not in tables or "users" not in tables:
+            return False
+        return migration_done(conn) or _user_count(conn) > 0
+    except sqlite3.Error:
+        return False
+    finally:
+        if conn is not None:
+            conn.close()
 
 
 def migrate_from_json(json_path, db_path, dry_run=False):
@@ -1117,33 +1278,29 @@ def migrate_from_json(json_path, db_path, dry_run=False):
         return report
     if error:
         report["reason"] = f"progress.json {error}"
-        logger.error("progress migration failed: %s", report["reason"])
+        _log_corrupt_once(json_path, report["reason"])
         return report
 
     counts = count_payload(source)
     report["counts"] = counts
 
     if dry_run:
-        would_skip = False
-        if os.path.exists(db_path):
-            conn = connect(db_path)
-            try:
-                ensure_schema_on_conn(conn)
-                would_skip = migration_done(conn) or _user_count(conn) > 0
-            finally:
-                conn.close()
-        report["ok"] = True
+        reconstructed = round_trip_in_memory(source)
+        equivalent = payloads_equivalent(_expected_payload(source), reconstructed)
+        db_counts = count_payload(reconstructed)
+        would_skip = _readonly_db_populated(db_path)
+        report["ok"] = bool(equivalent)
         report["skipped"] = would_skip
+        report["equivalent"] = equivalent
+        report["counts"] = db_counts
         report["reason"] = "dry-run; database already populated" if would_skip else "dry-run"
-        report["equivalent"] = True
-        logger.info("%s", format_report(counts, equivalent=True, action="dry-run"))
+        logger.info("%s", format_report(db_counts, equivalent=equivalent, action="dry-run"))
         return report
 
     ensure_schema(db_path)
     conn = connect(db_path)
     try:
         conn.execute("BEGIN IMMEDIATE")
-        ensure_schema_on_conn(conn)
         if migration_done(conn) or _user_count(conn) > 0:
             conn.commit()
             report["ok"] = True
@@ -1153,13 +1310,7 @@ def migrate_from_json(json_path, db_path, dry_run=False):
             return report
         _replace_all(conn, source)
         reconstructed = load_from_db(conn)
-        expected = dict(source)
-        expected["users"] = {
-            str(key): value
-            for key, value in (source.get("users") or {}).items()
-            if isinstance(value, dict)
-        }
-        equivalent = payloads_equivalent(expected, reconstructed)
+        equivalent = payloads_equivalent(_expected_payload(source), reconstructed)
         db_counts = count_payload(reconstructed)
         if not equivalent or db_counts["users"] != counts["users"] or db_counts["question_states"] != counts["question_states"]:
             conn.rollback()
@@ -1178,6 +1329,7 @@ def migrate_from_json(json_path, db_path, dry_run=False):
         report["counts"] = db_counts
         logger.info("%s", format_report(db_counts, equivalent=True, action="import"))
         _restrict_permissions(db_path)
+        _IMPORT_SETTLED.add(db_path)
         return report
     except Exception:
         try:
@@ -1191,16 +1343,41 @@ def migrate_from_json(json_path, db_path, dry_run=False):
         conn.close()
 
 
-def ensure_ready(json_path, db_path):
-    """Create schema and auto-import progress.json when the DB is empty."""
+def _mark_migration_done(db_path, reason):
     ensure_schema(db_path)
     conn = connect(db_path)
     try:
-        needs_import = (not migration_done(conn)) and _user_count(conn) == 0
+        conn.execute("BEGIN IMMEDIATE")
+        if not migration_done(conn):
+            _meta_set(conn, MIGRATION_META_KEY, MIGRATION_DONE)
+            _meta_set(conn, "json_migrated_at", utc_now_iso())
+            _meta_set(conn, "json_migration_reason", reason)
+        conn.commit()
     finally:
         conn.close()
-    if needs_import and json_path and os.path.exists(json_path):
-        migrate_from_json(json_path, db_path, dry_run=False)
+    _IMPORT_SETTLED.add(db_path)
+
+
+def ensure_ready(json_path, db_path):
+    """Create schema and auto-import progress.json when the DB is empty."""
+    ensure_schema(db_path)
+    if db_path in _IMPORT_SETTLED:
+        return db_path
+    conn = connect(db_path)
+    try:
+        done = migration_done(conn)
+        empty = _user_count(conn) == 0
+    finally:
+        conn.close()
+    if done or not empty:
+        _IMPORT_SETTLED.add(db_path)
+        return db_path
+    if json_path and os.path.exists(json_path):
+        report = migrate_from_json(json_path, db_path, dry_run=False)
+        if report.get("ok"):
+            _IMPORT_SETTLED.add(db_path)
+        return db_path
+    _mark_migration_done(db_path, "no-json")
     return db_path
 
 
@@ -1220,6 +1397,7 @@ def load_progress(json_path, db_path, remember_snapshot=True):
         _TLS.snapshot = copy.deepcopy(data.get("users") or {})
         _TLS.loaded = True
         _TLS.root = copy.deepcopy({k: v for k, v in data.items() if k != "users"})
+        _TLS.db_path = db_path
     return data
 
 
@@ -1246,7 +1424,7 @@ def save_progress(progress, json_path, db_path):
     try:
         conn.execute("BEGIN IMMEDIATE")
         snapshot = getattr(_TLS, "snapshot", None) if getattr(_TLS, "loaded", False) else None
-        if snapshot is None:
+        if snapshot is None or getattr(_TLS, "db_path", None) != db_path:
             _replace_all(conn, progress)
         else:
             _merge_save(conn, progress, snapshot)
@@ -1264,11 +1442,10 @@ def save_progress(progress, json_path, db_path):
     _TLS.snapshot = copy.deepcopy(users)
     _TLS.loaded = True
     _TLS.root = copy.deepcopy({k: v for k, v in progress.items() if k != "users"})
+    _TLS.db_path = db_path
 
 
 def _merge_save(conn, progress, snapshot):
-    current = load_from_db(conn)
-    current_users = current.get("users") if isinstance(current.get("users"), dict) else {}
     incoming = progress.get("users") if isinstance(progress.get("users"), dict) else {}
 
     snapshot_keys = set(snapshot.keys())
@@ -1283,10 +1460,8 @@ def _merge_save(conn, progress, snapshot):
         key = str(user_key)
         previous = snapshot.get(key)
         if previous is not None and payloads_equivalent(previous, user):
-            # Unchanged by this request: keep whatever another worker wrote.
-            if key not in current_users:
-                containers = [name for name in PROGRESS_BUCKET_KEYS if name in user]
-                _insert_user_with_meta(conn, key, dict(user), containers, list(user.keys()))
+            # Unchanged by this request: leave the current row alone, even if
+            # another request deleted it after this snapshot was loaded.
             continue
         containers = [name for name in PROGRESS_BUCKET_KEYS if name in user]
         _insert_user_with_meta(conn, key, dict(user), containers, list(user.keys()))
@@ -1312,6 +1487,64 @@ def list_display_names(json_path, db_path):
         else:
             names.append(key)
     return sorted(names)
+
+
+def backup_db(src_path, dest_path):
+    """Copy a live SQLite database with Connection.backup() into a 0600 file."""
+    if not src_path or not os.path.exists(src_path):
+        return False
+    dest_dir = os.path.dirname(dest_path)
+    if dest_dir:
+        os.makedirs(dest_dir, exist_ok=True)
+    if os.path.exists(dest_path):
+        os.remove(dest_path)
+    old_umask = os.umask(0o077)
+    try:
+        fd = os.open(dest_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+    finally:
+        os.umask(old_umask)
+    src = sqlite3.connect(src_path, timeout=BUSY_TIMEOUT_MS / 1000.0)
+    dst = sqlite3.connect(dest_path)
+    try:
+        src.backup(dst)
+        dst.commit()
+    finally:
+        dst.close()
+        src.close()
+    os.chmod(dest_path, 0o600)
+    return True
+
+
+def export_to_json(db_path, out_path):
+    """Write the current SQLite progress payload to a JSON file for rollback."""
+    if not db_path or not os.path.exists(db_path):
+        raise FileNotFoundError(db_path)
+    conn = connect_readonly(db_path)
+    try:
+        data = load_from_db(conn)
+    finally:
+        conn.close()
+    directory = os.path.dirname(out_path) or "."
+    os.makedirs(directory, exist_ok=True)
+    tmp_path = out_path + ".tmp"
+    old_umask = os.umask(0o077)
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, out_path)
+    finally:
+        os.umask(old_umask)
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+    os.chmod(out_path, 0o600)
+    return count_payload(data)
 
 
 def db_status(db_path):

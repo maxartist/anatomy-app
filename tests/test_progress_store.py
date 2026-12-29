@@ -79,6 +79,7 @@ def test_dry_run_does_not_write_db_or_json(tmp_path, capsys):
     assert code == 0
     assert "dry-run" in captured.out
     assert "users=3" in captured.out
+    assert "equivalent=yes" in captured.out
     assert not db_path.exists()
     assert json_path.read_bytes() == before
 
@@ -201,6 +202,167 @@ def test_terminate_user_deletes_row(tmp_path):
     loaded = progress_store.load_progress(str(json_path), str(db_path), remember_snapshot=False)
     assert "keep" in loaded["users"]
     assert "gone" not in loaded["users"]
+
+
+def test_merge_save_does_not_resurrect_deleted_user(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    progress_store.save_progress(
+        {
+            "users": {
+                "alice": {"display_name": "Alice"},
+                "bob": {"display_name": "Bob"},
+            }
+        },
+        str(json_path),
+        str(db_path),
+    )
+
+    progress_store.reset_thread_state()
+    request_a = progress_store.load_progress(str(json_path), str(db_path))
+
+    progress_store.reset_thread_state()
+    request_b = progress_store.load_progress(str(json_path), str(db_path))
+    del request_b["users"]["bob"]
+    progress_store.save_progress(request_b, str(json_path), str(db_path))
+
+    request_a["users"]["alice"]["display_name"] = "Alice A"
+    progress_store._TLS.snapshot = {
+        "alice": {"display_name": "Alice"},
+        "bob": {"display_name": "Bob"},
+    }
+    progress_store._TLS.loaded = True
+    progress_store._TLS.db_path = str(db_path)
+    progress_store._TLS.root = {}
+    progress_store.save_progress(request_a, str(json_path), str(db_path))
+
+    loaded = progress_store.load_progress(str(json_path), str(db_path), remember_snapshot=False)
+    assert "alice" in loaded["users"]
+    assert loaded["users"]["alice"]["display_name"] == "Alice A"
+    assert "bob" not in loaded["users"]
+
+
+def test_concurrent_importers_do_not_lock(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    json_path.write_bytes(FIXTURE.read_bytes())
+    errors = []
+    reports = []
+
+    def worker():
+        try:
+            reports.append(progress_store.migrate_from_json(str(json_path), str(db_path)))
+        except Exception as exc:
+            errors.append(exc)
+
+    threads = [threading.Thread(target=worker) for _ in range(8)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert errors == []
+    assert all(report.get("ok") for report in reports)
+    loaded = progress_store.load_progress(str(json_path), str(db_path), remember_snapshot=False)
+    assert len(loaded["users"]) == 3
+    assert json_path.read_bytes() == FIXTURE.read_bytes()
+
+
+def test_dry_run_does_not_grow_empty_db(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    json_path.write_bytes(FIXTURE.read_bytes())
+    db_path.write_bytes(b"")
+    before = db_path.stat().st_size
+    report = progress_store.migrate_from_json(str(json_path), str(db_path), dry_run=True)
+    assert report["ok"] is True
+    assert report["equivalent"] is True
+    assert report["counts"]["users"] == 3
+    assert db_path.stat().st_size == before
+    assert not Path(str(db_path) + "-wal").exists()
+
+
+def test_exact_round_trip_nulls_reserved_and_loose_types(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    payload = {
+        "users": {
+            "odd": {
+                "display_name": "Odd",
+                "__note": "keep-dunder",
+                "sets": None,
+                "chapters": None,
+                "sm2_reviewed_today": "5",
+                "daily_streak": 1.5,
+                "daily_last_date": 20261227,
+                "belt_earned": 1,
+                "big": 2 ** 63,
+            }
+        }
+    }
+    json_path.write_text(json.dumps(payload), encoding="utf-8")
+    report = progress_store.migrate_from_json(str(json_path), str(db_path))
+    assert report["ok"] is True
+    assert report["equivalent"] is True
+    loaded = progress_store.load_progress(str(json_path), str(db_path), remember_snapshot=False)
+    user = loaded["users"]["odd"]
+    assert user["sets"] is None
+    assert user["chapters"] is None
+    assert user["__note"] == "keep-dunder"
+    assert user["sm2_reviewed_today"] == "5"
+    assert user["daily_streak"] == 1.5
+    assert user["daily_last_date"] == 20261227
+    assert user["belt_earned"] == 1
+    assert user["big"] == 2 ** 63
+
+
+def test_new_db_is_created_mode_0600(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    progress_store.ensure_schema(str(db_path))
+    assert oct(db_path.stat().st_mode & 0o777) == "0o600"
+
+
+def test_missing_json_marks_migration_done(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    progress_store.ensure_ready(str(json_path), str(db_path))
+    conn = sqlite3.connect(str(db_path))
+    try:
+        value = conn.execute(
+            "SELECT value FROM schema_meta WHERE key = ?",
+            ("json_migration",),
+        ).fetchone()[0]
+    finally:
+        conn.close()
+    assert value == "done"
+    json_path.write_bytes(FIXTURE.read_bytes())
+    loaded = progress_store.load_progress(str(json_path), str(db_path), remember_snapshot=False)
+    assert loaded["users"] == {}
+
+
+def test_export_round_trip(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    json_path.write_bytes(FIXTURE.read_bytes())
+    progress_store.migrate_from_json(str(json_path), str(db_path))
+    export_path = tmp_path / "progress.export.json"
+    code = migrate_cli.main([
+        "--db-path", str(db_path),
+        "--export",
+        "--export-path", str(export_path),
+    ])
+    assert code == 0
+    exported = json.loads(export_path.read_text(encoding="utf-8"))
+    assert progress_store.payloads_equivalent(_load_fixture(), exported)
+    assert json_path.read_bytes() == FIXTURE.read_bytes()
+    assert oct(export_path.stat().st_mode & 0o777) == "0o600"
+
+
+def test_backup_db_is_mode_0600(tmp_path):
+    json_path, db_path = _paths(tmp_path)
+    json_path.write_bytes(FIXTURE.read_bytes())
+    progress_store.migrate_from_json(str(json_path), str(db_path))
+    bak = tmp_path / "progress.db.bak"
+    assert progress_store.backup_db(str(db_path), str(bak)) is True
+    assert oct(bak.stat().st_mode & 0o777) == "0o600"
+    conn = sqlite3.connect(str(bak))
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 3
+    finally:
+        conn.close()
 
 
 def test_parameterized_queries_only():
