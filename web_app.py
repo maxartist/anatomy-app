@@ -104,6 +104,8 @@ COLLEGECONNECT_SSO_URL = (
     os.environ.get("COLLEGECONNECT_SSO_URL", "").strip()
     or "https://collegeconnect.biz/profile/ap-sso?provider=google"
 )
+DEFAULT_AP_DASHBOARD_URL = "https://collegeconnect.biz/"
+_AP_DASHBOARD_HOST = "collegeconnect.biz"
 _SSO_NONCE_MAX_ENTRIES = 4096
 _SSO_SEEN_NONCES = {}
 _SSO_NONCE_LOCK = threading.Lock()
@@ -294,6 +296,52 @@ def _safe_next_url(next_url, default="/admin/leads"):
     if not (parsed.path or "").startswith("/") or (parsed.path or "").startswith("//"):
         return default
     return next_url
+
+
+def _is_allowed_ap_dashboard_url(value):
+    """Allow https://collegeconnect.biz URLs and same-origin relative paths."""
+    value = (value or "").strip()
+    if not value:
+        return False
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        return False
+    if "\\" in value:
+        return False
+    if value.startswith("/"):
+        if value.startswith("//"):
+            return False
+        try:
+            parsed = urlparse(value)
+        except Exception:
+            return False
+        if parsed.scheme or parsed.netloc:
+            return False
+        path = parsed.path or ""
+        return path.startswith("/") and not path.startswith("//")
+    try:
+        parsed = urlparse(value)
+    except Exception:
+        return False
+    if parsed.scheme != "https":
+        return False
+    if parsed.username or parsed.password:
+        return False
+    host = (parsed.hostname or "").lower()
+    if host != _AP_DASHBOARD_HOST:
+        return False
+    if parsed.port not in (None, 443):
+        return False
+    return True
+
+
+def resolve_ap_dashboard_url(raw=None):
+    """Return a safe Dashboard href from AP_DASHBOARD_URL, or the default."""
+    if raw is None:
+        raw = os.environ.get("AP_DASHBOARD_URL")
+    value = (raw or "").strip()
+    if _is_allowed_ap_dashboard_url(value):
+        return value
+    return DEFAULT_AP_DASHBOARD_URL
 
 
 def _clear_user_session():
@@ -823,7 +871,12 @@ def _parse_passage_updates(raw_text):
 def _inject_avatar():
     """Make current_avatar_url available in every template."""
     username = session.get("username", "")
-    payload = {"current_avatar_url": None, "csrf_token": "", "collegeconnect_cta": None}
+    payload = {
+        "current_avatar_url": None,
+        "csrf_token": "",
+        "collegeconnect_cta": None,
+        "ap_dashboard_url": resolve_ap_dashboard_url(),
+    }
     if username:
         payload["csrf_token"] = _csrf_token()
         for ext in _PHOTO_EXTS:
