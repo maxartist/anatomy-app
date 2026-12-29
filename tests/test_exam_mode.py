@@ -92,7 +92,7 @@ def test_timed_exam_scores_breakdown_and_schedules_missed_questions(tmp_path, mo
     assert "Time used:" in html
     assert "9 / 10" in html
 
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     stored = saved["users"]["reviewer"]
     chapter_key = f"ch{int(qid_chapter[missed_id]):02d}"
     state = stored["chapters"][chapter_key]["questions"][missed_id]
@@ -122,7 +122,7 @@ def test_exam_timeout_submits_unanswered_as_misses(tmp_path, monkeypatch):
     assert expired.status_code == 200
     assert "Exam Results" in html
     assert "Time ran out" in html
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     stored = saved["users"]["reviewer"]
     recorded = 0
     for bucket in stored.get("chapters", {}).values():
@@ -174,7 +174,7 @@ def test_exam_is_isolated_across_login_and_algebra_mode(tmp_path, monkeypatch):
     leaked = client.get("/exam/take", follow_redirects=False)
     assert leaked.status_code == 302
     assert "/exam/take" not in (leaked.headers.get("Location") or "")
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     assert saved["users"]["student2"].get("chapters") in ({}, None) or not saved["users"]["student2"].get("chapters")
 
     with client.session_transaction() as sess:

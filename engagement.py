@@ -1,4 +1,4 @@
-"""Admin engagement KPIs derived from progress.json and lead records.
+"""Admin engagement KPIs derived from the progress store and lead records.
 
 All date math uses America/New_York. Corrupt, missing, or future values
 are ignored so the admin dashboard never 500s on bad data.
@@ -6,12 +6,12 @@ are ignored so the admin dashboard never 500s on bad data.
 
 from __future__ import annotations
 
-import json
 import os
 from datetime import timedelta
 
 import leads
 import logic
+import progress_store
 import spaced_repetition
 
 
@@ -30,13 +30,26 @@ def _safe_pct(numerator, denominator):
 
 
 def read_progress_snapshot(progress_file=None):
-    """Read progress.json without creating or rewriting the file."""
-    path = logic.PROGRESS_FILE if progress_file is None else progress_file
-    if not path or not os.path.exists(path):
+    """Read user progress without rewriting progress.json.
+
+    Live reads come from SQLite. An explicit empty path still returns no users.
+    A non-empty path is treated as a JSON fixture for isolated tests and is
+    imported into the sibling progress.db when that database is empty.
+    """
+    if progress_file == "":
+        return {"users": {}}
+    if progress_file is None:
+        json_path, db_path = logic._progress_paths()
+    else:
+        json_path = progress_file
+        db_path = os.path.join(os.path.dirname(progress_file) or ".", "progress.db")
+        override = (os.environ.get("PROGRESS_DB_PATH") or "").strip()
+        if override and os.path.abspath(progress_file) == os.path.abspath(logic.PROGRESS_FILE):
+            db_path = override
+    if not json_path:
         return {"users": {}}
     try:
-        with open(path, "r", encoding="utf-8-sig") as handle:
-            data = json.load(handle)
+        data = progress_store.read_snapshot(json_path, db_path)
     except Exception:
         return {"users": {}}
     if not isinstance(data, dict):

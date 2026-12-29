@@ -107,7 +107,7 @@ def test_home_renders_due_queue_and_review_updates_sm2(tmp_path, monkeypatch):
     submit = client.post("/quiz/submit", data={"answer": "C"}, follow_redirects=True)
     assert submit.status_code == 200
 
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     state = saved["users"]["reviewer"]["chapters"]["ch01"]["questions"]["ch01_q001"]
     assert state["repetitions"] == 2
     assert state["interval"] == 6

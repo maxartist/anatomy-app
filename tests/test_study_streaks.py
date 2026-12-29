@@ -128,7 +128,7 @@ def test_quiz_answer_records_study_date(tmp_path, monkeypatch):
         qid = sess["quiz_q_ids"][0]
     question = next(q for q in logic.load_chapter_questions(1) if q["id"] == qid)
     client.post("/quiz/submit", data={"answer": question["answer"]}, follow_redirects=True)
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     stored = saved["users"]["reviewer"]
     assert sr.app_today().isoformat() in stored.get("study_dates", [])
 
@@ -144,7 +144,7 @@ def test_chapter_page_load_does_not_record_study_day(tmp_path, monkeypatch):
     _login(client)
     start = client.get("/chapter/1?q_count=1", follow_redirects=False)
     assert start.status_code == 302
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     stored = saved["users"]["reviewer"]
     assert stored.get("study_dates") in (None, [])
 

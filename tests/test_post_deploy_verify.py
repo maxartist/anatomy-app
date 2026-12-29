@@ -42,6 +42,7 @@ def test_lead_db_absent_and_readonly_integrity(tmp_path):
     assert details["leads:db"]["ok"] is True
     assert "0 leads (DB not yet initialized)" in details["leads:db"]["detail"]
     assert details["progress:json"]["ok"] is True
+    assert details["progress:db"]["ok"] is True
 
     db_path = tmp_path / "anatomy_leads.db"
     leads.capture_lead("one@example.edu", "PT", db_path=str(db_path))

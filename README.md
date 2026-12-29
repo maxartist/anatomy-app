@@ -27,3 +27,21 @@ docker run -d --name anatomy-app --restart unless-stopped -p 5003:5001 \
   build directory `/opt/anatomy-app-src` and in the Docker images on the server.
   Verify a mounted or restored tree with `python3 ops/verify_static_images.py`.
 - Runtime data (`/data`: progress, settings, avatars, TTS cache), backups (`*.bak_*`, `*.pre-*`), env files.
+
+## Progress storage
+Live user progress is stored in SQLite at `/data/progress.db` (WAL mode). `progress.json` is kept as a read-only fallback backup and is imported automatically on startup when the database is empty. Re-run or preview the import with:
+
+```
+python3 scripts/migrate_progress_to_sqlite.py --dry-run
+python3 scripts/migrate_progress_to_sqlite.py
+```
+
+The migration never deletes or rewrites `progress.json`. Optional override: `PROGRESS_DB_PATH`.
+
+Rollback before reverting this change: export the live database to JSON, then restore that file only after the old JSON-backed code is running again.
+
+```
+python3 scripts/migrate_progress_to_sqlite.py --export --export-path /opt/anatomy-app-data/progress.export.json
+```
+
+Do not copy `progress.db` with `cp`/`shutil.copy`; WAL files would be skipped. Use the export command or `sqlite3` `.backup`.

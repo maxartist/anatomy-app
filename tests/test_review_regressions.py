@@ -136,7 +136,7 @@ def test_duplicate_qid_across_buckets_counts_once_and_stays_cleared(tmp_path, mo
     submit = client.post("/quiz/submit", data={"answer": "C"}, follow_redirects=True)
     assert submit.status_code == 200
 
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     reviewer = saved["users"]["reviewer"]
     chapter_state = reviewer["chapters"]["ch01"]["questions"]["ch01_q001"]
     set_state = reviewer["sets"]["set1"]["questions"]["ch01_q001"]
@@ -212,7 +212,7 @@ def test_partial_legacy_entry_does_not_500_on_quiz_submit(tmp_path, monkeypatch)
 
     response = client.post("/quiz/submit", data={"answer": "C"}, follow_redirects=False)
     assert response.status_code in (302, 200)
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     state = saved["users"]["reviewer"]["chapters"]["ch01"]["questions"]["ch01_q001"]
     assert state["mastered"] is False
     assert "times_correct" in state
@@ -270,7 +270,7 @@ def test_review_awards_chapter_trophy_using_chapter_question_count(tmp_path, mon
     submit = client.post("/quiz/submit", data={"answer": "C"}, follow_redirects=True)
     assert submit.status_code == 200
 
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     chapter = saved["users"]["reviewer"]["chapters"]["ch01"]
     assert chapter["questions"][questions[0]["id"]]["mastered"] is True
     assert chapter.get("trophy_earned") is True
@@ -310,14 +310,14 @@ def test_timed_out_post_in_feedback_does_not_double_record_miss(tmp_path, monkey
 
     first = client.post("/quiz/submit", data={"answer": "C"}, follow_redirects=False)
     assert first.status_code == 302
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     state = saved["users"]["reviewer"]["chapters"]["ch01"]["questions"]["ch01_q001"]
     ease_after_correct = state["ease_factor"]
     seen_after_correct = state["times_seen"]
 
     replay = client.post("/quiz/submit", data={"timed_out": "1"}, follow_redirects=False)
     assert replay.status_code == 302
-    saved = json.loads(progress_file.read_text(encoding="utf-8"))
+    saved = logic.load_progress()
     state = saved["users"]["reviewer"]["chapters"]["ch01"]["questions"]["ch01_q001"]
     assert state["times_seen"] == seen_after_correct
     assert state["ease_factor"] == ease_after_correct

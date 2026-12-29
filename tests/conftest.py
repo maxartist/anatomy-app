@@ -20,8 +20,20 @@ os.environ.setdefault("ANATOMY_COOKIE_SECURE", "0")
 def isolate_funnel_db(tmp_path, monkeypatch):
     monkeypatch.setenv("FUNNEL_DB_PATH", str(tmp_path / "funnel_events.db"))
     monkeypatch.setenv("SHARE_DB_PATH", str(tmp_path / "share_cards.db"))
+    progress_file = tmp_path / "progress.json"
+    progress_db = tmp_path / "progress.db"
+    monkeypatch.setenv("PROGRESS_DB_PATH", str(progress_db))
+    try:
+        import logic
+        import progress_store
+        monkeypatch.setattr(logic, "PROGRESS_FILE", str(progress_file))
+        progress_store.reset_thread_state()
+    except Exception:
+        pass
     try:
         import web_app
+        monkeypatch.setattr(web_app.logic, "PROGRESS_FILE", str(progress_file))
+        web_app._progress_store_started = False
         web_app.reset_funnel_api_rate_limit()
         web_app.reset_share_create_rate_limit()
     except Exception:

@@ -1,0 +1,814 @@
+{
+  "users": {
+    "legacy.student": {
+      "display_name": "Legacy Student",
+      "questions": {
+        "q001": {
+          "times_seen": 5,
+          "times_correct": 4,
+          "correct_count": 1,
+          "mastered": false
+        }
+      },
+      "badges_earned": [
+        "bronze"
+      ],
+      "trophy_earned": false,
+      "streak": 2,
+      "last_session_date": "2026-11-01",
+      "session_history": [
+        {
+          "score": 4
+        }
+      ]
+    },
+    "alex.chen": {
+      "display_name": "Alex Chen",
+      "sets": {
+        "set1": {
+          "questions": {
+            "s1_q001": {
+              "times_seen": 3,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q002": {
+              "times_seen": 4,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q003": {
+              "times_seen": 5,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q004": {
+              "times_seen": 2,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q005": {
+              "times_seen": 3,
+              "times_correct": 3,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.36,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q006": {
+              "times_seen": 4,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q007": {
+              "times_seen": 5,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q008": {
+              "times_seen": 2,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q009": {
+              "times_seen": 3,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q010": {
+              "times_seen": 4,
+              "times_correct": 2,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.5,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q011": {
+              "times_seen": 5,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s1_q012": {
+              "times_seen": 2,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            }
+          },
+          "badges_earned": [
+            "bronze"
+          ],
+          "trophy_earned": true,
+          "streak": 3,
+          "last_session_date": "2026-12-27",
+          "session_history": [
+            {
+              "date": "2026-12-26",
+              "score": 8,
+              "total": 10
+            }
+          ]
+        },
+        "set2": {
+          "questions": {
+            "s2_q001": {
+              "times_seen": 3,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q002": {
+              "times_seen": 4,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q003": {
+              "times_seen": 5,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q004": {
+              "times_seen": 2,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q005": {
+              "times_seen": 3,
+              "times_correct": 3,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.36,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q006": {
+              "times_seen": 4,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q007": {
+              "times_seen": 5,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s2_q008": {
+              "times_seen": 2,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            }
+          },
+          "badges_earned": [],
+          "trophy_earned": false,
+          "streak": 3,
+          "last_session_date": "2026-12-27",
+          "session_history": [
+            {
+              "date": "2026-12-26",
+              "score": 8,
+              "total": 10
+            }
+          ]
+        },
+        "set3": {
+          "questions": {
+            "s3_q001": {
+              "times_seen": 3,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s3_q002": {
+              "times_seen": 4,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s3_q003": {
+              "times_seen": 5,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s3_q004": {
+              "times_seen": 2,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s3_q005": {
+              "times_seen": 3,
+              "times_correct": 3,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.36,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "s3_q006": {
+              "times_seen": 4,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            }
+          },
+          "badges_earned": [],
+          "trophy_earned": false,
+          "streak": 3,
+          "last_session_date": "2026-12-27",
+          "session_history": [
+            {
+              "date": "2026-12-26",
+              "score": 8,
+              "total": 10
+            }
+          ]
+        }
+      },
+      "current_rank": "Tissue Technician",
+      "ranks_earned": [
+        "Pre-Physical Therapist Assistant",
+        "Anatomy Lab Rookie",
+        "Tissue Technician"
+      ],
+      "belt_earned": false,
+      "seen_quotes": [
+        "Stay curious."
+      ],
+      "final_exam": {
+        "unlocked": false,
+        "completed": false,
+        "question_ids": [],
+        "questions": {}
+      },
+      "chapters": {
+        "ch01": {
+          "questions": {
+            "ch01_q001": {
+              "times_seen": 3,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q002": {
+              "times_seen": 4,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q003": {
+              "times_seen": 5,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q004": {
+              "times_seen": 2,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q005": {
+              "times_seen": 3,
+              "times_correct": 3,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.36,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q006": {
+              "times_seen": 4,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q007": {
+              "times_seen": 5,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q008": {
+              "times_seen": 2,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q009": {
+              "times_seen": 3,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch01_q010": {
+              "times_seen": 4,
+              "times_correct": 2,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.5,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            }
+          },
+          "badges_earned": [
+            "gold"
+          ],
+          "trophy_earned": true,
+          "streak": 3,
+          "last_session_date": "2026-12-27",
+          "session_history": [
+            {
+              "date": "2026-12-26",
+              "score": 8,
+              "total": 10
+            }
+          ]
+        },
+        "ch02": {
+          "questions": {
+            "ch02_q001": {
+              "times_seen": 3,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch02_q002": {
+              "times_seen": 4,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch02_q003": {
+              "times_seen": 5,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch02_q004": {
+              "times_seen": 2,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch02_q005": {
+              "times_seen": 3,
+              "times_correct": 3,
+              "correct_count": 3,
+              "mastered": true,
+              "ease_factor": 2.36,
+              "interval": 6,
+              "repetitions": 2,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch02_q006": {
+              "times_seen": 4,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "ch02_q007": {
+              "times_seen": 5,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            }
+          },
+          "badges_earned": [],
+          "trophy_earned": false,
+          "streak": 3,
+          "last_session_date": "2026-12-27",
+          "session_history": [
+            {
+              "date": "2026-12-26",
+              "score": 8,
+              "total": 10
+            }
+          ]
+        }
+      },
+      "algebra": {
+        "chapters": {
+          "ch01": {
+            "questions": {
+              "alg01_q001": {
+                "times_seen": 3,
+                "times_correct": 2,
+                "correct_count": 1,
+                "mastered": false,
+                "ease_factor": 2.36,
+                "interval": 1,
+                "repetitions": 1,
+                "next_review_date": "2026-12-20",
+                "last_reviewed_at": "2026-12-27T12:00:00Z"
+              },
+              "alg01_q002": {
+                "times_seen": 4,
+                "times_correct": 3,
+                "correct_count": 2,
+                "mastered": false,
+                "ease_factor": 2.5,
+                "interval": 1,
+                "repetitions": 1,
+                "next_review_date": "2026-12-28",
+                "last_reviewed_at": "2026-12-27T12:00:00Z"
+              },
+              "alg01_q003": {
+                "times_seen": 5,
+                "times_correct": 1,
+                "correct_count": 0,
+                "mastered": false,
+                "ease_factor": 2.36,
+                "interval": 1,
+                "repetitions": 1,
+                "next_review_date": "2026-12-20",
+                "last_reviewed_at": "2026-12-27T12:00:00Z"
+              },
+              "alg01_q004": {
+                "times_seen": 2,
+                "times_correct": 2,
+                "correct_count": 1,
+                "mastered": false,
+                "ease_factor": 2.5,
+                "interval": 1,
+                "repetitions": 1,
+                "next_review_date": "2026-12-28",
+                "last_reviewed_at": "2026-12-27T12:00:00Z"
+              }
+            },
+            "badges_earned": [],
+            "trophy_earned": false,
+            "streak": 3,
+            "last_session_date": "2026-12-27",
+            "session_history": [
+              {
+                "date": "2026-12-26",
+                "score": 8,
+                "total": 10
+              }
+            ]
+          }
+        },
+        "current_rank": "Algebra Apprentice",
+        "ranks_earned": [
+          "Algebra Apprentice"
+        ],
+        "belt_earned": false,
+        "chapter_badges": [],
+        "daily_streak": 2,
+        "daily_last_date": "2026-12-27",
+        "total_correct": 11,
+        "total_answered": 14,
+        "seen_quotes": []
+      },
+      "clinical3d_stars": [
+        "heart"
+      ],
+      "study_dates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "sm2_reviewed_today": 2,
+      "sm2_reviewed_date": "2026-12-27",
+      "daily_streak": 4,
+      "daily_last_date": "2026-12-27",
+      "chapter_videos": {
+        "ch01": [
+          "v1",
+          "v2"
+        ]
+      },
+      "video_stars": [
+        1
+      ],
+      "video_star_milestones": [],
+      "quiz3d_stars": [
+        1
+      ],
+      "quiz2d_stars": [],
+      "quiz3d_region_stars": [
+        "11:head"
+      ],
+      "chapter_badges": [
+        1
+      ],
+      "milestone_badges": {
+        "5": true
+      },
+      "book_notes": {
+        "ch01:p1": "remember osteoblasts"
+      },
+      "ap_access": true,
+      "algebra_access": true,
+      "sso_user_key": "alex.chen",
+      "email": "alex.chen@example.edu",
+      "assignments": [
+        {
+          "id": "asgn-1",
+          "chapters": [
+            1,
+            2
+          ],
+          "due": "2026-12-31",
+          "note": "review bones",
+          "assigned": "2026-12-20",
+          "completed": false
+        }
+      ],
+      "custom_flag": "keep-me"
+    },
+    "blocked.user": {
+      "display_name": "Blocked User",
+      "sets": {
+        "set1": {
+          "questions": {
+            "b1_q001": {
+              "times_seen": 3,
+              "times_correct": 2,
+              "correct_count": 1,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "b1_q002": {
+              "times_seen": 4,
+              "times_correct": 3,
+              "correct_count": 2,
+              "mastered": false,
+              "ease_factor": 2.5,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-28",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            },
+            "b1_q003": {
+              "times_seen": 5,
+              "times_correct": 1,
+              "correct_count": 0,
+              "mastered": false,
+              "ease_factor": 2.36,
+              "interval": 1,
+              "repetitions": 1,
+              "next_review_date": "2026-12-20",
+              "last_reviewed_at": "2026-12-27T12:00:00Z"
+            }
+          },
+          "badges_earned": [],
+          "trophy_earned": false,
+          "streak": 3,
+          "last_session_date": "2026-12-27",
+          "session_history": [
+            {
+              "date": "2026-12-26",
+              "score": 8,
+              "total": 10
+            }
+          ]
+        },
+        "set2": {
+          "questions": {},
+          "badges_earned": [],
+          "trophy_earned": false,
+          "streak": 0,
+          "last_session_date": null,
+          "session_history": []
+        },
+        "set3": {
+          "questions": {},
+          "badges_earned": [],
+          "trophy_earned": false,
+          "streak": 0,
+          "last_session_date": null,
+          "session_history": []
+        }
+      },
+      "current_rank": "Pre-Physical Therapist Assistant",
+      "ranks_earned": [
+        "Pre-Physical Therapist Assistant"
+      ],
+      "belt_earned": false,
+      "seen_quotes": [],
+      "final_exam": {
+        "unlocked": false,
+        "completed": false,
+        "question_ids": [],
+        "questions": {}
+      },
+      "chapters": {},
+      "blocked": true,
+      "ap_access": false
+    }
+  }
+}
