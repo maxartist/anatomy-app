@@ -46,6 +46,7 @@
       {% if session.subject != 'algebra' %}
       <a href="{{ url_for('exam_setup') }}" class="{% if ep in ['exam_setup', 'exam_take', 'exam_results', 'exam_finish'] %}active{% endif %}" {% if ep in ['exam_setup', 'exam_take', 'exam_results', 'exam_finish'] %}aria-current="page"{% endif %}>Exam</a>
       {% endif %}
+      <a href="{{ ap_dashboard_url }}">Dashboard</a>
     </div>
     <div class="nav-more">
       <button type="button" id="nav-more-toggle" class="nav-more-toggle"
